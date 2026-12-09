@@ -43,6 +43,8 @@ class Video(Interfaces, ChantierElements):
         mopt = dict(self.sb.get("monde", {}))
         self.style = mopt.get("style", "plan")
         self.miniature = mopt.get("miniature", False)
+        dr = mopt.get("drone")                       # présentation filmée par drone : dérive, viseur (docs/STORYBOARD.md)
+        self.drone = (dict(dr) if isinstance(dr, dict) else {}) if dr else None
         self.monde = Monde(self.pal, self.sb.get("graine", 7), mopt)
         self.iso_defaut = 1.0 if self.style == "iso" else 0.0
         self.logo_badge = os.path.join(self.dossier_marque, self.marque["logo_badge"])
@@ -107,10 +109,17 @@ class Video(Interfaces, ChantierElements):
 
     # -------- caméra
     def cam_cible(self, cam):
-        """Cadrage visé : (x, y, zoom, iso). cam : {"vue": "ensemble"} | {"lieu": …} | {"parcelle": […]} | {"x", "y"}
-        + "zoom", "iso" (0 plan, 1 isométrique), "dx"/"dy" (décalage monde), "ecran": [dx, dy] (décalage en pixels)."""
+        """Cadrage visé : (x, y, zoom, iso, lacet, h, ex, ey).
+        cam : {"vue": "ensemble"} | {"lieu": …} | {"parcelle": […]} | {"chantier": [u, v]} | {"x", "y"}
+        + "zoom", "iso" (0 plan, 1 isométrique), "lacet" (rotation en degrés), "dx"/"dy" (décalage monde),
+        "ecran": [dx, dy] (décalage en pixels : la cible apparaît en (540 − dx, 806 − dy)).
+        "chantier": [u, v] vise le point du terrain à sa hauteur réelle ; la caméra tourne autour de lui (orbite)."""
         cam = cam or {"vue": "ensemble"}
-        iso = cam.get("iso", self.iso_defaut)
+        iso = cam.get("iso", self.iso_defaut); lacet = cam.get("lacet", 0.0)
+        if "chantier" in cam:
+            ch = self.monde.chantier; u, v = cam["chantier"][:2]; x, y = ch.w(u, v)
+            h = cam.get("hauteur", ch.hb(u, v) * cam.get("relief", 1.0)); ex, ey = cam.get("ecran", (0, 0))
+            return (x + cam.get("dx", 0), y + cam.get("dy", 0), cam.get("zoom", 1.4), iso, lacet, h, ex, ey)
         if cam.get("vue") == "ensemble":
             x, y, z = LARGEUR / 2, HAUTEUR / 2, cam.get("zoom", 0.24 if iso < 0.5 else 0.19)
         else:
@@ -119,27 +128,45 @@ class Video(Interfaces, ChantierElements):
             else: x, y = cam.get("x", LARGEUR / 2), cam.get("y", HAUTEUR / 2)
             x, y, z = x + cam.get("dx", 0), y + cam.get("dy", 0), cam.get("zoom", 1.6 if iso < 0.5 else 1.2)
         if "ecran" in cam:
-            dx, dy = cam["ecran"]; x, y = Projection(x, y, z, iso).inverse(W / 2 + dx, H * 0.42 + dy)
-        return (x, y, z, iso)
+            dx, dy = cam["ecran"]; x, y = Projection(x, y, z, iso, lacet).inverse(W / 2 + dx, H * 0.42 + dy)
+        return (x, y, z, iso, lacet, 0.0, 0.0, 0.0)
 
     def camera(self, idx, t):
-        sc = self.scenes[idx]; spec = sc.get("camera", {"vue": "ensemble"})
-        x1, y1, z1, i1 = self.cam_cible(spec)
-        z1 *= 1 + 0.035 * clamp(t / sc["_duree"])          # poussée lente continue (respiration de caméra)
+        """Cadrage à l'instant t : voyage depuis la fin de la scène précédente, puis poussée lente ("poussee", 0.035 par
+        défaut ; négative = le drone recule ou monte) et orbite ("orbite" : degrés de lacet gagnés sur la scène)."""
+        sc = self.scenes[idx]; spec = sc.get("camera", {"vue": "ensemble"}); kt = clamp(t / sc["_duree"])
+        x1, y1, z1, i1, l1, h1, ex1, ey1 = self.cam_cible(spec)
+        z1 *= 1 + spec.get("poussee", 0.035) * kt; l1 += spec.get("orbite", 0.0) * kt
+        cible = (x1, y1, z1, i1, l1, h1, ex1, ey1)
         if "depart" in spec:
-            x0, y0, z0, i0 = self.cam_cible(spec["depart"])
+            x0, y0, z0, i0, l0, h0, ex0, ey0 = self.cam_cible(spec["depart"])
         else:
             prev = next((self.scenes[j] for j in range(idx - 1, -1, -1) if self.fond(self.scenes[j]) == "monde"), None)
-            if prev is None: return x1, y1, z1, i1
-            x0, y0, z0, i0 = self.cam_cible(prev.get("camera", {"vue": "ensemble"})); z0 *= 1.035
+            if prev is None: return cible
+            ps = prev.get("camera", {"vue": "ensemble"})
+            x0, y0, z0, i0, l0, h0, ex0, ey0 = self.cam_cible(ps)
+            z0 *= 1 + ps.get("poussee", 0.035); l0 += ps.get("orbite", 0.0)
         dvoy = sc.get("voyage", spec.get("voyage", 1.1)); k = ease_in_out(t / dvoy)
-        if k >= 1: return x1, y1, z1, i1
+        if k >= 1: return cible
         dist = math.hypot(x1 - x0, y1 - y0)
         zmid = min(z0, z1, 1080 / max(dist * 1.4, 1)) if dist > 500 else min(z0, z1)
         lz0, lz1, lzm = math.log(z0), math.log(z1), math.log(zmid)
         if zmid >= min(z0, z1) - 1e-6: z = math.exp(lerp(lz0, lz1, k))
         else: z = math.exp(lerp(lz0, lzm, k * 2)) if k < .5 else math.exp(lerp(lzm, lz1, k * 2 - 1))
-        return lerp(x0, x1, k), lerp(y0, y1, k), z, lerp(i0, i1, k)
+        return (lerp(x0, x1, k), lerp(y0, y1, k), z, lerp(i0, i1, k), lerp(l0, l1, k), lerp(h0, h1, k),
+                lerp(ex0, ex1, k), lerp(ey0, ey1, k))
+
+    def projection(self, cam, T=0.0):
+        """Projection d'un cadrage : le point visé (à sa hauteur h) apparaît en (540 − ex, 806 − ey) et reste le centre
+        de rotation. En mode drone, légère dérive de vol stationnaire (quelques pixels, lente)."""
+        x, y, z, iso, lacet, h, ex, ey = cam
+        d = self.drone.get("derive", 4) if self.drone is not None else 0
+        if d:
+            ex += d * (math.sin(T * 1.37 + 0.4) + 0.5 * math.sin(T * 2.91 + 1.7))
+            ey += d * 0.8 * (math.sin(T * 1.11 + 2.1) + 0.5 * math.sin(T * 2.43 + 0.3))
+        if not (h or ex or ey): return Projection(x, y, z, iso, lacet)
+        P0 = Projection(x, y, z, iso, lacet); X, Y = P0.p(x, y, h)
+        return Projection(*P0.inverse(X + ex, Y + ey), z, iso, lacet)
 
     def fond(self, sc): return sc.get("fond", "monde")
 
@@ -148,7 +175,7 @@ class Video(Interfaces, ChantierElements):
         sc = sc or self.scenes[idx]; s = self.echelle
         surf = skia.Surface(int(W * s), int(H * s)); c = surf.getCanvas(); c.scale(s, s)
         cam = self.camera(idx, t) if idx is not None else self.cam_cible(sc.get("camera"))
-        P = Projection(*cam); T = (sc["_debut"] + t) if idx is not None else 5.0
+        T = (sc["_debut"] + t) if idx is not None else 5.0; P = self.projection(cam, T)
         self._P, self._T, self._t, self._idx = P, T, t, idx
         f = self.fond(sc)
         if f == "monde":
@@ -172,6 +199,8 @@ class Video(Interfaces, ChantierElements):
         c.drawRect(skia.Rect.MakeXYWH(0, H * 0.68, W, H * 0.32), skia.Paint(Shader=sh))
         sh2 = skia.GradientShader.MakeLinear([(0, 0), (0, 300)], [couleur(self.pal["fond"], 150), couleur(self.pal["fond"], 0)])
         c.drawRect(skia.Rect.MakeXYWH(0, 0, W, 300), skia.Paint(Shader=sh2))
+        if self.drone is not None and f == "monde" and self.drone.get("viseur", True) and not sc.get("sans_viseur"):
+            self.viseur(c, T, idx)
         # éléments d'interface
         sortie = 1 - ease_in_out((t - (sc["_duree"] - 0.3)) / 0.3) if idx is not None and idx + 1 < len(self.scenes) else 1.0
         for i, el in enumerate(sc.get("elements", [])):
@@ -184,6 +213,25 @@ class Video(Interfaces, ChantierElements):
         if not sc.get("sans_habillage"): self.habillage(c, P, f == "monde", sc, t, idx)
         if not sans_sous_titres: self.sous_titres(c, sc, t)
         return surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
+
+    def viseur(self, c, T, idx):
+        """Viseur de drone : coins de cadrage, REC qui clignote et minuteur (le temps réel de la vidéo)."""
+        x0, y0, x1, y1, L = 40, 214, W - 40, 1318, 66
+        ombre = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=9, StrokeCap=skia.Paint.kRound_Cap,
+                           StrokeJoin=skia.Paint.kRound_Join, Color=skia.Color(8, 16, 48, 90))
+        trait = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=5, StrokeCap=skia.Paint.kRound_Cap,
+                           StrokeJoin=skia.Paint.kRound_Join, Color=skia.Color(255, 255, 255, 215))
+        for x, y, sx, sy in ((x0, y0, 1, 1), (x1, y0, -1, 1), (x1, y1, -1, -1), (x0, y1, 1, -1)):
+            pa = skia.Path(); pa.moveTo(x, y + sy * L); pa.lineTo(x, y); pa.lineTo(x + sx * L, y)
+            c.drawPath(pa, ombre); c.drawPath(pa, trait)
+        f, fm = police(32, "ExtraBold"), police(32, "Bold")
+        chrono = "" if idx is None else f"{int(T) // 60:02d}:{int(T) % 60:02d}"
+        lw = 112 + (fm.measureText(chrono) + 22 if chrono else 0)
+        boite(c, (40, 78, lw, 62), couleur(self.pal["fond"], 165), rayon=31, ombre=False)
+        if idx is None or (T % 1.0) < 0.62:
+            c.drawCircle(72, 109, 11, skia.Paint(AntiAlias=True, Color=skia.Color(255, 59, 48)))
+        c.drawString("REC", 92, 121, f, skia.Paint(AntiAlias=True, Color=skia.Color(255, 255, 255)))
+        if chrono: c.drawString(chrono, 172, 121, fm, skia.Paint(AntiAlias=True, Color=skia.Color(255, 255, 255, 220)))
 
     def fond_abstrait(self, c, f, t):
         c.drawColor(self.C["fond"])
@@ -592,7 +640,8 @@ class Video(Interfaces, ChantierElements):
             lieu = sc.get("camera", {}).get("lieu")
             extras = self.extras_monde(sc, t); xc = self.extra_chantier(sc, t, T)
             if xc: extras.append(xc)
-            dessine_ville(c, self.monde, P, T, extras, lieux_avant=[lieu] if lieu else [])
+            dessine_ville(c, self.monde, P, T, extras, lieux_avant=[lieu] if lieu else [],
+                          enseignes=self.sb.get("monde", {}).get("enseignes", self.drone is None))
             if any(el.get("type") == "fil" for el in sc.get("elements", [])):
                 c.save(); P.appliquer(c); self.couche_monde(c, sc, t, P, dessus=True); c.restore()
         else:

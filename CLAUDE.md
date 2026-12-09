@@ -46,7 +46,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `.claude/skills/video-motion-geometre-topo/SKILL.md` | Le protocole détaillé, du texte à la vidéo livrée |
 | `video-system/moteur/rendu.py` | Moteur de rendu (skia + ffmpeg) : monde, caméra, éléments, sous-titres, mixage |
 | `video-system/moteur/monde.py` | Le monde continu : ville isométrique des administrations ou plan cadastral |
-| `video-system/moteur/chantier.py` | Décor chantier dans la ville : terrain en pente, plan au sol, implantation, station totale, bâtiment, cartes plan et profil |
+| `video-system/moteur/chantier.py` | Décor chantier dans la ville : terrain en pente, plan au sol, implantation, station totale, bâtiment, cartes plan et profil, relevé `scan` et repères `annotation` de la vue drone |
 | `video-system/moteur/voix.py` | Voix : script, découpage, alignement mot à mot (`aligner`) |
 | `video-system/moteur/voix_libre.py`, `installer-voix-libre.sh` | Voix libre Chatterbox (gratuite, locale, contrôlée par transcription) : `docs/VOIX-LIBRE.md` |
 | `video-system/moteur/nouveau.py` | Crée un nouveau dossier de projet numéroté |
@@ -64,5 +64,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 - `003-implantation-batiment` : « Vous avez un projet de construction ? … contactez Géomètre Topo ». Voix ElevenLabs (prise B,
   alignée mot à mot). Premier décor `chantier` : le terrain prend sa pente, le plan se projette au sol, piquets posés sous la
   visée laser, compteur de pente (exemple 15 %, signalé « Exemple »), bâtiment qui s'élève.
+  Version 2, demandée par le propriétaire : **présentation de chantier vue par drone** (plans plus serrés, orbites, viseur REC,
+  étapes nommées sur le terrain, relevé topographique). Même voix. La version ville est gardée dans `storyboard-v1-ville.json`.
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.

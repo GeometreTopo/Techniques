@@ -1,0 +1,480 @@
+{
+ "titre": "Implantation de bâtiment",
+ "graine": 7,
+ "monde": {
+  "style": "iso",
+  "miniature": true,
+  "chantier": {
+   "bloc": [
+    3,
+    5
+   ],
+   "denivele": 130,
+   "emprise": [
+    0.3,
+    0.3,
+    0.72,
+    0.68
+   ],
+   "hauteur_batiment": 92,
+   "station": [
+    0.12,
+    0.9
+   ]
+  }
+ },
+ "intentions": {
+  "signature": "Implantation tracée en direct : l'emprise se dessine (effets n°5281/5321, tracé progressif), puis chaque piquet est posé sous la visée laser de la station totale, dans le décor continu de la ville (effet n°2084, plan drone).",
+  "soutien": [
+   "Blueprint : plan au sol et plan de fondation qui se dessinent, puis se projettent sur le terrain (n°3124-3126)",
+   "Compteur de pente (n°1269)",
+   "Surlignage des mots clés (n°1169)",
+   "Recul final qui révèle le bâtiment (n°2134)"
+  ],
+  "idees": [
+   "n°28 relief qui se lève (réinterprété : le terrain prend sa pente sous nos yeux)",
+   "n°409 le plan devient bâtiment",
+   "n°410 chantier en accéléré",
+   "n°432 maquette (bâtiment en fil de fer)"
+  ]
+ },
+ "ecart": 0.35,
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "voix": "Rose - Calme & engageante",
+  "voice_id": "J98ihvzfUhntVxCl0jCF",
+  "modele": "eleven_v4",
+  "fichier": "audio/voix-complete.mp3",
+  "prise": "vZsm9pkxM5d9Js0FNUeM",
+  "flow": "NJkdafqVaN1YmFN3NKqA"
+ },
+ "scenes": [
+  {
+   "sous_titre": "Vous avez un *projet de construction* ?",
+   "pause": 0.3,
+   "camera": {
+    "lieu": "chantier",
+    "zoom": 0.95,
+    "ecran": [
+     0,
+     -100
+    ],
+    "depart": {
+     "vue": "ensemble",
+     "iso": 0,
+     "zoom": 0.33,
+     "ecran": [
+      0,
+      -154
+     ]
+    },
+    "voyage": 1.7
+   },
+   "elements": [
+    {
+     "type": "panneau",
+     "lieu": "chantier",
+     "position": [
+      200,
+      215
+     ],
+     "texte": "PROJET DE\nCONSTRUCTION",
+     "couleur": "fond",
+     "debut": "@projet"
+    },
+    {
+     "type": "titre",
+     "texte": "UN PROJET DE\n*CONSTRUCTION* ?",
+     "y": 380,
+     "taille": 80,
+     "surligne": true,
+     "debut": 0.5
+    }
+   ]
+  },
+  {
+   "sous_titre": "Un *bâtiment*, des *mouvements de terre* importants ?",
+   "camera": {
+    "lieu": "chantier",
+    "zoom": 1.2,
+    "ecran": [
+     0,
+     -110
+    ]
+   },
+   "chantier": {
+    "fil": {
+     "a": 1,
+     "debut": "@bâtiment",
+     "duree": 1.0
+    },
+    "tas": {
+     "a": 1,
+     "debut": "@mouvements",
+     "duree": 0.9
+    }
+   },
+   "elements": [
+    {
+     "type": "etiquette",
+     "texte": "Bâtiment",
+     "lieu": "chantier",
+     "hauteur": 92,
+     "decalage": [
+      -150,
+      -70
+     ],
+     "pointe": true,
+     "style": "clair",
+     "taille": 40,
+     "debut": "@bâtiment+0.35"
+    },
+    {
+     "type": "etiquette",
+     "texte": "Mouvements de terre",
+     "lieu": "chantier",
+     "hauteur": 40,
+     "decalage": [
+      250,
+      -132
+     ],
+     "pointe": true,
+     "style": "accent",
+     "taille": 40,
+     "debut": "@mouvements+0.3"
+    }
+   ]
+  },
+  {
+   "sous_titre": "Des plans complexes, des *pentes* et des *rampes* à matérialiser sur le terrain ?",
+   "camera": {
+    "lieu": "chantier",
+    "zoom": 1.3,
+    "ecran": [
+     0,
+     -90
+    ]
+   },
+   "chantier": {
+    "fil": {
+     "a": 0,
+     "duree": 0.5
+    },
+    "tas": {
+     "a": 0,
+     "duree": 0.5
+    },
+    "plan_sol": {
+     "a": 1,
+     "debut": "@plans",
+     "duree": 2.3
+    }
+   },
+   "elements": [
+    {
+     "type": "titre",
+     "texte": "PLANS, PENTES, *RAMPES*",
+     "y": 330,
+     "taille": 70,
+     "surligne": true,
+     "debut": "@plans"
+    },
+    {
+     "type": "etiquette",
+     "texte": "Rampe",
+     "lieu": "chantier",
+     "hauteur": 0,
+     "decalage": [
+      170,
+      28
+     ],
+     "pointe": true,
+     "style": "clair",
+     "taille": 38,
+     "debut": "@rampes"
+    }
+   ]
+  },
+  {
+   "sous_titre": "Un terrain à *forte pente*, et vous ne savez pas par où commencer ?",
+   "camera": {
+    "lieu": "chantier",
+    "zoom": 1.1,
+    "ecran": [
+     90,
+     -40
+    ]
+   },
+   "chantier": {
+    "relief": {
+     "a": 1,
+     "debut": "@terrain",
+     "duree": 1.5
+    }
+   },
+   "elements": [
+    {
+     "type": "titre",
+     "texte": "TERRAIN EN *FORTE PENTE*",
+     "y": 320,
+     "taille": 70,
+     "surligne": true,
+     "debut": "@forte"
+    },
+    {
+     "type": "personne",
+     "role": "acheteur",
+     "x": 830,
+     "y": 1290,
+     "taille": 430,
+     "emotion": "inquiet",
+     "geste": "tete",
+     "geste_debut": "@vous",
+     "bulle": "Par où commencer ?",
+     "bulle_debut": "@vous",
+     "bulle_fin": "@commencer+0.55",
+     "debut": "@et",
+     "reste": true
+    }
+   ]
+  },
+  {
+   "sous_titre": "Soyez sans crainte : c'est *notre job*.",
+   "pause": 0.3,
+   "camera": {
+    "lieu": "chantier",
+    "zoom": 0.95,
+    "ecran": [
+     0,
+     150
+    ]
+   },
+   "voyage": 0.9,
+   "chantier": {
+    "plan_sol": {
+     "a": 0,
+     "duree": 0.6
+    },
+    "station": {
+     "a": 1,
+     "debut": "@notre",
+     "duree": 0.6
+    }
+   },
+   "elements": [
+    {
+     "type": "personne",
+     "role": "acheteur",
+     "x": 830,
+     "y": 1290,
+     "taille": 430,
+     "emotion": "inquiet",
+     "geste": "tete",
+     "debut": -1,
+     "anim": "aucune",
+     "geste_debut": -1,
+     "emotion_apres": {
+      "debut": "@job",
+      "emotion": "content"
+     },
+     "geste_apres": {
+      "debut": "@job",
+      "geste": "repos"
+     }
+    },
+    {
+     "type": "personne",
+     "role": "geometre",
+     "x": 270,
+     "y": 1290,
+     "taille": 450,
+     "emotion": "content",
+     "geste": "salut",
+     "anim": "gauche",
+     "debut": "@sans"
+    },
+    {
+     "type": "titre",
+     "texte": "C'EST *NOTRE JOB*",
+     "y": 290,
+     "taille": 74,
+     "surligne": true,
+     "debut": "@notre-0.15"
+    }
+   ]
+  },
+  {
+   "sous_titre": "Avec votre *plan de fondation*, nous posons les bons *repères* au sol.",
+   "pause": 0.6,
+   "camera": {
+    "lieu": "chantier",
+    "zoom": 1.25,
+    "ecran": [
+     0,
+     -230
+    ]
+   },
+   "chantier": {
+    "implantation": {
+     "a": 1,
+     "debut": "@posons",
+     "duree": 2.5
+    }
+   },
+   "elements": [
+    {
+     "type": "plan",
+     "y": 450,
+     "largeur": 660,
+     "hauteur": 390,
+     "debut": "@votre",
+     "vers_sol": "@posons-0.15"
+    }
+   ]
+  },
+  {
+   "sous_titre": "Nous vous communiquons le *pourcentage de pente réel*, pour prendre les meilleures décisions.",
+   "pause": 0.6,
+   "camera": {
+    "lieu": "chantier",
+    "zoom": 1.0,
+    "ecran": [
+     0,
+     220
+    ]
+   },
+   "chantier": {
+    "pente": {
+     "a": 1,
+     "debut": "@communiquons",
+     "duree": 1.3
+    }
+   },
+   "elements": [
+    {
+     "type": "profil",
+     "y": 815,
+     "debut": "@Nous",
+     "compteur": "@pourcentage",
+     "decisions": "@meilleures",
+     "valeur": 15,
+     "items": [
+      "Terrassements",
+      "Fondations",
+      "Rampes"
+     ]
+    }
+   ]
+  },
+  {
+   "sous_titre": "Une seule chose à faire : contactez *Géomètre Topo* sur WhatsApp.",
+   "camera": {
+    "lieu": "chantier",
+    "zoom": 1.08,
+    "ecran": [
+     0,
+     20
+    ]
+   },
+   "voile": 0.12,
+   "voyage": 1.3,
+   "chantier": {
+    "batiment": {
+     "a": 1,
+     "debut": 0.15,
+     "duree": 2.6
+    },
+    "implantation": {
+     "a": 0,
+     "duree": 0.8
+    },
+    "pente": {
+     "a": 0,
+     "duree": 0.5
+    }
+   },
+   "elements": [
+    {
+     "type": "logo",
+     "y": 330,
+     "largeur": 560,
+     "debut": 0.3
+    },
+    {
+     "type": "bouton",
+     "texte": "WhatsApp  +237 697 813 446",
+     "icone": "telephone",
+     "style": "vert",
+     "y": 1180,
+     "taille": 44,
+     "debut": "@contactez",
+     "clic": "@WhatsApp"
+    },
+    {
+     "type": "etiquette",
+     "texte": "geometre-topo.vercel.app",
+     "style": "clair",
+     "x": 540,
+     "y": 1300,
+     "taille": 40,
+     "debut": "@Topo"
+    }
+   ]
+  }
+ ],
+ "couverture": {
+  "camera": {
+   "lieu": "chantier",
+   "zoom": 1.12,
+   "ecran": [
+    70,
+    -80
+   ]
+  },
+  "chantier": {
+   "relief": 1,
+   "implantation": 1,
+   "station": 1
+  },
+  "elements": [
+   {
+    "type": "titre",
+    "texte": "IMPLANTATION\n*DE BÂTIMENT*",
+    "y": 450,
+    "taille": 96,
+    "surligne": true
+   },
+   {
+    "type": "etiquette",
+    "texte": "Terrain en pente ?",
+    "lieu": "chantier",
+    "hauteur": 150,
+    "decalage": [
+     -120,
+     -80
+    ],
+    "pointe": true,
+    "style": "rouge",
+    "taille": 42
+   },
+   {
+    "type": "personne",
+    "role": "geometre",
+    "x": 850,
+    "y": 1430,
+    "taille": 540,
+    "emotion": "content",
+    "geste": "pointe",
+    "miroir": true
+   },
+   {
+    "type": "etiquette",
+    "texte": "WhatsApp +237 697 813 446",
+    "x": 540,
+    "y": 1610,
+    "style": "vert",
+    "taille": 46
+   }
+  ]
+ }
+}

@@ -50,6 +50,9 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
    - **Sujets BTP** (implantation, terrassement, pente, nivellement, construction) : décor `chantier` dans la même ville
      (`"monde": {"chantier": {...}}`, couches `relief`, `fil`, `tas`, `plan_sol`, `station`, `implantation`, `pente`, `batiment`,
      cartes `plan` et `profil`). Modèle : `projets/003-implantation-batiment/storyboard.json`.
+     Présentation de chantier **filmée par drone** (préférée par le propriétaire à la vue ville pour la vidéo 003) : `"monde": {"drone": {"derive": 4}}`
+     (viseur REC, léger flottement), plans serrés avec caméra `chantier: [u, v]`, `orbite` et `lacet`, une étape nommée par scène
+     avec `annotation` (« IMPLANTATION », « PLAN DE FONDATION »…), relevé `scan` des courbes de niveau.
 5. Format complet : `docs/STORYBOARD.md`. Partir du storyboard du projet 002 (foncier) ou 003 (chantier).
 
 ## 4. Écrire `storyboard.json`

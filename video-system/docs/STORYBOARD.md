@@ -28,6 +28,8 @@ Squelette prêt à remplir : `python3 moteur/nouveau.py "Titre de la vidéo"`.
 | `lieux` | réglages des bâtiments, par exemple `{"notaire": {"bloc": [4, 2]}}` |
 | `minicarte` | mini-carte en haut à gauche (par défaut : seulement en style `plan`) |
 | `chantier` | un îlot devient un terrain de chantier en pente (`moteur/chantier.py`, vidéo 003) : `{"bloc": [3, 5], "denivele": 130, "emprise": [u0, v0, u1, v1], "hauteur_batiment": 92, "station": [u, v]}` ; lieu `chantier` |
+| `drone` | présentation filmée par drone (vidéo 003 v2) : `{"derive": 4, "viseur": true}`. `derive` : léger flottement de la caméra en pixels (0 : caméra fixe) ; `viseur` : coins de cadrage blancs, pastille « REC » qui clignote et minutage réel mm:ss (la couverture garde seulement « REC ») |
+| `enseignes` | `true` / `false` : enseignes des lieux (« NOTAIRE »…). Par défaut affichées, sauf en mode `drone` |
 
 **Lieux** (bâtiments repères, chacun sur une place avec enseigne) : `conservation` (Conservation foncière), `cadastre`,
 `tribunal`, `notaire`, `banque`. Ils s'utilisent partout : `"camera": {"lieu": "notaire"}`, `"lieu": "cadastre"` dans un
@@ -52,6 +54,7 @@ La même référence donne toujours la même parcelle.
 | `transition` | `auto`, `fondu`, `pousse`, `volet`, `flash`, `coupe` (entre deux scènes « monde », la caméra fait la transition) |
 | `duree` | sans voix : durée (s) ; sinon donnée par la voix |
 | `sans_habillage` | masque logo et barre de progression |
+| `sans_viseur` | mode `drone` : masque le viseur (coins, REC) pour cette scène |
 | `elements` | liste d'éléments (ci-dessous) |
 
 Flou, voile et teinte glissent en 0,6 s depuis la valeur de la scène précédente (mise au point, pas de coupe).
@@ -70,6 +73,7 @@ début de la scène ; sinon `{"a": 1, "debut": "@mot", "duree": 2.5, "de": 0}`. 
 | `implantation` | emprise tracée en jaune, 9 piquets posés sous la visée laser de la station, chaises et cordeaux |
 | `pente` | flèche de pente qui descend le terrain |
 | `batiment` | fouille, plateforme, murs qui montent, planchers, fenêtres, toit-terrasse, rampe vers la porte |
+| `scan` | relevé du drone : une ligne de balayage descend la pente et allume les courbes de niveau en cyan (qui restent allumées à 1 ; `{"a": 0}` les éteint en fondu) |
 
 La couverture prend ses propres valeurs fixes : `"couverture": {"chantier": {"relief": 1, "implantation": 1, "station": 1}, …}`.
 
@@ -86,6 +90,22 @@ La couverture prend ses propres valeurs fixes : `"couverture": {"chantier": {"re
 - `iso` : 0 = plan vu du dessus, 1 = isométrique. `depart` avec `iso: 0` : le plan se relève en 3D à l'ouverture.
 - `dx`, `dy` : décalage en coordonnées du monde. `x`, `y` : point du monde.
 - Entre deux scènes éloignées, la caméra dézoome, glisse puis rezoome (vol de drone).
+
+**Caméra de drone sur le chantier** (vidéo 003 v2) :
+```json
+{"chantier": [0.5, 0.5], "iso": 1, "lacet": -6, "zoom": 1.12, "orbite": 5, "poussee": 0.05, "ecran": [0, -70], "voyage": 2.2,
+ "depart": {"chantier": [0.5, 0.5], "iso": 0, "lacet": 45, "zoom": 0.62, "ecran": [0, -40]}}
+{"chantier": [0.12, 0.9], "zoom": 3.1, "lacet": -10, "orbite": 8, "ecran": [0, -20], "voyage": 1.2}
+```
+- `chantier: [u, v]` : vise un point du terrain (u de 0, bord haut, à 1 ; v de 0 à 1, face de la coupe) à sa vraie hauteur, et la
+  caméra tourne autour de ce point. `hauteur` impose la hauteur visée ; `relief` (0..1) : part de la pente comptée dans
+  cette hauteur (0 tant que le terrain est encore plat).
+- `lacet` : rotation de la vue en degrés. Garder `45 × iso + lacet` entre 10 et 80 (au-delà, l'ordre de dessin se trompe).
+- `orbite` : degrés de rotation gagnés pendant la scène (le drone tourne autour de la cible) ; signe opposé d'une scène à l'autre
+  pour varier.
+- `poussee` : avancée pendant la scène (défaut 0,035) ; négative, le drone recule (plan final qui s'élargit).
+- `iso` peut dépasser 1 (1,2) pour accentuer la pente ; `depart` avec `iso: 0` : décollage à la verticale puis bascule en oblique.
+- `voyage` se met dans la caméra ou dans la scène (défaut 1,1 s). Au zoom 3 et plus, l'opérateur de la station est lisible.
 
 ## Éléments : champs communs
 - `debut` : secondes depuis le début de la scène, ou `"@mot"` / `"@mot+0.3"` (au moment où le mot est dit). `fin` : idem.
@@ -116,8 +136,9 @@ La couverture prend ses propres valeurs fixes : `"couverture": {"chantier": {"re
 | `liste` | `items: [{"texte", "icone", "couleur", "debut"}]` (`icone` : `ok`, `non` ou une icône de la bibliothèque), `barre` (texte rayé), `y`, `taille` |
 | `checklist` | `titre`, `items: [{"texte", "icone"}]`, `depart`, `pas` : coches en cascade |
 | `personne` | `role`, `emotion`, `geste`, `taille`, `miroir`, `nom` (sous les pieds), `bulle` + `bulle_debut` + `bulle_fin`, `geste_debut`, `geste_apres: {"debut", "geste"}`, `emotion_apres: {"debut", "emotion"}`, `anim` (`aucune` : pas d'entrée) |
-| `plan` | chantier : carte « PLAN DE FONDATION » (blueprint) dont les axes, longrines et semelles se dessinent ; `vers_sol` : instant où le plan se projette sur le terrain (faisceaux vers l'emprise) ; `titre`, `x`, `y`, `largeur`, `hauteur` |
-| `profil` | chantier : carte « PENTE RÉELLE DU TERRAIN » : coupe, dénivelé et distance, compteur (`valeur`, `compteur`, `duree_compteur`), `formule`, `exemple`, puces `items` à `decisions` ; `y` (haut de la carte) |
+| `plan` | chantier : carte « PLAN DE FONDATION » (blueprint) dont les axes, longrines et semelles se dessinent ; `vers_sol` : instant où le plan se projette sur le terrain (faisceaux vers l'emprise) ; `titre`, `x`, `y`, `largeur`, `hauteur`, `echelle` (taille de la carte, 1 par défaut) |
+| `profil` | chantier : carte « PENTE RÉELLE DU TERRAIN » : coupe, dénivelé et distance, compteur (`valeur`, `compteur`, `duree_compteur`), `formule`, `exemple`, puces `items` à `decisions` ; `y` (haut de la carte), `echelle` |
+| `annotation` | chantier, vue drone : repère posé sur le terrain (point qui pulse, trait de rappel, pastille) qui suit la caméra. `texte` (capitales), `chantier: [u, v]` ou `[u, v, dh]` (dh : hauteur au-dessus du sol, pour viser un toit ou la station), `decalage: [dx, dy]` (pastille par rapport au point, pixels ; défaut `[0, -170]`), `style` (`sombre`, `accent`, `rouge`), `taille` (36), `numero` (rond jaune). Pas plus de 2 ou 3 repères à la fois ; les écarter du titre avec `decalage` |
 | `chat` | `titre`, `statut`, `messages: [{"texte", "de": "eux"/"moi", "debut", "alerte"}]`, `y`, `hauteur` : bulles qui arrivent sur les mots, indicateur de frappe |
 | `alerte` | `titre`, `texte`, `icone`, `couleur`, `bouton`, `clic` : fenêtre d'alerte qui secoue |
 | `commentaire` | `texte` (`ACHAT`), `frappe` (début de la saisie), `pas` (s par lettre), `envoi` (clic sur Envoyer), `invite` |

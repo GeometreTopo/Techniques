@@ -11,6 +11,7 @@ anime des « couches » de 0 à 1, conservées d'une scène à l'autre :
                 chaises d'implantation et cordeaux
   pente         flèche de pente qui descend le terrain
   batiment      fouille, plateforme, murs qui montent, fenêtres, toit et rampe (idée n°409, le plan devient bâtiment)
+  scan          relevé topographique par drone : une ligne de balayage descend la pente et allume les courbes de niveau
 
 Monde  : "monde": {"style": "iso", "chantier": {"bloc": [3, 5], "denivele": 130, "emprise": [u0, v0, u1, v1]}}
 Scène  : "chantier": {"relief": 1, "implantation": {"a": 1, "debut": "@posons", "duree": 3}}
@@ -26,9 +27,9 @@ from outils import clamp, ease_out, ease_in_out, overshoot, lerp, couleur, boite
 from dessins import police
 
 W, H = 1080, 1920
-COUCHES = ("relief", "fil", "tas", "plan_sol", "station", "implantation", "pente", "batiment")
-PROGRESSIVES = ("fil", "plan_sol", "implantation", "pente", "batiment")     # se révèlent dans l'ordre : progression linéaire
-FONDUES = ("fil", "tas", "plan_sol", "station", "implantation", "pente")    # quand elles baissent : fondu, sans rembobiner
+COUCHES = ("relief", "fil", "tas", "plan_sol", "station", "implantation", "pente", "batiment", "scan")
+PROGRESSIVES = ("fil", "plan_sol", "implantation", "pente", "batiment", "scan")   # se révèlent dans l'ordre : progression linéaire
+FONDUES = ("fil", "tas", "plan_sol", "station", "implantation", "pente", "scan")  # quand elles baissent : fondu, sans rembobiner
 K_PIQUETS = [0.30 + 0.05 * i for i in range(9)]                              # instants (0..1) de pose des 9 piquets
 
 LATERITE, BETON, MUR, BOIS = "#B8653C", "#AEB6C2", "#F4EEE2", "#C98B4E"
@@ -187,24 +188,28 @@ class Chantier:
         if not self.visible(P, r): return
         self._terrain(c, P, r); self._coupe(c, P, r); self._details_sol(c, P, r)
         if r > 0.04: self._courbes_niveau(c, P, r)
+        if S["scan"] > 0: self._scan(c, P, r, S["scan"], A["scan"])
         if S["plan_sol"] > 0: self._plan_sol(c, P, r, S["plan_sol"], A["plan_sol"])
         if S["implantation"] > 0: self._trace_emprise(c, P, r, S["implantation"], A["implantation"])
         if S["pente"] > 0: self._pente(c, P, r, S["pente"], A["pente"], T)
         objets = []
+        def prof(u, v): return P.c * u + P.d * v           # profondeur à l'écran (arrière d'abord), quel que soit le lacet
         if S["tas"] > 0:
             for i, tas in enumerate(self.tas):
-                objets.append((tas[0] + tas[1], lambda tas=tas, i=i: self._tas_un(c, P, r, tas, S["tas"] - 0.12 * i, A["tas"])))
-            objets.append((sum(self.pelle), lambda: self._pelle(c, P, r, S["tas"], A["tas"], T)))
+                objets.append((prof(tas[0], tas[1]), lambda tas=tas, i=i: self._tas_un(c, P, r, tas, S["tas"] - 0.12 * i, A["tas"])))
+            objets.append((prof(*self.pelle), lambda: self._pelle(c, P, r, S["tas"], A["tas"], T)))
         if S["implantation"] > 0:
             k = S["implantation"]
             for (u, v), kp in zip(self.piquets, K_PIQUETS):
-                if k > kp: objets.append((u + v, lambda u=u, v=v, kp=kp: self._piquet(c, P, r, u, v, clamp((k - kp) / 0.12), A["implantation"])))
+                if k > kp: objets.append((prof(u, v), lambda u=u, v=v, kp=kp: self._piquet(c, P, r, u, v, clamp((k - kp) / 0.12), A["implantation"])))
             u0, v0, u1, v1 = self.emp
             for i, (cu, cv) in enumerate(((u0, v1), (u1, v1), (u1, v0), (u0, v0))):
                 kc = clamp((k - 0.72 - 0.03 * i) / 0.1)
-                if kc > 0: objets.append((cu + cv + 0.1, lambda cu=cu, cv=cv, kc=kc: self._chaise(c, P, r, cu, cv, kc, A["implantation"])))
-        if S["station"] > 0: objets.append((sum(self.st), lambda: self._station(c, P, r, S["station"], A["station"])))
-        if S["batiment"] > 0: objets.append((sum(self.emp) / 2, lambda: self._batiment(c, P, r, S["batiment"])))
+                if kc > 0: objets.append((prof(cu + 0.05, cv + 0.05), lambda cu=cu, cv=cv, kc=kc: self._chaise(c, P, r, cu, cv, kc, A["implantation"])))
+        if S["station"] > 0: objets.append((prof(*self.st), lambda: self._station(c, P, r, S["station"], A["station"])))
+        if S["batiment"] > 0:
+            u0, v0, u1, v1 = self.emp
+            objets.append((prof((u0 + u1) / 2, (v0 + v1) / 2), lambda: self._batiment(c, P, r, S["batiment"])))
         objets.sort(key=lambda o: o[0])
         for _, f in objets: f()
         if S["implantation"] > 0.82: self._cordeaux(c, P, r, S["implantation"], A["implantation"])
@@ -219,7 +224,7 @@ class Chantier:
         c.drawPath(chemin(bord, True), peinture(_ombre(LATERITE, 0.92)))
         lx, ly, lz = -0.5, 0.5, 1.0; nl = math.sqrt(lx * lx + ly * ly + lz * lz); d = L / N; h = self.Hg
         plein = skia.Paint(AntiAlias=True); trait = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=1.1)
-        for i, j in self.ordre:
+        for i, j in sorted(self.ordre, key=lambda q: P.c * q[0] + P.d * q[1]):
             gx = 1.6 * r * ((h[i + 1][j] - h[i][j]) + (h[i + 1][j + 1] - h[i][j + 1])) / (2 * d)
             gy = 1.6 * r * ((h[i][j + 1] - h[i][j]) + (h[i + 1][j + 1] - h[i + 1][j])) / (2 * d)
             dot = (-gx * lx - gy * ly + lz) / (math.sqrt(gx * gx + gy * gy + 1) * nl)
@@ -257,6 +262,27 @@ class Chantier:
         for niv, maitresse, pts in self.courbes:
             q = [P.p(*self.w(u, v), r * niv) for u, v in pts]
             c.drawPath(chemin(q), peinture("#FFFFFF", a * (0.5 if maitresse else 0.28), trait=max(1.0, (2.4 if maitresse else 1.5) * P.z)))
+
+    def _scan(self, c, P, r, k, a):
+        """Relevé par drone : la ligne de balayage descend la pente (u de 0 à 1) ; derrière elle, les courbes de niveau
+        s'allument en cyan, la courbe maîtresse plus fort."""
+        us = min(1.08, k * 1.08); z = P.z
+        for niv, maitresse, pts in self.courbes:
+            um = sum(u for u, _ in pts) / len(pts)
+            kk = clamp((us - um) / 0.08)
+            if kk <= 0: continue
+            q = [P.p(*self.w(u, v), r * niv) for u, v in pts]
+            flash = 1 + 1.4 * clamp(1 - (us - um) / 0.25)
+            c.drawPath(chemin(q), peinture(CYAN, a * kk * 0.35, trait=max(2.0, 7 * z), flou=4 * z))
+            c.drawPath(chemin(q), peinture("#E6FAFF" if maitresse else CYAN, a * kk * (0.95 if maitresse else 0.75),
+                                           trait=max(1.2, (2.6 if maitresse else 1.8) * z * flash)))
+        if us < 1.0:
+            vs = [j / 40 for j in range(41)]
+            ligne = [self.pt(P, us, v, r, 2) for v in vs]
+            bande = [self.pt(P, max(0.0, us - 0.07), v, r, 1) for v in vs]
+            c.drawPath(chemin(bande + ligne[::-1], True), peinture(CYAN, a * 0.16))
+            c.drawPath(chemin(ligne), peinture(CYAN, a * 0.55, trait=max(3.0, 10 * z), flou=6 * z))
+            c.drawPath(chemin(ligne), peinture("#FFFFFF", a, trait=max(1.5, 3 * z)))
 
     def _plan_sol(self, c, P, r, k, a):
         z = P.z; lw = max(1.3, 3.0 * z)
@@ -548,6 +574,8 @@ class ChantierElements:
         zx, zy, zw, zh = x0 + 120, y0 + 150, w - 200, h - 196
         e = min(zw / du, zh / dv); pw, ph = du * e, dv * e; px0, py0 = zx + (zw - pw) / 2, zy + (zh - ph) / 2
         coins = [(px0, py0), (px0 + pw, py0), (px0 + pw, py0 + ph), (px0, py0 + ph)]
+        s = el.get("echelle", 1.0); coins = [(x + (qx - x) * s, y + (qy - y) * s) for qx, qy in coins]
+        c.save(); c.translate(x, y); c.scale(s, s); c.translate(-x, -y)
         c.save(); c.translate(0, -(1 - ke) * 90)
         pt = skia.Paint(); pt.setAlphaf(al); c.saveLayer(None, pt)
         boite(c, (x0, y0, w, h), couleur("#0B3A86"), rayon=28)
@@ -582,7 +610,7 @@ class ChantierElements:
                 if ks <= 0: continue
                 s = 17 * ks; r_ = skia.Rect.MakeXYWH(X_ - s, Y_ - s, 2 * s, 2 * s)
                 c.drawRect(r_, peinture(CYAN, 0.35)); c.drawRect(r_, peinture("#FFFFFF", 1, trait=2.4, rond=False))
-        c.restore(); c.restore()
+        c.restore(); c.restore(); c.restore()
         tv = self.instant(sc, el.get("vers_sol"), None)
         if tv is not None and t_sc >= tv: self._faisceaux(c, coins, t_sc - tv, a, P, sc)
 
@@ -607,6 +635,7 @@ class ChantierElements:
         t_sc = self._t
         x, oy = el.get("x", W / 2), el.get("y", 815); w, h = el.get("largeur", 900), el.get("hauteur", 550); ox = x - w / 2
         ke = ease_out(clamp(k / 0.45)); al = a * clamp(k / 0.25)
+        s = el.get("echelle", 1.0); c.save(); c.translate(x, oy); c.scale(s, s); c.translate(-x, -oy)
         c.save(); c.translate(0, (1 - ke) * 120)
         pt = skia.Paint(); pt.setAlphaf(al); c.saveLayer(None, pt)
         boite(c, (ox, oy, w, h), couleur("#FFFFFF"), rayon=30)
@@ -660,7 +689,50 @@ class ChantierElements:
                     coche(c, fx + 28, oy + 506, 22, _hex(JAUNE), 4.5)
                     c.drawString(it, fx + 54, oy + 516, fc, peinture("#FFFFFF")); c.restore()
                 fx += wi + 14
-        c.restore(); c.restore()
+        c.restore(); c.restore(); c.restore()
+
+    def el_annotation(self, c, sc, el, k, a, P):
+        """Repère de présentation de chantier (vue drone) : point au sol qui pulse, trait de rappel et étiquette, qui
+        suivent la caméra. "chantier": [u, v] ou [u, v, dh] (dh : hauteur au-dessus du terrain, unités monde),
+        "decalage": [dx, dy] (étiquette par rapport au point, pixels), "numero" (facultatif),
+        "style": "sombre" (défaut), "accent" ou "rouge"."""
+        ch = self.monde.chantier
+        r = self.chantier_etat(getattr(self, "_idx", None), sc, self._t)[0]["relief"]
+        q = el["chantier"]; dh = el.get("dh", q[2] if len(q) > 2 else 0.0)
+        X, Y = ch.pt(P, q[0], q[1], r, dh)
+        dx, dy = el.get("decalage", [0, -170])
+        style = el.get("style", "sombre")
+        fond, texte, marque = {"sombre": (NUIT, "#FFFFFF", JAUNE), "accent": (JAUNE, NUIT, NUIT),
+                               "rouge": ("#D93A30", "#FFFFFF", "#FFFFFF")}[style]
+        taille = el.get("taille", 36); f = police(taille, "ExtraBold"); fn = police(27, "Black")
+        num = str(el["numero"]) if el.get("numero") is not None else None
+        pad, rn = 26, 21
+        w = f.measureText(el["texte"]) + 2 * pad + (2 * rn + 12 if num else 0); h = taille + 34
+        lx = min(max(X + dx, w / 2 + 50), W - w / 2 - 50); ly = min(max(Y + dy, 262), 1296)
+        if abs(Y - ly) < h / 2 + 12: ax, ay = (lx - w / 2 if X < lx else lx + w / 2), ly    # point à côté : attache latérale
+        else: ax, ay = lx, (ly + h / 2 if Y > ly else ly - h / 2)
+        kp = clamp(k / 0.25)
+        if kp > 0:                                           # point au sol et onde
+            ph = (k * 0.85) % 1.0; s = overshoot(kp)
+            c.drawCircle(X, Y, 10 + 28 * ph, peinture("#FFFFFF", a * 0.65 * (1 - ph), trait=3))
+            c.drawCircle(X, Y, 12 * s, peinture(NUIT, a * 0.6)); c.drawCircle(X, Y, 8.5 * s, peinture(JAUNE, a))
+            c.drawCircle(X, Y, 3.5 * s, peinture("#FFFFFF", a))
+        kl = ease_out(clamp((k - 0.12) / 0.3))
+        if kl > 0:                                           # trait de rappel
+            bx, by = lerp(X, ax, kl), lerp(Y, ay, kl)
+            c.drawLine(X, Y, bx, by, peinture(NUIT, a * 0.45, trait=8)); c.drawLine(X, Y, bx, by, peinture("#FFFFFF", a, trait=3.4))
+        ke = clamp((k - 0.3) / 0.3)
+        if ke > 0:                                           # étiquette
+            s = overshoot(ke)
+            c.save(); c.translate(ax, ay); c.scale(s, s); c.translate(-ax, -ay)
+            pt = skia.Paint(); pt.setAlphaf(a * clamp(ke * 1.6)); c.saveLayer(None, pt)
+            boite(c, (lx - w / 2, ly - h / 2, w, h), _hex(fond), rayon=h / 2)
+            x = lx - w / 2 + pad
+            if num:
+                c.drawCircle(x + rn, ly, rn, peinture(marque))
+                c.drawString(num, x + rn - fn.measureText(num) / 2, ly + 10, fn, peinture(fond)); x += 2 * rn + 12
+            c.drawString(el["texte"], x, ly + taille * 0.36, f, peinture(texte))
+            c.restore(); c.restore()
 
     def sons_chantier(self):
         """Bruitages des couches du chantier et des éléments plan / profil (instant absolu, type, volume)."""
@@ -679,12 +751,14 @@ class ChantierElements:
                     elif k == "implantation":
                         ev += [(t0, "trace", 0.4)] + [(t0 + d * kp, "pop", 0.4) for kp in K_PIQUETS] + [(t0 + d * 0.82, "trace", 0.3)]
                     elif k == "pente": ev.append((t0, "glisse", 0.5))
+                    elif k == "scan": ev += [(t0, "whoosh", 0.35), (t0 + 0.05, "glisse", 0.4)]
                     elif k == "batiment": ev += [(t0, "grave", 0.6), (t0 + d * 0.5, "whoosh", 0.3), (t0 + d * 0.95, "ding", 0.4)]
                 S[k] = a
             for j, el in enumerate(sc.get("elements", [])):
                 ty = el.get("type")
-                if ty not in ("plan", "profil"): continue
+                if ty not in ("plan", "profil", "annotation"): continue
                 T0 = d0 + self.instant(sc, el.get("debut"), 0.2 + 0.25 * j)
+                if ty == "annotation": ev.append((T0 + 0.3, "pop", 0.4)); continue
                 if ty == "plan":
                     ev += [(T0, "papier", 0.7), (T0 + 0.35, "trace", 0.35)]
                     tv = self.instant(sc, el.get("vers_sol"), None)

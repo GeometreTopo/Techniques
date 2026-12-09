@@ -30,10 +30,12 @@ VOITURES = ["#F2C200", "#F2C200", "#F2C200", "#F4F5F7", "#C8463C", "#3F6FB0", "#
 
 
 class Projection:
-    """Monde -> écran. iso = 0 : plan vu de dessus ; iso = 1 : vue isométrique (rotation 45°, écrasement, hauteurs)."""
-    def __init__(self, cx, cy, z, iso=0.0):
-        self.cx, self.cy, self.z, self.iso = cx, cy, z, iso
-        th = math.radians(ISO_ANGLE * iso); s = 1 - (1 - ISO_ECRASEMENT) * iso
+    """Monde -> écran. iso = 0 : plan vu de dessus ; iso = 1 : vue isométrique (rotation 45°, écrasement, hauteurs).
+    lacet : rotation supplémentaire autour de la verticale, en degrés (orbite du drone ; garder ISO_ANGLE*iso + lacet
+    entre 10° et 80° pour que les faces visibles du décor restent les mêmes)."""
+    def __init__(self, cx, cy, z, iso=0.0, lacet=0.0):
+        self.cx, self.cy, self.z, self.iso, self.lacet = cx, cy, z, iso, lacet
+        th = math.radians(ISO_ANGLE * iso + lacet); s = 1 - (1 - ISO_ECRASEMENT) * iso
         self.a, self.b, self.c, self.d = math.cos(th), -math.sin(th), s * math.sin(th), s * math.cos(th)
         self.kh = ISO_HAUTEUR * iso
         self.ox, self.oy = W_ECRAN / 2, H_ECRAN * H_CAM
