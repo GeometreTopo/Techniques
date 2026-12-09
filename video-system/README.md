@@ -21,6 +21,7 @@ pip install -r requirements.txt          # + ffmpeg ; polices Inter (Debian : fo
 python3 moteur/voix.py script   projets/001-bornage-demo            # texte à coller dans ElevenLabs
 python3 moteur/voix.py generer  projets/001-bornage-demo            # si ELEVENLABS_API_KEY est fournie
 python3 moteur/voix.py decouper projets/001-bornage-demo voix.mp3   # si vous envoyez UN seul MP3
+python3 moteur/voix.py aligner  projets/<p> voix.mp3 mots.json      # voix complète + horodatage ElevenLabs
 
 python3 moteur/rendu.py projets/001-bornage-demo --brouillon        # aperçu rapide (~15 s)
 python3 moteur/rendu.py projets/001-bornage-demo                    # version finale (~1 min 15)

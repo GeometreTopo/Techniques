@@ -1,0 +1,59 @@
+{
+ "mots": [
+  {
+   "mot": "Trois",
+   "debut": 0.076,
+   "fin": 0.236
+  },
+  {
+   "mot": ":",
+   "debut": 0.236,
+   "fin": 0.769
+  },
+  {
+   "mot": "le",
+   "debut": 0.769,
+   "fin": 0.796
+  },
+  {
+   "mot": "plan",
+   "debut": 0.956,
+   "fin": 1.116
+  },
+  {
+   "mot": "de",
+   "debut": 1.156,
+   "fin": 1.196
+  },
+  {
+   "mot": "bornage.",
+   "debut": 1.276,
+   "fin": 2.076
+  },
+  {
+   "mot": "Faites-vous",
+   "debut": 2.103,
+   "fin": 2.396
+  },
+  {
+   "mot": "accompagner",
+   "debut": 2.436,
+   "fin": 2.956
+  },
+  {
+   "mot": "pour",
+   "debut": 3.036,
+   "fin": 3.196
+  },
+  {
+   "mot": "bien",
+   "debut": 3.276,
+   "fin": 3.436
+  },
+  {
+   "mot": "l'interpréter.",
+   "debut": 3.476,
+   "fin": 4.101
+  }
+ ]
+}

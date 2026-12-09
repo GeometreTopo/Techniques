@@ -1,0 +1,79 @@
+{
+ "mots": [
+  {
+   "mot": "Vous",
+   "debut": 0.148,
+   "fin": 0.175
+  },
+  {
+   "mot": "évitez",
+   "debut": 0.255,
+   "fin": 0.575
+  },
+  {
+   "mot": "ainsi",
+   "debut": 0.695,
+   "fin": 0.895
+  },
+  {
+   "mot": "les",
+   "debut": 0.975,
+   "fin": 1.055
+  },
+  {
+   "mot": "ventes",
+   "debut": 1.135,
+   "fin": 1.295
+  },
+  {
+   "mot": "multiples,",
+   "debut": 1.495,
+   "fin": 2.015
+  },
+  {
+   "mot": "les",
+   "debut": 2.095,
+   "fin": 2.175
+  },
+  {
+   "mot": "faux",
+   "debut": 2.215,
+   "fin": 2.335
+  },
+  {
+   "mot": "propriétaires,",
+   "debut": 2.495,
+   "fin": 3.375
+  },
+  {
+   "mot": "l'indivision",
+   "debut": 3.402,
+   "fin": 3.935
+  },
+  {
+   "mot": "cachée",
+   "debut": 4.015,
+   "fin": 4.495
+  },
+  {
+   "mot": "et",
+   "debut": 4.535,
+   "fin": 4.575
+  },
+  {
+   "mot": "les",
+   "debut": 4.655,
+   "fin": 4.815
+  },
+  {
+   "mot": "hypothèques",
+   "debut": 4.895,
+   "fin": 5.295
+  },
+  {
+   "mot": "silencieuses.",
+   "debut": 5.375,
+   "fin": 5.932
+  }
+ ]
+}

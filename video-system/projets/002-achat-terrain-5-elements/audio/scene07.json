@@ -1,0 +1,64 @@
+{
+ "mots": [
+  {
+   "mot": "Il",
+   "debut": 0.099,
+   "fin": 0.112
+  },
+  {
+   "mot": "indique",
+   "debut": 0.192,
+   "fin": 0.512
+  },
+  {
+   "mot": "le",
+   "debut": 0.552,
+   "fin": 0.592
+  },
+  {
+   "mot": "vrai",
+   "debut": 0.672,
+   "fin": 0.832
+  },
+  {
+   "mot": "propriétaire,",
+   "debut": 0.912,
+   "fin": 1.872
+  },
+  {
+   "mot": "l'état",
+   "debut": 1.912,
+   "fin": 2.192
+  },
+  {
+   "mot": "du",
+   "debut": 2.232,
+   "fin": 2.272
+  },
+  {
+   "mot": "terrain,",
+   "debut": 2.352,
+   "fin": 2.912
+  },
+  {
+   "mot": "et",
+   "debut": 2.952,
+   "fin": 2.992
+  },
+  {
+   "mot": "s'il",
+   "debut": 3.072,
+   "fin": 3.232
+  },
+  {
+   "mot": "est",
+   "debut": 3.312,
+   "fin": 3.392
+  },
+  {
+   "mot": "hypothéqué.",
+   "debut": 3.472,
+   "fin": 3.919
+  }
+ ]
+}

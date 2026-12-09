@@ -1,0 +1,64 @@
+{
+ "mots": [
+  {
+   "mot": "Voici",
+   "debut": 0.103,
+   "fin": 0.383
+  },
+  {
+   "mot": "les",
+   "debut": 0.463,
+   "fin": 0.623
+  },
+  {
+   "mot": "5",
+   "debut": 0.663,
+   "fin": 0.863
+  },
+  {
+   "mot": "éléments",
+   "debut": 0.983,
+   "fin": 1.263
+  },
+  {
+   "mot": "non",
+   "debut": 1.343,
+   "fin": 1.503
+  },
+  {
+   "mot": "négociables",
+   "debut": 1.556,
+   "fin": 2.223
+  },
+  {
+   "mot": "à",
+   "debut": 2.303,
+   "fin": 2.383
+  },
+  {
+   "mot": "exiger",
+   "debut": 2.463,
+   "fin": 3.103
+  },
+  {
+   "mot": "avant",
+   "debut": 3.183,
+   "fin": 3.343
+  },
+  {
+   "mot": "de",
+   "debut": 3.383,
+   "fin": 3.423
+  },
+  {
+   "mot": "sortir",
+   "debut": 3.543,
+   "fin": 3.743
+  },
+  {
+   "mot": "l'argent.",
+   "debut": 3.823,
+   "fin": 4.11
+  }
+ ]
+}

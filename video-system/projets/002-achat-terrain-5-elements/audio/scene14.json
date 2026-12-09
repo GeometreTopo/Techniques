@@ -1,0 +1,49 @@
+{
+ "mots": [
+  {
+   "mot": "Commentez",
+   "debut": 0.338,
+   "fin": 0.485
+  },
+  {
+   "mot": "ACHAT",
+   "debut": 0.912,
+   "fin": 1.045
+  },
+  {
+   "mot": "pour",
+   "debut": 1.312,
+   "fin": 1.365
+  },
+  {
+   "mot": "recevoir",
+   "debut": 1.525,
+   "fin": 1.845
+  },
+  {
+   "mot": "la",
+   "debut": 1.885,
+   "fin": 1.925
+  },
+  {
+   "mot": "checklist",
+   "debut": 2.005,
+   "fin": 2.485
+  },
+  {
+   "mot": "complète",
+   "debut": 2.605,
+   "fin": 2.965
+  },
+  {
+   "mot": "des",
+   "debut": 3.045,
+   "fin": 3.125
+  },
+  {
+   "mot": "vérifications.",
+   "debut": 3.165,
+   "fin": 3.857
+  }
+ ]
+}

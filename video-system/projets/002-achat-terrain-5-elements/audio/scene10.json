@@ -1,0 +1,44 @@
+{
+ "mots": [
+  {
+   "mot": "Cinq",
+   "debut": 0.188,
+   "fin": 0.508
+  },
+  {
+   "mot": ":",
+   "debut": 0.508,
+   "fin": 0.908
+  },
+  {
+   "mot": "l'acte",
+   "debut": 0.908,
+   "fin": 1.188
+  },
+  {
+   "mot": "de",
+   "debut": 1.228,
+   "fin": 1.308
+  },
+  {
+   "mot": "vente,",
+   "debut": 1.388,
+   "fin": 1.948
+  },
+  {
+   "mot": "établi",
+   "debut": 1.988,
+   "fin": 2.428
+  },
+  {
+   "mot": "devant",
+   "debut": 2.508,
+   "fin": 2.668
+  },
+  {
+   "mot": "notaire.",
+   "debut": 2.788,
+   "fin": 3.035
+  }
+ ]
+}

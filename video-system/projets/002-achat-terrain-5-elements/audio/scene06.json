@@ -1,0 +1,74 @@
+{
+ "mots": [
+  {
+   "mot": "Deux",
+   "debut": 0.197,
+   "fin": 0.293
+  },
+  {
+   "mot": ":",
+   "debut": 0.293,
+   "fin": 0.746
+  },
+  {
+   "mot": "le",
+   "debut": 0.746,
+   "fin": 0.773
+  },
+  {
+   "mot": "certificat",
+   "debut": 0.853,
+   "fin": 1.413
+  },
+  {
+   "mot": "de",
+   "debut": 1.493,
+   "fin": 1.533
+  },
+  {
+   "mot": "propriété.",
+   "debut": 1.573,
+   "fin": 2.373
+  },
+  {
+   "mot": "C'est",
+   "debut": 2.533,
+   "fin": 2.613
+  },
+  {
+   "mot": "celui",
+   "debut": 2.693,
+   "fin": 2.853
+  },
+  {
+   "mot": "que",
+   "debut": 2.933,
+   "fin": 3.013
+  },
+  {
+   "mot": "presque",
+   "debut": 3.093,
+   "fin": 3.413
+  },
+  {
+   "mot": "tout",
+   "debut": 3.573,
+   "fin": 3.613
+  },
+  {
+   "mot": "le",
+   "debut": 3.653,
+   "fin": 3.693
+  },
+  {
+   "mot": "monde",
+   "debut": 3.733,
+   "fin": 3.853
+  },
+  {
+   "mot": "oublie.",
+   "debut": 3.893,
+   "fin": 4.171
+  }
+ ]
+}

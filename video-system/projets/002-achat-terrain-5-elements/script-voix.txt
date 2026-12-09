@@ -1,7 +1,7 @@
-Scène 1 : Acheter un terrain au Cameroun sans ces 5 documents, c'est acheter un procès.
+Scène 1 : Acheter un terrain au Cameroun sans ces 5 éléments, c'est acheter un procès.
 Scène 2 : Ne payez plus simplement parce que vous avez « confiance ».
 Scène 3 : Un même terrain peut être vendu trois fois, et vous ne le découvrez qu'au moment de construire.
-Scène 4 : Voici les 5 documents non négociables à exiger avant de sortir l'argent.
+Scène 4 : Voici les 5 éléments non négociables à exiger avant de sortir l'argent.
 Scène 5 : Un : le titre foncier, délivré par le conservateur foncier.
 Scène 6 : Deux : le certificat de propriété. C'est celui que presque tout le monde oublie.
 Scène 7 : Il indique le vrai propriétaire, l'état du terrain, et s'il est hypothéqué.
@@ -11,5 +11,5 @@ Scène 10 : Cinq : l'acte de vente, établi devant notaire.
 Scène 11 : Vous évitez ainsi les ventes multiples, les faux propriétaires, l'indivision cachée et les hypothèques silencieuses.
 Scène 12 : Alerte 1 : on vous presse de payer vite, sans vous laisser vérifier.
 Scène 13 : Alerte 2 : un prix très en dessous du marché doit éveiller vos soupçons.
-Scène 14 : Commentez ACHAT pour recevoir la checklist complète des vérifications.
+Scène 14 : Commentez « achat » pour recevoir la checklist complète des vérifications.
 Scène 15 : Avant de payer, contactez Géomètre Topo sur WhatsApp.

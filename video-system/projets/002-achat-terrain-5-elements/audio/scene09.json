@@ -1,0 +1,89 @@
+{
+ "mots": [
+  {
+   "mot": "Quatre",
+   "debut": 0.113,
+   "fin": 0.366
+  },
+  {
+   "mot": ":",
+   "debut": 0.366,
+   "fin": 0.819
+  },
+  {
+   "mot": "l'état",
+   "debut": 0.819,
+   "fin": 1.086
+  },
+  {
+   "mot": "de",
+   "debut": 1.166,
+   "fin": 1.206
+  },
+  {
+   "mot": "mise",
+   "debut": 1.246,
+   "fin": 1.406
+  },
+  {
+   "mot": "à",
+   "debut": 1.486,
+   "fin": 1.526
+  },
+  {
+   "mot": "jour",
+   "debut": 1.566,
+   "fin": 1.726
+  },
+  {
+   "mot": "cadastrale,",
+   "debut": 1.806,
+   "fin": 2.606
+  },
+  {
+   "mot": "pour",
+   "debut": 2.686,
+   "fin": 2.766
+  },
+  {
+   "mot": "savoir",
+   "debut": 2.846,
+   "fin": 3.006
+  },
+  {
+   "mot": "si",
+   "debut": 3.086,
+   "fin": 3.166
+  },
+  {
+   "mot": "un",
+   "debut": 3.246,
+   "fin": 3.326
+  },
+  {
+   "mot": "projet",
+   "debut": 3.406,
+   "fin": 3.566
+  },
+  {
+   "mot": "routier",
+   "debut": 3.646,
+   "fin": 3.966
+  },
+  {
+   "mot": "traverse",
+   "debut": 4.046,
+   "fin": 4.446
+  },
+  {
+   "mot": "le",
+   "debut": 4.486,
+   "fin": 4.526
+  },
+  {
+   "mot": "terrain.",
+   "debut": 4.606,
+   "fin": 4.837
+  }
+ ]
+}

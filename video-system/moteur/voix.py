@@ -4,6 +4,9 @@
   python3 moteur/voix.py script   projets/<p>             -> projets/<p>/script-voix.txt (à coller dans ElevenLabs)
   python3 moteur/voix.py generer  projets/<p>             -> audio/sceneNN.mp3 + sceneNN.json (horodatage mot à mot)
   python3 moteur/voix.py decouper projets/<p> voix.mp3    -> découpe une voix off unique en audio/sceneNN.mp3
+  python3 moteur/voix.py aligner  projets/<p> voix.mp3 mots.json
+        -> découpe une voix off unique grâce à sa transcription horodatée (ElevenLabs Scribe ou autre) :
+           coupes exactes entre les phrases + audio/sceneNN.json pour des sous-titres calés mot à mot.
 
 « generer » appelle ElevenLabs (voix « Rose » par défaut, voir marque/marque.json) avec la clé
 ELEVENLABS_API_KEY. Une scène dont le MP3 existe déjà n'est JAMAIS régénérée (les crédits sont comptés).
@@ -112,8 +115,117 @@ def decouper(projet, fichier):
     print("Vérifiez que chaque morceau correspond bien à sa phrase (planche + écoute).")
 
 
+# ------------------------------------------------------------------ alignement sur transcription
+CHIFFRES = {"0": "zero", "1": "un", "2": "deux", "3": "trois", "4": "quatre", "5": "cinq", "6": "six",
+            "7": "sept", "8": "huit", "9": "neuf", "10": "dix", "une": "un"}
+
+
+def _norm(mot):
+    import unicodedata
+    m = unicodedata.normalize("NFD", mot.lower().replace("’", "'"))
+    m = "".join(ch for ch in m if unicodedata.category(ch) != "Mn")
+    m = re.sub(r"[^a-z0-9']", "", m).strip("'")
+    return CHIFFRES.get(m, m)
+
+
+def _mots_transcription(chemin):
+    d = json.load(open(chemin, encoding="utf-8"))
+    if isinstance(d, dict):
+        d = d.get("words") or d.get("mots") or (d.get("transcripts") or [{}])[0].get("words", [])
+    out = []
+    for w in d:
+        if w.get("type") in ("spacing", "audio_event"): continue
+        txt = w.get("text") or w.get("word") or w.get("mot") or ""
+        if re.fullmatch(r"\[.*\]", txt.strip()): continue        # balises de jeu ([pause]…) : pas des mots
+        deb, fin = w.get("start", w.get("debut")), w.get("end", w.get("fin"))
+        # un « mot » de transcription peut contenir plusieurs mots (ex. nombres) : on le garde tel quel
+        if txt.strip() and deb is not None: out.append((txt.strip(), float(deb), float(fin if fin is not None else deb)))
+    return out
+
+
+def _silences(fichier, seuil="-40dB", duree_min=0.2):
+    log = subprocess.run(["ffmpeg", "-i", fichier, "-af", f"silencedetect=noise={seuil}:d={duree_min}", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    debuts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", log)]
+    fins = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
+    return list(zip(debuts, fins))
+
+
+def aligner(projet, fichier, mots_json, marge_av=0.06, marge_ap=0.10):
+    """Découpe une voix off complète en scènes d'après sa transcription horodatée.
+    Les coupes tombent au milieu du vrai silence (mesuré) entre deux phrases ; chaque scène reçoit
+    audio/sceneNN.mp3 et audio/sceneNN.json (temps de chaque mot du sous-titre, relatifs au fichier)."""
+    import difflib
+    sb, _ = charger(projet)
+    trans = _mots_transcription(mots_json)
+    tn = [_norm(t) for t, _, _ in trans]
+    legendes = []                       # (scène, mot affiché) — même découpe que le moteur de rendu
+    for i, sc in enumerate(sb["scenes"]):
+        if not texte_parle(sc): continue
+        for m in sc.get("sous_titre", "").split(): legendes.append((i, m.replace("*", "")))
+    ln = [_norm(m) for _, m in legendes]
+    idx_l = [k for k, n in enumerate(ln) if n]; idx_t = [k for k, n in enumerate(tn) if n]
+    sm = difflib.SequenceMatcher(None, [ln[k] for k in idx_l], [tn[k] for k in idx_t], autojunk=False)
+    temps = [None] * len(legendes)
+    for a, b, n in sm.get_matching_blocks():
+        for j in range(n):
+            _, d, f = trans[idx_t[b + j]]; temps[idx_l[a + j]] = [d, f]
+    trouves = sum(1 for k in idx_l if temps[k])
+    scenes = sorted(set(i for i, _ in legendes))
+    par_scene = {i: [k for k, (s, _) in enumerate(legendes) if s == i] for i in scenes}
+    # mots sans temps (signes « » ou mots non retrouvés) : bornés à leur propre scène
+    for i in scenes:
+        ks = par_scene[i]
+        for k in ks:
+            if temps[k]: continue
+            av = next((temps[j][1] for j in reversed(ks[:ks.index(k)]) if temps[j]), None)
+            ap = next((temps[j][0] for j in ks[ks.index(k) + 1:] if temps[j]), None)
+            if av is None and ap is None: sys.exit(f"Scène {i + 1} : aucun mot retrouvé dans la transcription.")
+            temps[k] = [av if av is not None else ap, ap if (ap is not None and av is not None) else (av if av is not None else ap)]
+    duree = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                           "-of", "csv=p=0", fichier]).decode())
+    sil = _silences(fichier)
+    debut_parole = {i: min(temps[k][0] for k in par_scene[i]) for i in scenes}
+    fin_parole = {i: max(temps[k][1] for k in par_scene[i]) for i in scenes}
+    coupes = {}
+    for n in range(len(scenes) - 1):
+        i, j = scenes[n], scenes[n + 1]
+        f, d = fin_parole[i], debut_parole[j]
+        fen = [(s0, s1) for s0, s1 in sil if s1 > f - 1.0 and s0 < d + 0.5]
+        if fen:
+            s0, s1 = max(fen, key=lambda x: x[1] - x[0])
+            fin_parole[i] = min(fin_parole[i], s0); debut_parole[j] = max(min(debut_parole[j], s1), s1 - 0.02)
+            coupes[n] = (s0 + s1) / 2
+        else:
+            coupes[n] = (f + d) / 2
+    os.makedirs(os.path.join(projet, "audio"), exist_ok=True)
+    print(f"mots du script retrouvés dans la transcription : {trouves}/{len(idx_l)} ({trouves / max(1, len(idx_l)):.0%})")
+    for n, i in enumerate(scenes):
+        a = max(0.0, debut_parole[i] - marge_av); b = min(duree, fin_parole[i] + marge_ap)
+        if n > 0: a = max(a, coupes[n - 1])
+        if n + 1 < len(scenes): b = min(b, coupes[n])
+        base = os.path.join(projet, "audio", f"scene{i + 1:02d}")
+        subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", fichier, "-ss", f"{a:.3f}", "-to", f"{b:.3f}",
+                               "-af", "afade=t=in:d=0.02,areverse,afade=t=in:d=0.05,areverse",
+                               "-c:a", "libmp3lame", "-q:a", "2", base + ".mp3"])
+        mots = []
+        for k in par_scene[i]:
+            d, f = temps[k]
+            d = min(max(d, debut_parole[i]), fin_parole[i]); f = min(max(f, d), fin_parole[i])
+            mots.append({"mot": legendes[k][1], "debut": round(d - a, 3), "fin": round(f - a, 3)})
+        json.dump({"mots": mots}, open(base + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"  scène {i + 1:2d} : {a:6.2f} -> {b:6.2f} s (parole {debut_parole[i]:6.2f} -> {fin_parole[i]:6.2f})")
+    ops = sm.get_opcodes()
+    manquants = [legendes[idx_l[k]][1] for tag, a1, a2, _, _ in ops if tag in ("replace", "delete") for k in range(a1, a2)]
+    ajoutes = [trans[idx_t[k]][0] for tag, _, _, b1, b2 in ops if tag in ("replace", "insert") for k in range(b1, b2)]
+    if manquants: print("  non retrouvés (à vérifier à l'écoute) :", " ".join(manquants))
+    if ajoutes: print("  entendus en plus / autrement :", " ".join(ajoutes))
+    return trouves / max(1, len(idx_l))
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 3: sys.exit(__doc__)
     cmd, projet = sys.argv[1], sys.argv[2]
     {"script": lambda: script(projet), "generer": lambda: generer(projet),
-     "decouper": lambda: decouper(projet, sys.argv[3])}[cmd]()
+     "decouper": lambda: decouper(projet, sys.argv[3]),
+     "aligner": lambda: aligner(projet, sys.argv[3], sys.argv[4])}[cmd]()

@@ -1,0 +1,44 @@
+{
+ "mots": [
+  {
+   "mot": "Avant",
+   "debut": 0.155,
+   "fin": 0.262
+  },
+  {
+   "mot": "de",
+   "debut": 0.342,
+   "fin": 0.422
+  },
+  {
+   "mot": "payer,",
+   "debut": 0.582,
+   "fin": 0.982
+  },
+  {
+   "mot": "contactez",
+   "debut": 1.182,
+   "fin": 1.462
+  },
+  {
+   "mot": "Géomètre",
+   "debut": 1.542,
+   "fin": 1.942
+  },
+  {
+   "mot": "Topo",
+   "debut": 2.022,
+   "fin": 2.342
+  },
+  {
+   "mot": "sur",
+   "debut": 2.422,
+   "fin": 2.502
+  },
+  {
+   "mot": "WhatsApp.",
+   "debut": 2.582,
+   "fin": 3.302
+  }
+ ]
+}

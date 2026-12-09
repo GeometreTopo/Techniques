@@ -1,0 +1,74 @@
+{
+ "mots": [
+  {
+   "mot": "Alerte",
+   "debut": 0.37,
+   "fin": 0.517
+  },
+  {
+   "mot": "2",
+   "debut": 0.677,
+   "fin": 0.757
+  },
+  {
+   "mot": ":",
+   "debut": 0.757,
+   "fin": 1.237
+  },
+  {
+   "mot": "un",
+   "debut": 1.237,
+   "fin": 1.317
+  },
+  {
+   "mot": "prix",
+   "debut": 1.397,
+   "fin": 1.637
+  },
+  {
+   "mot": "très",
+   "debut": 1.717,
+   "fin": 1.877
+  },
+  {
+   "mot": "en",
+   "debut": 1.957,
+   "fin": 2.037
+  },
+  {
+   "mot": "dessous",
+   "debut": 2.117,
+   "fin": 2.277
+  },
+  {
+   "mot": "du",
+   "debut": 2.357,
+   "fin": 2.437
+  },
+  {
+   "mot": "marché",
+   "debut": 2.477,
+   "fin": 2.917
+  },
+  {
+   "mot": "doit",
+   "debut": 2.957,
+   "fin": 3.237
+  },
+  {
+   "mot": "éveiller",
+   "debut": 3.277,
+   "fin": 3.557
+  },
+  {
+   "mot": "vos",
+   "debut": 3.637,
+   "fin": 3.717
+  },
+  {
+   "mot": "soupçons.",
+   "debut": 3.837,
+   "fin": 4.095
+  }
+ ]
+}

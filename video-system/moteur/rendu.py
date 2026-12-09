@@ -597,7 +597,9 @@ class Video:
         self.mixer(sortie, tmp)
         os.remove(tmp)
         self.couverture(sortie)
-        planche(os.path.join(sortie, "video.mp4"), os.path.join(sortie, "planche-controle.jpg"), self.total)
+        instants = [sc["_debut"] + min(sc["_duree"] - 0.5, (sc["_mots"][-1][2] if sc["_mots"] else sc["_duree"] * 0.6) + 0.2)
+                    for sc in self.scenes]
+        planche(os.path.join(sortie, "video.mp4"), os.path.join(sortie, "planche-controle.jpg"), instants)
         rapport = {"video": os.path.join(sortie, "video.mp4"), "duree_s": round(self.total, 2),
                    "scenes": [{"n": i + 1, "debut": round(sc["_debut"], 2), "duree": round(sc["_duree"], 2),
                                "voix": bool(sc["_audio"]), "horodatage": sc["_horodatage"]} for i, sc in enumerate(self.scenes)]}
@@ -690,17 +692,19 @@ def ecrire_wav(p, x, sr):
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes(st.tobytes())
 
 # ------------------------------------------------------------------ contrôle visuel
-def planche(video, sortie, total, n=8):
-    """Planche de contrôle : n images réparties sur la vidéo, pour vérifier cadrage et lisibilité."""
-    from PIL import Image
-    ims = []
-    for i in range(n):
-        ts = total * (i + 0.5) / n
+def planche(video, sortie, instants, colonnes=8):
+    """Planche de contrôle : une image par scène, prise à la fin de la phrase (tous les éléments sont visibles)."""
+    from PIL import Image, ImageDraw, ImageFont
+    try: fnt = ImageFont.truetype(next(d + "Inter-Bold.otf" for d in POLICES if os.path.exists(d + "Inter-Bold.otf")), 15)
+    except Exception: fnt = None
+    w, h = 216, 384; lignes = (len(instants) + colonnes - 1) // colonnes
+    pl = Image.new("RGB", (colonnes * (w + 6) + 6, lignes * (h + 28) + 6), (20, 20, 20)); d = ImageDraw.Draw(pl)
+    for i, ts in enumerate(instants):
         raw = subprocess.check_output(["ffmpeg", "-v", "error", "-ss", f"{ts:.2f}", "-i", video, "-frames:v", "1",
-                                       "-vf", "scale=270:480", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])
-        ims.append(Image.frombytes("RGB", (270, 480), raw))
-    pl = Image.new("RGB", (270 * 4 + 50, 480 * 2 + 30), (20, 20, 20))
-    for i, im in enumerate(ims): pl.paste(im, (10 + (i % 4) * 280, 10 + (i // 4) * 490))
+                                       "-vf", f"scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])
+        x, y = 6 + (i % colonnes) * (w + 6), 6 + (i // colonnes) * (h + 28)
+        pl.paste(Image.frombytes("RGB", (w, h), raw), (x, y))
+        d.text((x + 4, y + h + 5), f"scène {i + 1}  {ts:.1f} s", fill=(240, 200, 40), font=fnt)
     pl.save(sortie, quality=88)
 
 

@@ -1,0 +1,89 @@
+{
+ "mots": [
+  {
+   "mot": "Un",
+   "debut": 0.105,
+   "fin": 0.185
+  },
+  {
+   "mot": "même",
+   "debut": 0.265,
+   "fin": 0.345
+  },
+  {
+   "mot": "terrain",
+   "debut": 0.425,
+   "fin": 0.745
+  },
+  {
+   "mot": "peut",
+   "debut": 0.825,
+   "fin": 0.905
+  },
+  {
+   "mot": "être",
+   "debut": 0.985,
+   "fin": 1.145
+  },
+  {
+   "mot": "vendu",
+   "debut": 1.185,
+   "fin": 1.465
+  },
+  {
+   "mot": "trois",
+   "debut": 1.545,
+   "fin": 1.785
+  },
+  {
+   "mot": "fois,",
+   "debut": 1.865,
+   "fin": 2.265
+  },
+  {
+   "mot": "et",
+   "debut": 2.305,
+   "fin": 2.345
+  },
+  {
+   "mot": "vous",
+   "debut": 2.385,
+   "fin": 2.425
+  },
+  {
+   "mot": "ne",
+   "debut": 2.505,
+   "fin": 2.545
+  },
+  {
+   "mot": "le",
+   "debut": 2.585,
+   "fin": 2.625
+  },
+  {
+   "mot": "découvrez",
+   "debut": 2.665,
+   "fin": 3.145
+  },
+  {
+   "mot": "qu'au",
+   "debut": 3.225,
+   "fin": 3.385
+  },
+  {
+   "mot": "moment",
+   "debut": 3.505,
+   "fin": 3.625
+  },
+  {
+   "mot": "de",
+   "debut": 3.665,
+   "fin": 3.705
+  },
+  {
+   "mot": "construire.",
+   "debut": 3.785,
+   "fin": 4.265
+  }
+ ]
+}

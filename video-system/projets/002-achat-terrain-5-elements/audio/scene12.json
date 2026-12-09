@@ -1,0 +1,69 @@
+{
+ "mots": [
+  {
+   "mot": "Alerte",
+   "debut": 0.373,
+   "fin": 0.52
+  },
+  {
+   "mot": "1",
+   "debut": 0.68,
+   "fin": 0.76
+  },
+  {
+   "mot": ":",
+   "debut": 0.76,
+   "fin": 1.293
+  },
+  {
+   "mot": "on",
+   "debut": 1.293,
+   "fin": 1.32
+  },
+  {
+   "mot": "vous",
+   "debut": 1.4,
+   "fin": 1.56
+  },
+  {
+   "mot": "presse",
+   "debut": 1.64,
+   "fin": 1.8
+  },
+  {
+   "mot": "de",
+   "debut": 1.88,
+   "fin": 1.96
+  },
+  {
+   "mot": "payer",
+   "debut": 2.12,
+   "fin": 2.28
+  },
+  {
+   "mot": "vite,",
+   "debut": 2.32,
+   "fin": 2.76
+  },
+  {
+   "mot": "sans",
+   "debut": 2.84,
+   "fin": 2.92
+  },
+  {
+   "mot": "vous",
+   "debut": 3.0,
+   "fin": 3.08
+  },
+  {
+   "mot": "laisser",
+   "debut": 3.133,
+   "fin": 3.32
+  },
+  {
+   "mot": "vérifier.",
+   "debut": 3.36,
+   "fin": 3.809
+  }
+ ]
+}

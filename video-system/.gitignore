@@ -1,4 +1,4 @@
 sortie/
 __pycache__/
-projets/*/audio/*.mp3
+# Les voix off (MP3) sont versionnées : elles coûtent des crédits ElevenLabs.
 projets/*/audio/*.wav

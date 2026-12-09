@@ -5,7 +5,20 @@ Voix standard : **ElevenLabs « Rose »** (voice_id `J98ihvzfUhntVxCl0jCF`), ré
 Fournisseurs possibles : ElevenLabs (par défaut), HeyGen, Speko… Peu importe l'outil : le moteur accepte
 tout MP3/WAV. Une seule voix par vidéo, la même d'une vidéo à l'autre.
 
-Trois façons de fournir la voix — au choix :
+## Méthode recommandée : connecteur ElevenLabs (une seule voix off complète)
+
+1. `python3 moteur/voix.py script projets/<p>` → texte ; Claude génère la voix complète avec le connecteur
+   (voix « Rose », modèle `eleven_v4`, une balise `[pause]` entre les scènes), estimation du coût d'abord.
+2. Transcription horodatée de la prise retenue (Scribe, gratuite) → `audio/voix-complete.mots.json`.
+3. `python3 moteur/voix.py aligner projets/<p> audio/voix-complete.mp3 audio/voix-complete.mots.json`
+   → coupe au milieu des vrais silences entre les phrases + `sceneNN.json` : sous-titres et apparitions
+   d'éléments calés sur les mots réellement prononcés.
+4. Les MP3 sont versionnés dans le dépôt (ils coûtent des crédits) : on ne régénère jamais une voix existante.
+
+Astuce de mise en scène : un élément déclenché sur le **dernier** mot d'une phrase reste trop peu à l'écran ;
+le déclencher sur un mot plus tôt, ou ajouter `"pause": 0.5` à la scène.
+
+## Autres façons de fournir la voix
 
 1. **Clé API ElevenLabs** (recommandé) : `ELEVENLABS_API_KEY=… python3 moteur/voix.py generer projets/<p>`.
    Un MP3 + un horodatage mot à mot par scène → sous-titres exactement calés.

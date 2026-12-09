@@ -1,0 +1,54 @@
+{
+ "mots": [
+  {
+   "mot": "Un",
+   "debut": 0.162,
+   "fin": 0.194
+  },
+  {
+   "mot": ":",
+   "debut": 0.194,
+   "fin": 0.647
+  },
+  {
+   "mot": "le",
+   "debut": 0.647,
+   "fin": 0.674
+  },
+  {
+   "mot": "titre",
+   "debut": 0.834,
+   "fin": 1.074
+  },
+  {
+   "mot": "foncier,",
+   "debut": 1.154,
+   "fin": 1.794
+  },
+  {
+   "mot": "délivré",
+   "debut": 1.874,
+   "fin": 2.274
+  },
+  {
+   "mot": "par",
+   "debut": 2.354,
+   "fin": 2.434
+  },
+  {
+   "mot": "le",
+   "debut": 2.474,
+   "fin": 2.514
+  },
+  {
+   "mot": "conservateur",
+   "debut": 2.594,
+   "fin": 3.154
+  },
+  {
+   "mot": "foncier.",
+   "debut": 3.234,
+   "fin": 3.569
+  }
+ ]
+}

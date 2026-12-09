@@ -1,0 +1,59 @@
+{
+ "mots": [
+  {
+   "mot": "Ne",
+   "debut": 0.06,
+   "fin": 0.1
+  },
+  {
+   "mot": "payez",
+   "debut": 0.18,
+   "fin": 0.5
+  },
+  {
+   "mot": "plus",
+   "debut": 0.58,
+   "fin": 0.66
+  },
+  {
+   "mot": "simplement",
+   "debut": 0.78,
+   "fin": 1.14
+  },
+  {
+   "mot": "parce",
+   "debut": 1.22,
+   "fin": 1.46
+  },
+  {
+   "mot": "que",
+   "debut": 1.5,
+   "fin": 1.54
+  },
+  {
+   "mot": "vous",
+   "debut": 1.62,
+   "fin": 1.7
+  },
+  {
+   "mot": "avez",
+   "debut": 1.9,
+   "fin": 2.1
+  },
+  {
+   "mot": "«",
+   "debut": 2.1,
+   "fin": 2.42
+  },
+  {
+   "mot": "confiance",
+   "debut": 2.42,
+   "fin": 3.06
+  },
+  {
+   "mot": "».",
+   "debut": 3.06,
+   "fin": 3.06
+  }
+ ]
+}

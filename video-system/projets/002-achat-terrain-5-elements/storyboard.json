@@ -1,9 +1,9 @@
 {
- "titre": "Achat de terrain : les 5 documents",
+ "titre": "Achat de terrain : les 5 éléments",
  "graine": 7,
  "scenes": [
   {
-   "sous_titre": "Acheter un terrain au Cameroun sans ces *5 documents*, c'est acheter un *procès*.",
+   "sous_titre": "Acheter un terrain au Cameroun sans ces *5 éléments*, c'est acheter un *procès*.",
    "camera": {
     "parcelle": [
      2,
@@ -25,7 +25,7 @@
     },
     {
      "type": "titre",
-     "texte": "SANS CES\n*5 DOCUMENTS*",
+     "texte": "SANS CES\n*5 ÉLÉMENTS*",
      "y": 440,
      "taille": 90,
      "debut": 0.15
@@ -38,7 +38,8 @@
      "taille": 104,
      "debut": "@procès"
     }
-   ]
+   ],
+   "pause": 0.8
   },
   {
    "sous_titre": "Ne payez plus simplement parce que vous avez *« confiance »*.",
@@ -63,7 +64,8 @@
      "y": 1080,
      "debut": "@confiance"
     }
-   ]
+   ],
+   "pause": 0.3
   },
   {
    "sous_titre": "Un même terrain peut être vendu *trois fois*, et vous ne le découvrez qu'au moment de *construire*.",
@@ -152,13 +154,13 @@
    ]
   },
   {
-   "sous_titre": "Voici les *5 documents* non négociables à exiger *avant* de sortir l'argent.",
+   "sous_titre": "Voici les *5 éléments* non négociables à exiger *avant* de sortir l'argent.",
    "fond": "courbes",
    "elements": [
     {
      "type": "chiffre",
      "valeur": 5,
-     "unite": "DOCUMENTS",
+     "unite": "ÉLÉMENTS",
      "legende": "à exiger *avant* de payer",
      "y": 760,
      "debut": "@5"
@@ -207,10 +209,11 @@
      "x": 540,
      "y": 1330,
      "taille": 58,
-     "debut": "@oublie",
+     "debut": "@presque",
      "angle": -6
     }
-   ]
+   ],
+   "pause": 0.3
   },
   {
    "sous_titre": "Il indique le *vrai propriétaire*, l'état du terrain, et s'il est *hypothéqué*.",
@@ -349,7 +352,7 @@
     {
      "type": "etiquette",
      "texte": "Établi devant notaire",
-     "debut": "@notaire",
+     "debut": "@établi",
      "style": "accent",
      "x": 540,
      "y": 1340,
@@ -431,7 +434,7 @@
     {
      "type": "etiquette",
      "texte": "Pas le temps de vérifier",
-     "debut": "@vérifier",
+     "debut": "@sans",
      "style": "rouge",
      "x": 540,
      "y": 1130,
@@ -491,7 +494,7 @@
      "style": "accent",
      "x": 540,
      "y": 1330,
-     "debut": "@soupçons",
+     "debut": "@éveiller",
      "taille": 50
     }
    ]
@@ -521,7 +524,8 @@
      "y": 1060,
      "taille": 48
     }
-   ]
+   ],
+   "texte_voix": "Commentez « achat » pour recevoir la checklist complète des vérifications."
   },
   {
    "sous_titre": "Avant de payer, contactez *Géomètre Topo* sur WhatsApp.",
@@ -572,7 +576,7 @@
    },
    {
     "type": "titre",
-    "texte": "SANS CES\n*5 DOCUMENTS*",
+    "texte": "SANS CES\n*5 ÉLÉMENTS*",
     "y": 560,
     "taille": 104
    },
@@ -592,5 +596,15 @@
     "taille": 46
    }
   ]
+ },
+ "ecart": 0.35,
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "voix": "Rose - Calme & engageante",
+  "voice_id": "J98ihvzfUhntVxCl0jCF",
+  "modele": "eleven_v4",
+  "fichier": "audio/voix-complete.mp3",
+  "prise": "BRMTV8MTUaAaifGKLnNS",
+  "flow": "rpxE7u0D3HXE8QWuH8Is"
  }
 }

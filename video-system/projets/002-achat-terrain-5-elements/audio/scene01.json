@@ -1,0 +1,69 @@
+{
+ "mots": [
+  {
+   "mot": "Acheter",
+   "debut": 0.0,
+   "fin": 0.4
+  },
+  {
+   "mot": "un",
+   "debut": 0.44,
+   "fin": 0.48
+  },
+  {
+   "mot": "terrain",
+   "debut": 0.56,
+   "fin": 0.8
+  },
+  {
+   "mot": "au",
+   "debut": 0.84,
+   "fin": 0.88
+  },
+  {
+   "mot": "Cameroun",
+   "debut": 0.96,
+   "fin": 1.44
+  },
+  {
+   "mot": "sans",
+   "debut": 1.52,
+   "fin": 1.6
+  },
+  {
+   "mot": "ces",
+   "debut": 1.68,
+   "fin": 1.84
+  },
+  {
+   "mot": "5",
+   "debut": 1.92,
+   "fin": 2.08
+  },
+  {
+   "mot": "éléments,",
+   "debut": 2.2,
+   "fin": 2.72
+  },
+  {
+   "mot": "c'est",
+   "debut": 2.8,
+   "fin": 2.96
+  },
+  {
+   "mot": "acheter",
+   "debut": 3.04,
+   "fin": 3.28
+  },
+  {
+   "mot": "un",
+   "debut": 3.36,
+   "fin": 3.44
+  },
+  {
+   "mot": "procès.",
+   "debut": 3.56,
+   "fin": 3.833
+  }
+ ]
+}
