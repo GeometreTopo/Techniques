@@ -1,0 +1,596 @@
+{
+ "titre": "Achat de terrain : les 5 documents",
+ "graine": 7,
+ "scenes": [
+  {
+   "sous_titre": "Acheter un terrain au Cameroun sans ces *5 documents*, c'est acheter un *procès*.",
+   "camera": {
+    "parcelle": [
+     2,
+     3,
+     2
+    ],
+    "zoom": 1.25
+   },
+   "elements": [
+    {
+     "type": "surbrillance",
+     "parcelle": [
+      2,
+      3,
+      2
+     ],
+     "couleur": "accent",
+     "debut": 0.3
+    },
+    {
+     "type": "titre",
+     "texte": "SANS CES\n*5 DOCUMENTS*",
+     "y": 440,
+     "taille": 90,
+     "debut": 0.15
+    },
+    {
+     "type": "tampon",
+     "texte": "= PROCÈS",
+     "x": 540,
+     "y": 1120,
+     "taille": 104,
+     "debut": "@procès"
+    }
+   ]
+  },
+  {
+   "sous_titre": "Ne payez plus simplement parce que vous avez *« confiance »*.",
+   "fond": "degrade",
+   "transition": "flash",
+   "elements": [
+    {
+     "type": "texte",
+     "lignes": [
+      "NE PAYEZ PLUS",
+      "*« SUR LA CONFIANCE »*"
+     ],
+     "y": 640,
+     "taille": 92,
+     "anim": "pop",
+     "debut": 0.15
+    },
+    {
+     "type": "badge",
+     "symbole": "!",
+     "couleur": "rouge",
+     "y": 1080,
+     "debut": "@confiance"
+    }
+   ]
+  },
+  {
+   "sous_titre": "Un même terrain peut être vendu *trois fois*, et vous ne le découvrez qu'au moment de *construire*.",
+   "camera": {
+    "parcelle": [
+     2,
+     3,
+     2
+    ],
+    "zoom": 1.7
+   },
+   "elements": [
+    {
+     "type": "surbrillance",
+     "parcelle": [
+      2,
+      3,
+      2
+     ],
+     "couleur": "rouge",
+     "debut": 0.4
+    },
+    {
+     "type": "titre",
+     "texte": "VENDU *3 FOIS*",
+     "y": 380,
+     "taille": 80,
+     "debut": 0.2
+    },
+    {
+     "type": "etiquette",
+     "texte": "Vente 1",
+     "debut": "@trois",
+     "style": "rouge",
+     "parcelle": [
+      2,
+      3,
+      2
+     ],
+     "decalage": [
+      -200,
+      -170
+     ],
+     "pointe": true
+    },
+    {
+     "type": "etiquette",
+     "texte": "Vente 2",
+     "debut": "@trois+0.35",
+     "style": "rouge",
+     "parcelle": [
+      2,
+      3,
+      2
+     ],
+     "decalage": [
+      210,
+      -60
+     ],
+     "pointe": true
+    },
+    {
+     "type": "etiquette",
+     "texte": "Vente 3",
+     "debut": "@trois+0.7",
+     "style": "rouge",
+     "parcelle": [
+      2,
+      3,
+      2
+     ],
+     "decalage": [
+      -40,
+      110
+     ],
+     "pointe": true
+    },
+    {
+     "type": "etiquette",
+     "texte": "Découvert… au moment de construire",
+     "debut": "@découvrez",
+     "style": "accent",
+     "x": 540,
+     "y": 1330
+    }
+   ]
+  },
+  {
+   "sous_titre": "Voici les *5 documents* non négociables à exiger *avant* de sortir l'argent.",
+   "fond": "courbes",
+   "elements": [
+    {
+     "type": "chiffre",
+     "valeur": 5,
+     "unite": "DOCUMENTS",
+     "legende": "à exiger *avant* de payer",
+     "y": 760,
+     "debut": "@5"
+    }
+   ]
+  },
+  {
+   "sous_titre": "*Un* : le *titre foncier*, délivré par le conservateur foncier.",
+   "fond": "grille",
+   "transition": "pousse",
+   "elements": [
+    {
+     "type": "document",
+     "numero": 1,
+     "titre": "TITRE FONCIER",
+     "y": 800,
+     "debut": 0.15
+    },
+    {
+     "type": "etiquette",
+     "texte": "Délivré par le conservateur foncier",
+     "debut": "@délivré",
+     "style": "accent",
+     "x": 540,
+     "y": 1340,
+     "taille": 44
+    }
+   ]
+  },
+  {
+   "sous_titre": "*Deux* : le *certificat de propriété*. C'est celui que presque tout le monde *oublie*.",
+   "fond": "degrade",
+   "transition": "pousse",
+   "elements": [
+    {
+     "type": "document",
+     "numero": 2,
+     "titre": "CERTIFICAT DE PROPRIÉTÉ",
+     "y": 800,
+     "debut": 0.15,
+     "sceau": "accent"
+    },
+    {
+     "type": "tampon",
+     "texte": "SOUVENT OUBLIÉ",
+     "x": 540,
+     "y": 1330,
+     "taille": 58,
+     "debut": "@oublie",
+     "angle": -6
+    }
+   ]
+  },
+  {
+   "sous_titre": "Il indique le *vrai propriétaire*, l'état du terrain, et s'il est *hypothéqué*.",
+   "fond": "grille",
+   "transition": "volet",
+   "elements": [
+    {
+     "type": "titre",
+     "texte": "CE QU'IL *RÉVÈLE*",
+     "y": 420,
+     "taille": 72,
+     "debut": 0.15
+    },
+    {
+     "type": "liste",
+     "y": 720,
+     "taille": 50,
+     "items": [
+      {
+       "texte": "Le vrai propriétaire",
+       "debut": "@vrai"
+      },
+      {
+       "texte": "L'état du terrain",
+       "debut": "@l'état"
+      },
+      {
+       "texte": "Hypothèque ou non",
+       "debut": "@s'il"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sous_titre": "*Trois* : le *plan de bornage*. Faites-vous accompagner pour bien l'interpréter.",
+   "camera": {
+    "parcelle": [
+     2,
+     3,
+     2
+    ],
+    "zoom": 2.0
+   },
+   "elements": [
+    {
+     "type": "trace",
+     "parcelle": [
+      2,
+      3,
+      2
+     ],
+     "debut": "@plan",
+     "duree": 2.0
+    },
+    {
+     "type": "titre",
+     "texte": "3 · *PLAN DE BORNAGE*",
+     "y": 360,
+     "taille": 66,
+     "debut": 0.15
+    },
+    {
+     "type": "etiquette",
+     "texte": "À lire avec un géomètre",
+     "debut": "@accompagner",
+     "style": "vert",
+     "x": 540,
+     "y": 1330,
+     "taille": 46
+    }
+   ]
+  },
+  {
+   "sous_titre": "*Quatre* : l'état de *mise à jour cadastrale*, pour savoir si un *projet routier* traverse le terrain.",
+   "camera": {
+    "parcelle": [
+     2,
+     3,
+     2
+    ],
+    "zoom": 1.35,
+    "dy": -60
+   },
+   "elements": [
+    {
+     "type": "surbrillance",
+     "parcelle": [
+      2,
+      3,
+      2
+     ],
+     "couleur": "accent",
+     "debut": 0.3
+    },
+    {
+     "type": "titre",
+     "texte": "4 · MISE À JOUR\n*CADASTRALE*",
+     "y": 350,
+     "taille": 62,
+     "debut": 0.15
+    },
+    {
+     "type": "emprise",
+     "parcelle": [
+      2,
+      3,
+      2
+     ],
+     "angle": 28,
+     "largeur": 130,
+     "debut": "@projet"
+    },
+    {
+     "type": "etiquette",
+     "texte": "Projet routier ?",
+     "debut": "@routier",
+     "style": "rouge",
+     "x": 540,
+     "y": 1330,
+     "taille": 48
+    }
+   ]
+  },
+  {
+   "sous_titre": "*Cinq* : l'*acte de vente*, établi devant notaire.",
+   "fond": "courbes",
+   "elements": [
+    {
+     "type": "document",
+     "numero": 5,
+     "titre": "ACTE DE VENTE",
+     "y": 800,
+     "debut": 0.15
+    },
+    {
+     "type": "etiquette",
+     "texte": "Établi devant notaire",
+     "debut": "@notaire",
+     "style": "accent",
+     "x": 540,
+     "y": 1340,
+     "taille": 46
+    }
+   ]
+  },
+  {
+   "sous_titre": "Vous évitez ainsi les ventes multiples, les faux propriétaires, l'indivision cachée et les hypothèques silencieuses.",
+   "fond": "grille",
+   "transition": "volet",
+   "elements": [
+    {
+     "type": "titre",
+     "texte": "VOUS ÉVITEZ",
+     "y": 400,
+     "style": "accent",
+     "taille": 76,
+     "debut": 0.15
+    },
+    {
+     "type": "liste",
+     "y": 680,
+     "taille": 46,
+     "items": [
+      {
+       "texte": "Ventes multiples",
+       "icone": "non",
+       "debut": "@ventes"
+      },
+      {
+       "texte": "Faux propriétaires",
+       "icone": "non",
+       "debut": "@faux"
+      },
+      {
+       "texte": "Indivision cachée",
+       "icone": "non",
+       "debut": "@l'indivision"
+      },
+      {
+       "texte": "Hypothèques silencieuses",
+       "icone": "non",
+       "debut": "@hypothèques"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sous_titre": "*Alerte 1* : on vous presse de payer vite, sans vous laisser vérifier.",
+   "fond": "degrade",
+   "transition": "fondu",
+   "elements": [
+    {
+     "type": "titre",
+     "texte": "ALERTE 1",
+     "style": "rouge",
+     "y": 420,
+     "taille": 84,
+     "debut": 0.1
+    },
+    {
+     "type": "badge",
+     "symbole": "!",
+     "couleur": "rouge",
+     "y": 720,
+     "debut": 0.4
+    },
+    {
+     "type": "etiquette",
+     "texte": "On vous presse de payer",
+     "debut": "@presse",
+     "style": "clair",
+     "x": 540,
+     "y": 1000,
+     "taille": 48
+    },
+    {
+     "type": "etiquette",
+     "texte": "Pas le temps de vérifier",
+     "debut": "@vérifier",
+     "style": "rouge",
+     "x": 540,
+     "y": 1130,
+     "taille": 48
+    }
+   ]
+  },
+  {
+   "sous_titre": "*Alerte 2* : un prix très en dessous du marché doit éveiller vos *soupçons*.",
+   "camera": {
+    "parcelle": [
+     4,
+     5,
+     1
+    ],
+    "zoom": 1.6
+   },
+   "elements": [
+    {
+     "type": "surbrillance",
+     "parcelle": [
+      4,
+      5,
+      1
+     ],
+     "couleur": "rouge",
+     "debut": 0.3
+    },
+    {
+     "type": "titre",
+     "texte": "ALERTE 2",
+     "style": "rouge",
+     "y": 380,
+     "taille": 84,
+     "debut": 0.1
+    },
+    {
+     "type": "etiquette",
+     "texte": "Prix cassé ?",
+     "style": "rouge",
+     "parcelle": [
+      4,
+      5,
+      1
+     ],
+     "decalage": [
+      0,
+      -60
+     ],
+     "pointe": true,
+     "debut": "@prix",
+     "taille": 48
+    },
+    {
+     "type": "etiquette",
+     "texte": "Méfiance !",
+     "style": "accent",
+     "x": 540,
+     "y": 1330,
+     "debut": "@soupçons",
+     "taille": 50
+    }
+   ]
+  },
+  {
+   "sous_titre": "Commentez *ACHAT* pour recevoir la checklist complète des vérifications.",
+   "fond": "courbes",
+   "transition": "fondu",
+   "elements": [
+    {
+     "type": "texte",
+     "lignes": [
+      "COMMENTEZ",
+      "*« ACHAT »*"
+     ],
+     "y": 640,
+     "taille": 120,
+     "anim": "pop",
+     "debut": 0.1
+    },
+    {
+     "type": "etiquette",
+     "texte": "Checklist + pièces à demander",
+     "debut": "@checklist",
+     "style": "accent",
+     "x": 540,
+     "y": 1060,
+     "taille": 48
+    }
+   ]
+  },
+  {
+   "sous_titre": "Avant de payer, contactez *Géomètre Topo* sur WhatsApp.",
+   "fond": "degrade",
+   "transition": "fondu",
+   "sans_habillage": true,
+   "elements": [
+    {
+     "type": "logo",
+     "y": 640,
+     "largeur": 760,
+     "debut": 0.1
+    },
+    {
+     "type": "contact",
+     "y": 1130,
+     "debut": "@contactez"
+    }
+   ]
+  }
+ ],
+ "couverture": {
+  "camera": {
+   "parcelle": [
+    2,
+    3,
+    2
+   ],
+   "zoom": 1.5
+  },
+  "elements": [
+   {
+    "type": "surbrillance",
+    "parcelle": [
+     2,
+     3,
+     2
+    ],
+    "couleur": "rouge"
+   },
+   {
+    "type": "etiquette",
+    "texte": "TERRAIN AU CAMEROUN",
+    "x": 540,
+    "y": 290,
+    "style": "accent",
+    "taille": 46
+   },
+   {
+    "type": "titre",
+    "texte": "SANS CES\n*5 DOCUMENTS*",
+    "y": 560,
+    "taille": 104
+   },
+   {
+    "type": "tampon",
+    "texte": "= PROCÈS",
+    "x": 540,
+    "y": 1080,
+    "taille": 120
+   },
+   {
+    "type": "etiquette",
+    "texte": "WhatsApp +237 697 813 446",
+    "x": 540,
+    "y": 1520,
+    "style": "vert",
+    "taille": 46
+   }
+  ]
+ }
+}

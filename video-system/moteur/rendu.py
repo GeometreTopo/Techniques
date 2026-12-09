@@ -141,6 +141,8 @@ def hachures(c, poly, coul, alpha, z):
         c.drawLine(x, max(ys), x + (max(ys) - min(ys)), min(ys), p); x += pas
     c.restore()
 
+MONDE_TYPES = ("trace", "cloture", "surbrillance", "emprise")
+
 # ------------------------------------------------------------------ moteur
 class Video:
     def __init__(self, dossier, brouillon=False):
@@ -272,7 +274,7 @@ class Video:
         # éléments d'interface
         sortie = 1 - ease_in_out((t - (sc["_duree"] - 0.3)) / 0.3) if idx is not None and idx + 1 < len(self.scenes) else 1.0
         for i, el in enumerate(sc.get("elements", [])):
-            if el.get("type") in ("trace", "cloture", "surbrillance"): continue
+            if el.get("type") in MONDE_TYPES: continue
             t0 = self.instant(sc, el.get("debut"), 0.2 + 0.25 * i)
             t1 = self.instant(sc, el.get("fin"), 1e9)
             if t < t0 or t > t1 + 0.25: continue
@@ -308,7 +310,7 @@ class Video:
         z = cam[2]
         for i, el in enumerate(sc.get("elements", [])):
             ty = el.get("type")
-            if ty not in ("trace", "cloture", "surbrillance"): continue
+            if ty not in MONDE_TYPES: continue
             t0 = self.instant(sc, el.get("debut"), 0.3); k = t - t0
             if k < 0: continue
             poly = self.monde.parcelle(el["parcelle"]); coul = self.C[el.get("couleur", "accent")]
@@ -338,6 +340,18 @@ class Video:
                             cx, cy = centre(poly); dx, dy = x - cx, y - cy; n = math.hypot(dx, dy) or 1
                             c.drawString(f"B{j + 1}", x + dx / n * r * 2.4 - fs * .5, y + dy / n * r * 2.4 + fs * .35,
                                          police(fs, "Bold"), p)
+            elif ty == "emprise":
+                # emprise d'un projet (route…) : bande hachurée rouge qui traverse la parcelle
+                cx, cy = centre(poly); ang = math.radians(el.get("angle", 20))
+                L = el.get("longueur", 1500) * ease_in_out(k / 1.0); lg = el.get("largeur", 120)
+                ux, uy = math.cos(ang), math.sin(ang); vx, vy = -uy, ux
+                pts = [(cx - ux * L / 2 + vx * lg / 2, cy - uy * L / 2 + vy * lg / 2), (cx + ux * L / 2 + vx * lg / 2, cy + uy * L / 2 + vy * lg / 2),
+                       (cx + ux * L / 2 - vx * lg / 2, cy + uy * L / 2 - vy * lg / 2), (cx - ux * L / 2 - vx * lg / 2, cy - uy * L / 2 - vy * lg / 2)]
+                if L > 1:
+                    hachures(c, pts, self.C["rouge"], 0.75 + 0.2 * math.sin(k * 5), z)
+                    bord = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=6 / max(z, .2) * 1.4,
+                                      Color=self.C["rouge"], PathEffect=skia.DashPathEffect.Make([28, 16], 0))
+                    c.drawLine(*pts[0], *pts[1], bord); c.drawLine(*pts[3], *pts[2], bord)
             elif ty == "cloture":
                 # clôture mal placée : ligne rouge tiretée décalée vers l'extérieur d'un côté de la parcelle
                 cote, dec = el.get("cote", 1), el.get("decalage", 45)
@@ -474,6 +488,35 @@ class Video:
             if kk <= 0: continue
             self.el_etiquette(c, sc, {"texte": txt, "style": sty, "x": W / 2, "y": y + j * 120, "taille": el.get("taille", 50),
                                       "anim": "pop"}, kk, a, cam)
+
+    def el_document(self, c, sc, el, k, a, cam):
+        """Fiche document illustrée (aucune imitation de document officiel) : bandeau titre, lignes, sceau, numéro."""
+        x, y = self.position(el, cam, (W / 2, 820)); e = el.get("echelle", 1.0)
+        w, h = 620 * e, 780 * e; kk = ease_out(k / 0.55)
+        c.save(); c.translate(x, y + (1 - kk) * 500); c.rotate(lerp(8, el.get("angle", -3), kk)); c.scale(e, e)
+        pt = skia.Paint(); pt.setAlphaf(a * clamp(k / 0.25)); c.saveLayer(None, pt)
+        w, h = 620, 780
+        boite(c, (-w / 2, -h / 2, w, h), self.C["blanc"], rayon=26)
+        bande = self.C[el.get("couleur", "fond")]
+        c.save(); c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), 26, 26), True)
+        c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, 190), skia.Paint(Color=bande)); c.restore()
+        lw, lh, _ = mesure_texte(el["titre"], 50, maxw=w - 90)
+        dessine_texte(c, el["titre"], 0, -h / 2 + 95 - lh / 2 + 50 * 0.86, 50, self.C["blanc"], self.C["accent"], maxw=w - 90, ombre=False)
+        gris = skia.Paint(AntiAlias=True, Color=skia.Color(205, 212, 228))
+        for i, f in enumerate([0.86, 0.7, 0.8, 0.55, 0.82, 0.64, 0.74]):
+            c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-w / 2 + 50, -h / 2 + 250 + i * 56, (w - 100) * f, 20), 10, 10), gris)
+        sx, sy = w / 2 - 120, h / 2 - 120; ks = overshoot((k - 0.5) / 0.4)
+        if ks > 0:
+            cs = self.C[el.get("sceau", "vert")]
+            c.drawCircle(sx, sy, 72 * ks, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=8, Color=cs))
+            c.drawCircle(sx, sy, 54 * ks, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=3, Color=cs))
+            p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=10, StrokeCap=skia.Paint.kRound_Cap, Color=cs)
+            c.drawLine(sx - 24 * ks, sy, sx - 6 * ks, sy + 20 * ks, p); c.drawLine(sx - 6 * ks, sy + 20 * ks, sx + 28 * ks, sy - 22 * ks, p)
+        if el.get("numero"):
+            c.drawCircle(-w / 2 + 10, -h / 2 + 10, 66, skia.Paint(AntiAlias=True, Color=self.C["accent"]))
+            f = police(80); n = str(el["numero"])
+            c.drawString(n, -w / 2 + 10 - f.measureText(n) / 2, -h / 2 + 10 + 29, f, skia.Paint(AntiAlias=True, Color=self.C["fond"]))
+        c.restore(); c.restore()
 
     def el_image(self, c, sc, el, k, a, cam):
         rect = el.get("rect", [90, 330, 900, 900]); t_sc = k + self.instant(sc, el.get("debut"), 0)
