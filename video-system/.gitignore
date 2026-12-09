@@ -2,3 +2,6 @@ sortie/
 __pycache__/
 # Les voix off (MP3) sont versionnées : elles coûtent des crédits ElevenLabs.
 projets/*/audio/*.wav
+# Voix libre Chatterbox : environnement Python et essais locaux (non versionnés)
+.venv-voix/
+audio-libre/

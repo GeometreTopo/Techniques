@@ -23,6 +23,7 @@ python3 moteur/apercu.py projets/<p> --scene 3 --pas 0.5     # déroulé d'une s
 
 python3 moteur/voix.py script  projets/<p>                   # texte de la voix (à partir des sous-titres)
 python3 moteur/voix.py aligner projets/<p> voix.mp3 mots.json   # voix ElevenLabs + transcription : découpe et calage mot à mot
+bash installer-voix-libre.sh && .venv-voix/bin/python moteur/voix_libre.py projets/<p>   # secours gratuit (docs/VOIX-LIBRE.md)
 
 python3 moteur/rendu.py projets/<p> --brouillon              # demi-résolution, 15 i/s
 python3 moteur/rendu.py projets/<p>                          # version finale, rendue en parallèle sur les cœurs disponibles

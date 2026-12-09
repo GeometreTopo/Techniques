@@ -33,6 +33,8 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 - **Voix** : ElevenLabs, voix « Rose » (`J98ihvzfUhntVxCl0jCF`), modèle `eleven_v4`. Une seule voix par vidéo, toujours la même.
   Les crédits sont limités : toujours estimer le coût avant de générer, **ne jamais relancer une génération** (chaque appel est facturé),
   ne jamais régénérer pour « tester ». Les MP3 sont versionnés dans le dépôt. Jamais edge-tts « Denise » ni de voix robotique.
+  Secours gratuit et local : Chatterbox (`video-system/docs/VOIX-LIBRE.md`), seulement si les crédits manquent ou sur décision
+  du propriétaire après écoute. Jamais de clonage de « Rose » ni d'une voix sans l'accord de la personne.
 - **Sécurité** : ne jamais versionner d'URL signée, de jeton ou de clé API.
 - **Git** : pousser sur la branche de développement indiquée par la session. Ne pas créer de pull request sans demande.
   `sortie/` n'est pas versionné : les vidéos se livrent avec SendUserFile.
@@ -45,9 +47,11 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/monde.py` | Le monde continu : ville isométrique des administrations ou plan cadastral |
 | `video-system/moteur/chantier.py` | Décor chantier dans la ville : terrain en pente, plan au sol, implantation, station totale, bâtiment, cartes plan et profil |
 | `video-system/moteur/voix.py` | Voix : script, découpage, alignement mot à mot (`aligner`) |
+| `video-system/moteur/voix_libre.py`, `installer-voix-libre.sh` | Voix libre Chatterbox (gratuite, locale, contrôlée par transcription) : `docs/VOIX-LIBRE.md` |
 | `video-system/moteur/nouveau.py` | Crée un nouveau dossier de projet numéroté |
 | `video-system/docs/STORYBOARD.md` | Format du storyboard et liste de tous les éléments animés |
 | `video-system/docs/VOIX.md`, `docs/METHODE.md` | Méthode voix, charte éditoriale, contrôle |
+| `video-system/docs/VOIX-LIBRE.md` | Voix gratuite Chatterbox (installation, voix de référence) et évaluation d'Open Higgsfield |
 | `video-system/references/` | Catalogues du propriétaire (1000 idées, 10 000 effets), sélection retenue, skill v1, exemples à dépasser |
 | `video-system/marque/` | Logo, palette, contact, réglages voix et audio (`marque.json`), présentation de l'entreprise |
 | `video-system/projets/NNN-titre/` | Une vidéo par dossier : `storyboard.json`, `script-voix.txt`, `publication.txt`, `audio/` |

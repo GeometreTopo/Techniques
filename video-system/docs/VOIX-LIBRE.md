@@ -1,0 +1,91 @@
+# Voix libre : Chatterbox (gratuite, locale)
+
+La voix de marque reste **ElevenLabs « Rose »** (`CLAUDE.md`). Chatterbox sert de **secours gratuit** dans trois cas :
+- les crédits ElevenLabs sont épuisés ;
+- on veut une maquette sonore avant de dépenser des crédits ;
+- le propriétaire enregistre sa propre voix pour en faire la voix maison.
+
+Il ne remplace Rose que sur décision du propriétaire, après écoute.
+
+| | |
+|---|---|
+| Modèle | Chatterbox Multilingual (Resemble AI), licence MIT, 23 langues dont le français |
+| Coût | Aucun : il tourne sur le processeur du conteneur, sans compte ni clé |
+| Vitesse | Une prise demande environ 6 fois sa durée. Avec le contrôle et les reprises, la voix de la vidéo 003 (8 phrases, 25 s) a demandé 7 min |
+| Qualité | Voix naturelle, intonation moins fine que Rose. Le modèle ajoute parfois des mots après une phrase : ils sont coupés automatiquement |
+| Accent | La voix intégrée n'est pas française : sur la 003, 75 mots sur 80 retrouvés, « pente » entendu « ponte », « Géomètre Topo » mal reconnu. L'accent suit la voix de référence : une référence française est nécessaire pour publier |
+| Filigrane | Chaque fichier porte le filigrane inaudible « Perth » de Resemble AI, qui marque l'audio comme généré. Ne pas le retirer |
+
+## Installer (à chaque nouvelle session)
+Le conteneur est effacé entre deux sessions : il faut relancer l'installation, ce qui est sans risque.
+```bash
+bash video-system/installer-voix-libre.sh   # environnement séparé video-system/.venv-voix/ (environ 1 Go, hors dépôt)
+```
+Au premier usage, les modèles se téléchargent depuis Hugging Face : environ 3 Go pour Chatterbox et la transcription
+Whisper « small », soit 3 min environ.
+
+## Produire la voix d'un projet
+```bash
+cd video-system
+.venv-voix/bin/python moteur/voix_libre.py projets/<p>                  # toutes les scènes
+.venv-voix/bin/python moteur/voix_libre.py projets/<p> --scenes 1,2     # essai sur deux phrases
+.venv-voix/bin/python moteur/voix_libre.py projets/<p> --reference marque/voix-reference.wav
+```
+La sortie va dans `projets/<p>/audio-libre/` (non versionné) : `voix-complete.wav` et `voix-complete.mots.json`.
+
+Pour chaque phrase, le script :
+1. nettoie le texte. Il retire en particulier l'espace que la typographie française met avant `? ! : ;`, qui fait divaguer
+   le modèle ;
+2. génère la phrase avec une graine fixe : même texte, même voix ;
+3. la réécoute avec une transcription locale (faster-whisper) et compte les mots retrouvés ;
+4. coupe au premier silence ce que le modèle a ajouté après la phrase ;
+5. refait la phrase avec une autre graine si un mot manque ou si un surplus est entendu, dans la limite de 3 prises.
+
+À la fin, le script affiche un bilan, par exemple « 75/80 mots retrouvés ». Une phrase sous 90 % est signalée
+« à réécouter ».
+
+**Brancher la voix dans la vidéo, seulement si le propriétaire a choisi cette voix.** `aligner` remplace
+`audio/sceneNN.mp3`. Les MP3 ElevenLabs restent récupérables dans l'historique Git.
+```bash
+ffmpeg -i projets/<p>/audio-libre/voix-complete.wav -q:a 2 projets/<p>/audio/voix-complete.mp3
+cp projets/<p>/audio-libre/voix-complete.mots.json projets/<p>/audio/
+python3 moteur/voix.py aligner projets/<p> projets/<p>/audio/voix-complete.mp3 projets/<p>/audio/voix-complete.mots.json
+```
+Ensuite, noter dans le bloc `"voix"` du storyboard : `"fournisseur": "Chatterbox (local)"`, la référence et la graine.
+Comme pour ElevenLabs, les MP3 retenus sont versionnés.
+
+## Voix de référence (voix maison)
+Sans `--reference`, Chatterbox parle avec sa voix intégrée. Pour une voix propre à Géomètre Topo :
+- la référence doit être **uniquement** la voix du propriétaire, ou celle d'une personne qui a donné son accord par écrit.
+  Jamais « Rose », jamais la voix d'un autre service, d'une personnalité ou d'une vidéo trouvée en ligne ;
+- 10 à 30 s de parole naturelle, une seule personne, au ton des vidéos (calme, rassurant) ;
+- pièce calme, sans musique ni écho, téléphone à 20 cm de la bouche. Fichier WAV ou MP3, à téléverser sur la branche de
+  travail dans `video-system/marque/` (GitHub : Add file › Upload files) ;
+- garder la même référence et la même graine pour toutes les vidéos : une seule voix, toujours la même.
+
+Réglages :
+- `--exageration` va de 0,25 à 1 (défaut 0,5). Plus haut, la voix est plus expressive et plus rapide ;
+- `--cfg` vaut 0,5 par défaut. À 0,3, le débit est plus posé. À 0 (réglage indiqué par Resemble AI contre l'accent), aucun gain mesuré
+  avec la voix intégrée (30 mots sur 36 contre 31 sur 36).
+
+## Open Higgsfield AI (évalué, non retenu)
+- C'est une interface web open source qui appelle des modèles d'images et de vidéos hébergés, par l'API Muapi.ai. Elle demande
+  une clé Muapi payante, et rien ne tourne en local. La CLI officielle (`higgsfield-ai/cli`) pilote le service en ligne
+  Higgsfield : même constat.
+- Nos vidéos sont dessinées par le moteur : vectorielles, aux couleurs de la marque, avec un texte exact. Des images ou des
+  vidéos générées apporteraient des styles disparates et du texte déformé, c'est-à-dire le principal défaut des exemples à
+  dépasser.
+- À reconsidérer seulement pour un besoin précis (une photo réaliste de chantier, par exemple) et sur décision du propriétaire.
+  La clé se saisit alors dans les secrets de l'environnement, jamais dans le chat ni dans le dépôt.
+
+Sources : github.com/avabbbb/Open-Higgsfield-AI, mintlify.com/Anil-matcha/Open-Higgsfield-AI, github.com/higgsfield-ai/cli.
+
+## Autres outils gratuits
+Tout nouvel outil, connecteur ou projet GitHub s'évalue de la même façon :
+- qualité en français ;
+- coût réel (clé, crédits) ;
+- licence ;
+- droits sur la voix ou les images ;
+- cohérence avec le style de la marque.
+
+Le résultat s'ajoute ici.

@@ -26,6 +26,8 @@ le déclencher sur un mot plus tôt, ou ajouter `"pause": 0.5` à la scène.
 2. **Un MP3 par scène** : `audio/scene01.mp3`, `audio/scene02.mp3`… dans l'ordre du `script-voix.txt`.
 3. **Un seul MP3** pour tout le texte : `python3 moteur/voix.py decouper projets/<p> voix.mp3`
    (coupe aux plus longues pauses : laisser une vraie pause entre les phrases).
+4. **Voix libre Chatterbox** (gratuite, calculée dans le conteneur, contrôlée par transcription) : voir `VOIX-LIBRE.md`.
+   Secours seulement : Rose reste la voix de marque tant que le propriétaire n'en décide pas autrement.
 
 Sans voix, le moteur produit une maquette animée (musique seule, durées estimées) : utile pour valider
 le visuel avant de dépenser des crédits.

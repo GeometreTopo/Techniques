@@ -89,6 +89,9 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
 8. Noter dans `"voix"` du storyboard : fournisseur, voix, voice_id, modèle, fichier, generation_id de la prise, flow_id.
 Sans connecteur : `ELEVENLABS_API_KEY=… python3 moteur/voix.py generer projets/<p>`, ou des MP3 envoyés par le propriétaire
 (`docs/VOIX.md`). Ne jamais demander de coller une clé dans le chat.
+Crédits insuffisants (estimation au-dessus du solde) : ne rien générer chez ElevenLabs. Livrer avec la voix libre Chatterbox
+(`docs/VOIX-LIBRE.md`, gratuite, environ 5 min de calcul) si le propriétaire l'a déjà validée, sinon livrer la maquette et
+joindre un extrait Chatterbox à écouter. Le signaler dans le rapport.
 
 ## 6. Rendu
 ```bash
