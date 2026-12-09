@@ -23,8 +23,10 @@ def _hex(h, a=255):
 
 
 class Monde:
-    def __init__(self, pal, graine=7):
+    def __init__(self, pal, graine=7, options=None):
         self.pal = pal
+        self.options = options or {}
+        self.style = self.options.get("style", "plan")
         rnd = random.Random(graine)
         self.parcelles = {}      # (bx,by,k) -> liste de 4 points
         self.batiments = []      # rectangles (x,y,w,h,angle)
@@ -61,10 +63,19 @@ class Monde:
             y = i / 60 * HAUTEUR
             x = LARGEUR * 0.82 + math.sin(i / 60 * 7.0) * 260 + math.sin(i / 60 * 17) * 40
             (self.riviere.moveTo if i == 0 else self.riviere.lineTo)(x, y)
-        self.picture = self._enregistrer()
+        self.picture = self._enregistrer()           # plan à plat (style v1, mini-carte)
+        if self.style == "iso":
+            from ville import preparer_ville
+            preparer_ville(self, graine)
 
     def parcelle(self, ref):
         return self.parcelles[tuple(ref)]
+
+    def lieu(self, nom):
+        """Lieu nommé de la ville (bâtiment administratif) : dict avec centre, hauteur, nom affiché, icône."""
+        lieux = getattr(self, "lieux", {})
+        if nom not in lieux: raise KeyError(f"lieu inconnu : {nom} (connus : {', '.join(lieux) or 'aucun, style plan'})")
+        return lieux[nom]
 
     def _enregistrer(self):
         pal = self.pal

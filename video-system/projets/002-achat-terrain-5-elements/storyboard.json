@@ -1,16 +1,77 @@
 {
  "titre": "Achat de terrain : les 5 éléments",
  "graine": 7,
+ "monde": {
+  "style": "iso",
+  "miniature": true,
+  "terrains_nus": [
+   [
+    2,
+    3,
+    2
+   ],
+   [
+    4,
+    5,
+    1
+   ]
+  ]
+ },
+ "progression": {
+  "etapes": 5
+ },
+ "intentions": {
+  "signature": "La caméra voyage dans la ville des administrations (idée n°1, effet n°2084 drone shot), qui se relève en 3D à l'ouverture (idée n°2).",
+  "soutien": [
+   "Surlignage des mots clés (n°1169)",
+   "Tracé de parcelle et bornes (n°5321)",
+   "Épingles de carte (n°8040, idée n°35)",
+   "Flou de profondeur sur les scènes d'interface (n°2004)"
+  ],
+  "idees": [
+   "n°1 ville des administrations",
+   "n°3 fil rouge parcelle → tribunal",
+   "n°897/898 progression des 5 éléments",
+   "n°887 conversation qui raconte",
+   "n°901 clavier qui tape",
+   "n°982 dézoom de fin avec épingles cochées"
+  ]
+ },
+ "ecart": 0.35,
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "voix": "Rose - Calme & engageante",
+  "voice_id": "J98ihvzfUhntVxCl0jCF",
+  "modele": "eleven_v4",
+  "fichier": "audio/voix-complete.mp3",
+  "prise": "BRMTV8MTUaAaifGKLnNS",
+  "flow": "rpxE7u0D3HXE8QWuH8Is"
+ },
  "scenes": [
   {
    "sous_titre": "Acheter un terrain au Cameroun sans ces *5 éléments*, c'est acheter un *procès*.",
+   "pause": 0.8,
    "camera": {
     "parcelle": [
      2,
      3,
      2
     ],
-    "zoom": 1.25
+    "zoom": 0.95,
+    "ecran": [
+     -160,
+     -190
+    ],
+    "depart": {
+     "vue": "ensemble",
+     "iso": 0,
+     "zoom": 0.33,
+     "ecran": [
+      0,
+      -154
+     ]
+    },
+    "voyage": 2.4
    },
    "elements": [
     {
@@ -21,51 +82,107 @@
       2
      ],
      "couleur": "accent",
-     "debut": 0.3
+     "debut": 1.5
+    },
+    {
+     "type": "panneau",
+     "parcelle": [
+      2,
+      3,
+      2
+     ],
+     "texte": "TERRAIN\nÀ VENDRE",
+     "debut": 1.7
     },
     {
      "type": "titre",
-     "texte": "SANS CES\n*5 ÉLÉMENTS*",
-     "y": 440,
-     "taille": 90,
-     "debut": 0.15
+     "texte": "SANS CES *5 ÉLÉMENTS*",
+     "y": 430,
+     "taille": 80,
+     "surligne": true,
+     "debut": "@sans"
+    },
+    {
+     "type": "fil",
+     "de": [
+      2,
+      3,
+      2
+     ],
+     "a": "tribunal",
+     "debut": "@c'est",
+     "duree": 0.9
     },
     {
      "type": "tampon",
      "texte": "= PROCÈS",
-     "x": 540,
-     "y": 1120,
-     "taille": 104,
+     "x": 560,
+     "y": 1190,
+     "taille": 100,
+     "angle": -8,
      "debut": "@procès"
     }
-   ],
-   "pause": 0.8
+   ]
   },
   {
    "sous_titre": "Ne payez plus simplement parce que vous avez *« confiance »*.",
-   "fond": "degrade",
-   "transition": "flash",
+   "pause": 0.3,
+   "camera": {
+    "parcelle": [
+     2,
+     3,
+     2
+    ],
+    "zoom": 1.45
+   },
+   "flou": 7,
+   "voile": 0.15,
    "elements": [
     {
-     "type": "texte",
-     "lignes": [
-      "NE PAYEZ PLUS",
-      "*« SUR LA CONFIANCE »*"
-     ],
-     "y": 640,
-     "taille": 92,
-     "anim": "pop",
-     "debut": 0.15
+     "type": "titre",
+     "texte": "NE PAYEZ PLUS *SUR LA CONFIANCE*",
+     "y": 420,
+     "taille": 66,
+     "surligne": true,
+     "largeur": 900,
+     "debut": 0.1
+    },
+    {
+     "type": "personne",
+     "role": "vendeur",
+     "x": 290,
+     "y": 1290,
+     "taille": 600,
+     "emotion": "content",
+     "geste": "pointe",
+     "debut": 0.15,
+     "bulle": "Faites-moi confiance !",
+     "bulle_debut": "@simplement"
+    },
+    {
+     "type": "personne",
+     "role": "acheteur",
+     "x": 800,
+     "y": 1290,
+     "taille": 600,
+     "emotion": "neutre",
+     "geste": "argent",
+     "debut": 0.35,
+     "emotion_apres": {
+      "debut": "@confiance",
+      "emotion": "surpris"
+     }
     },
     {
      "type": "badge",
      "symbole": "!",
      "couleur": "rouge",
-     "y": 1080,
+     "x": 960,
+     "y": 700,
+     "rayon": 56,
      "debut": "@confiance"
     }
-   ],
-   "pause": 0.3
+   ]
   },
   {
    "sous_titre": "Un même terrain peut être vendu *trois fois*, et vous ne le découvrez qu'au moment de *construire*.",
@@ -75,7 +192,11 @@
      3,
      2
     ],
-    "zoom": 1.7
+    "zoom": 1.35,
+    "ecran": [
+     0,
+     -30
+    ]
    },
    "elements": [
     {
@@ -86,162 +207,280 @@
       2
      ],
      "couleur": "rouge",
-     "debut": 0.4
+     "debut": 0.3
     },
     {
      "type": "titre",
      "texte": "VENDU *3 FOIS*",
-     "y": 380,
+     "y": 420,
      "taille": 80,
-     "debut": 0.2
+     "surligne": true,
+     "debut": 0.15
     },
     {
-     "type": "etiquette",
-     "texte": "Vente 1",
-     "debut": "@trois",
-     "style": "rouge",
+     "type": "personne",
+     "role": "acheteur",
      "parcelle": [
       2,
       3,
       2
      ],
      "decalage": [
-      -200,
-      -170
+      -270,
+      60
      ],
-     "pointe": true
+     "taille": 270,
+     "geste": "document",
+     "nom": "Acheteur 1",
+     "style_nom": "rouge",
+     "debut": "@trois"
     },
     {
-     "type": "etiquette",
-     "texte": "Vente 2",
-     "debut": "@trois+0.35",
-     "style": "rouge",
+     "type": "personne",
+     "role": "acheteuse",
      "parcelle": [
       2,
       3,
       2
      ],
      "decalage": [
-      210,
-      -60
+      250,
+      0
      ],
-     "pointe": true
+     "taille": 270,
+     "geste": "document",
+     "nom": "Acheteur 2",
+     "style_nom": "rouge",
+     "debut": "@trois+0.3"
     },
     {
-     "type": "etiquette",
-     "texte": "Vente 3",
-     "debut": "@trois+0.7",
-     "style": "rouge",
+     "type": "personne",
+     "role": "famille",
      "parcelle": [
       2,
       3,
       2
      ],
      "decalage": [
-      -40,
-      110
+      0,
+      230
      ],
-     "pointe": true
+     "taille": 270,
+     "geste": "document",
+     "nom": "Acheteur 3",
+     "style_nom": "rouge",
+     "debut": "@trois+0.6"
     },
     {
      "type": "etiquette",
      "texte": "Découvert… au moment de construire",
-     "debut": "@découvrez",
      "style": "accent",
      "x": 540,
-     "y": 1330
+     "y": 1310,
+     "taille": 42,
+     "debut": "@découvrez"
     }
    ]
   },
   {
    "sous_titre": "Voici les *5 éléments* non négociables à exiger *avant* de sortir l'argent.",
-   "fond": "courbes",
+   "camera": {
+    "x": 1920,
+    "y": 2200,
+    "zoom": 0.5,
+    "ecran": [
+     0,
+     30
+    ]
+   },
+   "etape": 0,
+   "voyage": 1.0,
    "elements": [
     {
-     "type": "chiffre",
-     "valeur": 5,
-     "unite": "ÉLÉMENTS",
-     "legende": "à exiger *avant* de payer",
-     "y": 760,
+     "type": "titre",
+     "texte": "5 ÉLÉMENTS *NON NÉGOCIABLES*",
+     "y": 430,
+     "taille": 64,
+     "surligne": true,
+     "largeur": 900,
+     "debut": 0.1
+    },
+    {
+     "type": "epingle",
+     "lieu": "conservation",
+     "decalage": [
+      -38,
+      0
+     ],
+     "numero": 1,
      "debut": "@5"
+    },
+    {
+     "type": "epingle",
+     "lieu": "conservation",
+     "decalage": [
+      38,
+      0
+     ],
+     "numero": 2,
+     "debut": "@5+0.25"
+    },
+    {
+     "type": "epingle",
+     "parcelle": [
+      2,
+      3,
+      2
+     ],
+     "numero": 3,
+     "debut": "@5+0.5"
+    },
+    {
+     "type": "epingle",
+     "lieu": "cadastre",
+     "numero": 4,
+     "debut": "@5+0.75"
+    },
+    {
+     "type": "epingle",
+     "lieu": "notaire",
+     "numero": 5,
+     "debut": "@5+1.0"
+    },
+    {
+     "type": "etiquette",
+     "texte": "À exiger *avant* de payer",
+     "style": "accent",
+     "x": 540,
+     "y": 1310,
+     "taille": 44,
+     "debut": "@exiger"
     }
    ]
   },
   {
    "sous_titre": "*Un* : le *titre foncier*, délivré par le conservateur foncier.",
-   "fond": "grille",
-   "transition": "pousse",
+   "camera": {
+    "lieu": "conservation",
+    "zoom": 1.05,
+    "ecran": [
+     0,
+     130
+    ]
+   },
+   "etape": 1,
+   "voyage": 1.2,
    "elements": [
     {
      "type": "document",
      "numero": 1,
      "titre": "TITRE FONCIER",
-     "y": 800,
-     "debut": 0.15
+     "depuis": "conservation",
+     "x": 660,
+     "y": 1010,
+     "echelle": 0.6,
+     "debut": "@titre"
     },
     {
-     "type": "etiquette",
-     "texte": "Délivré par le conservateur foncier",
-     "debut": "@délivré",
-     "style": "accent",
-     "x": 540,
-     "y": 1340,
-     "taille": 44
+     "type": "personne",
+     "role": "conservateur",
+     "x": 225,
+     "y": 1290,
+     "taille": 470,
+     "geste": "pointe",
+     "emotion": "content",
+     "nom": "Conservateur foncier",
+     "debut": "@délivré"
     }
    ]
   },
   {
    "sous_titre": "*Deux* : le *certificat de propriété*. C'est celui que presque tout le monde *oublie*.",
-   "fond": "degrade",
-   "transition": "pousse",
+   "pause": 0.3,
+   "camera": {
+    "lieu": "conservation",
+    "zoom": 1.6,
+    "ecran": [
+     -200,
+     40
+    ]
+   },
+   "etape": 2,
+   "flou": 9,
+   "voile": 0.25,
    "elements": [
     {
      "type": "document",
      "numero": 2,
      "titre": "CERTIFICAT DE PROPRIÉTÉ",
-     "y": 800,
-     "debut": 0.15,
-     "sceau": "accent"
+     "depuis": "conservation",
+     "x": 500,
+     "y": 850,
+     "echelle": 0.76,
+     "sceau": "accent",
+     "debut": "@certificat"
     },
     {
      "type": "tampon",
      "texte": "SOUVENT OUBLIÉ",
-     "x": 540,
-     "y": 1330,
+     "x": 520,
+     "y": 1250,
      "taille": 58,
-     "debut": "@presque",
-     "angle": -6
+     "angle": -6,
+     "debut": "@presque"
+    },
+    {
+     "type": "personne",
+     "role": "acheteur",
+     "x": 900,
+     "y": 1360,
+     "taille": 420,
+     "emotion": "neutre",
+     "geste": "tete",
+     "geste_debut": "@presque",
+     "emotion_apres": {
+      "debut": "@presque",
+      "emotion": "surpris"
+     },
+     "debut": "@C'est"
     }
-   ],
-   "pause": 0.3
+   ]
   },
   {
    "sous_titre": "Il indique le *vrai propriétaire*, l'état du terrain, et s'il est *hypothéqué*.",
-   "fond": "grille",
-   "transition": "volet",
+   "camera": {
+    "lieu": "banque",
+    "zoom": 0.9
+   },
+   "etape": 2,
+   "voyage": 1.2,
    "elements": [
     {
      "type": "titre",
      "texte": "CE QU'IL *RÉVÈLE*",
      "y": 420,
-     "taille": 72,
-     "debut": 0.15
+     "taille": 74,
+     "surligne": true,
+     "debut": 0.1
     },
     {
      "type": "liste",
-     "y": 720,
-     "taille": 50,
+     "y": 1020,
+     "taille": 46,
      "items": [
       {
        "texte": "Le vrai propriétaire",
+       "icone": "personne",
        "debut": "@vrai"
       },
       {
        "texte": "L'état du terrain",
+       "icone": "cadastre",
        "debut": "@l'état"
       },
       {
        "texte": "Hypothèque ou non",
+       "icone": "cadenas",
        "debut": "@s'il"
       }
      ]
@@ -256,9 +495,22 @@
      3,
      2
     ],
-    "zoom": 2.0
+    "zoom": 1.9,
+    "ecran": [
+     -40,
+     40
+    ]
    },
+   "etape": 3,
    "elements": [
+    {
+     "type": "titre",
+     "texte": "3 · *PLAN DE BORNAGE*",
+     "y": 420,
+     "taille": 70,
+     "surligne": true,
+     "debut": 0.1
+    },
     {
      "type": "trace",
      "parcelle": [
@@ -270,20 +522,16 @@
      "duree": 2.0
     },
     {
-     "type": "titre",
-     "texte": "3 · *PLAN DE BORNAGE*",
-     "y": 360,
-     "taille": 66,
-     "debut": 0.15
-    },
-    {
-     "type": "etiquette",
-     "texte": "À lire avec un géomètre",
-     "debut": "@accompagner",
-     "style": "vert",
-     "x": 540,
-     "y": 1330,
-     "taille": 46
+     "type": "personne",
+     "role": "geometre",
+     "x": 860,
+     "y": 1290,
+     "taille": 460,
+     "geste": "tablette",
+     "emotion": "content",
+     "nom": "Géomètre",
+     "style_nom": "accent",
+     "debut": "@Faites-vous"
     }
    ]
   },
@@ -295,9 +543,13 @@
      3,
      2
     ],
-    "zoom": 1.35,
-    "dy": -60
+    "zoom": 1.2,
+    "ecran": [
+     150,
+     10
+    ]
    },
+   "etape": 4,
    "elements": [
     {
      "type": "surbrillance",
@@ -311,10 +563,12 @@
     },
     {
      "type": "titre",
-     "texte": "4 · MISE À JOUR\n*CADASTRALE*",
-     "y": 350,
+     "texte": "4 · MISE À JOUR *CADASTRALE*",
+     "y": 420,
      "taille": 62,
-     "debut": 0.15
+     "surligne": true,
+     "largeur": 920,
+     "debut": 0.1
     },
     {
      "type": "emprise",
@@ -330,72 +584,108 @@
     {
      "type": "etiquette",
      "texte": "Projet routier ?",
-     "debut": "@routier",
      "style": "rouge",
-     "x": 540,
-     "y": 1330,
-     "taille": 48
+     "parcelle": [
+      2,
+      3,
+      2
+     ],
+     "decalage": [
+      0,
+      -170
+     ],
+     "pointe": true,
+     "debut": "@routier"
     }
    ]
   },
   {
    "sous_titre": "*Cinq* : l'*acte de vente*, établi devant notaire.",
-   "fond": "courbes",
+   "camera": {
+    "lieu": "notaire",
+    "zoom": 1.15,
+    "ecran": [
+     0,
+     150
+    ]
+   },
+   "etape": 5,
+   "voyage": 1.1,
    "elements": [
     {
      "type": "document",
      "numero": 5,
      "titre": "ACTE DE VENTE",
-     "y": 800,
-     "debut": 0.15
+     "depuis": "notaire",
+     "x": 640,
+     "y": 1060,
+     "echelle": 0.56,
+     "signature": true,
+     "debut": "@l'acte"
     },
     {
-     "type": "etiquette",
-     "texte": "Établi devant notaire",
-     "debut": "@établi",
-     "style": "accent",
-     "x": 540,
-     "y": 1340,
-     "taille": 46
+     "type": "personne",
+     "role": "notaire",
+     "x": 225,
+     "y": 1290,
+     "taille": 460,
+     "geste": "pointe",
+     "emotion": "content",
+     "nom": "Notaire",
+     "debut": "@établi"
     }
    ]
   },
   {
    "sous_titre": "Vous évitez ainsi les ventes multiples, les faux propriétaires, l'indivision cachée et les hypothèques silencieuses.",
-   "fond": "grille",
-   "transition": "volet",
+   "camera": {
+    "parcelle": [
+     2,
+     3,
+     2
+    ],
+    "zoom": 0.75
+   },
+   "etape": 6,
+   "flou": 8,
+   "voile": 0.3,
    "elements": [
     {
      "type": "titre",
-     "texte": "VOUS ÉVITEZ",
-     "y": 400,
-     "style": "accent",
-     "taille": 76,
-     "debut": 0.15
+     "texte": "VOUS *ÉVITEZ*",
+     "y": 420,
+     "taille": 80,
+     "surligne": true,
+     "debut": 0.1
     },
     {
      "type": "liste",
-     "y": 680,
-     "taille": 46,
+     "y": 720,
+     "taille": 50,
+     "barre": true,
      "items": [
       {
        "texte": "Ventes multiples",
-       "icone": "non",
+       "icone": "groupe",
+       "couleur": "rouge",
        "debut": "@ventes"
       },
       {
        "texte": "Faux propriétaires",
-       "icone": "non",
+       "icone": "personne",
+       "couleur": "rouge",
        "debut": "@faux"
       },
       {
        "texte": "Indivision cachée",
-       "icone": "non",
+       "icone": "groupe",
+       "couleur": "rouge",
        "debut": "@l'indivision"
       },
       {
        "texte": "Hypothèques silencieuses",
-       "icone": "non",
+       "icone": "cadenas",
+       "couleur": "rouge",
        "debut": "@hypothèques"
       }
      ]
@@ -404,41 +694,51 @@
   },
   {
    "sous_titre": "*Alerte 1* : on vous presse de payer vite, sans vous laisser vérifier.",
-   "fond": "degrade",
-   "transition": "fondu",
+   "camera": {
+    "parcelle": [
+     2,
+     3,
+     2
+    ],
+    "zoom": 1.4
+   },
+   "flou": 10,
+   "voile": 0.25,
+   "teinte": "rouge",
    "elements": [
     {
      "type": "titre",
-     "texte": "ALERTE 1",
+     "texte": "ALERTE 1 · *ON VOUS PRESSE*",
      "style": "rouge",
      "y": 420,
-     "taille": 84,
+     "taille": 62,
+     "surligne": true,
+     "largeur": 920,
      "debut": 0.1
     },
     {
-     "type": "badge",
-     "symbole": "!",
-     "couleur": "rouge",
-     "y": 720,
-     "debut": 0.4
-    },
-    {
-     "type": "etiquette",
-     "texte": "On vous presse de payer",
-     "debut": "@presse",
-     "style": "clair",
-     "x": 540,
-     "y": 1000,
-     "taille": 48
-    },
-    {
-     "type": "etiquette",
-     "texte": "Pas le temps de vérifier",
-     "debut": "@sans",
-     "style": "rouge",
-     "x": 540,
-     "y": 1130,
-     "taille": 48
+     "type": "chat",
+     "titre": "Vendeur",
+     "y": 560,
+     "hauteur": 430,
+     "debut": 0.3,
+     "messages": [
+      {
+       "texte": "Il faut payer aujourd'hui !",
+       "debut": "@presse",
+       "alerte": true
+      },
+      {
+       "de": "moi",
+       "texte": "Je peux d'abord vérifier ?",
+       "debut": "@vite"
+      },
+      {
+       "texte": "Non, pas le temps !",
+       "debut": "@laisser",
+       "alerte": true
+      }
+     ]
     }
    ]
   },
@@ -450,8 +750,13 @@
      5,
      1
     ],
-    "zoom": 1.6
+    "zoom": 1.3,
+    "ecran": [
+     0,
+     110
+    ]
    },
+   "voyage": 1.3,
    "elements": [
     {
      "type": "surbrillance",
@@ -464,85 +769,185 @@
      "debut": 0.3
     },
     {
-     "type": "titre",
-     "texte": "ALERTE 2",
-     "style": "rouge",
-     "y": 380,
-     "taille": 84,
-     "debut": 0.1
-    },
-    {
-     "type": "etiquette",
-     "texte": "Prix cassé ?",
-     "style": "rouge",
+     "type": "panneau",
      "parcelle": [
       4,
       5,
       1
      ],
-     "decalage": [
-      0,
-      -60
-     ],
-     "pointe": true,
-     "debut": "@prix",
-     "taille": 48
+     "texte": "À VENDRE",
+     "debut": 0.5
     },
     {
-     "type": "etiquette",
-     "texte": "Méfiance !",
-     "style": "accent",
-     "x": 540,
-     "y": 1330,
-     "debut": "@éveiller",
-     "taille": 50
+     "type": "titre",
+     "texte": "ALERTE 2 · *PRIX CASSÉ*",
+     "style": "rouge",
+     "y": 400,
+     "taille": 64,
+     "surligne": true,
+     "debut": 0.1
+    },
+    {
+     "type": "barres",
+     "y": 990,
+     "debut": "@prix",
+     "items": [
+      {
+       "label": "Prix du marché",
+       "valeur": 100,
+       "style": "sombre",
+       "debut": "@prix"
+      },
+      {
+       "label": "Prix proposé",
+       "valeur": 34,
+       "style": "rouge",
+       "marque": "?",
+       "debut": "@dessous"
+      }
+     ]
+    },
+    {
+     "type": "icone",
+     "nom": "loupe",
+     "x": 900,
+     "y": 760,
+     "taille": 150,
+     "debut": "@éveiller"
     }
    ]
   },
   {
    "sous_titre": "Commentez *ACHAT* pour recevoir la checklist complète des vérifications.",
-   "fond": "courbes",
-   "transition": "fondu",
+   "camera": {
+    "parcelle": [
+     2,
+     3,
+     2
+    ],
+    "zoom": 0.65
+   },
+   "flou": 10,
+   "voile": 0.35,
    "elements": [
     {
-     "type": "texte",
-     "lignes": [
-      "COMMENTEZ",
-      "*« ACHAT »*"
-     ],
-     "y": 640,
-     "taille": 120,
-     "anim": "pop",
+     "type": "titre",
+     "texte": "COMMENTEZ *« ACHAT »*",
+     "y": 420,
+     "taille": 78,
+     "surligne": true,
      "debut": 0.1
     },
     {
-     "type": "etiquette",
-     "texte": "Checklist + pièces à demander",
-     "debut": "@checklist",
-     "style": "accent",
-     "x": 540,
-     "y": 1060,
-     "taille": 48
+     "type": "commentaire",
+     "texte": "ACHAT",
+     "y": 880,
+     "frappe": "@Commentez",
+     "envoi": "@recevoir",
+     "debut": 0.2
+    },
+    {
+     "type": "notification",
+     "icone": "document",
+     "titre": "Checklist complète",
+     "texte": "Toutes les vérifications à faire",
+     "y": 1080,
+     "debut": "@checklist"
     }
-   ],
-   "texte_voix": "Commentez « achat » pour recevoir la checklist complète des vérifications."
+   ]
   },
   {
    "sous_titre": "Avant de payer, contactez *Géomètre Topo* sur WhatsApp.",
-   "fond": "degrade",
-   "transition": "fondu",
-   "sans_habillage": true,
+   "camera": {
+    "vue": "ensemble",
+    "zoom": 0.36,
+    "ecran": [
+     0,
+     -150
+    ],
+    "x": 2400,
+    "y": 2300
+   },
+   "voile": 0.4,
+   "flou": 3,
+   "voyage": 1.4,
    "elements": [
     {
      "type": "logo",
-     "y": 640,
-     "largeur": 760,
+     "y": 430,
+     "largeur": 520,
      "debut": 0.1
     },
     {
-     "type": "contact",
-     "y": 1130,
-     "debut": "@contactez"
+     "type": "epingle",
+     "lieu": "conservation",
+     "decalage": [
+      -26,
+      0
+     ],
+     "numero": 1,
+     "taille": 32,
+     "coche": 0.4,
+     "debut": 0.2
+    },
+    {
+     "type": "epingle",
+     "lieu": "conservation",
+     "decalage": [
+      26,
+      0
+     ],
+     "numero": 2,
+     "taille": 32,
+     "coche": 0.55,
+     "debut": 0.3
+    },
+    {
+     "type": "epingle",
+     "parcelle": [
+      2,
+      3,
+      2
+     ],
+     "numero": 3,
+     "taille": 32,
+     "coche": 0.7,
+     "debut": 0.4
+    },
+    {
+     "type": "epingle",
+     "lieu": "cadastre",
+     "numero": 4,
+     "taille": 32,
+     "coche": 0.85,
+     "debut": 0.5
+    },
+    {
+     "type": "epingle",
+     "lieu": "notaire",
+     "numero": 5,
+     "taille": 32,
+     "coche": 1.0,
+     "debut": 0.6
+    },
+    {
+     "type": "bouton",
+     "texte": "WhatsApp  +237 697 813 446",
+     "icone": "telephone",
+     "style": "vert",
+     "y": 1200,
+     "taille": 44,
+     "debut": "@contactez",
+     "clic": "@WhatsApp"
+    },
+    {
+     "type": "etiquette",
+     "texte": "geometre-topo.vercel.app",
+     "style": "clair",
+     "x": 540,
+     "y": 1320,
+     "taille": 40,
+     "debut": "@Topo"
     }
    ]
   }
@@ -554,7 +959,11 @@
     3,
     2
    ],
-   "zoom": 1.5
+   "zoom": 1.1,
+   "ecran": [
+    -60,
+    60
+   ]
   },
   "elements": [
    {
@@ -567,44 +976,54 @@
     "couleur": "rouge"
    },
    {
+    "type": "panneau",
+    "parcelle": [
+     2,
+     3,
+     2
+    ],
+    "texte": "TERRAIN\nÀ VENDRE"
+   },
+   {
     "type": "etiquette",
     "texte": "TERRAIN AU CAMEROUN",
     "x": 540,
-    "y": 290,
+    "y": 300,
     "style": "accent",
     "taille": 46
    },
    {
     "type": "titre",
     "texte": "SANS CES\n*5 ÉLÉMENTS*",
-    "y": 560,
-    "taille": 104
+    "y": 520,
+    "taille": 104,
+    "surligne": true
    },
    {
     "type": "tampon",
     "texte": "= PROCÈS",
-    "x": 540,
-    "y": 1080,
-    "taille": 120
+    "x": 400,
+    "y": 1010,
+    "taille": 110,
+    "angle": -8
+   },
+   {
+    "type": "personne",
+    "role": "acheteur",
+    "x": 850,
+    "y": 1420,
+    "taille": 560,
+    "emotion": "inquiet",
+    "geste": "tete"
    },
    {
     "type": "etiquette",
     "texte": "WhatsApp +237 697 813 446",
     "x": 540,
-    "y": 1520,
+    "y": 1600,
     "style": "vert",
     "taille": 46
    }
   ]
- },
- "ecart": 0.35,
- "voix": {
-  "fournisseur": "ElevenLabs",
-  "voix": "Rose - Calme & engageante",
-  "voice_id": "J98ihvzfUhntVxCl0jCF",
-  "modele": "eleven_v4",
-  "fichier": "audio/voix-complete.mp3",
-  "prise": "BRMTV8MTUaAaifGKLnNS",
-  "flow": "rpxE7u0D3HXE8QWuH8Is"
  }
 }

@@ -13,140 +13,24 @@ import skia
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from monde import Monde, centre, chemin, perimetre_partiel, LARGEUR, HAUTEUR
+from dessins import police, POLICES, dessine_icone, dessine_personne, dessine_curseur
+from ville import Projection, dessine_ville, enseigne
+from interfaces import Interfaces
+from sons import synth_musique, piste_bruitages
 
 W, H = 1080, 1920
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
-POLICES = ["/usr/share/fonts/opentype/inter/", os.path.join(RACINE, "polices") + "/"]
 
-# ------------------------------------------------------------------ utilitaires
-def clamp(x): return max(0.0, min(1.0, x))
-def ease_out(t): t = clamp(t); return 1 - (1 - t) ** 3
-def ease_in_out(t): t = clamp(t); return t * t * (3 - 2 * t)
-def overshoot(t, s=2.2): t = clamp(t) - 1; return t * t * ((s + 1) * t + s) + 1
-def lerp(a, b, k): return a + (b - a) * k
+from outils import *          # clamp, ease_*, overshoot, lerp, couleur, segments, dessine_texte, boite, image…
+from outils import _img
 
-def couleur(h, a=255):
-    h = h.lstrip("#"); return skia.Color(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), int(a))
-
-_tf = {}
-def police(taille, graisse="ExtraBold"):
-    if graisse not in _tf:
-        for d in POLICES:
-            for n in (f"Inter-{graisse}.otf", "Inter-Bold.otf"):
-                if os.path.exists(d + n): _tf[graisse] = skia.Typeface.MakeFromFile(d + n); break
-            if graisse in _tf: break
-        else:
-            _tf[graisse] = skia.Typeface("DejaVu Sans", skia.FontStyle.Bold())
-    f = skia.Font(_tf[graisse], taille); f.setSubpixel(True); return f
-
-def normalise(mot):
-    m = unicodedata.normalize("NFD", mot.lower())
-    m = "".join(ch for ch in m if unicodedata.category(ch) != "Mn")
-    return re.sub(r"[^a-z0-9']", "", m.replace("’", "'"))
-
-def duree_audio(p):
-    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
-                                          "-of", "csv=p=0", p]).decode().strip())
-
-# ------------------------------------------------------------------ texte riche (*accent*)
-def segments(texte):
-    """'LE *FAUX* POUVOIR' -> [('LE', False), ('FAUX', True), ('POUVOIR', False)] ; \\n = saut de ligne."""
-    out, accent = [], False
-    for ligne_i, ligne in enumerate(texte.split("\n")):
-        if ligne_i: out.append(("\n", False))
-        for mot in ligne.split():
-            a0 = mot.startswith("*"); a1 = "*" in (mot[1:] if a0 else mot)
-            if a0: accent = True
-            out.append((mot.replace("*", ""), accent))
-            if a1: accent = False
-    return out
-
-def mise_en_lignes(segs, f, maxw):
-    lignes, cur, larg = [], [], 0
-    esp = f.measureText(" ")
-    for mot, acc in segs:
-        if mot == "\n":
-            lignes.append(cur); cur, larg = [], 0; continue
-        w = f.measureText(mot)
-        if cur and larg + esp + w > maxw:
-            lignes.append(cur); cur, larg = [], 0
-        cur.append((mot, acc, w)); larg += (esp if len(cur) > 1 else 0) + w
-    if cur: lignes.append(cur)
-    return lignes
-
-def dessine_texte(c, texte, x, y, taille, coul, coul_acc, graisse="ExtraBold", maxw=940, alpha=1.0,
-                  ombre=True, interligne=1.15, alphas=None):
-    """Texte centré sur x, première ligne de base en y. Renvoie (largeur max, hauteur)."""
-    f = police(taille, graisse); segs = segments(texte)
-    lignes = mise_en_lignes(segs, f, maxw); esp = f.measureText(" ")
-    lmax = 0; i_mot = 0
-    for li, ligne in enumerate(lignes):
-        lw = sum(w for _, _, w in ligne) + esp * (len(ligne) - 1); lmax = max(lmax, lw)
-        px = x - lw / 2; py = y + li * taille * interligne
-        for mot, acc, w in ligne:
-            a = alpha * (alphas[i_mot] if alphas and i_mot < len(alphas) else 1.0); i_mot += 1
-            if ombre:
-                c.drawString(mot, px + 2, py + 4, f, skia.Paint(AntiAlias=True, Color=skia.Color(0, 0, 0, int(110 * a))))
-            p = skia.Paint(AntiAlias=True, Color=coul_acc if acc else coul); p.setAlphaf(a)
-            c.drawString(mot, px, py, f, p); px += w + esp
-    return lmax, len(lignes) * taille * interligne
-
-def mesure_texte(texte, taille, graisse="ExtraBold", maxw=940, interligne=1.15):
-    f = police(taille, graisse); lignes = mise_en_lignes(segments(texte), f, maxw); esp = f.measureText(" ")
-    lmax = max((sum(w for _, _, w in l) + esp * (len(l) - 1)) for l in lignes) if lignes else 0
-    return lmax, len(lignes) * taille * interligne, len(lignes)
-
-# ------------------------------------------------------------------ images
-_img = {}
-def image(p):
-    if p not in _img:
-        im = skia.Image.open(p)
-        if im is None: raise FileNotFoundError(p)
-        _img[p] = im
-    return _img[p]
-
-def dessine_image(c, p, rect, k=0.5, kb="in", amp=0.08, rayon=0, alpha=1.0):
-    im = image(p); iw, ih = im.width(), im.height(); rx, ry, rw, rh = rect
-    s = max(rw / iw, rh / ih)
-    z = 1 + (amp * k if kb == "in" else amp * (1 - k) if kb == "out" else amp)
-    dw, dh = iw * s * z, ih * s * z
-    px = rx + (rw - dw) / 2 + ((k - .5) * amp * rw if kb == "pan" else 0)
-    py = ry + (rh - dh) / 2
-    c.save(); c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(rx, ry, rw, rh), rayon, rayon), True)
-    pt = skia.Paint(AntiAlias=True); pt.setAlphaf(alpha)
-    c.drawImageRect(im, skia.Rect.MakeXYWH(px, py, dw, dh), skia.SamplingOptions(skia.FilterMode.kLinear), pt)
-    c.restore()
-
-def boite(c, rect, coul, rayon=30, ombre=True, contour=None):
-    x, y, w, h = rect
-    rr = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y, w, h), rayon, rayon)
-    if ombre:
-        c.drawRRect(rr.makeOffset(0, 8) if hasattr(rr, "makeOffset") else
-                    skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y + 8, w, h), rayon, rayon),
-                    skia.Paint(AntiAlias=True, Color=skia.Color(0, 0, 0, 70),
-                               MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 10)))
-    c.drawRRect(rr, skia.Paint(AntiAlias=True, Color=coul))
-    if contour:
-        c.drawRRect(rr, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=4, Color=contour))
-
-def hachures(c, poly, coul, alpha, z):
-    """Remplissage cadastral : voile clair + hachures diagonales dans la couleur donnée."""
-    c.save(); c.clipPath(chemin(poly), skia.ClipOp.kIntersect, True)
-    v = skia.Paint(AntiAlias=True, Color=skia.Color(255, 255, 255)); v.setAlphaf(0.10 * alpha); c.drawPath(chemin(poly), v)
-    xs = [p[0] for p in poly]; ys = [p[1] for p in poly]; pas = 34 / max(z, .2) * 1.2
-    p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=pas * 0.28, Color=coul); p.setAlphaf(alpha)
-    x = min(xs) - (max(ys) - min(ys))
-    while x < max(xs):
-        c.drawLine(x, max(ys), x + (max(ys) - min(ys)), min(ys), p); x += pas
-    c.restore()
-
-MONDE_TYPES = ("trace", "cloture", "surbrillance", "emprise")
+MONDE_TYPES = ("trace", "cloture", "surbrillance", "emprise", "fil", "panneau")
 
 # ------------------------------------------------------------------ moteur
-class Video:
+class Video(Interfaces):
     def __init__(self, dossier, brouillon=False):
-        self.dossier = os.path.abspath(dossier)
+        self.dossier = os.path.abspath(dossier); self.brouillon = brouillon
         self.sb = json.load(open(os.path.join(self.dossier, "storyboard.json"), encoding="utf-8"))
         mq = os.path.join(self.dossier, self.sb.get("marque", "../../marque/marque.json"))
         self.dossier_marque = os.path.dirname(os.path.abspath(mq))
@@ -155,12 +39,16 @@ class Video:
         self.C = {k: couleur(v) for k, v in self.pal.items()}
         self.fps = 15 if brouillon else self.sb.get("fps", 30)
         self.echelle = 0.5 if brouillon else 1.0
-        self.monde = Monde(self.pal, self.sb.get("graine", 7))
+        mopt = dict(self.sb.get("monde", {}))
+        self.style = mopt.get("style", "plan")
+        self.miniature = mopt.get("miniature", False)
+        self.monde = Monde(self.pal, self.sb.get("graine", 7), mopt)
+        self.iso_defaut = 1.0 if self.style == "iso" else 0.0
         self.logo_badge = os.path.join(self.dossier_marque, self.marque["logo_badge"])
         self.logo_tr = os.path.join(self.dossier_marque, self.marque["logo_transparent"])
         self.chrono()
+        self.sons = self.planifier_sons() if hasattr(self, "planifier_sons") else []
 
-    # -------- chemins
     def chemin_projet(self, p): return p if os.path.isabs(p) else os.path.join(self.dossier, p)
 
     # -------- chronologie
@@ -217,34 +105,40 @@ class Video:
         print(f"  ! déclencheur introuvable : {spec}", file=sys.stderr); return defaut
 
     # -------- caméra
-    def cam_cible(self, sc):
-        cam = sc.get("camera", {"vue": "ensemble"})
+    def cam_cible(self, cam):
+        """Cadrage visé : (x, y, zoom, iso). cam : {"vue": "ensemble"} | {"lieu": …} | {"parcelle": […]} | {"x", "y"}
+        + "zoom", "iso" (0 plan, 1 isométrique), "dx"/"dy" (décalage monde), "ecran": [dx, dy] (décalage en pixels)."""
+        cam = cam or {"vue": "ensemble"}
+        iso = cam.get("iso", self.iso_defaut)
         if cam.get("vue") == "ensemble":
-            return (LARGEUR / 2, HAUTEUR / 2, 0.24)
-        if "parcelle" in cam:
-            x, y = centre(self.monde.parcelle(cam["parcelle"]))
+            x, y, z = LARGEUR / 2, HAUTEUR / 2, cam.get("zoom", 0.24 if iso < 0.5 else 0.19)
         else:
-            x, y = cam.get("x", LARGEUR / 2), cam.get("y", HAUTEUR / 2)
-        return (x + cam.get("dx", 0), y + cam.get("dy", 0), cam.get("zoom", 1.6))
+            if "lieu" in cam: x, y = self.monde.lieu(cam["lieu"])["centre"]
+            elif "parcelle" in cam: x, y = centre(self.monde.parcelle(cam["parcelle"]))
+            else: x, y = cam.get("x", LARGEUR / 2), cam.get("y", HAUTEUR / 2)
+            x, y, z = x + cam.get("dx", 0), y + cam.get("dy", 0), cam.get("zoom", 1.6 if iso < 0.5 else 1.2)
+        if "ecran" in cam:
+            dx, dy = cam["ecran"]; x, y = Projection(x, y, z, iso).inverse(W / 2 + dx, H * 0.42 + dy)
+        return (x, y, z, iso)
 
     def camera(self, idx, t):
-        sc = self.scenes[idx]; x1, y1, z1 = self.cam_cible(sc)
-        derive = 1 + 0.035 * clamp(t / sc["_duree"])     # légère poussée continue
-        prev = next((self.scenes[j] for j in range(idx - 1, -1, -1) if self.fond(self.scenes[j]) == "monde"), None)
-        if prev is None or idx == 0:
-            return x1, y1, z1 * derive
-        x0, y0, z0 = self.cam_cible(prev); z0 *= 1.035
-        dvoy = sc.get("voyage", 1.1); k = ease_in_out(t / dvoy)
-        if k >= 1: return x1, y1, z1 * derive
+        sc = self.scenes[idx]; spec = sc.get("camera", {"vue": "ensemble"})
+        x1, y1, z1, i1 = self.cam_cible(spec)
+        z1 *= 1 + 0.035 * clamp(t / sc["_duree"])          # poussée lente continue (respiration de caméra)
+        if "depart" in spec:
+            x0, y0, z0, i0 = self.cam_cible(spec["depart"])
+        else:
+            prev = next((self.scenes[j] for j in range(idx - 1, -1, -1) if self.fond(self.scenes[j]) == "monde"), None)
+            if prev is None: return x1, y1, z1, i1
+            x0, y0, z0, i0 = self.cam_cible(prev.get("camera", {"vue": "ensemble"})); z0 *= 1.035
+        dvoy = sc.get("voyage", spec.get("voyage", 1.1)); k = ease_in_out(t / dvoy)
+        if k >= 1: return x1, y1, z1, i1
         dist = math.hypot(x1 - x0, y1 - y0)
-        # dézoom-glisse-zoom : on recule pendant le trajet si la distance est grande
         zmid = min(z0, z1, 1080 / max(dist * 1.4, 1)) if dist > 500 else min(z0, z1)
-        z = lerp(z0, z1, k) if zmid >= min(z0, z1) else (lerp(z0, zmid, k * 2) if k < .5 else lerp(zmid, z1, k * 2 - 1))
-        return lerp(x0, x1, k), lerp(y0, y1, k), z
-
-    @staticmethod
-    def projette(cam, x, y):
-        cx, cy, z = cam; return (x - cx) * z + W / 2, (y - cy) * z + H * 0.42
+        lz0, lz1, lzm = math.log(z0), math.log(z1), math.log(zmid)
+        if zmid >= min(z0, z1) - 1e-6: z = math.exp(lerp(lz0, lz1, k))
+        else: z = math.exp(lerp(lz0, lzm, k * 2)) if k < .5 else math.exp(lerp(lzm, lz1, k * 2 - 1))
+        return lerp(x0, x1, k), lerp(y0, y1, k), z, lerp(i0, i1, k)
 
     def fond(self, sc): return sc.get("fond", "monde")
 
@@ -252,25 +146,31 @@ class Video:
     def image_scene(self, idx, t, sans_sous_titres=False, sc=None):
         sc = sc or self.scenes[idx]; s = self.echelle
         surf = skia.Surface(int(W * s), int(H * s)); c = surf.getCanvas(); c.scale(s, s)
-        cam = self.camera(idx, t) if idx is not None else self.cam_cible(sc)
+        cam = self.camera(idx, t) if idx is not None else self.cam_cible(sc.get("camera"))
+        P = Projection(*cam); T = (sc["_debut"] + t) if idx is not None else 5.0
+        self._P, self._T, self._t = P, T, t
         f = self.fond(sc)
         if f == "monde":
-            c.drawColor(self.C["route"]); c.save()
-            cx, cy, z = cam; c.translate(W / 2, H * 0.42); c.scale(z, z); c.translate(-cx, -cy)
-            c.drawPicture(self.monde.picture)
-            self.couche_monde(c, sc, t, cam)
-            c.restore()
+            self.dessine_monde(c, sc, t, P, T)
+            flou = self.rampe(idx, sc, t, "flou")
+            if flou > 0.3: self.flouter(c, surf, 0, H, flou, degrade=False)
+            elif self.miniature and self.style == "iso":
+                self.flouter(c, surf, 0, H * 0.24, 7, degrade="haut"); self.flouter(c, surf, H * 0.72, H, 7, degrade="bas")
         elif f == "image":
             c.drawColor(self.C["fond"])
             dessine_image(c, self.chemin_projet(sc["image"]), (0, 0, W, H), k=t / sc["_duree"],
                           kb=sc.get("kenburns", "in"), amp=sc.get("ampleur", 0.08))
         else:
             self.fond_abstrait(c, f, t)
-        # voile de lisibilité
-        voile = sc.get("voile", 0.0)
-        if voile: c.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Color=couleur(self.pal["fond"], 255 * voile)))
-        sh = skia.GradientShader.MakeLinear([(0, H * 0.70), (0, H)], [couleur(self.pal["fond"], 0), couleur(self.pal["fond"], 225)])
-        c.drawRect(skia.Rect.MakeXYWH(0, H * 0.70, W, H * 0.30), skia.Paint(Shader=sh))
+        voile = self.rampe(idx, sc, t, "voile")
+        if voile > 0.01: c.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Color=couleur(self.pal["fond"], 255 * voile)))
+        if sc.get("teinte"):
+            kt = ease_out(t / 0.35) if idx is not None else 1
+            c.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Color=couleur(self.pal[sc["teinte"]], 255 * 0.17 * kt)))
+        sh = skia.GradientShader.MakeLinear([(0, H * 0.68), (0, H)], [couleur(self.pal["fond"], 0), couleur(self.pal["fond"], 230)])
+        c.drawRect(skia.Rect.MakeXYWH(0, H * 0.68, W, H * 0.32), skia.Paint(Shader=sh))
+        sh2 = skia.GradientShader.MakeLinear([(0, 0), (0, 300)], [couleur(self.pal["fond"], 150), couleur(self.pal["fond"], 0)])
+        c.drawRect(skia.Rect.MakeXYWH(0, 0, W, 300), skia.Paint(Shader=sh2))
         # éléments d'interface
         sortie = 1 - ease_in_out((t - (sc["_duree"] - 0.3)) / 0.3) if idx is not None and idx + 1 < len(self.scenes) else 1.0
         for i, el in enumerate(sc.get("elements", [])):
@@ -279,9 +179,8 @@ class Video:
             t1 = self.instant(sc, el.get("fin"), 1e9)
             if t < t0 or t > t1 + 0.25: continue
             k = t - t0; a = sortie * (1 - ease_in_out((t - t1) / 0.25) if t > t1 else 1)
-            getattr(self, "el_" + el["type"])(c, sc, el, k, a, cam)
-        # habillage permanent
-        if not sc.get("sans_habillage"): self.habillage(c, cam, f == "monde")
+            c.save(); getattr(self, "el_" + el["type"])(c, sc, el, k, a, P); c.restore()
+        if not sc.get("sans_habillage"): self.habillage(c, P, f == "monde", sc, t, idx)
         if not sans_sous_titres: self.sous_titres(c, sc, t)
         return surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
 
@@ -306,13 +205,17 @@ class Video:
             c.drawPaint(skia.Paint(Shader=sh))
 
     # -------- éléments dans le monde (coordonnées monde)
-    def couche_monde(self, c, sc, t, cam):
-        z = cam[2]
+    def couche_monde(self, c, sc, t, P, dessus=False):
+        """Éléments au sol (coordonnées monde). dessus=True : seulement ceux qui passent au-dessus des bâtiments (fil)."""
+        z = P.z
         for i, el in enumerate(sc.get("elements", [])):
             ty = el.get("type")
-            if ty not in MONDE_TYPES: continue
+            if ty not in MONDE_TYPES or ty == "panneau": continue
             t0 = self.instant(sc, el.get("debut"), 0.3); k = t - t0
             if k < 0: continue
+            if (ty == "fil") != dessus and self.style == "iso": continue
+            if ty == "fil":
+                self.fil(c, el, k, z); continue
             poly = self.monde.parcelle(el["parcelle"]); coul = self.C[el.get("couleur", "accent")]
             if ty == "surbrillance":
                 hachures(c, poly, coul, (0.55 + 0.25 * math.sin(k * 5)) * ease_out(k / 0.5), z)
@@ -366,10 +269,34 @@ class Video:
                     zone = skia.Paint(AntiAlias=True, Color=self.C["rouge"]); zone.setAlphaf(0.22 + 0.12 * math.sin(k * 6))
                     c.drawPath(chemin([a, b, (bx2, by2), (ax, ay)]), zone)
 
+    def fil(self, c, el, k, z):
+        """Fil rouge au sol entre deux lieux (idée n°3) : tracé en pointillés qui avance, flèche à l'arrivée."""
+        (ax, ay), (bx, by) = self.point_monde(el["de"]), self.point_monde(el["a"])
+        mx, my = (ax + bx) / 2, (ay + by) / 2; dx, dy = bx - ax, by - ay; L = math.hypot(dx, dy) or 1
+        cx, cy = mx - dy / L * L * el.get("courbure", 0.18), my + dx / L * L * el.get("courbure", 0.18)
+        kk = ease_in_out(k / el.get("duree", 1.3)); pts = []
+        for i in range(61):
+            u = i / 60 * kk; pts.append(((1 - u) ** 2 * ax + 2 * (1 - u) * u * cx + u * u * bx, (1 - u) ** 2 * ay + 2 * (1 - u) * u * cy + u * u * by))
+        coul = self.C[el.get("couleur", "rouge")]; lw = 10 / max(z, .15) * 1.3
+        c.drawPath(chemin(pts, False), skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=lw * 2.4,
+                   StrokeCap=skia.Paint.kRound_Cap, Color=skia.ColorSetA(coul, 70), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, lw)))
+        c.drawPath(chemin(pts, False), skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=lw, StrokeCap=skia.Paint.kRound_Cap,
+                   Color=coul, PathEffect=skia.DashPathEffect.Make([lw * 3, lw * 1.8], -k * lw * 12)))
+        if kk >= 1:
+            (x1, y1), (x2, y2) = pts[-4], pts[-1]; ang = math.atan2(y2 - y1, x2 - x1); r = lw * 3.2
+            tri = chemin([(x2 + math.cos(ang) * r, y2 + math.sin(ang) * r), (x2 + math.cos(ang + 2.4) * r, y2 + math.sin(ang + 2.4) * r),
+                          (x2 + math.cos(ang - 2.4) * r, y2 + math.sin(ang - 2.4) * r)])
+            c.drawPath(tri, skia.Paint(AntiAlias=True, Color=coul))
+
     # -------- éléments d'interface (coordonnées écran)
-    def position(self, el, cam, defaut=(W / 2, 600)):
-        if "parcelle" in el:
-            x, y = centre(self.monde.parcelle(el["parcelle"])); sx, sy = self.projette(cam, x, y)
+    def position(self, el, P, defaut=(W / 2, 600)):
+        """Position écran d'un élément : x/y, ou accroché à une parcelle / un lieu de la ville (+ "decalage")."""
+        if "parcelle" in el or "lieu" in el:
+            if "lieu" in el:
+                L = self.monde.lieu(el["lieu"]); x, y = L["centre"]; h = el.get("hauteur", L["h"] + 40)
+            else:
+                x, y = centre(self.monde.parcelle(el["parcelle"])); h = el.get("hauteur", 0)
+            sx, sy = P.p(x, y, h)
             dx, dy = el.get("decalage", [0, -140]); return sx + dx, sy + dy
         return el.get("x", defaut[0]), el.get("y", defaut[1])
 
@@ -387,13 +314,31 @@ class Video:
         return clamp(k / 0.3)
 
     def el_titre(self, c, sc, el, k, a, cam):
+        """Titre en cartouche ; "surligne": true -> les *mots clés* reçoivent un coup de surligneur jaune (effet n°1169)."""
         taille = el.get("taille", 76); fond, texte, acc = self.styles(el.get("style", "sombre"))
-        x, y = self.position(el, cam, (W / 2, 420)); lw, lh, n = mesure_texte(el["texte"], taille, maxw=el.get("largeur", 860))
+        maxw = el.get("largeur", 860)
+        x, y = self.position(el, cam, (W / 2, 420)); lw, lh, n = mesure_texte(el["texte"], taille, maxw=maxw)
         c.save(); a *= self.anim_entree(c, el, k, x, y)
         pad = 42; rect = (x - lw / 2 - pad, y - lh / 2 - pad * .8, lw + 2 * pad, lh + pad * 1.4)
         pt = skia.Paint(); pt.setAlphaf(a); c.saveLayer(None, pt)
         boite(c, rect, fond, rayon=34)
-        dessine_texte(c, el["texte"], x, y - lh / 2 + taille * 0.86, taille, texte, acc, maxw=el.get("largeur", 860), ombre=False)
+        if not el.get("surligne"):
+            dessine_texte(c, el["texte"], x, y - lh / 2 + taille * 0.86, taille, texte, acc, maxw=maxw, ombre=False)
+        else:
+            f = police(taille); lignes = mise_en_lignes(segments(el["texte"]), f, maxw); esp = f.measureText(" "); ia = 0
+            for li, ligne in enumerate(lignes):
+                lw2 = sum(w for _, _, w in ligne) + esp * (len(ligne) - 1)
+                px = x - lw2 / 2; py = y - lh / 2 + taille * 0.86 + li * taille * 1.15
+                for mot, ac, w in ligne:
+                    if ac:
+                        kk = ease_out((k - el.get("delai_surligne", 0.3) - 0.12 * ia) / 0.35); ia += 1
+                        if kk > 0:
+                            c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(px - 10, py - taille * 0.98, (w + 20) * kk, taille * 1.2), 10, 10),
+                                        skia.Paint(AntiAlias=True, Color=self.C["accent"]))
+                        col = self.C["fond"] if kk > 0.5 else acc
+                    else:
+                        col = texte
+                    c.drawString(mot, px, py, f, skia.Paint(AntiAlias=True, Color=col)); px += w + esp
         c.restore(); c.restore()
 
     def el_etiquette(self, c, sc, el, k, a, cam):
@@ -424,23 +369,33 @@ class Video:
         c.restore(); c.restore()
 
     def el_liste(self, c, sc, el, k, a, cam):
-        y = el.get("y", 700); taille = el.get("taille", 50); t_sc = k + self.instant(sc, el.get("debut"), 0)
+        """Liste en pastilles : coche verte (ok), croix rouge (non) ou icône de la bibliothèque ; "barre": true raye le texte."""
+        y = el.get("y", 700); taille = el.get("taille", 50); t_sc = self._t
         for j, it in enumerate(el["items"]):
             t0 = self.instant(sc, it.get("debut"), self.instant(sc, el.get("debut"), 0.2) + 0.5 * j)
             kk = t_sc - t0
             if kk < 0: continue
-            yy = y + j * (taille + 64); ok = it.get("icone", "ok") == "ok"
+            yy = y + j * (taille + 64); ic_nom = it.get("icone", "ok")
             c.save(); c.translate(-(1 - ease_out(kk / 0.45)) * 700, 0)
             pt = skia.Paint(); pt.setAlphaf(a * clamp(kk / 0.3)); c.saveLayer(None, pt)
             lw, lh, _ = mesure_texte(it["texte"], taille, "Bold", maxw=720)
             bx = 120; boite(c, (bx, yy - taille - 6, lw + 190, taille + 50), self.C["blanc"], rayon=(taille + 50) / 2)
-            ic = self.C["vert"] if ok else self.C["rouge"]
-            c.drawCircle(bx + 50, yy - taille / 2 + 18, 32, skia.Paint(AntiAlias=True, Color=ic))
-            p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=8, StrokeCap=skia.Paint.kRound_Cap, Color=self.C["blanc"])
             cx, cy = bx + 50, yy - taille / 2 + 18
-            if ok: c.drawLine(cx - 14, cy, cx - 4, cy + 11, p); c.drawLine(cx - 4, cy + 11, cx + 15, cy - 12, p)
-            else: c.drawLine(cx - 12, cy - 12, cx + 12, cy + 12, p); c.drawLine(cx + 12, cy - 12, cx - 12, cy + 12, p)
+            if ic_nom in ("ok", "non"):
+                ok = ic_nom == "ok"
+                c.drawCircle(cx, cy, 32, skia.Paint(AntiAlias=True, Color=self.C["vert"] if ok else self.C["rouge"]))
+                p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=8, StrokeCap=skia.Paint.kRound_Cap, Color=self.C["blanc"])
+                if ok: c.drawLine(cx - 14, cy, cx - 4, cy + 11, p); c.drawLine(cx - 4, cy + 11, cx + 15, cy - 12, p)
+                else: c.drawLine(cx - 12, cy - 12, cx + 12, cy + 12, p); c.drawLine(cx + 12, cy - 12, cx - 12, cy + 12, p)
+            else:
+                c.drawCircle(cx, cy, 34, skia.Paint(AntiAlias=True, Color=self.C[it.get("couleur", "fond2")]))
+                dessine_icone(c, ic_nom, cx, cy, 46, self.C["blanc"], k=clamp(kk / 0.5), coul_plein=self.C["accent"], epaisseur=9)
             f = police(taille, "Bold"); c.drawString(it["texte"], bx + 105, yy + 4, f, skia.Paint(AntiAlias=True, Color=self.C["fond"]))
+            if el.get("barre"):
+                kb = ease_in_out((kk - 0.45) / 0.35)
+                if kb > 0:
+                    c.drawLine(bx + 100, yy - taille * 0.3, bx + 100 + (f.measureText(it["texte"]) + 12) * kb, yy - taille * 0.34,
+                               skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=7, StrokeCap=skia.Paint.kRound_Cap, Color=self.C["rouge"]))
             c.restore(); c.restore()
 
     def el_chiffre(self, c, sc, el, k, a, cam):
@@ -490,11 +445,18 @@ class Video:
                                       "anim": "pop"}, kk, a, cam)
 
     def el_document(self, c, sc, el, k, a, cam):
-        """Fiche document illustrée (aucune imitation de document officiel) : bandeau titre, lignes, sceau, numéro."""
+        """Fiche document illustrée (aucune imitation de document officiel) : bandeau titre, lignes, sceau, numéro.
+        "depuis": lieu ou parcelle -> la fiche sort du bâtiment ; "signature": true -> une signature se trace."""
         x, y = self.position(el, cam, (W / 2, 820)); e = el.get("echelle", 1.0)
-        w, h = 620 * e, 780 * e; kk = ease_out(k / 0.55)
-        c.save(); c.translate(x, y + (1 - kk) * 500); c.rotate(lerp(8, el.get("angle", -3), kk)); c.scale(e, e)
-        pt = skia.Paint(); pt.setAlphaf(a * clamp(k / 0.25)); c.saveLayer(None, pt)
+        kk = ease_out(k / 0.6)
+        if el.get("depuis"):
+            dep = el["depuis"]; px, py = self.point_monde(dep)
+            hh = self.monde.lieu(dep)["h"] if isinstance(dep, str) else 0
+            sx, sy = cam.p(px, py, hh)
+            c.save(); c.translate(lerp(sx, x, kk), lerp(sy, y, kk)); c.rotate(lerp(0, el.get("angle", -3), kk)); c.scale(e * lerp(0.12, 1, kk), e * lerp(0.12, 1, kk))
+        else:
+            c.save(); c.translate(x, y + (1 - kk) * 500); c.rotate(lerp(8, el.get("angle", -3), kk)); c.scale(e, e)
+        pt = skia.Paint(); pt.setAlphaf(a * clamp(k / 0.2)); c.saveLayer(None, pt)
         w, h = 620, 780
         boite(c, (-w / 2, -h / 2, w, h), self.C["blanc"], rayon=26)
         bande = self.C[el.get("couleur", "fond")]
@@ -504,8 +466,22 @@ class Video:
         dessine_texte(c, el["titre"], 0, -h / 2 + 95 - lh / 2 + 50 * 0.86, 50, self.C["blanc"], self.C["accent"], maxw=w - 90, ombre=False)
         gris = skia.Paint(AntiAlias=True, Color=skia.Color(205, 212, 228))
         for i, f in enumerate([0.86, 0.7, 0.8, 0.55, 0.82, 0.64, 0.74]):
-            c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-w / 2 + 50, -h / 2 + 250 + i * 56, (w - 100) * f, 20), 10, 10), gris)
-        sx, sy = w / 2 - 120, h / 2 - 120; ks = overshoot((k - 0.5) / 0.4)
+            kl = clamp((k - 0.35 - i * 0.05) / 0.25)
+            if kl > 0:
+                c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-w / 2 + 50, -h / 2 + 250 + i * 56, (w - 100) * f * kl, 20), 10, 10), gris)
+        if el.get("icone"):
+            dessine_icone(c, el["icone"], -w / 2 + 120, h / 2 - 120, 120, self.C["fond2"], k=clamp((k - 0.4) / 0.6), coul_plein=self.C["accent"])
+        if el.get("signature"):
+            ksg = clamp((k - 0.75) / 0.7)
+            if ksg > 0:
+                p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=6, StrokeCap=skia.Paint.kRound_Cap, Color=self.C["fond2"])
+                if ksg < 1: p.setPathEffect(skia.TrimPathEffect.Make(0, ksg))
+                sg = skia.Path(); sg.moveTo(-w / 2 + 60, h / 2 - 110)
+                sg.cubicTo(-w / 2 + 90, h / 2 - 190, -w / 2 + 120, h / 2 - 40, -w / 2 + 150, h / 2 - 110)
+                sg.cubicTo(-w / 2 + 175, h / 2 - 170, -w / 2 + 200, h / 2 - 60, -w / 2 + 240, h / 2 - 120)
+                sg.cubicTo(-w / 2 + 255, h / 2 - 140, -w / 2 + 270, h / 2 - 100, -w / 2 + 300, h / 2 - 115)
+                c.drawPath(sg, p)
+        sx, sy = w / 2 - 120, h / 2 - 120; ks = overshoot((k - 0.55) / 0.4)
         if ks > 0:
             cs = self.C[el.get("sceau", "vert")]
             c.drawCircle(sx, sy, 72 * ks, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=8, Color=cs))
@@ -513,9 +489,11 @@ class Video:
             p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=10, StrokeCap=skia.Paint.kRound_Cap, Color=cs)
             c.drawLine(sx - 24 * ks, sy, sx - 6 * ks, sy + 20 * ks, p); c.drawLine(sx - 6 * ks, sy + 20 * ks, sx + 28 * ks, sy - 22 * ks, p)
         if el.get("numero"):
-            c.drawCircle(-w / 2 + 10, -h / 2 + 10, 66, skia.Paint(AntiAlias=True, Color=self.C["accent"]))
-            f = police(80); n = str(el["numero"])
-            c.drawString(n, -w / 2 + 10 - f.measureText(n) / 2, -h / 2 + 10 + 29, f, skia.Paint(AntiAlias=True, Color=self.C["fond"]))
+            kn = overshoot((k - 0.2) / 0.4)
+            c.drawCircle(-w / 2 + 10, -h / 2 + 10, 66 * kn, skia.Paint(AntiAlias=True, Color=self.C["accent"]))
+            if kn > 0.3:
+                f = police(80 * kn); n = str(el["numero"])
+                c.drawString(n, -w / 2 + 10 - f.measureText(n) / 2, -h / 2 + 10 + 29 * kn, f, skia.Paint(AntiAlias=True, Color=self.C["fond"]))
         c.restore(); c.restore()
 
     def el_image(self, c, sc, el, k, a, cam):
@@ -527,35 +505,132 @@ class Video:
         c.restore()
 
     # -------- habillage permanent : logo en haut à droite + mini-carte en haut à gauche
-    def habillage(self, c, cam, monde):
-        im = image(self.logo_badge); s = 116 / im.width()
+    def habillage(self, c, P, monde, sc=None, t=0.0, idx=None):
+        """Habillage permanent : logo en haut à droite, mini-carte en haut à gauche, progression des étapes."""
+        im = image(self.logo_badge)
         c.drawImageRect(im, skia.Rect.MakeXYWH(W - 50 - 116, 60, 116, 116), skia.SamplingOptions(skia.FilterMode.kLinear),
                         skia.Paint(AntiAlias=True))
-        if monde:
+        if monde and self.sb.get("monde", {}).get("minicarte", self.style != "iso"):
             mw, mh = 112, 150; x0, y0 = 50, 60; s = min(mw / LARGEUR, mh / HAUTEUR)
             boite(c, (x0 - 6, y0 - 6, mw + 12, mh + 12), self.C["blanc"], rayon=16)
             c.save(); c.clipRect(skia.Rect.MakeXYWH(x0, y0, mw, mh)); c.translate(x0, y0); c.scale(s, s)
             c.drawPicture(self.monde.picture)
-            cx, cy, z = cam; vw, vh = W / z, H / z
-            c.drawRect(skia.Rect.MakeXYWH(cx - vw / 2, cy - vh * 0.42, vw, vh),
-                       skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=4 / s * 0.6, Color=self.C["accent"]))
+            coins = [P.inverse(0, 0), P.inverse(W, 0), P.inverse(W, H), P.inverse(0, H)]
+            c.drawPath(chemin(coins), skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=4 / s * 0.6,
+                                                 Color=self.C["accent"]))
             c.restore()
+        if sc is not None and sc.get("etape") is not None and self.sb.get("progression"):
+            self.progression(c, sc, t, idx)
 
-    # -------- sous-titres karaoké : mots prononcés en blanc, à venir atténués, mots-clés en accent
     def sous_titres(self, c, sc, t):
+        """Sous-titres karaoké dans une bande lisible : mots dits en blanc, à venir atténués, mots-clés surlignés en jaune."""
         mots = sc["_mots"]
         if not mots or t < mots[0][1] - 0.1: return
-        # découpe en groupes de 7 mots max, coupés à la ponctuation
         groupes, cur = [], []
         for i, (m, d, f) in enumerate(mots):
             cur.append(i)
             if len(cur) >= 7 or (m[-1:] in ",.;:!?" and len(cur) >= 3): groupes.append(cur); cur = []
         if cur: groupes.append(cur)
         g = next((g for g in groupes if mots[g[-1]][2] + 0.25 >= t), groupes[-1])
-        texte = " ".join(("*" + mots[i][0] + "*") if sc["_accent"][i] else mots[i][0] for i in g)
-        alphas = [1.0 if t >= mots[i][1] else 0.38 for i in g]
-        y = self.sb.get("sous_titres_y", 1630)
-        dessine_texte(c, texte, W / 2, y, 58, self.C["blanc"], self.C["accent"], "Bold", maxw=920, alphas=alphas)
+        taille = 56; f = police(taille, "ExtraBold"); esp = f.measureText(" "); maxw = 900
+        lignes, ligne, larg = [], [], 0
+        for i in g:
+            w = f.measureText(mots[i][0])
+            if ligne and larg + esp + w > maxw: lignes.append(ligne); ligne, larg = [], 0
+            ligne.append((i, w)); larg += (esp if len(ligne) > 1 else 0) + w
+        if ligne: lignes.append(ligne)
+        y0 = self.sb.get("sous_titres_y", 1452); ih = taille * 1.24
+        lmax = max(sum(w for _, w in l) + esp * (len(l) - 1) for l in lignes)
+        boite(c, (W / 2 - lmax / 2 - 30, y0 - taille - 14, lmax + 60, ih * len(lignes) + 30), couleur(self.pal["fond"], 200),
+              rayon=26, ombre=False)
+        for li, l in enumerate(lignes):
+            lw = sum(w for _, w in l) + esp * (len(l) - 1); x = W / 2 - lw / 2; y = y0 + li * ih
+            for i, w in l:
+                mot, d, fin = mots[i]; dit = t >= d; acc = sc["_accent"][i]
+                if acc and dit:
+                    kk = ease_out((t - d) / 0.18)
+                    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - 8, y - taille * 0.86, (w + 16) * kk, taille * 1.12), 10, 10),
+                                skia.Paint(AntiAlias=True, Color=self.C["accent"]))
+                coul = self.C["fond"] if (acc and dit) else self.C["blanc"]
+                p = skia.Paint(AntiAlias=True, Color=coul); p.setAlphaf(1.0 if dit else 0.42)
+                actif = d <= t <= fin + 0.05 and not acc
+                if actif:
+                    # pulsation plafonnée : un mot long ne doit pas déborder sur l'espace voisin
+                    s = 1 + min(0.07, 0.5 * esp / max(w, 1)) * math.sin(clamp((t - d) / max(0.12, fin - d)) * math.pi)
+                    c.save(); c.translate(x + w / 2, y - taille * 0.35); c.scale(s, s); c.translate(-(x + w / 2), -(y - taille * 0.35))
+                    c.drawString(mot, x, y, f, p); c.restore()
+                else:
+                    c.drawString(mot, x, y, f, p)
+                x += w + esp
+
+    def rampe(self, idx, sc, t, cle, defaut=0.0):
+        """Valeur d'un réglage de scène (flou, voile) qui glisse depuis celle de la scène précédente."""
+        v1 = sc.get(cle, defaut)
+        if idx is None or idx == 0: return v1
+        prev = self.scenes[idx - 1]
+        v0 = prev.get(cle, defaut) if self.fond(prev) == self.fond(sc) else v1
+        return lerp(v0, v1, ease_in_out(t / 0.6))
+
+    def flouter(self, c, surf, y0, y1, rayon, degrade=False):
+        """Flou de profondeur (focus pull) sur une bande, éventuellement en dégradé (effet miniature, tilt-shift)."""
+        s = self.echelle; img = surf.makeImageSnapshot()
+        c.save(); c.resetMatrix()
+        r = skia.Rect.MakeLTRB(0, y0 * s, W * s, y1 * s)
+        c.saveLayer(r, None)
+        c.drawImage(img, 0, 0, skia.SamplingOptions(), skia.Paint(ImageFilter=skia.ImageFilters.Blur(rayon * s, rayon * s)))
+        if degrade:
+            a, b = ((0, y0 * s), (0, y1 * s)) if degrade == "haut" else ((0, y1 * s), (0, y0 * s))
+            g = skia.GradientShader.MakeLinear([a, b], [skia.Color(0, 0, 0, 255), skia.Color(0, 0, 0, 0)])
+            c.drawRect(r, skia.Paint(Shader=g, BlendMode=skia.BlendMode.kDstIn))
+        c.restore(); c.restore()
+
+    def dessine_monde(self, c, sc, t, P, T):
+        if self.style == "iso":
+            c.drawColor(couleur("#0E1E55"))
+            c.save(); P.appliquer(c); c.drawPicture(self.monde.picture_sol); self.couche_monde(c, sc, t, P); c.restore()
+            lieu = sc.get("camera", {}).get("lieu")
+            dessine_ville(c, self.monde, P, T, self.extras_monde(sc, t), lieux_avant=[lieu] if lieu else [])
+            if any(el.get("type") == "fil" for el in sc.get("elements", [])):
+                c.save(); P.appliquer(c); self.couche_monde(c, sc, t, P, dessus=True); c.restore()
+        else:
+            c.drawColor(self.C["route"]); c.save(); P.appliquer(c)
+            c.drawPicture(self.monde.picture); self.couche_monde(c, sc, t, P); c.restore()
+
+    def progression(self, c, sc, t, idx):
+        """Barre d'étapes en haut (format « 5 éléments », idées n°897/898) : étapes faites cochées, étape en cours en jaune."""
+        pr = self.sb["progression"]; n = pr.get("etapes", 5); e = sc["etape"]
+        prev = self.scenes[idx - 1].get("etape") if idx else None
+        entree = ease_out(t / 0.5) if prev is None and idx is not None else 1.0
+        y = 250 - (1 - entree) * 120; x0, x1 = 205, 875; r = 27
+        pt = skia.Paint(); pt.setAlphaf(entree); c.saveLayer(None, pt)
+        boite(c, (x0 - 50, y - 44, x1 - x0 + 100, 88), couleur(self.pal["fond"], 215), rayon=44, ombre=False,
+              contour=couleur("#FFFFFF", 40))
+        for i in range(n - 1):
+            xa = x0 + (x1 - x0) * i / (n - 1); xb = x0 + (x1 - x0) * (i + 1) / (n - 1)
+            fait = i + 1 < e or (i + 1 == e and False)
+            c.drawLine(xa + r, y, xb - r, y, skia.Paint(AntiAlias=True, StrokeWidth=6, Style=skia.Paint.kStroke_Style,
+                       Color=self.C["vert"] if i + 1 < e else couleur("#FFFFFF", 60)))
+        for i in range(n):
+            num = i + 1; x = x0 + (x1 - x0) * i / (n - 1)
+            if num < e:
+                kc = ease_out(t / 0.45) if (prev is not None and num == prev and num == e - 1) else 1.0
+                c.drawCircle(x, y, r, skia.Paint(AntiAlias=True, Color=self.C["vert"]))
+                p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=6, StrokeCap=skia.Paint.kRound_Cap,
+                               StrokeJoin=skia.Paint.kRound_Join, Color=self.C["blanc"])
+                if kc < 1: p.setPathEffect(skia.TrimPathEffect.Make(0, kc))
+                c.drawPath(chemin([(x - 11, y + 1), (x - 3, y + 9), (x + 12, y - 8)], False), p)
+            elif num == e:
+                kp = overshoot(t / 0.45); pul = 1 + 0.08 * math.sin(t * 5)
+                c.drawCircle(x, y, r * 1.45 * pul * kp, skia.Paint(AntiAlias=True, Color=couleur(self.pal["accent"], 70)))
+                c.drawCircle(x, y, r * 1.12 * kp, skia.Paint(AntiAlias=True, Color=self.C["accent"]))
+                f = police(30); txt = str(num)
+                c.drawString(txt, x - f.measureText(txt) / 2, y + 11, f, skia.Paint(AntiAlias=True, Color=self.C["fond"]))
+            else:
+                c.drawCircle(x, y, r, skia.Paint(AntiAlias=True, Color=couleur(self.pal["fond2"])))
+                c.drawCircle(x, y, r, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=3, Color=couleur("#FFFFFF", 110)))
+                f = police(28, "Bold"); txt = str(num)
+                c.drawString(txt, x - f.measureText(txt) / 2, y + 10, f, skia.Paint(AntiAlias=True, Color=couleur("#FFFFFF", 170)))
+        c.restore()
 
     # ------------------------------------------------------------------ transitions entre scènes
     def compose(self, a, b, kind, k):
@@ -569,17 +644,16 @@ class Video:
         return (a * (1 - k) + b * k).astype(np.uint8)
 
     # ------------------------------------------------------------------ sortie
-    def rendre(self, sortie):
-        os.makedirs(sortie, exist_ok=True)
-        s = self.echelle; tmp = os.path.join(sortie, "_muet.mp4")
+    def encoder(self, a, b, chemin, etiquette=""):
+        """Rend les images a..b-1 (30 i/s) et les encode en H.264 dans `chemin` (sans son)."""
+        s = self.echelle
         cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{int(W * s)}x{int(H * s)}",
                "-r", str(self.fps), "-i", "-", "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
-               "-pix_fmt", "yuv420p", "-movflags", "+faststart", tmp]
-        pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-        n = int(self.total * self.fps); TR = 0.45
+               "-pix_fmt", "yuv420p", "-movflags", "+faststart", chemin]
+        pr = subprocess.Popen(cmd, stdin=subprocess.PIPE); TR = 0.45
         couv = self.sb.get("couverture_en_ouverture", 0)
         img_couv = self.image_couverture() if couv else None
-        for fi in range(n):
+        for fi in range(a, b):
             T = fi / self.fps
             if img_couv is not None and T < couv:
                 pr.stdin.write(img_couv.tobytes()); continue
@@ -592,8 +666,28 @@ class Video:
                 if tr != "camera" and tr != "coupe":
                     img = self.compose(img, self.image_scene(idx + 1, 0.0), tr, 1 - (sc["_duree"] - t) / TR)
             pr.stdin.write(img.tobytes())
-            if fi % (self.fps * 5) == 0: print(f"  rendu {T:5.1f}/{self.total:.1f} s", flush=True)
+            if (fi - a) % (self.fps * 5) == 0: print(f"  {etiquette}rendu {T:5.1f}/{self.total:.1f} s", flush=True)
         pr.stdin.close(); pr.wait()
+        if pr.returncode: raise SystemExit(f"ffmpeg a échoué ({chemin})")
+
+    def rendre(self, sortie, travailleurs=1):
+        """Rendu complet. travailleurs > 1 : les images sont réparties en tranches rendues en parallèle, puis recollées."""
+        os.makedirs(sortie, exist_ok=True)
+        tmp = os.path.join(sortie, "_muet.mp4"); n = int(self.total * self.fps)
+        travailleurs = max(1, min(travailleurs, n // (self.fps * 4)))
+        if travailleurs == 1:
+            self.encoder(0, n, tmp)
+        else:
+            bornes = [round(n * k / travailleurs) for k in range(travailleurs + 1)]
+            parts = [os.path.join(sortie, f"_tranche{k}.mp4") for k in range(travailleurs)]
+            procs = [subprocess.Popen([sys.executable, os.path.abspath(__file__), self.dossier, "--tranche",
+                                       f"{bornes[k]}:{bornes[k + 1]}", "--vers", parts[k]] + (["--brouillon"] if self.brouillon else []))
+                     for k in range(travailleurs)]
+            if any(p.wait() for p in procs): raise SystemExit("une tranche de rendu a échoué")
+            liste = os.path.join(sortie, "_tranches.txt")
+            open(liste, "w").write("".join(f"file '{os.path.basename(q)}'\n" for q in parts))
+            subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", liste, "-c", "copy", tmp])
+            for q in parts + [liste]: os.remove(q)
         self.mixer(sortie, tmp)
         os.remove(tmp)
         self.couverture(sortie)
@@ -607,37 +701,37 @@ class Video:
         print(json.dumps({k: rapport[k] for k in ("video", "duree_s")}, ensure_ascii=False))
 
     def mixer(self, sortie, muet):
+        """Voix (une piste par scène) + musique avec ducking + bruitages synchronisés, normalisés à -16 LUFS / -1,5 dBTP."""
         A = self.marque.get("audio", {}); total = self.total
         musique = self.sb.get("musique")
         mus = self.chemin_projet(musique) if musique else os.path.join(sortie, "_musique.wav")
-        if not musique: synth_musique(mus, total)
-        wh = os.path.join(sortie, "_whoosh.wav"); synth_whoosh(wh)
-        ins = ["-i", muet, "-stream_loop", "-1", "-i", mus]; filt = []; voix = []; k = 2
+        if not musique: synth_musique(mus, total, tempo=self.sb.get("tempo", 96))
+        evts = list(self.sons) if self.sb.get("bruitages", True) else []
+        for i, sc in enumerate(self.scenes[1:], 1):
+            evts.append((sc["_debut"] - 0.25, "whoosh", 0.9 if self.fond(sc) == "monde" else 0.6))
+        sfx = os.path.join(sortie, "_bruitages.wav"); piste_bruitages(sfx, evts, total)
+        ins = ["-i", muet, "-stream_loop", "-1", "-i", mus, "-i", sfx]; filt = []; voix = []; k = 3
         for sc in self.scenes:
             if not sc["_audio"]: continue
             ins += ["-i", sc["_audio"]]; ms = int((sc["_debut"] + sc["_voix"]) * 1000)
             filt.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={ms}|{ms}[v{k}]"); voix.append(f"[v{k}]"); k += 1
-        wh_lab = []
-        for i, sc in enumerate(self.scenes[1:], 1):
-            ins += ["-i", wh]; ms = max(0, int((sc["_debut"] - 0.25) * 1000))
-            filt.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.35,adelay={ms}|{ms}[w{k}]"); wh_lab.append(f"[w{k}]"); k += 1
         vol = A.get("musique_volume", 0.12)
         filt.append(f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{total:.3f},volume={vol},"
                     f"afade=t=in:d=1.2,afade=t=out:st={max(0, total - 2.5):.3f}:d=2.5[mus]")
+        filt.append(f"[2:a]aresample=48000,aformat=channel_layouts=stereo,volume={A.get('bruitages_volume', 0.5)}[sfx]")
         if voix:
             filt.append("".join(voix) + f"amix=inputs={len(voix)}:normalize=0:dropout_transition=0,asplit=2[vsc][vmix]")
             filt.append("[mus][vsc]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=450[duck]")
-            base = "[duck][vmix]"; nb = 2
+            base = "[duck][vmix][sfx]"; nb = 3
         else:
-            base = "[mus]"; nb = 1
-        base += "".join(wh_lab); nb += len(wh_lab)
+            base = "[mus][sfx]"; nb = 2
         lufs = A.get("lufs", -16) if voix else -18
         filt.append(f"{base}amix=inputs={nb}:normalize=0:dropout_transition=0,"
                     f"loudnorm=I={lufs}:TP={A.get('true_peak', -1.5)}:LRA=11,aresample=48000[aout]")
         subprocess.check_call(["ffmpeg", "-y", "-v", "error"] + ins + ["-filter_complex", ";".join(filt),
                                "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                                "-t", f"{total:.3f}", "-movflags", "+faststart", os.path.join(sortie, "video.mp4")])
-        for f in ("_whoosh.wav", "_musique.wav"):
+        for f in ("_bruitages.wav", "_musique.wav"):
             if os.path.exists(os.path.join(sortie, f)): os.remove(os.path.join(sortie, f))
 
     def image_couverture(self):
@@ -656,40 +750,6 @@ class Video:
         from PIL import Image
         im = Image.fromarray(img, "RGBA").convert("RGB")
         im.save(os.path.join(sortie, "couverture.png")); im.save(os.path.join(sortie, "couverture.jpg"), quality=92)
-
-# ------------------------------------------------------------------ audio synthétique (libre de droits)
-def synth_musique(p, duree, sr=48000):
-    """Nappe douce (accords la m – fa – do – sol) + pulsation légère : fond musical neutre, sans droits."""
-    n = int((duree + 1) * sr); t = np.arange(n) / sr; out = np.zeros(n)
-    accords = [[220.0, 261.63, 329.63], [174.61, 220.0, 261.63], [130.81, 164.81, 196.0], [196.0, 246.94, 293.66]]
-    mesure = 3.2
-    for i in range(int(duree / mesure) + 2):
-        a, b = int(i * mesure * sr), min(n, int((i + 1) * mesure * sr + 0.8 * sr))
-        if a >= n: break
-        tt = t[a:b] - t[a]; env = np.minimum(1, tt / 0.8) * np.exp(-tt * 0.25)
-        for f in accords[i % 4]:
-            out[a:b] += env * (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * 2 * f * tt + 0.5)) * 0.12
-        for j in range(4):    # pulsation basse discrète à chaque temps
-            s = a + int(j * mesure / 4 * sr)
-            if s >= n: break
-            e = min(n, s + int(0.25 * sr)); tb = t[s:e] - t[s]
-            out[s:e] += np.sin(2 * np.pi * accords[i % 4][0] / 2 * tb) * np.exp(-tb * 14) * 0.25
-    out = out / (np.abs(out).max() + 1e-9) * 0.6
-    ecrire_wav(p, out, sr)
-
-def synth_whoosh(p, sr=48000):
-    d = 0.55; n = int(d * sr); rnd = np.random.default_rng(3); bruit = rnd.standard_normal(n)
-    # bruit filtré dont la fréquence de coupure monte puis descend
-    out = np.zeros(n); y = 0.0; t = np.arange(n) / n
-    for i in range(n):
-        a = 0.02 + 0.25 * math.sin(math.pi * t[i]); y += a * (bruit[i] - y); out[i] = y
-    out *= np.sin(np.pi * t) ** 2; out = out / (np.abs(out).max() + 1e-9) * 0.5
-    ecrire_wav(p, out, sr)
-
-def ecrire_wav(p, x, sr):
-    st = np.repeat((np.clip(x, -1, 1) * 32767).astype(np.int16)[:, None], 2, axis=1)
-    with wave.open(p, "wb") as w:
-        w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes(st.tobytes())
 
 # ------------------------------------------------------------------ contrôle visuel
 def planche(video, sortie, instants, colonnes=8):
@@ -712,7 +772,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Rendu d'une vidéo Géomètre Topo")
     ap.add_argument("projet"); ap.add_argument("--brouillon", action="store_true", help="demi-résolution, 15 i/s (rapide)")
     ap.add_argument("--sortie")
+    ap.add_argument("--parallele", type=int, default=max(1, min(4, (os.cpu_count() or 2) - 1)),
+                    help="nombre de rendus en parallèle (défaut : nombre de cœurs - 1, au plus 4)")
+    ap.add_argument("--tranche", help=argparse.SUPPRESS); ap.add_argument("--vers", help=argparse.SUPPRESS)
     a = ap.parse_args()
     v = Video(a.projet, a.brouillon)
+    if a.tranche:                       # appel interne d'un rendu parallèle
+        d, f = (int(x) for x in a.tranche.split(":")); v.encoder(d, f, a.vers, etiquette=f"[{d // v.fps:>3d} s] "); sys.exit(0)
     nom = os.path.basename(os.path.abspath(a.projet).rstrip("/"))
-    v.rendre(a.sortie or os.path.join(RACINE, "sortie", nom + ("-brouillon" if a.brouillon else "")))
+    v.rendre(a.sortie or os.path.join(RACINE, "sortie", nom + ("-brouillon" if a.brouillon else "")), a.parallele)

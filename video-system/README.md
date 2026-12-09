@@ -1,45 +1,50 @@
-# Système de production vidéo — Géomètre Topo
+# Système de production vidéo : Géomètre Topo
 
-Produit des vidéos motion design verticales (1080×1920, 30 i/s) pour **Géomètre Topo** : voix off,
-sous-titres karaoké, logo, couverture. Une vidéo = un dossier `projets/<nom>/` avec un `storyboard.json`.
+Produit des vidéos motion design verticales (1080 × 1920, 30 i/s) pour **Géomètre Topo** : voix off ElevenLabs,
+sous-titres mot à mot, personnages, interfaces animées, bruitages, logo et couverture.
+Une vidéo = un dossier `projets/NNN-titre/` avec un `storyboard.json`.
 
 ## Chaîne de production
 
 ```
- sujet ──► script (une phrase = une scène) ──► storyboard.json ──► voix off (ElevenLabs « Rose »)
-                                                                        │
-          couverture.jpg  ◄── rendu (moteur/rendu.py) ◄─────────────────┘
-          video.mp4
-          planche-controle.jpg (vérification visuelle)
+ texte du propriétaire ──► script (une phrase = une scène) ──► storyboard.json ──► voix off (ElevenLabs « Rose »)
+                                                                                        │
+    video.mp4, couverture.jpg, planche-controle.jpg, rapport.json  ◄── rendu ◄──────────┘
 ```
 
 ## Commandes
 
 ```bash
-pip install -r requirements.txt          # + ffmpeg ; polices Inter (Debian : fonts-inter)
+bash installer.sh                                            # dépendances (idempotent)
 
-python3 moteur/voix.py script   projets/001-bornage-demo            # texte à coller dans ElevenLabs
-python3 moteur/voix.py generer  projets/001-bornage-demo            # si ELEVENLABS_API_KEY est fournie
-python3 moteur/voix.py decouper projets/001-bornage-demo voix.mp3   # si vous envoyez UN seul MP3
-python3 moteur/voix.py aligner  projets/<p> voix.mp3 mots.json      # voix complète + horodatage ElevenLabs
+python3 moteur/nouveau.py "Titre de la vidéo"                # crée projets/NNN-titre/ (squelette v2)
+python3 moteur/apercu.py projets/<p> --couverture            # planche d'images fixes, sans encoder (secondes)
+python3 moteur/apercu.py projets/<p> --scene 3 --pas 0.5     # déroulé d'une scène
 
-python3 moteur/rendu.py projets/001-bornage-demo --brouillon        # aperçu rapide (~15 s)
-python3 moteur/rendu.py projets/001-bornage-demo                    # version finale (~1 min 15)
+python3 moteur/voix.py script  projets/<p>                   # texte de la voix (à partir des sous-titres)
+python3 moteur/voix.py aligner projets/<p> voix.mp3 mots.json   # voix ElevenLabs + transcription : découpe et calage mot à mot
+
+python3 moteur/rendu.py projets/<p> --brouillon              # demi-résolution, 15 i/s
+python3 moteur/rendu.py projets/<p>                          # version finale, rendue en parallèle sur les cœurs disponibles
 ```
 
-Sorties dans `sortie/<projet>/` : `video.mp4`, `couverture.jpg/png`, `planche-controle.jpg`, `rapport.json`.
+Sorties dans `sortie/<projet>/` (non versionné) : `video.mp4`, `couverture.jpg/png`, `planche-controle.jpg`, `rapport.json`.
 
-## Ce que fait le moteur
-- **Monde cadastral continu** : un plan de ville vectoriel (îlots, parcelles, routes, rivière, maisons) ;
-  la caméra voyage d'une parcelle à l'autre (dézoom → glisse → zoom), mini-carte en haut à gauche.
-- **Effet signature** : le tracé du géomètre — le contour de la parcelle se dessine, les bornes B1…B4 tombent.
-- **Éléments** : titre, étiquette (bulle), tampon, liste à cocher, chiffre animé, badge, clôture empiétante,
-  surbrillance hachurée, logo, contact, illustration (Ken Burns). Chaque élément peut apparaître
-  **sur un mot de la voix** (`"debut": "@bornes"`).
-- **Fonds** : `monde`, `image` (vos illustrations), `courbes`, `grille`, `degrade`.
-- **Transitions** : caméra (dans le monde), `fondu`, `pousse`, `volet`, `flash`, `coupe`.
-- **Audio** : voix par scène, musique (fichier fourni ou nappe générée sans droits), whoosh aux changements
-  de scène, ducking, normalisation −16 LUFS / −1,5 dBTP, AAC 192 kbit/s.
-- **Sous-titres** : mot par mot ; exacts avec l'horodatage ElevenLabs, sinon estimés.
+## Ce que fait le moteur (v2)
+- **Ville des administrations** en isométrique (2,5D) : conservation foncière, cadastre, tribunal, notaire, banque, maisons
+  à toits de tôle, palmiers, taxis jaunes, terrains nus en latérite. Le plan cadastral se relève en 3D à l'ouverture.
+- **Caméra continue** : elle voyage de lieu en lieu (dézoom, glisse, zoom), avec une poussée lente dans chaque scène.
+  Mise au point (flou de profondeur), voile, teinte et effet maquette (tilt-shift).
+- **Personnages** vectoriels : rôles (acheteur, vendeur, géomètre, notaire, conservateur…), gestes, émotions, clignements,
+  bulles de parole.
+- **Interfaces animées** : conversation de messagerie, fenêtre d'alerte, champ de commentaire qui se tape, bouton avec clic,
+  notification, comparaison en barres, checklist cochée en cascade, épingles de carte, documents qui sortent des bâtiments,
+  signature qui se trace, fil rouge entre deux lieux, tracé de parcelle avec bornes, emprise de route.
+- **Titres** avec coup de surligneur sur les mots clés ; barre de progression des étapes ; 32 icônes qui se dessinent.
+- **Synchronisation** : chaque élément peut apparaître sur un mot de la voix (`"debut": "@bornage"`).
+- **Sous-titres karaoké** dans un cartouche lisible : mots dits en blanc, mots clés surlignés en jaune.
+- **Audio** : voix ElevenLabs alignée mot à mot, musique générée sans droits avec ducking, bruitages synthétisés
+  et synchronisés (pop, tampon, papier, ding, message, frappe, clic, whoosh…), −16 LUFS / −1,5 dBTP, AAC 192 kbit/s.
 
-Documentation : [docs/STORYBOARD.md](docs/STORYBOARD.md) · [docs/VOIX.md](docs/VOIX.md) · [docs/METHODE.md](docs/METHODE.md)
+Documentation : [docs/STORYBOARD.md](docs/STORYBOARD.md) · [docs/VOIX.md](docs/VOIX.md) · [docs/METHODE.md](docs/METHODE.md) ·
+protocole complet : `../.claude/skills/video-motion-geometre-topo/SKILL.md`.

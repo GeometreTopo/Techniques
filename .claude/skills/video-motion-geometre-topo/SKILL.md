@@ -54,8 +54,15 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
 - Déclencher les apparitions sur les mots de la voix : `"debut": "@titre"`, `"@foncier+0.2"`. Un élément déclenché sur le dernier mot
   reste trop peu à l'écran : choisir un mot plus tôt ou ajouter `"pause": 0.5` à la scène.
 - Couverture obligatoire (`"couverture"`) : accroche en capitales, un élément fort (tampon, document, parcelle), le logo.
-- Avant de payer la voix, vérifier le visuel en maquette muette (durées estimées) :
-  `python3 moteur/rendu.py projets/<p> --brouillon` puis regarder `sortie/<p>-brouillon/planche-controle.jpg`.
+- Avant de payer la voix, vérifier le visuel sans encoder (durées estimées) :
+  `python3 moteur/apercu.py projets/<p> --couverture` puis regarder `sortie/<p>-apercu/planche.jpg` ;
+  `--scene N --pas 0.5` pour le déroulé d'une scène (accroche, chat, commentaire), `--temps 0,0.6` pour la toute première image.
+- Pièges déjà rencontrés (à vérifier sur la planche) :
+  - pieds des personnages vers `"y": 1290` : leur `nom` reste visible au-dessus des sous-titres ;
+  - `"ecran": [dx, dy]` décale le regard de la caméra : la cible apparaît en (540 − dx, 806 − dy) ;
+  - un groupe d'épingles près du bord se coupe : recentrer la caméra (`x`, `y`, `ecran`) ;
+  - le dernier message d'un `chat` doit arriver au moins 0,9 s avant la fin de la scène ;
+  - la première image doit être pleine (pas de bande vide) : c'est elle que l'on voit en premier dans le fil.
 
 ## 5. Voix off avec le connecteur ElevenLabs
 1. `python3 moteur/voix.py script projets/<p>` : texte complet, une balise `[pause]` entre les scènes.
@@ -81,7 +88,8 @@ Sans connecteur : `ELEVENLABS_API_KEY=… python3 moteur/voix.py generer projets
 python3 moteur/rendu.py projets/<p> --brouillon    # demi-résolution, 15 i/s : vérifier la planche
 python3 moteur/rendu.py projets/<p>                # final : sortie/<p>/video.mp4, couverture.jpg/png, planche-controle.jpg, rapport.json
 ```
-Compter environ 2 à 4 min de rendu final par minute de vidéo. Lancer les rendus longs en arrière-plan.
+Le rendu final se répartit en tranches parallèles (cœurs − 1, au plus 4 ; `--parallele N` pour forcer).
+Compter environ 5 min pour 75 s de vidéo sur 4 cœurs. Lancer le rendu en arrière-plan et avancer la doc ou la publication pendant ce temps.
 
 ## 7. Contrôle avant livraison (obligatoire)
 - Regarder `planche-controle.jpg` (une image par scène) : aucun texte coupé ou hors cadre, aucun chevauchement, pas deux scènes
