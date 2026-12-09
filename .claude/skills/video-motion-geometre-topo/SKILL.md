@@ -1,0 +1,102 @@
+---
+name: video-motion-geometre-topo
+description: Produit de bout en bout une vidéo motion design verticale (1080x1920, voix off ElevenLabs « Rose », sous-titres mot à mot, couverture avec logo) pour Géomètre Topo, géomètre-topographe au Cameroun. À utiliser dès que le propriétaire envoie un texte, un speech, une histoire ou un sujet (titre foncier, bornage, achat de terrain, litige, cadastre, diaspora, BTP), ou demande une vidéo, un motion, un reel, une animation, une miniature ou une couverture, même sans citer le skill.
+---
+
+# Vidéo motion Géomètre Topo : protocole v2
+
+Entrée : un texte, un speech ou une histoire. Sortie : `video.mp4`, `couverture.jpg`, `publication.txt`, envoyés au propriétaire.
+Les règles de marque, d'accents, de voix et de sécurité sont dans `CLAUDE.md` (à la racine) : elles s'appliquent toujours.
+Commandes lancées depuis `video-system/`. Livrer sans validation intermédiaire.
+
+## 0. Préparer (1 min)
+```bash
+bash installer.sh
+python3 moteur/nouveau.py "titre court du sujet"     # crée projets/NNN-titre-court/ (numéro suivant, sans accents)
+```
+
+## 1. Comprendre et vérifier le texte
+- Repérer l'angle : danger concret, conseil, histoire vécue, pédagogie.
+- **Ne rien inventer** (lois, prix, délais, cas clients). Garder les affirmations du propriétaire. Noter pour le rapport final ce qui
+  mérite une vérification (ex. un article de loi cité sans référence), sans bloquer la production.
+
+## 2. Écrire le script (`script-voix.txt`)
+Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-script.md`.
+- Une phrase par scène, 8 à 18 mots (jusqu'à 22 si le texte l'impose), vouvoiement, « nous », nombres en chiffres.
+- Structure : accroche (danger ou question) → 3 à 6 phrases d'explication → conseil → appel à l'action.
+  Post : « Contactez Géomètre Topo sur WhatsApp. » Histoire : « Je suis Géomètre Topo. Abonnez-vous et partagez cette vidéo. »
+- Durée : 25 à 45 s pour un post court, jusqu'à 2 min 40 pour un sujet pédagogique. Un texte dense peut dépasser : on garde tout le fond.
+- Reformuler quand on part d'un post existant. Garder les mots que le propriétaire impose.
+- Écrire aussi `publication.txt` : texte du post, appel à commenter s'il y en a un, hashtags du propriétaire.
+
+## 3. Choisir la mise en scène
+1. Lire `references/selection-geometre-topo.md` : les idées et effets retenus, avec l'élément du moteur qui les réalise.
+2. Chercher dans les catalogues par mots-clés du sujet (ils sont longs, ne pas tout lire) :
+   `grep -n -i "tampon\|notaire\|enquête" references/1000-idees-mise-en-scene.md | head -40`
+3. Retenir **1 effet signature** (en général le tracé de parcelle avec bornes, ou la caméra qui voyage dans la ville),
+   **2 ou 3 effets de soutien** et **2 ou 3 idées de mise en scène**. Les noter dans `"intentions"` du storyboard.
+4. Principes v2 (ce qui fait mieux que les exemples) :
+   - **Un seul espace continu** : la ville isométrique des administrations (`"monde": {"style": "iso"}`). Chaque élément ou étape a son
+     lieu (conservation foncière, cadastre, notaire, tribunal, banque, la parcelle) et la **caméra voyage** d'un lieu à l'autre au lieu
+     de couper. Fonds abstraits (`degrade`, `grille`, `courbes`) seulement pour 1 ou 2 respirations.
+   - Le **monde reste derrière les cartes** : `"flou"` et `"voile"` le mettent au second plan quand une interface parle.
+   - **Personnages** (`personne`) pour l'émotion : acheteur inquiet, vendeur pressant, géomètre au casque, notaire.
+   - **Interfaces** pour l'action : conversation (`chat`), fenêtre d'alerte (`alerte`), champ de commentaire qui s'écrit
+     (`commentaire`), boutons (`bouton`), comparaison en barres (`barres`), liste finale cochée (`checklist`).
+   - **Étapes visibles** pour les listes (« 5 éléments ») : `"progression"` en haut de l'écran.
+   - **Mots-clés surlignés** dans les titres (`"surligne": true`) et dans les sous-titres (`*mot*`).
+   - Jamais deux mises en page identiques de suite. Rien de coupé : textes dans la zone sûre (y 250 à 1400), sous-titres au-dessus de 1530.
+   - Bruitages automatiques (pop, tampon, coche, frappe, clic) : rien à faire, le moteur les place.
+5. Format complet : `docs/STORYBOARD.md`. Partir du storyboard du projet 002 (`projets/002-achat-terrain-5-elements/storyboard.json`).
+
+## 4. Écrire `storyboard.json`
+- Une scène par phrase. `sous_titre` = la phrase exacte du script, avec `*mots clés*`.
+- Déclencher les apparitions sur les mots de la voix : `"debut": "@titre"`, `"@foncier+0.2"`. Un élément déclenché sur le dernier mot
+  reste trop peu à l'écran : choisir un mot plus tôt ou ajouter `"pause": 0.5` à la scène.
+- Couverture obligatoire (`"couverture"`) : accroche en capitales, un élément fort (tampon, document, parcelle), le logo.
+- Avant de payer la voix, vérifier le visuel en maquette muette (durées estimées) :
+  `python3 moteur/rendu.py projets/<p> --brouillon` puis regarder `sortie/<p>-brouillon/planche-controle.jpg`.
+
+## 5. Voix off avec le connecteur ElevenLabs
+1. `python3 moteur/voix.py script projets/<p>` : texte complet, une balise `[pause]` entre les scènes.
+2. `creative_list_voices` (recherche « Rose », langue fr) pour confirmer `J98ihvzfUhntVxCl0jCF` ; `creative_get_model_guide eleven_v4`
+   la première fois dans la session.
+3. `creative_create_flow` (nom sans accents), puis `creative_generate_speech` avec `estimate_only: true` : vérifier le coût et le
+   solde (`account_get_usage`). Ensuite **une seule** génération réelle (même flow_id, `eleven_v4`, voice_id de Rose,
+   `generations_count` par défaut : 2 prises). Ne jamais relancer l'appel.
+4. Interroger `creative_get_flow_run_status` jusqu'à `all_completed`, puis télécharger les 2 prises avec `curl` dans le scratchpad.
+   Ne jamais écrire les URL signées dans le dépôt.
+5. Choisir la prise : pauses nettes aux `[pause]` (`ffmpeg -af silencedetect=noise=-40dB:d=0.35`), niveau régulier, aucun mot manquant.
+6. `creative_add_flow_asset_node` (generation_id de la prise retenue), puis `creative_transcribe_audio` (`eleven_scribe_v1`, gratuit,
+   `connect_from` = ce nœud). Télécharger le JSON des mots.
+7. Copier la prise dans `projets/<p>/audio/voix-complete.mp3` et les mots dans `audio/voix-complete.mots.json`, puis :
+   `python3 moteur/voix.py aligner projets/<p> audio/voix-complete.mp3 audio/voix-complete.mots.json`
+   Attendu : « mots du script retrouvés » ≥ 95 %, un `sceneNN.mp3` et un `sceneNN.json` par scène.
+8. Noter dans `"voix"` du storyboard : fournisseur, voix, voice_id, modèle, fichier, generation_id de la prise, flow_id.
+Sans connecteur : `ELEVENLABS_API_KEY=… python3 moteur/voix.py generer projets/<p>`, ou des MP3 envoyés par le propriétaire
+(`docs/VOIX.md`). Ne jamais demander de coller une clé dans le chat.
+
+## 6. Rendu
+```bash
+python3 moteur/rendu.py projets/<p> --brouillon    # demi-résolution, 15 i/s : vérifier la planche
+python3 moteur/rendu.py projets/<p>                # final : sortie/<p>/video.mp4, couverture.jpg/png, planche-controle.jpg, rapport.json
+```
+Compter environ 2 à 4 min de rendu final par minute de vidéo. Lancer les rendus longs en arrière-plan.
+
+## 7. Contrôle avant livraison (obligatoire)
+- Regarder `planche-controle.jpg` (une image par scène) : aucun texte coupé ou hors cadre, aucun chevauchement, pas deux scènes
+  identiques de suite, logo net, sous-titres lisibles.
+- Extraire et regarder les images des moments clés (début, tampon, CTA) : `ffmpeg -ss T -i video.mp4 -frames:v 1 x.png`.
+- `rapport.json` : voix présente partout, `"horodatage": "reel"` pour toutes les scènes, durée cohérente.
+- Niveau sonore : `ffmpeg -i video.mp4 -af ebur128=peak=true -f null -` → environ −16 LUFS, crête ≤ −1,5 dBTP.
+- Le rendu doit se terminer sans « déclencheur introuvable ».
+- Écouter n'est pas possible : le calage repose sur la transcription mot à mot. Le dire dans le rapport si une scène est en horodatage estimé.
+
+## 8. Livrer
+1. `SendUserFile` : `sortie/<p>/video.mp4`, `sortie/<p>/couverture.jpg`, `projets/<p>/publication.txt`.
+2. Rapport en 3 à 6 lignes, en français : ce qui a été fait (idées et effets retenus), durée, crédits ElevenLabs consommés,
+   points à vérifier, limite connue.
+3. Versionner le projet : `git add video-system/projets/<p>` (storyboard, script, publication, audio MP3 et JSON), commit, push.
+
+## Ce que le skill ne fait pas
+Publier sur les réseaux : le propriétaire publie lui-même ou passe par son outil de publication.

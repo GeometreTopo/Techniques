@@ -1,0 +1,59 @@
+# Géomètre Topo : studio de vidéos motion (mémoire du projet)
+
+Ce dépôt sert à produire les vidéos motion design de **Géomètre Topo** (géomètre-topographe : cadastre, bornage, BTP, Cameroun).
+Claude lit ce fichier au début de chaque session. Il contient le protocole de travail validé avec le propriétaire.
+
+## Le propriétaire
+- Il dirige Géomètre Topo. Il est aussi responsable d'une division d'administration de bases de données et d'éditique, et DBA.
+  Lui répondre **en français**, en restant bref et concret.
+- Il ouvre souvent une session avec **un texte, un speech ou une histoire, sans autre consigne**. C'est une commande de vidéo complète :
+  suivre le skill **`video-motion-geometre-topo`** (`.claude/skills/video-motion-geometre-topo/SKILL.md`) de bout en bout, sans
+  validation intermédiaire, puis livrer. Règle d'or : **livrer directement**, sans proposer un catalogue d'options.
+- Quand une version lui plaît, ne changer que ce qu'il demande.
+- Quand il corrige un mot (par exemple « éléments » au lieu de « documents »), appliquer la correction partout : voix, sous-titres,
+  titres, couverture, texte de publication.
+
+## Démarrer une session
+```bash
+bash video-system/installer.sh      # dépendances (skia-python, numpy, pillow, ffmpeg, libEGL) ; idempotent
+```
+Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs** sert à produire la voix (voir le skill).
+
+## Règles qui ne changent pas
+- **Marque** : « Géomètre Topo » (jamais « Wilev »). Parler au nom de l'entreprise (« nous ») et vouvoyer. Ton rassurant et factuel.
+  Ne pas employer le mot « conforme ».
+- **Ne rien inventer** : ni client, ni montant, ni article de loi, ni délai, ni procédure. Montants en FCFA. Pour une démarche qui
+  dépend d'une administration, ne pas promettre de délai ferme (« en moyenne »). Garder les affirmations du texte fourni telles quelles et
+  signaler dans le rapport ce qui mérite une vérification.
+- **Accents** : tous les accents dans le texte affiché et dans la voix (« Géomètre Topo »). Aucun accent ni espace dans les chemins,
+  les noms de fichiers et les identifiants (`projets/003-titre-foncier/`, `audio/scene01.mp3`).
+- **Contact** (ne pas modifier sans confirmation) : WhatsApp/appel +237 697 813 446 · geometre-topo.vercel.app ·
+  geometretopogeometre@gmail.com. Le logo officiel est `video-system/marque/logo-geometre-topo.pdf`. Il porte « Géometre » sans accent
+  grave : ne pas le retoucher ici.
+- **Voix** : ElevenLabs, voix « Rose » (`J98ihvzfUhntVxCl0jCF`), modèle `eleven_v4`. Une seule voix par vidéo, toujours la même.
+  Les crédits sont limités : toujours estimer le coût avant de générer, **ne jamais relancer une génération** (chaque appel est facturé),
+  ne jamais régénérer pour « tester ». Les MP3 sont versionnés dans le dépôt. Jamais edge-tts « Denise » ni de voix robotique.
+- **Sécurité** : ne jamais versionner d'URL signée, de jeton ou de clé API.
+- **Git** : pousser sur la branche de développement indiquée par la session. Ne pas créer de pull request sans demande.
+  `sortie/` n'est pas versionné : les vidéos se livrent avec SendUserFile.
+
+## Où se trouve quoi
+| Chemin | Contenu |
+|---|---|
+| `.claude/skills/video-motion-geometre-topo/SKILL.md` | Le protocole détaillé, du texte à la vidéo livrée |
+| `video-system/moteur/rendu.py` | Moteur de rendu (skia + ffmpeg) : monde, caméra, éléments, sous-titres, mixage |
+| `video-system/moteur/monde.py` | Le monde continu : ville isométrique des administrations ou plan cadastral |
+| `video-system/moteur/voix.py` | Voix : script, découpage, alignement mot à mot (`aligner`) |
+| `video-system/moteur/nouveau.py` | Crée un nouveau dossier de projet numéroté |
+| `video-system/docs/STORYBOARD.md` | Format du storyboard et liste de tous les éléments animés |
+| `video-system/docs/VOIX.md`, `docs/METHODE.md` | Méthode voix, charte éditoriale, contrôle |
+| `video-system/references/` | Catalogues du propriétaire (1000 idées, 10 000 effets), sélection retenue, skill v1, exemples à dépasser |
+| `video-system/marque/` | Logo, palette, contact, réglages voix et audio (`marque.json`), présentation de l'entreprise |
+| `video-system/projets/NNN-titre/` | Une vidéo par dossier : `storyboard.json`, `script-voix.txt`, `publication.txt`, `audio/` |
+
+## Historique
+- `001-bornage-demo` : démonstration muette du moteur.
+- `002-achat-terrain-5-elements` : « Acheter un terrain sans ces 5 éléments, c'est acheter un procès ». Voix ElevenLabs (prise B,
+  alignée mot à mot). La version 2 du storyboard utilise la ville isométrique, des personnages et des interfaces animées.
+- Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
+  cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.
