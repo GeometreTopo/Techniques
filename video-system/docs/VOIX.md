@@ -2,6 +2,9 @@
 
 Voix standard : **ElevenLabs « Rose »** (voice_id `J98ihvzfUhntVxCl0jCF`), réglages dans `marque/marque.json`.
 
+Fournisseurs possibles : ElevenLabs (par défaut), HeyGen, Speko… Peu importe l'outil : le moteur accepte
+tout MP3/WAV. Une seule voix par vidéo, la même d'une vidéo à l'autre.
+
 Trois façons de fournir la voix — au choix :
 
 1. **Clé API ElevenLabs** (recommandé) : `ELEVENLABS_API_KEY=… python3 moteur/voix.py generer projets/<p>`.

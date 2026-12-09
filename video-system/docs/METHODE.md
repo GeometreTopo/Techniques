@@ -6,7 +6,13 @@
   (« en moyenne »).
 - Contact : WhatsApp +237 697 813 446 · geometre-topo.vercel.app · geometretopogeometre@gmail.com
 - Logo officiel : `marque/logo-geometre-topo.pdf` (badge et version transparente dérivés).
-  ⚠ Le logo porte « Géometre » (sans accent grave sur le second e).
+  Le fichier du logo porte « Géometre » (sans accent grave) : à corriger un jour dans le graphisme, on ne le
+  modifie pas ici.
+
+## Règle des accents
+- **Textes affichés et voix** : orthographe complète, « Géomètre Topo », avec tous les accents.
+- **Noms de fichiers, dossiers, chemins, identifiants** : sans accents ni espaces
+  (`geometre-topo`, `projets/002-titre-foncier/`, `audio/scene01.mp3`).
 
 ## Script
 - Une idée par phrase, 8 à 18 mots ; 25–45 s pour un post, jusqu'à 2 min 40 pour un sujet pédagogique.
