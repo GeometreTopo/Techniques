@@ -2,42 +2,31 @@
  "titre": "Implantation de bâtiment",
  "graine": 7,
  "monde": {
-  "style": "iso",
-  "miniature": true,
-  "chantier": {
-   "bloc": [
-    3,
-    5
-   ],
-   "denivele": 130,
-   "emprise": [
-    0.3,
-    0.3,
-    0.72,
-    0.68
-   ],
-   "hauteur_batiment": 92,
-   "station": [
-    0.12,
-    0.9
-   ]
-  },
+  "style": "drone3d",
   "drone": {
-   "derive": 4
+   "altitude": 30,
+   "cap_depart": -134,
+   "tours": 1,
+   "derive": 3
+  },
+  "soleil": {
+   "azimut": 200,
+   "hauteur": 55
   }
  },
  "intentions": {
-  "signature": "Présentation de chantier filmée par drone : la caméra reste sur le chantier, descend, tourne autour du terrain et nomme chaque étape au sol (repères accrochés au terrain, viseur REC). Effet n°2084 (plan drone).",
+  "signature": "Présentation de chantier filmée par drone, en 3D et en plein soleil : le drone vole à 30 m, fait le tour complet du chantier (360°) pendant la vidéo et zoome sur le remblai ; chaque étape est nommée sur le terrain (repères accrochés au sol, viseur REC avec hauteur et zoom). Effet n°2084 (plan drone).",
   "soutien": [
-   "Implantation tracée en direct, piquets posés sous la visée laser (n°5281/5321)",
-   "Plan de fondation qui se projette sur le terrain (n°3124-3126, idée n°409)",
-   "Compteur de pente (n°1269)",
-   "Orbite finale qui révèle le bâtiment (n°2134)"
+   "Terrassement en direct : le terrain naturel devient la plateforme (remblai compacté à l'avant, déblai à l'arrière), engins au travail",
+   "Plan du bâtiment, flèches de pente et chevrons de rampe projetés en lumière sur le sol (n°3124-3126, idée n°409)",
+   "Relevé topographique par drone : balayage et courbes de niveau",
+   "Implantation : piquets posés sous la visée laser de la station totale, chaises et cordeaux (n°5281/5321)",
+   "Compteur de pente (n°1269) et bâtiment qui s'élève puis aménagement final (n°2134)"
   ],
   "idees": [
-   "Vue zénithale qui bascule en vue oblique à l'arrivée du drone",
-   "Étiquettes de chantier qui suivent la caméra (terrassement, plans, pentes, rampes, implantation, repères)",
-   "n°410 chantier en activité (pelleteuse), n°432 maquette du bâtiment en fil de fer"
+   "Approche du drone au-dessus du quartier ensoleillé",
+   "Hologramme du futur bâtiment (idée n°432)",
+   "Chantier embelli : palissade, zone de stockage rangée, base vie, cônes, aménagement paysager final"
   ]
  },
  "ecart": 0.35,
@@ -55,33 +44,26 @@
    "sous_titre": "Vous avez un *projet de construction* ?",
    "pause": 0.3,
    "camera": {
-    "chantier": [
-     0.5,
-     0.5
-    ],
-    "iso": 1,
-    "lacet": -6,
-    "zoom": 1.12,
-    "orbite": 5,
-    "poussee": 0.05,
+    "cible": "centre",
+    "distance": 44,
+    "zoom": 1.0,
     "ecran": [
      0,
-     -70
+     -130
     ],
-    "voyage": 2.2,
+    "voyage": 2.6,
     "depart": {
-     "chantier": [
-      0.5,
-      0.5
-     ],
-     "iso": 0,
-     "lacet": 45,
-     "zoom": 0.62,
+     "cible": "centre",
+     "distance": 95,
+     "zoom": 0.9,
      "ecran": [
       0,
-      -40
+      -60
      ]
     }
+   },
+   "chantier": {
+    "tas": 1
    },
    "elements": [
     {
@@ -92,29 +74,26 @@
      "surligne": true,
      "debut": 0.5
     }
-   ],
-   "chantier": {
-    "relief": {
-     "a": 1,
-     "de": 1
-    }
-   }
+   ]
   },
   {
    "sous_titre": "Un *bâtiment*, des *mouvements de terre* importants ?",
+   "pause": 0.9,
    "camera": {
-    "chantier": [
-     0.66,
-     0.3
-    ],
-    "zoom": 1.55,
-    "lacet": 6,
-    "orbite": 6,
+    "cible": "remblai",
+    "distance": 36,
+    "zoom": 1.2,
     "ecran": [
      0,
      -40
     ],
-    "voyage": 1.5
+    "voyage": 1.3,
+    "zoom_vers": {
+     "zoom": 2.3,
+     "distance": 30,
+     "debut": "@mouvements",
+     "duree": 2.0
+    }
    },
    "chantier": {
     "fil": {
@@ -122,59 +101,47 @@
      "debut": "@bâtiment",
      "duree": 1.0
     },
-    "tas": {
+    "terrassement": {
      "a": 1,
      "debut": "@mouvements",
-     "duree": 0.9
+     "duree": 1.4
     }
    },
    "elements": [
     {
      "type": "annotation",
      "texte": "BÂTIMENT",
-     "chantier": [
-      0.51,
-      0.49,
-      96
-     ],
+     "ancre": "toit",
      "decalage": [
-      -190,
+      -170,
       -150
      ],
-     "debut": "@bâtiment+0.4"
+     "debut": "@bâtiment+0.4",
+     "fin": "@mouvements+0.3"
     },
     {
      "type": "annotation",
-     "texte": "MOUVEMENTS DE TERRE",
-     "chantier": [
-      0.84,
-      0.13,
-      34
-     ],
+     "texte": "REMBLAI",
+     "ancre": "remblai",
      "decalage": [
-      -60,
-      -170
+      -120,
+      -230
      ],
-     "debut": "@mouvements+0.2"
+     "debut": "@importants"
     }
    ]
   },
   {
    "sous_titre": "Des plans complexes, des *pentes* et des *rampes* à matérialiser sur le terrain ?",
    "camera": {
-    "chantier": [
-     0.6,
-     0.5
-    ],
-    "iso": 0.35,
-    "lacet": 30,
-    "zoom": 1.3,
-    "orbite": 10,
+    "cible": "centre",
+    "distance": 40,
+    "zoom": 1.1,
     "ecran": [
      0,
-     -60
+     -90
     ],
-    "voyage": 1.6
+    "voyage": 1.5
    },
    "chantier": {
     "fil": {
@@ -184,19 +151,26 @@
     "plan_sol": {
      "a": 1,
      "debut": "@plans",
-     "duree": 2.3
+     "duree": 2.2
+    },
+    "pente": {
+     "a": 1,
+     "debut": "@pentes",
+     "duree": 1.2
+    },
+    "rampe": {
+     "a": 1,
+     "debut": "@rampes",
+     "duree": 1.0
     }
    },
    "elements": [
     {
      "type": "annotation",
      "texte": "PLANS",
-     "chantier": [
-      0.3,
-      0.3
-     ],
+     "ancre": "plan",
      "decalage": [
-      120,
+      140,
       -170
      ],
      "debut": "@plans+0.3"
@@ -204,12 +178,9 @@
     {
      "type": "annotation",
      "texte": "PENTES",
-     "chantier": [
-      0.08,
-      0.3
-     ],
+     "ancre": "pentes",
      "decalage": [
-      -40,
+      -60,
       -150
      ],
      "debut": "@pentes"
@@ -217,13 +188,10 @@
     {
      "type": "annotation",
      "texte": "RAMPES",
-     "chantier": [
-      0.86,
-      0.49
-     ],
+     "ancre": "rampe",
      "decalage": [
       60,
-      170
+      160
      ],
      "debut": "@rampes"
     }
@@ -232,29 +200,32 @@
   {
    "sous_titre": "Un terrain à *forte pente*, et vous ne savez pas par où commencer ?",
    "camera": {
-    "chantier": [
-     0.38,
-     0.62
-    ],
-    "iso": 1.2,
-    "lacet": -26,
-    "zoom": 1.3,
-    "orbite": -6,
+    "cible": "centre",
+    "distance": 58,
+    "zoom": 1.75,
     "ecran": [
      0,
-     -30
+     -20
     ],
-    "voyage": 1.5
+    "voyage": 1.3
    },
    "chantier": {
     "plan_sol": {
      "a": 0,
      "duree": 0.6
     },
+    "rampe": {
+     "a": 0,
+     "duree": 0.6
+    },
+    "pente": {
+     "a": 0,
+     "duree": 0.6
+    },
     "scan": {
      "a": 1,
      "debut": "@terrain",
-     "duree": 2.0
+     "duree": 2.2
     }
    },
    "elements": [
@@ -269,10 +240,7 @@
     {
      "type": "annotation",
      "texte": "PAR OÙ COMMENCER ?",
-     "chantier": [
-      0.5,
-      0.5
-     ],
+     "ancre": "centre",
      "decalage": [
       0,
       -190
@@ -286,13 +254,9 @@
    "sous_titre": "Soyez sans crainte : c'est *notre job*.",
    "pause": 0.3,
    "camera": {
-    "chantier": [
-     0.12,
-     0.9
-    ],
-    "zoom": 3.1,
-    "lacet": -10,
-    "orbite": 8,
+    "cible": "station",
+    "distance": 22,
+    "zoom": 2.5,
     "ecran": [
      0,
      -20
@@ -322,11 +286,8 @@
     {
      "type": "annotation",
      "texte": "STATION TOTALE",
-     "chantier": [
-      0.12,
-      0.9,
-      40
-     ],
+     "ancre": "station",
+     "dh": 0.3,
      "decalage": [
       200,
       -130
@@ -339,18 +300,14 @@
    "sous_titre": "Avec votre *plan de fondation*, nous posons les bons *repères* au sol.",
    "pause": 0.6,
    "camera": {
-    "chantier": [
-     0.45,
-     0.58
-    ],
-    "zoom": 1.25,
-    "lacet": -4,
-    "orbite": 6,
+    "cible": "centre",
+    "distance": 34,
+    "zoom": 1.3,
     "ecran": [
      0,
-     -200
+     -230
     ],
-    "voyage": 1.4
+    "voyage": 1.3
    },
    "chantier": {
     "implantation": {
@@ -372,10 +329,7 @@
     {
      "type": "annotation",
      "texte": "IMPLANTATION",
-     "chantier": [
-      0.72,
-      0.68
-     ],
+     "ancre": "implantation",
      "decalage": [
       150,
       120
@@ -385,11 +339,11 @@
     {
      "type": "annotation",
      "texte": "REPÈRES AU SOL",
-     "chantier": [
-      0.3,
-      0.68,
-      20
+     "ancre": [
+      -6.5,
+      3.5
      ],
+     "dh": 0.3,
      "decalage": [
       -60,
       170
@@ -402,22 +356,19 @@
    "sous_titre": "Nous vous communiquons le *pourcentage de pente réel*, pour prendre les meilleures décisions.",
    "pause": 0.6,
    "camera": {
-    "chantier": [
-     0.3,
-     0.45
-    ],
-    "zoom": 1.45,
-    "lacet": 8,
-    "orbite": -6,
+    "cible": "centre",
+    "distance": 40,
+    "zoom": 1.15,
     "ecran": [
      0,
-     260
+     290
     ],
     "voyage": 1.4
    },
    "chantier": {
     "pente": {
      "a": 1,
+     "de": 0,
      "debut": "@communiquons",
      "duree": 1.3
     }
@@ -442,38 +393,39 @@
   {
    "sous_titre": "Une seule chose à faire : contactez *Géomètre Topo* sur WhatsApp.",
    "camera": {
-    "chantier": [
-     0.51,
-     0.49
-    ],
-    "zoom": 1.5,
-    "lacet": -12,
-    "orbite": 16,
-    "poussee": -0.1,
+    "cible": "batiment",
+    "distance": 36,
+    "zoom": 1.15,
     "ecran": [
      0,
-     -120
+     50
     ],
-    "voyage": 1.3
+    "voyage": 1.4,
+    "zoom_vers": {
+     "zoom": 1.0,
+     "distance": 44,
+     "debut": 3.0,
+     "duree": 3.0,
+     "ecran": [
+      0,
+      40
+     ]
+    }
    },
-   "voile": 0.12,
    "chantier": {
     "batiment": {
      "a": 1,
      "debut": 0.15,
      "duree": 2.6
     },
-    "implantation": {
-     "a": 0,
-     "duree": 0.8
+    "amenagement": {
+     "a": 1,
+     "debut": 2.4,
+     "duree": 1.8
     },
     "pente": {
      "a": 0,
-     "duree": 0.5
-    },
-    "tas": {
-     "a": 0,
-     "duree": 0.8
+     "duree": 0.6
     }
    },
    "elements": [
@@ -481,7 +433,8 @@
      "type": "logo",
      "y": 330,
      "largeur": 560,
-     "debut": 0.3
+     "debut": 0.3,
+     "fond": "fond"
     },
     {
      "type": "bouton",
@@ -506,61 +459,59 @@
   }
  ],
  "couverture": {
+  "instant": 16.0,
   "camera": {
-   "chantier": [
-    0.4,
-    0.62
-   ],
-   "zoom": 1.75,
-   "lacet": -10,
+   "cible": "centre",
+   "cap": -62,
+   "distance": 34,
+   "zoom": 1.35,
    "ecran": [
-    40,
-    -150
+    10,
+    -200
    ]
   },
   "chantier": {
-   "relief": 1,
-   "implantation": 1,
-   "station": 1,
+   "terrassement": 1,
    "tas": 1,
-   "scan": 1
+   "station": 1,
+   "implantation": 1,
+   "fil": 1
+  },
+  "opacite": {
+   "fil": 0.45
   },
   "elements": [
    {
     "type": "titre",
     "texte": "IMPLANTATION\n*DE BÂTIMENT*",
-    "y": 450,
+    "y": 430,
     "taille": 96,
     "surligne": true
    },
    {
     "type": "annotation",
-    "texte": "TERRAIN EN PENTE ?",
-    "chantier": [
-     0.12,
-     0.75
+    "texte": "REPÈRES AU SOL",
+    "ancre": [
+     -6.5,
+     -6.5
     ],
+    "dh": 0.3,
     "decalage": [
-     -20,
-     330
+     -60,
+     210
     ],
-    "debut": 0,
-    "style": "rouge",
-    "taille": 40
+    "debut": 0.6
    },
    {
     "type": "annotation",
-    "texte": "REPÈRES AU SOL",
-    "chantier": [
-     0.72,
-     0.68,
-     20
-    ],
+    "texte": "STATION TOTALE",
+    "ancre": "station",
+    "dh": 0.3,
     "decalage": [
-     60,
-     190
+     40,
+     -260
     ],
-    "debut": 0
+    "debut": 0.6
    },
    {
     "type": "etiquette",

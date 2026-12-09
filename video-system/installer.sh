@@ -14,10 +14,12 @@ if [ -n "$paquets" ]; then
   $SUDO apt-get update -qq && $SUDO apt-get install -y -qq $paquets
 fi
 
-if ! python3 -c "import skia, numpy, PIL" 2>/dev/null; then
+if ! python3 -c "import skia, numpy, PIL, moderngl" 2>/dev/null; then
   pip install -q -r "$ICI/requirements.txt" 2>/dev/null || pip install -q --break-system-packages -r "$ICI/requirements.txt"
 fi
 
 python3 -c "import skia, numpy, PIL; print('Environnement prêt : skia', skia.__version__)"
+python3 -c "import moderngl; moderngl.create_standalone_context(backend='egl'); print('OpenGL (vue drone 3D) : ok')" \
+  || echo "OpenGL indisponible : la vue drone 3D (style drone3d) ne pourra pas être rendue"
 ffmpeg -version | head -1
 ls "$ICI/polices/"Inter-*.otf >/dev/null && echo "Polices Inter : ok"

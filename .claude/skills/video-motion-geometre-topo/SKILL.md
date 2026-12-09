@@ -50,9 +50,12 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
    - **Sujets BTP** (implantation, terrassement, pente, nivellement, construction) : décor `chantier` dans la même ville
      (`"monde": {"chantier": {...}}`, couches `relief`, `fil`, `tas`, `plan_sol`, `station`, `implantation`, `pente`, `batiment`,
      cartes `plan` et `profil`). Modèle : `projets/003-implantation-batiment/storyboard.json`.
-     Présentation de chantier **filmée par drone** (préférée par le propriétaire à la vue ville pour la vidéo 003) : `"monde": {"drone": {"derive": 4}}`
-     (viseur REC, léger flottement), plans serrés avec caméra `chantier: [u, v]`, `orbite` et `lacet`, une étape nommée par scène
-     avec `annotation` (« IMPLANTATION », « PLAN DE FONDATION »…), relevé `scan` des courbes de niveau.
+     Présentation de chantier **filmée par drone en 3D** (`"monde": {"style": "drone3d"}`, version retenue par le propriétaire
+     pour la vidéo 003) : quartier ensoleillé en vraie 3D (ombres, ciel), drone à 30 m qui fait le tour complet du chantier,
+     caméra `cible` / `distance` / `zoom` / `zoom_vers` (gros plan sur le remblai, la station), couches `terrassement`, `rampe`,
+     `amenagement` en plus des couches chantier, une étape nommée par scène avec `annotation` (`ancre`). Modèle :
+     `projets/003-implantation-batiment/storyboard.json`. Il préfère un rendu lumineux et ensoleillé, des détails de chantier
+     visibles et un chantier bien aménagé. Les versions 2,5D restent possibles (`storyboard-v1-ville.json`, `storyboard-v2-drone.json`).
 5. Format complet : `docs/STORYBOARD.md`. Partir du storyboard du projet 002 (foncier) ou 003 (chantier).
 
 ## 4. Écrire `storyboard.json`

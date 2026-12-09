@@ -1,3 +1,4 @@
 skia-python>=87
 numpy
 pillow
+moderngl>=5.8

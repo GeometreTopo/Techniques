@@ -27,9 +27,10 @@ from outils import clamp, ease_out, ease_in_out, overshoot, lerp, couleur, boite
 from dessins import police
 
 W, H = 1080, 1920
-COUCHES = ("relief", "fil", "tas", "plan_sol", "station", "implantation", "pente", "batiment", "scan")
-PROGRESSIVES = ("fil", "plan_sol", "implantation", "pente", "batiment", "scan")   # se révèlent dans l'ordre : progression linéaire
-FONDUES = ("fil", "tas", "plan_sol", "station", "implantation", "pente", "scan")  # quand elles baissent : fondu, sans rembobiner
+COUCHES = ("relief", "fil", "tas", "plan_sol", "station", "implantation", "pente", "batiment", "scan",
+           "terrassement", "rampe", "amenagement")                           # les trois dernières : vue drone 3D
+PROGRESSIVES = ("fil", "plan_sol", "implantation", "pente", "batiment", "scan", "rampe")   # progression linéaire
+FONDUES = ("fil", "tas", "plan_sol", "station", "implantation", "pente", "scan", "rampe")  # en baisse : fondu, sans rembobiner
 K_PIQUETS = [0.30 + 0.05 * i for i in range(9)]                              # instants (0..1) de pose des 9 piquets
 
 LATERITE, BETON, MUR, BOIS = "#B8653C", "#AEB6C2", "#F4EEE2", "#C98B4E"
@@ -544,6 +545,7 @@ class ChantierElements:
         def cible(v): return float(v if isinstance(v, (int, float)) else v.get("a", 1.0))
         if idx is None:                                    # couverture : valeurs fixes
             for k, v in sc.get("chantier", {}).items(): S[k] = cible(v)
+            for k, v in sc.get("opacite", {}).items(): A[k] = float(v)
             return S, A
         for j in range(idx):
             for k, v in self.scenes[j].get("chantier", {}).items(): S[k] = cible(v)
@@ -566,11 +568,14 @@ class ChantierElements:
     def el_plan(self, c, sc, el, k, a, P):
         """Plan de fondation (blueprint, effets n°3124-3126) : axes, longrines et semelles se dessinent ; à "vers_sol",
         le plan se projette sur le terrain (faisceaux vers les angles de l'emprise, idée n°409)."""
-        ch = self.monde.chantier; t_sc = self._t
+        t_sc = self._t
         x, y = el.get("x", W / 2), el.get("y", 500); w, h = el.get("largeur", 660), el.get("hauteur", 440)
         x0, y0 = x - w / 2, y - h / 2
         ke = ease_out(clamp(k / 0.45)); al = a * clamp(k / 0.25)
-        u0, v0, u1, v1 = ch.emp; du, dv = u1 - u0, v1 - v0
+        if getattr(self, "d3", None) is not None:
+            b = self.d3.site.bat; du, dv = b[2] - b[0], b[3] - b[1]
+        else:
+            u0, v0, u1, v1 = self.monde.chantier.emp; du, dv = u1 - u0, v1 - v0
         zx, zy, zw, zh = x0 + 120, y0 + 150, w - 200, h - 196
         e = min(zw / du, zh / dv); pw, ph = du * e, dv * e; px0, py0 = zx + (zw - pw) / 2, zy + (zh - ph) / 2
         coins = [(px0, py0), (px0 + pw, py0), (px0 + pw, py0 + ph), (px0, py0 + ph)]
@@ -615,9 +620,18 @@ class ChantierElements:
         if tv is not None and t_sc >= tv: self._faisceaux(c, coins, t_sc - tv, a, P, sc)
 
     def _faisceaux(self, c, coins, d, a, P, sc):
-        ch = self.monde.chantier; r = self.chantier_etat(getattr(self, "_idx", None), sc, self._t)[0]["relief"]
-        u0, v0, u1, v1 = ch.emp
-        sol = [ch.pt(P, u0, v0, r, 1), ch.pt(P, u1, v0, r, 1), ch.pt(P, u1, v1, r, 1), ch.pt(P, u0, v1, r, 1)]
+        if getattr(self, "d3", None) is not None:
+            # angles de l'emprise projetés, associés aux coins de la carte sans croiser les faisceaux
+            b = self.d3.site.bat; z = self.d3.site.hp + 0.05
+            sol = [P.p(b[0], b[1], z), P.p(b[2], b[1], z), P.p(b[2], b[3], z), P.p(b[0], b[3], z)]
+            if any(q is None for q in sol): return
+            ordres = [[(i + j) % 4 for j in range(4)] for i in range(4)]; ordres += [o[::-1] for o in ordres]
+            sol = [sol[i] for i in min(ordres, key=lambda o: sum((coins[j][0] - sol[i][0]) ** 2 + (coins[j][1] - sol[i][1]) ** 2
+                                                                     for j, i in enumerate(o)))]
+        else:
+            ch = self.monde.chantier; r = self.chantier_etat(getattr(self, "_idx", None), sc, self._t)[0]["relief"]
+            u0, v0, u1, v1 = ch.emp
+            sol = [ch.pt(P, u0, v0, r, 1), ch.pt(P, u1, v0, r, 1), ch.pt(P, u1, v1, r, 1), ch.pt(P, u0, v1, r, 1)]
         kb = ease_out(clamp(d / 0.5)); al = a * (1 - 0.45 * clamp((d - 1.2) / 0.6))
         bouts = [(lerp(p[0], q[0], kb), lerp(p[1], q[1], kb)) for p, q in zip(coins, sol)]
         for i in range(4):
@@ -696,10 +710,20 @@ class ChantierElements:
         suivent la caméra. "chantier": [u, v] ou [u, v, dh] (dh : hauteur au-dessus du terrain, unités monde),
         "decalage": [dx, dy] (étiquette par rapport au point, pixels), "numero" (facultatif),
         "style": "sombre" (défaut), "accent" ou "rouge"."""
-        ch = self.monde.chantier
-        r = self.chantier_etat(getattr(self, "_idx", None), sc, self._t)[0]["relief"]
-        q = el["chantier"]; dh = el.get("dh", q[2] if len(q) > 2 else 0.0)
-        X, Y = ch.pt(P, q[0], q[1], r, dh)
+        if getattr(self, "d3", None) is not None:
+            # vue drone 3D : "ancre" = nom (site3d.Site3D.ancres) ou [x, y] (sol de l'instant) ou [x, y, z] ; "dh" en mètres
+            S = self.chantier_etat(getattr(self, "_idx", None), sc, self._t)[0]; site = self.d3.site
+            q = el["ancre"]
+            if isinstance(q, str): x, y, z = site.ancre(q)
+            else: x, y = q[0], q[1]; z = q[2] if len(q) > 2 else site.hauteur(x, y, S["terrassement"])
+            pp = P.p(x, y, z + el.get("dh", 0.0))
+            if pp is None: return
+            X, Y = pp
+        else:
+            ch = self.monde.chantier
+            r = self.chantier_etat(getattr(self, "_idx", None), sc, self._t)[0]["relief"]
+            q = el["chantier"]; dh = el.get("dh", q[2] if len(q) > 2 else 0.0)
+            X, Y = ch.pt(P, q[0], q[1], r, dh)
         dx, dy = el.get("decalage", [0, -170])
         style = el.get("style", "sombre")
         fond, texte, marque = {"sombre": (NUIT, "#FFFFFF", JAUNE), "accent": (JAUNE, NUIT, NUIT),
@@ -753,6 +777,9 @@ class ChantierElements:
                     elif k == "pente": ev.append((t0, "glisse", 0.5))
                     elif k == "scan": ev += [(t0, "whoosh", 0.35), (t0 + 0.05, "glisse", 0.4)]
                     elif k == "batiment": ev += [(t0, "grave", 0.6), (t0 + d * 0.5, "whoosh", 0.3), (t0 + d * 0.95, "ding", 0.4)]
+                    elif k == "terrassement": ev += [(t0, "grave", 0.85), (t0 + 0.08, "whoosh", 0.35), (t0 + d * 0.9, "pop", 0.3)]
+                    elif k == "rampe": ev.append((t0, "glisse", 0.4))
+                    elif k == "amenagement": ev += [(t0 + d * (0.1 + 0.13 * i), "pop", 0.32) for i in range(5)] + [(t0 + d, "ding", 0.35)]
                 S[k] = a
             for j, el in enumerate(sc.get("elements", [])):
                 ty = el.get("type")

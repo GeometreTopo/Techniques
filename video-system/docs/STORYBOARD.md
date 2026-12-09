@@ -22,7 +22,7 @@ Squelette prêt à remplir : `python3 moteur/nouveau.py "Titre de la vidéo"`.
 ## Le monde (`"monde"`)
 | Clé | Rôle |
 |---|---|
-| `style` | `iso` : la ville isométrique des administrations (2,5D, bâtiments, palmiers, taxis) ; `plan` : plan cadastral à plat (v1) |
+| `style` | `iso` : la ville isométrique des administrations (2,5D, bâtiments, palmiers, taxis) ; `plan` : plan cadastral à plat (v1) ; `drone3d` : quartier et chantier en vraie 3D, ensoleillés, filmés par un drone (vidéo 003 v3, voir « Vue drone 3D ») |
 | `miniature` | `true` : flou en haut et en bas de l'image (effet maquette, tilt-shift) |
 | `terrains_nus` | parcelles `[bx, by, k]` laissées en latérite (terrain à vendre, sans maison) |
 | `lieux` | réglages des bâtiments, par exemple `{"notaire": {"bloc": [4, 2]}}` |
@@ -30,6 +30,7 @@ Squelette prêt à remplir : `python3 moteur/nouveau.py "Titre de la vidéo"`.
 | `chantier` | un îlot devient un terrain de chantier en pente (`moteur/chantier.py`, vidéo 003) : `{"bloc": [3, 5], "denivele": 130, "emprise": [u0, v0, u1, v1], "hauteur_batiment": 92, "station": [u, v]}` ; lieu `chantier` |
 | `drone` | présentation filmée par drone (vidéo 003 v2) : `{"derive": 4, "viseur": true}`. `derive` : léger flottement de la caméra en pixels (0 : caméra fixe) ; `viseur` : coins de cadrage blancs, pastille « REC » qui clignote et minutage réel mm:ss (la couverture garde seulement « REC ») |
 | `enseignes` | `true` / `false` : enseignes des lieux (« NOTAIRE »…). Par défaut affichées, sauf en mode `drone` |
+| `soleil` | style `drone3d` : `{"azimut": 200, "hauteur": 55}` (degrés ; azimut 0 = est, 90 = nord). Facultatif : `expo` (0,40), `brume` (0,0035) |
 
 **Lieux** (bâtiments repères, chacun sur une place avec enseigne) : `conservation` (Conservation foncière), `cadastre`,
 `tribunal`, `notaire`, `banque`. Ils s'utilisent partout : `"camera": {"lieu": "notaire"}`, `"lieu": "cadastre"` dans un
@@ -75,7 +76,23 @@ début de la scène ; sinon `{"a": 1, "debut": "@mot", "duree": 2.5, "de": 0}`. 
 | `batiment` | fouille, plateforme, murs qui montent, planchers, fenêtres, toit-terrasse, rampe vers la porte |
 | `scan` | relevé du drone : une ligne de balayage descend la pente et allume les courbes de niveau en cyan (qui restent allumées à 1 ; `{"a": 0}` les éteint en fondu) |
 
+En style `drone3d`, les mêmes noms pilotent le chantier 3D (`moteur/site3d.py`), plus trois couches :
+
+| couche (3D) | effet |
+|---|---|
+| `terrassement` | le terrain naturel devient la plateforme : remblai en couches compactées à l'avant, déblai à l'arrière, rampe d'accès ; la pelle, le camion-benne et le compacteur travaillent puis repartent (départs calés sur la fin de cette couche) |
+| `rampe` | chevrons lumineux sur la rampe d'accès |
+| `amenagement` | le chantier se replie : pelouse, palmiers, haie, allée pavée, mur de clôture, voiture |
+
+`tas` : engins au travail ; `fil` : hologramme translucide du futur bâtiment ; `plan_sol` : plan du bâtiment dessiné en lumière
+cyan sur la plateforme ; `pente` : flèches jaunes sur le terrain naturel ; `scan` : balayage et courbes de niveau sur tout le
+quartier ; `station` : station totale, opérateur et porte-prisme (visée laser rouge tant que l'implantation n'est pas finie) ;
+`implantation` : 9 piquets, chaises, cordeaux jaunes ; `batiment` : R+1 qui s'élève (dalle, poteaux, murs, planchers, fenêtres,
+balcon, citerne, panneaux solaires).
+
 La couverture prend ses propres valeurs fixes : `"couverture": {"chantier": {"relief": 1, "implantation": 1, "station": 1}, …}`.
+En `drone3d`, la couverture accepte aussi `"instant"` (temps vu par les engins, défaut 5 s), `"opacite": {"fil": 0.45}` et
+`"cap"` dans sa caméra.
 
 ### Caméra
 ```json
@@ -106,6 +123,28 @@ La couverture prend ses propres valeurs fixes : `"couverture": {"chantier": {"re
 - `poussee` : avancée pendant la scène (défaut 0,035) ; négative, le drone recule (plan final qui s'élargit).
 - `iso` peut dépasser 1 (1,2) pour accentuer la pente ; `depart` avec `iso: 0` : décollage à la verticale puis bascule en oblique.
 - `voyage` se met dans la caméra ou dans la scène (défaut 1,1 s). Au zoom 3 et plus, l'opérateur de la station est lisible.
+
+**Vue drone 3D** (`"monde": {"style": "drone3d", "drone": {...}}`, vidéo 003 v3, `moteur/drone3d.py`) :
+```json
+"drone": {"altitude": 30, "cap_depart": -134, "tours": 1, "derive": 3}
+{"cible": "centre", "distance": 44, "zoom": 1.0, "ecran": [0, -130], "voyage": 2.6,
+ "depart": {"cible": "centre", "distance": 95, "zoom": 0.9, "ecran": [0, -60]}}
+{"cible": "remblai", "distance": 36, "zoom": 1.2, "ecran": [0, -40], "voyage": 1.3,
+ "zoom_vers": {"zoom": 2.3, "distance": 30, "debut": "@mouvements", "duree": 2.0}}
+```
+- Le drone vole à altitude constante (`altitude` mètres au-dessus de la plateforme, affichée « H 30 m » dans le viseur avec
+  le zoom) et fait le tour du chantier pendant toute la vidéo : `tours` (1 = 360°) depuis `cap_depart` (degrés : direction
+  cible → drone ; −90 = côté rue). La vitesse est lissée entre les scènes ; `"orbite"` dans la caméra d'une scène impose les
+  degrés parcourus pendant cette scène (le reste se répartit sur les autres).
+- `cible` : ancre du site (`centre`, `plateforme`, `remblai`, `talus`, `deblai`, `rampe`, `pente`, `pentes`, `station`,
+  `batiment`, `toit`, `fondations`, `implantation`, `plan`, `rue`, `materiaux`, `base_vie`) ou `[x, y]` / `[x, y, z]` en mètres
+  (x vers l'est le long de la rue, y vers le haut de la pente ; parcelle x ∈ [−16, 16], y ∈ [−20, 20]).
+- `distance` : distance horizontale du drone à la cible (m). `zoom` : 1 = champ de 58° ; 2,5 = gros plan (station lisible).
+- `zoom_vers` : zoom (et `distance`, `ecran`) qui changent pendant la scène, à partir d'un mot.
+- `ecran` : comme ailleurs, la cible apparaît en (540 − dx, 806 − dy). `depart` : cadrage d'ouverture (approche du drone).
+- Repères `annotation` : `"ancre": "station"` ou `[x, y]` (+ `"dh"` en mètres) au lieu de `chantier`.
+- Rendu OpenGL logiciel (moderngl, EGL) : environ 0,5 s par image en 1080 × 1920 ; les tranches parallèles se partagent les
+  cœurs.
 
 ## Éléments : champs communs
 - `debut` : secondes depuis le début de la scène, ou `"@mot"` / `"@mot+0.3"` (au moment où le mot est dit). `fin` : idem.
@@ -138,7 +177,7 @@ La couverture prend ses propres valeurs fixes : `"couverture": {"chantier": {"re
 | `personne` | `role`, `emotion`, `geste`, `taille`, `miroir`, `nom` (sous les pieds), `bulle` + `bulle_debut` + `bulle_fin`, `geste_debut`, `geste_apres: {"debut", "geste"}`, `emotion_apres: {"debut", "emotion"}`, `anim` (`aucune` : pas d'entrée) |
 | `plan` | chantier : carte « PLAN DE FONDATION » (blueprint) dont les axes, longrines et semelles se dessinent ; `vers_sol` : instant où le plan se projette sur le terrain (faisceaux vers l'emprise) ; `titre`, `x`, `y`, `largeur`, `hauteur`, `echelle` (taille de la carte, 1 par défaut) |
 | `profil` | chantier : carte « PENTE RÉELLE DU TERRAIN » : coupe, dénivelé et distance, compteur (`valeur`, `compteur`, `duree_compteur`), `formule`, `exemple`, puces `items` à `decisions` ; `y` (haut de la carte), `echelle` |
-| `annotation` | chantier, vue drone : repère posé sur le terrain (point qui pulse, trait de rappel, pastille) qui suit la caméra. `texte` (capitales), `chantier: [u, v]` ou `[u, v, dh]` (dh : hauteur au-dessus du sol, pour viser un toit ou la station), `decalage: [dx, dy]` (pastille par rapport au point, pixels ; défaut `[0, -170]`), `style` (`sombre`, `accent`, `rouge`), `taille` (36), `numero` (rond jaune). Pas plus de 2 ou 3 repères à la fois ; les écarter du titre avec `decalage` |
+| `annotation` | chantier, vue drone : repère posé sur le terrain (point qui pulse, trait de rappel, pastille) qui suit la caméra. `texte` (capitales), `chantier: [u, v]` ou `[u, v, dh]` (dh : hauteur au-dessus du sol, pour viser un toit ou la station) ; en `drone3d` : `ancre` (nom ou `[x, y]`) et `dh`, `decalage: [dx, dy]` (pastille par rapport au point, pixels ; défaut `[0, -170]`), `style` (`sombre`, `accent`, `rouge`), `taille` (36), `numero` (rond jaune). Pas plus de 2 ou 3 repères à la fois ; les écarter du titre avec `decalage` |
 | `chat` | `titre`, `statut`, `messages: [{"texte", "de": "eux"/"moi", "debut", "alerte"}]`, `y`, `hauteur` : bulles qui arrivent sur les mots, indicateur de frappe |
 | `alerte` | `titre`, `texte`, `icone`, `couleur`, `bouton`, `clic` : fenêtre d'alerte qui secoue |
 | `commentaire` | `texte` (`ACHAT`), `frappe` (début de la saisie), `pas` (s par lettre), `envoi` (clic sur Envoyer), `invite` |
@@ -151,7 +190,7 @@ La couverture prend ses propres valeurs fixes : `"couverture": {"chantier": {"re
 | `badge` | `symbole` (`?`, `!`, `≠`), `couleur`, `rayon` |
 | `texte` | `lignes` (cascade), `taille`, `y` |
 | `image` | `fichier`, `rect: [x, y, l, h]`, `cadre`, `kenburns` |
-| `logo` | `y`, `largeur` |
+| `logo` | `y`, `largeur` ; `fond` (couleur de la palette, par exemple `"fond"`) : cartouche derrière le logo, pour un décor clair (vue drone 3D) |
 | `contact` | `y`, `lignes` optionnelles `[["vert", "WhatsApp …"], ["clair", "site"]]` |
 
 ### Bibliothèque
