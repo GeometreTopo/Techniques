@@ -727,7 +727,7 @@ class Video(Interfaces):
             base = "[mus][sfx]"; nb = 2
         lufs = A.get("lufs", -16) if voix else -18
         filt.append(f"{base}amix=inputs={nb}:normalize=0:dropout_transition=0,"
-                    f"loudnorm=I={lufs}:TP={A.get('true_peak', -1.5)}:LRA=11,aresample=48000[aout]")
+                    f"loudnorm=I={lufs}:TP={A.get('true_peak', -1.5) - 0.5}:LRA=11,aresample=48000[aout]")   # 0,5 dB de marge pour l'AAC
         subprocess.check_call(["ffmpeg", "-y", "-v", "error"] + ins + ["-filter_complex", ";".join(filt),
                                "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                                "-t", f"{total:.3f}", "-movflags", "+faststart", os.path.join(sortie, "video.mp4")])

@@ -976,15 +976,6 @@
     "couleur": "rouge"
    },
    {
-    "type": "panneau",
-    "parcelle": [
-     2,
-     3,
-     2
-    ],
-    "texte": "TERRAIN\nÀ VENDRE"
-   },
-   {
     "type": "etiquette",
     "texte": "TERRAIN AU CAMEROUN",
     "x": 540,

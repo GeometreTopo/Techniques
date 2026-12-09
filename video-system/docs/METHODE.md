@@ -20,14 +20,17 @@
   « Contactez Géomètre Topo sur WhatsApp. »
 - Nombres en chiffres. Une scène = une phrase = un MP3.
 
-## Mise en scène
-- 1 effet signature (tracé de parcelle + bornes) + 2–3 effets de soutien ; pas deux mises en page
-  identiques de suite.
-- Catalogues de référence : « 1000 idées de mise en scène » (n°1 ville-carte, n°9 cadastre vivant,
-  n°28 carte en relief) et « 10 000 effets » (transitions simples, callouts, infographie).
-- Illustrations éventuelles : prompt type « Illustration dessinée, tons clairs, style vectoriel doux,
-  sans texte : [sujet]. Format vertical. » → `fond: image` ou élément `image`.
+## Mise en scène (v2)
+- 1 effet signature + 2–3 effets de soutien + 2–3 idées de mise en scène, notés dans `"intentions"` du storyboard.
+  Le choix se fait dans `references/selection-geometre-topo.md` (correspondance catalogues → éléments du moteur),
+  puis dans les catalogues complets « 1000 idées de mise en scène » et « 10 000 effets » (`references/`).
+- Un seul espace continu : la ville des administrations (ou le plan cadastral). La caméra voyage de lieu en lieu au
+  lieu de couper ; les interfaces et les personnages passent devant un décor flouté.
+- Pas deux mises en page identiques de suite ; rien dans les 250 premiers pixels ni sous y 1400 (sous-titres).
+- Faire mieux que les exemples (`references/exemples/`) : garder personnages, cartes, mots surlignés, CTA en boutons ;
+  éviter l'effet diaporama, les styles disparates et les sous-titres coupés.
 
 ## Contrôle avant livraison
-Regarder `planche-controle.jpg` (texte coupé, chevauchements, logo net), vérifier `rapport.json`
-(durée, voix présente, horodatage réel ou estimé). Livrer : vidéo, couverture, script.
+`moteur/apercu.py` avant la voix (planche sans encodage), puis après le rendu : `planche-controle.jpg` (texte coupé,
+chevauchements, logo net), `rapport.json` (voix présente, horodatage « reel »), niveau sonore (−16 LUFS, crête
+≤ −1,5 dBTP). Livrer : vidéo, couverture, texte de publication.
