@@ -1,0 +1,74 @@
+{
+ "mots": [
+  {
+   "mot": "Des",
+   "debut": 0.138,
+   "fin": 0.218
+  },
+  {
+   "mot": "plans",
+   "debut": 0.338,
+   "fin": 0.458
+  },
+  {
+   "mot": "complexes,",
+   "debut": 0.738,
+   "fin": 1.258
+  },
+  {
+   "mot": "des",
+   "debut": 1.298,
+   "fin": 1.338
+  },
+  {
+   "mot": "pentes",
+   "debut": 1.498,
+   "fin": 1.818
+  },
+  {
+   "mot": "et",
+   "debut": 1.858,
+   "fin": 1.898
+  },
+  {
+   "mot": "des",
+   "debut": 1.938,
+   "fin": 1.978
+  },
+  {
+   "mot": "rampes",
+   "debut": 2.058,
+   "fin": 2.378
+  },
+  {
+   "mot": "à",
+   "debut": 2.418,
+   "fin": 2.458
+  },
+  {
+   "mot": "matérialiser",
+   "debut": 2.538,
+   "fin": 3.178
+  },
+  {
+   "mot": "sur",
+   "debut": 3.218,
+   "fin": 3.258
+  },
+  {
+   "mot": "le",
+   "debut": 3.338,
+   "fin": 3.418
+  },
+  {
+   "mot": "terrain",
+   "debut": 3.498,
+   "fin": 3.738
+  },
+  {
+   "mot": "?",
+   "debut": 3.738,
+   "fin": 3.738
+  }
+ ]
+}

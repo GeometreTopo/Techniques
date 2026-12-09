@@ -1,0 +1,39 @@
+{
+ "mots": [
+  {
+   "mot": "Soyez",
+   "debut": 0.133,
+   "fin": 0.453
+  },
+  {
+   "mot": "sans",
+   "debut": 0.533,
+   "fin": 0.693
+  },
+  {
+   "mot": "crainte",
+   "debut": 0.733,
+   "fin": 1.093
+  },
+  {
+   "mot": ":",
+   "debut": 1.093,
+   "fin": 1.413
+  },
+  {
+   "mot": "c'est",
+   "debut": 1.413,
+   "fin": 1.493
+  },
+  {
+   "mot": "notre",
+   "debut": 1.573,
+   "fin": 1.733
+  },
+  {
+   "mot": "job.",
+   "debut": 1.893,
+   "fin": 2.16
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "mots": [
+  {
+   "mot": "Une",
+   "debut": 0.206,
+   "fin": 0.246
+  },
+  {
+   "mot": "seule",
+   "debut": 0.286,
+   "fin": 0.406
+  },
+  {
+   "mot": "chose",
+   "debut": 0.486,
+   "fin": 0.646
+  },
+  {
+   "mot": "à",
+   "debut": 0.686,
+   "fin": 0.726
+  },
+  {
+   "mot": "faire",
+   "debut": 0.806,
+   "fin": 1.046
+  },
+  {
+   "mot": ":",
+   "debut": 1.046,
+   "fin": 1.566
+  },
+  {
+   "mot": "contactez",
+   "debut": 1.566,
+   "fin": 1.846
+  },
+  {
+   "mot": "Géomètre",
+   "debut": 1.926,
+   "fin": 2.406
+  },
+  {
+   "mot": "Topo",
+   "debut": 2.486,
+   "fin": 2.886
+  },
+  {
+   "mot": "sur",
+   "debut": 2.966,
+   "fin": 3.046
+  },
+  {
+   "mot": "WhatsApp.",
+   "debut": 3.126,
+   "fin": 3.846
+  }
+ ]
+}

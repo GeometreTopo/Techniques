@@ -75,6 +75,11 @@ def preparer_ville(m, graine):
     lieux_cfg = {k: dict(v) for k, v in LIEUX.items()}
     for k, v in opt.get("lieux", {}).items(): lieux_cfg.setdefault(k, {}).update(v)
     blocs_lieux = {tuple(v["bloc"]): k for k, v in lieux_cfg.items()}
+    cfg_ch = opt.get("chantier")
+    bloc_ch = tuple(cfg_ch.get("bloc", (3, 5))) if cfg_ch else None
+    if cfg_ch:
+        from chantier import Chantier          # terrain en pente de la vidéo d'implantation (chantier.py)
+        m.chantier = Chantier(cfg_ch)
 
     def parcelle_de(x, y):
         bx, by = int(x // BLOC), int(y // BLOC)
@@ -95,7 +100,7 @@ def preparer_ville(m, graine):
                                    r=20, type="palmier", ph=rnd.random() * 6))
     for (x, y, w, h, ang) in m.batiments:
         ref = parcelle_de(x, y)
-        if ref is None or ref in nus or (ref[0], ref[1]) in blocs_lieux: continue
+        if ref is None or ref in nus or (ref[0], ref[1]) in blocs_lieux or (ref[0], ref[1]) == bloc_ch: continue
         haut = 42 if rnd.random() < 0.65 else 82
         pente = rnd.random() < 0.7
         m.bat3d.append(dict(pts=_rect(x, y, w * 1.25, h * 1.25, ang), centre=(x, y), h=haut, mur=rnd.choice(MURS),
@@ -103,7 +108,7 @@ def preparer_ville(m, graine):
                             id=len(m.bat3d), lieu=False))
     for (x, y, r) in m.arbres:
         ref = parcelle_de(x, y)
-        if ref is None or ref in nus or (ref[0], ref[1]) in blocs_lieux: continue
+        if ref is None or ref in nus or (ref[0], ref[1]) in blocs_lieux or (ref[0], ref[1]) == bloc_ch: continue
         m.arbres3d.append(dict(x=x, y=y, r=r, type="palmier" if rnd.random() < 0.35 else "manguier", ph=rnd.random() * 6))
     for b in m.bat3d:
         xs = [p[0] for p in b["pts"]]; ys = [p[1] for p in b["pts"]]
@@ -117,10 +122,10 @@ def preparer_ville(m, graine):
         m.voitures.append(dict(vertical=vertical, axe=idx * BLOC + sens * 17, sens=sens, v=rnd.uniform(70, 130),
                                o=rnd.uniform(0, 6000), coul=rnd.choice(VOITURES)))
     m.nus = nus
-    m.picture_sol = _sol(m, nus, blocs_lieux)
+    m.picture_sol = _sol(m, nus, blocs_lieux, bloc_ch)
 
 
-def _sol(m, nus, blocs_lieux):
+def _sol(m, nus, blocs_lieux, bloc_ch=None):
     pal = m.pal
     rec = skia.PictureRecorder(); c = rec.beginRecording(skia.Rect.MakeWH(LARGEUR, HAUTEUR))
     c.drawRect(skia.Rect.MakeWH(LARGEUR, HAUTEUR), skia.Paint(Color=_hex("#0E1E55")))
@@ -140,8 +145,12 @@ def _sol(m, nus, blocs_lieux):
     trait = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=2.5, Color=skia.Color(255, 255, 255, 60))
     laterite = skia.Paint(AntiAlias=True, Color=_hex("#B8653C"))
     rnd = random.Random(5)
+    if bloc_ch:      # chantier : un seul terrain de latérite (le relief est dessiné par chantier.py)
+        bx, by = bloc_ch
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(bx * BLOC + ROUTE / 2, by * BLOC + ROUTE / 2, BLOC - ROUTE, BLOC - ROUTE), 12, 12),
+                    skia.Paint(AntiAlias=True, Color=_hex("#9A5232")))
     for ref, poly in m.parcelles.items():
-        if (ref[0], ref[1]) in blocs_lieux: continue
+        if (ref[0], ref[1]) in blocs_lieux or (ref[0], ref[1]) == bloc_ch: continue
         p = chemin(poly)
         if ref in nus:
             c.drawPath(p, laterite)

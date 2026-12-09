@@ -47,7 +47,10 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
    - **Mots-clés surlignés** dans les titres (`"surligne": true`) et dans les sous-titres (`*mot*`).
    - Jamais deux mises en page identiques de suite. Rien de coupé : textes dans la zone sûre (y 250 à 1400), sous-titres au-dessus de 1530.
    - Bruitages automatiques (pop, tampon, coche, frappe, clic) : rien à faire, le moteur les place.
-5. Format complet : `docs/STORYBOARD.md`. Partir du storyboard du projet 002 (`projets/002-achat-terrain-5-elements/storyboard.json`).
+   - **Sujets BTP** (implantation, terrassement, pente, nivellement, construction) : décor `chantier` dans la même ville
+     (`"monde": {"chantier": {...}}`, couches `relief`, `fil`, `tas`, `plan_sol`, `station`, `implantation`, `pente`, `batiment`,
+     cartes `plan` et `profil`). Modèle : `projets/003-implantation-batiment/storyboard.json`.
+5. Format complet : `docs/STORYBOARD.md`. Partir du storyboard du projet 002 (foncier) ou 003 (chantier).
 
 ## 4. Écrire `storyboard.json`
 - Une scène par phrase. `sous_titre` = la phrase exacte du script, avec `*mots clés*`.
@@ -62,7 +65,11 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
   - `"ecran": [dx, dy]` décale le regard de la caméra : la cible apparaît en (540 − dx, 806 − dy) ;
   - un groupe d'épingles près du bord se coupe : recentrer la caméra (`x`, `y`, `ecran`) ;
   - le dernier message d'un `chat` doit arriver au moins 0,9 s avant la fin de la scène ;
-  - la première image doit être pleine (pas de bande vide) : c'est elle que l'on voit en premier dans le fil.
+  - la première image doit être pleine (pas de bande vide) : c'est elle que l'on voit en premier dans le fil ;
+  - deux étiquettes accrochées au même lieu se superposent : les écarter avec `decalage` et `hauteur` ;
+  - un personnage repris dans la scène suivante clignote à la coupe : `reste: true`, puis `debut: -1`, `anim: "aucune"`,
+    `geste_debut: -1` (voir `docs/STORYBOARD.md`) ;
+  - un exemple chiffré qui n'est pas dans le texte du propriétaire s'affiche avec le mot « Exemple » et se signale dans le rapport.
 
 ## 5. Voix off avec le connecteur ElevenLabs
 1. `python3 moteur/voix.py script projets/<p>` : texte complet, une balise `[pause]` entre les scènes.

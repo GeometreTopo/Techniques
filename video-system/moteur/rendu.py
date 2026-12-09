@@ -16,6 +16,7 @@ from monde import Monde, centre, chemin, perimetre_partiel, LARGEUR, HAUTEUR
 from dessins import police, POLICES, dessine_icone, dessine_personne, dessine_curseur
 from ville import Projection, dessine_ville, enseigne
 from interfaces import Interfaces
+from chantier import ChantierElements
 from sons import synth_musique, piste_bruitages
 
 W, H = 1080, 1920
@@ -28,7 +29,7 @@ from outils import _img
 MONDE_TYPES = ("trace", "cloture", "surbrillance", "emprise", "fil", "panneau")
 
 # ------------------------------------------------------------------ moteur
-class Video(Interfaces):
+class Video(Interfaces, ChantierElements):
     def __init__(self, dossier, brouillon=False):
         self.dossier = os.path.abspath(dossier); self.brouillon = brouillon
         self.sb = json.load(open(os.path.join(self.dossier, "storyboard.json"), encoding="utf-8"))
@@ -148,7 +149,7 @@ class Video(Interfaces):
         surf = skia.Surface(int(W * s), int(H * s)); c = surf.getCanvas(); c.scale(s, s)
         cam = self.camera(idx, t) if idx is not None else self.cam_cible(sc.get("camera"))
         P = Projection(*cam); T = (sc["_debut"] + t) if idx is not None else 5.0
-        self._P, self._T, self._t = P, T, t
+        self._P, self._T, self._t, self._idx = P, T, t, idx
         f = self.fond(sc)
         if f == "monde":
             self.dessine_monde(c, sc, t, P, T)
@@ -178,7 +179,7 @@ class Video(Interfaces):
             t0 = self.instant(sc, el.get("debut"), 0.2 + 0.25 * i)
             t1 = self.instant(sc, el.get("fin"), 1e9)
             if t < t0 or t > t1 + 0.25: continue
-            k = t - t0; a = sortie * (1 - ease_in_out((t - t1) / 0.25) if t > t1 else 1)
+            k = t - t0; a = (1.0 if el.get("reste") else sortie) * (1 - ease_in_out((t - t1) / 0.25) if t > t1 else 1)
             c.save(); getattr(self, "el_" + el["type"])(c, sc, el, k, a, P); c.restore()
         if not sc.get("sans_habillage"): self.habillage(c, P, f == "monde", sc, t, idx)
         if not sans_sous_titres: self.sous_titres(c, sc, t)
@@ -589,7 +590,9 @@ class Video(Interfaces):
             c.drawColor(couleur("#0E1E55"))
             c.save(); P.appliquer(c); c.drawPicture(self.monde.picture_sol); self.couche_monde(c, sc, t, P); c.restore()
             lieu = sc.get("camera", {}).get("lieu")
-            dessine_ville(c, self.monde, P, T, self.extras_monde(sc, t), lieux_avant=[lieu] if lieu else [])
+            extras = self.extras_monde(sc, t); xc = self.extra_chantier(sc, t, T)
+            if xc: extras.append(xc)
+            dessine_ville(c, self.monde, P, T, extras, lieux_avant=[lieu] if lieu else [])
             if any(el.get("type") == "fil" for el in sc.get("elements", [])):
                 c.save(); P.appliquer(c); self.couche_monde(c, sc, t, P, dessus=True); c.restore()
         else:

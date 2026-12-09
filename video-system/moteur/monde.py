@@ -73,6 +73,8 @@ class Monde:
 
     def lieu(self, nom):
         """Lieu nommé de la ville (bâtiment administratif) : dict avec centre, hauteur, nom affiché, icône."""
+        ch = getattr(self, "chantier", None)
+        if nom == "chantier" and ch is not None: return {"centre": ch.centre, "h": 0, "nom": "chantier"}
         lieux = getattr(self, "lieux", {})
         if nom not in lieux: raise KeyError(f"lieu inconnu : {nom} (connus : {', '.join(lieux) or 'aucun, style plan'})")
         return lieux[nom]

@@ -52,7 +52,7 @@ class Interfaces:
             if el.get("type") != "panneau": continue
             t0 = self.instant(sc, el.get("debut"), 0.3)
             if t < t0: continue
-            x, y = self.point_monde(el["parcelle"]) if "parcelle" in el else (el["x"], el["y"])
+            x, y = self.point_monde(el["parcelle"]) if "parcelle" in el else self.point_monde(el["lieu"]) if "lieu" in el else (el["x"], el["y"])
             dx, dy = el.get("position", [0, 0])
             ex.append((x + dx, y + dy, lambda c, P, el=el, k=t - t0, x=x + dx, y=y + dy: self.panneau(c, P, el, k, x, y)))
         return ex
@@ -150,12 +150,18 @@ class Interfaces:
             c.translate(0, (1 - ease_out(k / 0.55)) * 420)
         tg = self.instant(sc, el.get("geste_debut"), None)
         kg = ease_in_out((t_sc - tg) / 0.4) if tg is not None else ease_in_out((k - 0.25) / 0.45)
+        geste = el.get("geste", "repos")
+        if el.get("geste_apres"):          # changement de geste : les mains reviennent au repos, puis le nouveau geste
+            tsw = self.instant(sc, el["geste_apres"].get("debut"), None)
+            if tsw is not None and t_sc >= tsw:
+                if t_sc < tsw + 0.3: kg *= 1 - ease_in_out((t_sc - tsw) / 0.3)
+                else: geste = el["geste_apres"].get("geste", "repos"); kg = ease_in_out((t_sc - tsw - 0.3) / 0.4)
         emo = el.get("emotion", "neutre")
         if el.get("emotion_apres"):
             te = self.instant(sc, el["emotion_apres"].get("debut"), None)
             if te is not None and t_sc >= te: emo = el["emotion_apres"]["emotion"]
         graine = (hash(el.get("role", "")) % 7) * 0.37 + el.get("graine", 0)
-        dessine_personne(c, x, y, taille, el.get("role", "acheteur"), emo, el.get("geste", "repos"), t=self._T + graine, kg=kg,
+        dessine_personne(c, x, y, taille, el.get("role", "acheteur"), emo, geste, t=self._T + graine, kg=kg,
                          miroir=el.get("miroir", False), alpha=a * clamp(k / 0.18), graine=graine)
         if el.get("nom"):
             f = police(el.get("taille_nom", 30), "ExtraBold"); tw = f.measureText(el["nom"])
@@ -164,7 +170,9 @@ class Interfaces:
             c.drawString(el["nom"], x - tw / 2, y + 50, f, skia.Paint(AntiAlias=True, Color=txt))
         if el.get("bulle"):
             tb = self.instant(sc, el.get("bulle_debut"), self.instant(sc, el.get("debut"), 0) + 0.5)
-            if t_sc >= tb: self.bulle(c, el, x, y - taille * 1.02, t_sc - tb, a)
+            tf = self.instant(sc, el.get("bulle_fin"), None)
+            ab = a * (1 - ease_in_out((t_sc - tf) / 0.25)) if tf is not None and t_sc > tf else a
+            if t_sc >= tb and ab > 0.01: self.bulle(c, el, x, y - taille * 1.02, t_sc - tb, ab)
 
     def bulle(self, c, el, x, y, k, a):
         """Bulle de parole au-dessus d'un personnage."""
@@ -467,4 +475,5 @@ class Interfaces:
                 if ty == "bouton" and el.get("clic"):
                     tcl = self.instant(sc, el.get("clic"), None)
                     if tcl is not None: ev.append((d0 + tcl, "clic", 0.8))
+        if hasattr(self, "sons_chantier"): ev += self.sons_chantier()
         return ev

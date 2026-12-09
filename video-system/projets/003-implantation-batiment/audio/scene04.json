@@ -1,0 +1,74 @@
+{
+ "mots": [
+  {
+   "mot": "Un",
+   "debut": 0.06,
+   "fin": 0.1
+  },
+  {
+   "mot": "terrain",
+   "debut": 0.18,
+   "fin": 0.5
+  },
+  {
+   "mot": "à",
+   "debut": 0.58,
+   "fin": 0.66
+  },
+  {
+   "mot": "forte",
+   "debut": 0.78,
+   "fin": 0.98
+  },
+  {
+   "mot": "pente,",
+   "debut": 1.06,
+   "fin": 1.54
+  },
+  {
+   "mot": "et",
+   "debut": 1.58,
+   "fin": 1.62
+  },
+  {
+   "mot": "vous",
+   "debut": 1.7,
+   "fin": 1.78
+  },
+  {
+   "mot": "ne",
+   "debut": 1.82,
+   "fin": 1.86
+  },
+  {
+   "mot": "savez",
+   "debut": 1.94,
+   "fin": 2.1
+  },
+  {
+   "mot": "pas",
+   "debut": 2.18,
+   "fin": 2.26
+  },
+  {
+   "mot": "par",
+   "debut": 2.34,
+   "fin": 2.42
+  },
+  {
+   "mot": "où",
+   "debut": 2.447,
+   "fin": 2.5
+  },
+  {
+   "mot": "commencer",
+   "debut": 2.58,
+   "fin": 2.98
+  },
+  {
+   "mot": "?",
+   "debut": 2.98,
+   "fin": 2.98
+  }
+ ]
+}

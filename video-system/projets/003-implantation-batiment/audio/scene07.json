@@ -1,0 +1,69 @@
+{
+ "mots": [
+  {
+   "mot": "Nous",
+   "debut": 0.107,
+   "fin": 0.147
+  },
+  {
+   "mot": "vous",
+   "debut": 0.227,
+   "fin": 0.307
+  },
+  {
+   "mot": "communiquons",
+   "debut": 0.387,
+   "fin": 0.867
+  },
+  {
+   "mot": "le",
+   "debut": 0.947,
+   "fin": 1.027
+  },
+  {
+   "mot": "pourcentage",
+   "debut": 1.107,
+   "fin": 1.587
+  },
+  {
+   "mot": "de",
+   "debut": 1.667,
+   "fin": 1.747
+  },
+  {
+   "mot": "pente",
+   "debut": 1.787,
+   "fin": 1.987
+  },
+  {
+   "mot": "réel,",
+   "debut": 2.067,
+   "fin": 2.627
+  },
+  {
+   "mot": "pour",
+   "debut": 2.707,
+   "fin": 2.787
+  },
+  {
+   "mot": "prendre",
+   "debut": 2.907,
+   "fin": 3.188
+  },
+  {
+   "mot": "les",
+   "debut": 3.267,
+   "fin": 3.348
+  },
+  {
+   "mot": "meilleures",
+   "debut": 3.427,
+   "fin": 3.747
+  },
+  {
+   "mot": "décisions.",
+   "debut": 3.827,
+   "fin": 4.246
+  }
+ ]
+}

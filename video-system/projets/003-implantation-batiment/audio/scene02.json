@@ -1,0 +1,44 @@
+{
+ "mots": [
+  {
+   "mot": "Un",
+   "debut": 0.06,
+   "fin": 0.14
+  },
+  {
+   "mot": "bâtiment,",
+   "debut": 0.22,
+   "fin": 1.02
+  },
+  {
+   "mot": "des",
+   "debut": 1.1,
+   "fin": 1.18
+  },
+  {
+   "mot": "mouvements",
+   "debut": 1.26,
+   "fin": 1.58
+  },
+  {
+   "mot": "de",
+   "debut": 1.62,
+   "fin": 1.66
+  },
+  {
+   "mot": "terre",
+   "debut": 1.74,
+   "fin": 1.9
+  },
+  {
+   "mot": "importants",
+   "debut": 2.06,
+   "fin": 2.38
+  },
+  {
+   "mot": "?",
+   "debut": 2.38,
+   "fin": 2.38
+  }
+ ]
+}

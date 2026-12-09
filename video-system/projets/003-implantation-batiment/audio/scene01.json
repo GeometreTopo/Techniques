@@ -1,0 +1,39 @@
+{
+ "mots": [
+  {
+   "mot": "Vous",
+   "debut": 0.0,
+   "fin": 0.16
+  },
+  {
+   "mot": "avez",
+   "debut": 0.28,
+   "fin": 0.4
+  },
+  {
+   "mot": "un",
+   "debut": 0.44,
+   "fin": 0.48
+  },
+  {
+   "mot": "projet",
+   "debut": 0.56,
+   "fin": 0.8
+  },
+  {
+   "mot": "de",
+   "debut": 0.84,
+   "fin": 0.88
+  },
+  {
+   "mot": "construction",
+   "debut": 0.96,
+   "fin": 1.52
+  },
+  {
+   "mot": "?",
+   "debut": 1.52,
+   "fin": 1.52
+  }
+ ]
+}

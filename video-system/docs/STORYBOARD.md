@@ -27,6 +27,7 @@ Squelette prêt à remplir : `python3 moteur/nouveau.py "Titre de la vidéo"`.
 | `terrains_nus` | parcelles `[bx, by, k]` laissées en latérite (terrain à vendre, sans maison) |
 | `lieux` | réglages des bâtiments, par exemple `{"notaire": {"bloc": [4, 2]}}` |
 | `minicarte` | mini-carte en haut à gauche (par défaut : seulement en style `plan`) |
+| `chantier` | un îlot devient un terrain de chantier en pente (`moteur/chantier.py`, vidéo 003) : `{"bloc": [3, 5], "denivele": 130, "emprise": [u0, v0, u1, v1], "hauteur_batiment": 92, "station": [u, v]}` ; lieu `chantier` |
 
 **Lieux** (bâtiments repères, chacun sur une place avec enseigne) : `conservation` (Conservation foncière), `cadastre`,
 `tribunal`, `notaire`, `banque`. Ils s'utilisent partout : `"camera": {"lieu": "notaire"}`, `"lieu": "cadastre"` dans un
@@ -55,6 +56,23 @@ La même référence donne toujours la même parcelle.
 
 Flou, voile et teinte glissent en 0,6 s depuis la valeur de la scène précédente (mise au point, pas de coupe).
 
+### Chantier (`"chantier"` dans une scène)
+Couches animées de 0 à 1 ; leur valeur passe d'une scène à l'autre. Une valeur seule (`"relief": 1`) anime en 0,9 s depuis le
+début de la scène ; sinon `{"a": 1, "debut": "@mot", "duree": 2.5, "de": 0}`. Une couche qui redescend s'efface en fondu.
+
+| couche | effet |
+|---|---|
+| `relief` | le terrain se soulève et prend sa pente (courbes de niveau, coupe du sol en façade) |
+| `fil` | le futur bâtiment en fil de fer lumineux (maquette) |
+| `tas` | terrassements : tas de terre et pelleteuse qui creuse |
+| `plan_sol` | le plan se dessine sur le sol : emprise, cloisons, mur courbe, axes A-B-C / 1-2-3, cote, rampe |
+| `station` | station totale sur trépied et son opérateur |
+| `implantation` | emprise tracée en jaune, 9 piquets posés sous la visée laser de la station, chaises et cordeaux |
+| `pente` | flèche de pente qui descend le terrain |
+| `batiment` | fouille, plateforme, murs qui montent, planchers, fenêtres, toit-terrasse, rampe vers la porte |
+
+La couverture prend ses propres valeurs fixes : `"couverture": {"chantier": {"relief": 1, "implantation": 1, "station": 1}, …}`.
+
 ### Caméra
 ```json
 {"lieu": "conservation", "zoom": 1.2}
@@ -73,6 +91,9 @@ Flou, voile et teinte glissent en 0,6 s depuis la valeur de la scène précéden
 - `debut` : secondes depuis le début de la scène, ou `"@mot"` / `"@mot+0.3"` (au moment où le mot est dit). `fin` : idem.
 - `anim` : `pop`, `monte`, `gauche`, `fondu` (et `droite` pour un personnage).
 - Position : `x`, `y` (écran 1080 × 1920), ou `lieu` / `parcelle` + `decalage: [dx, dy]` (l'élément suit la caméra).
+- `reste: true` : l'élément ne s'efface pas à la fin de la scène. Pour garder un personnage d'une scène à l'autre sans clignement :
+  `reste: true` dans la première, puis dans la suivante le même personnage (mêmes `x`, `y`, `taille`) avec `debut: -1`,
+  `anim: "aucune"` et `geste_debut: -1`.
 - **Zone sûre** : contenu entre y 250 et 1400 ; les sous-titres occupent y 1400–1530 ; pieds des personnages vers y 1290.
 
 ## Éléments du monde (posés au sol, suivent la caméra)
@@ -83,7 +104,7 @@ Flou, voile et teinte glissent en 0,6 s depuis la valeur de la scène précéden
 | `cloture` | `parcelle`, `cote` (0–3), `decalage` : clôture rouge qui empiète |
 | `emprise` | `parcelle`, `angle`, `longueur`, `largeur` : bande hachurée rouge (projet routier) |
 | `fil` | `de`, `a` (lieu ou parcelle), `couleur`, `courbure`, `duree` : fil rouge en pointillés avec flèche |
-| `panneau` | `parcelle`, `texte` (`"TERRAIN\nÀ VENDRE"`) : panneau planté qui pousse du sol |
+| `panneau` | `parcelle` ou `lieu` (+ `position: [dx, dy]` en unités du monde), `texte` (`"TERRAIN\nÀ VENDRE"`), `couleur` : panneau planté qui pousse du sol |
 
 ## Éléments à l'écran
 | type | champs |
@@ -94,7 +115,9 @@ Flou, voile et teinte glissent en 0,6 s depuis la valeur de la scène précéden
 | `document` | `titre`, `numero`, `icone`, `couleur`, `sceau`, `echelle`, `angle`, `depuis` (la fiche sort du bâtiment ou de la parcelle), `signature` (une signature se trace) |
 | `liste` | `items: [{"texte", "icone", "couleur", "debut"}]` (`icone` : `ok`, `non` ou une icône de la bibliothèque), `barre` (texte rayé), `y`, `taille` |
 | `checklist` | `titre`, `items: [{"texte", "icone"}]`, `depart`, `pas` : coches en cascade |
-| `personne` | `role`, `emotion`, `geste`, `taille`, `miroir`, `nom` (sous les pieds), `bulle` + `bulle_debut`, `geste_debut`, `emotion_apres: {"debut", "emotion"}`, `anim` |
+| `personne` | `role`, `emotion`, `geste`, `taille`, `miroir`, `nom` (sous les pieds), `bulle` + `bulle_debut` + `bulle_fin`, `geste_debut`, `geste_apres: {"debut", "geste"}`, `emotion_apres: {"debut", "emotion"}`, `anim` (`aucune` : pas d'entrée) |
+| `plan` | chantier : carte « PLAN DE FONDATION » (blueprint) dont les axes, longrines et semelles se dessinent ; `vers_sol` : instant où le plan se projette sur le terrain (faisceaux vers l'emprise) ; `titre`, `x`, `y`, `largeur`, `hauteur` |
+| `profil` | chantier : carte « PENTE RÉELLE DU TERRAIN » : coupe, dénivelé et distance, compteur (`valeur`, `compteur`, `duree_compteur`), `formule`, `exemple`, puces `items` à `decisions` ; `y` (haut de la carte) |
 | `chat` | `titre`, `statut`, `messages: [{"texte", "de": "eux"/"moi", "debut", "alerte"}]`, `y`, `hauteur` : bulles qui arrivent sur les mots, indicateur de frappe |
 | `alerte` | `titre`, `texte`, `icone`, `couleur`, `bouton`, `clic` : fenêtre d'alerte qui secoue |
 | `commentaire` | `texte` (`ACHAT`), `frappe` (début de la saisie), `pas` (s par lettre), `envoi` (clic sur Envoyer), `invite` |

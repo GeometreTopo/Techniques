@@ -1,0 +1,64 @@
+{
+ "mots": [
+  {
+   "mot": "Avec",
+   "debut": 0.092,
+   "fin": 0.292
+  },
+  {
+   "mot": "votre",
+   "debut": 0.372,
+   "fin": 0.532
+  },
+  {
+   "mot": "plan",
+   "debut": 0.612,
+   "fin": 0.772
+  },
+  {
+   "mot": "de",
+   "debut": 0.812,
+   "fin": 0.852
+  },
+  {
+   "mot": "fondation,",
+   "debut": 0.932,
+   "fin": 1.652
+  },
+  {
+   "mot": "nous",
+   "debut": 1.692,
+   "fin": 1.812
+  },
+  {
+   "mot": "posons",
+   "debut": 1.892,
+   "fin": 2.212
+  },
+  {
+   "mot": "les",
+   "debut": 2.292,
+   "fin": 2.372
+  },
+  {
+   "mot": "bons",
+   "debut": 2.452,
+   "fin": 2.612
+  },
+  {
+   "mot": "repères",
+   "debut": 2.732,
+   "fin": 2.932
+  },
+  {
+   "mot": "au",
+   "debut": 3.012,
+   "fin": 3.092
+  },
+  {
+   "mot": "sol.",
+   "debut": 3.172,
+   "fin": 3.439
+  }
+ ]
+}
