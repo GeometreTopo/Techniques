@@ -11,9 +11,9 @@ Il ne remplace Rose que sur décision du propriétaire, après écoute.
 |---|---|
 | Modèle | Chatterbox Multilingual (Resemble AI), licence MIT, 23 langues dont le français |
 | Coût | Aucun : il tourne sur le processeur du conteneur, sans compte ni clé |
-| Vitesse | Une prise demande environ 6 fois sa durée. Avec le contrôle et les reprises, la voix de la vidéo 003 (8 phrases, 25 s) a demandé 7 min |
+| Vitesse | Une prise demande environ 6 fois sa durée. Avec le contrôle et les reprises, la voix de la vidéo 003 (8 phrases, 28 s) a demandé 3 min 40 avec la voix féminine, 7 min avec la voix intégrée |
 | Qualité | Voix naturelle, intonation moins fine que Rose. Le modèle ajoute parfois des mots après une phrase : ils sont coupés automatiquement |
-| Accent | La voix intégrée n'est pas française : sur la 003, 75 mots sur 80 retrouvés, « pente » entendu « ponte », « Géomètre Topo » mal reconnu. L'accent suit la voix de référence : une référence française est nécessaire pour publier |
+| Accent | Il suit la voix de référence. Voix féminine française (défaut) : 77 mots sur 80 retrouvés sur la 003, dont deux écarts d'orthographe seulement (« pantes », « réelle »), et « Géomètre » entendu « Geometry », à écouter. Voix intégrée : 75 sur 80, accent étranger (« pente » entendu « ponte ») |
 | Filigrane | Chaque fichier porte le filigrane inaudible « Perth » de Resemble AI, qui marque l'audio comme généré. Ne pas le retirer |
 
 ## Installer (à chaque nouvelle session)
@@ -41,7 +41,7 @@ Pour chaque phrase, le script :
 4. coupe au premier silence ce que le modèle a ajouté après la phrase ;
 5. refait la phrase avec une autre graine si un mot manque ou si un surplus est entendu, dans la limite de 3 prises.
 
-À la fin, le script affiche un bilan, par exemple « 75/80 mots retrouvés ». Une phrase sous 90 % est signalée
+À la fin, le script affiche un bilan, par exemple « 77/80 mots retrouvés ». Une phrase sous 90 % est signalée
 « à réécouter ».
 
 **Brancher la voix dans la vidéo, seulement si le propriétaire a choisi cette voix.** `aligner` remplace
