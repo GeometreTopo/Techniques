@@ -1,0 +1,4 @@
+sortie/
+__pycache__/
+projets/*/audio/*.mp3
+projets/*/audio/*.wav

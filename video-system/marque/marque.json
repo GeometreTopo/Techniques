@@ -1,0 +1,36 @@
+{
+  "nom": "Géomètre Topo",
+  "palette": {
+    "fond": "#0D1B4B",
+    "fond2": "#13286B",
+    "accent": "#F2B705",
+    "vert": "#4CD06F",
+    "rouge": "#E5484D",
+    "blanc": "#FFFFFF",
+    "parcelle": "#15296A",
+    "route": "#21377F",
+    "ligne": "#FFFFFF"
+  },
+  "logo_badge": "logo-badge.png",
+  "logo_transparent": "logo-transparent.png",
+  "contact": {
+    "whatsapp": "+237 697 813 446",
+    "site": "geometre-topo.vercel.app",
+    "email": "geometretopogeometre@gmail.com"
+  },
+  "voix": {
+    "fournisseur": "elevenlabs",
+    "voice_id": "J98ihvzfUhntVxCl0jCF",
+    "nom_voix": "Rose",
+    "model_id": "eleven_v4",
+    "model_secours": "eleven_multilingual_v2",
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.15
+  },
+  "audio": {
+    "lufs": -16,
+    "true_peak": -1.5,
+    "musique_volume": 0.12
+  }
+}

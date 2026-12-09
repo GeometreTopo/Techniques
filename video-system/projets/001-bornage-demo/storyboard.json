@@ -1,0 +1,77 @@
+{
+  "titre": "Bornez avant de construire",
+  "graine": 7,
+  "scenes": [
+    {
+      "sous_titre": "Vous voulez construire ? Savez-vous exactement où s'arrête votre *terrain* ?",
+      "camera": {"vue": "ensemble"},
+      "elements": [
+        {"type": "titre", "texte": "OÙ S'ARRÊTE\nVOTRE *TERRAIN* ?", "y": 520, "taille": 84, "debut": 0.2},
+        {"type": "badge", "symbole": "?", "x": 540, "y": 860, "debut": "@exactement"}
+      ]
+    },
+    {
+      "sous_titre": "Sans *bornes* visibles, une clôture mal placée peut déborder chez le *voisin*.",
+      "camera": {"parcelle": [3, 4, 2], "zoom": 1.45, "dx": 150},
+      "elements": [
+        {"type": "surbrillance", "parcelle": [3, 4, 2], "couleur": "accent", "debut": 0.6},
+        {"type": "etiquette", "texte": "Votre parcelle", "parcelle": [3, 4, 2], "decalage": [0, -40], "style": "clair", "debut": 0.9},
+        {"type": "cloture", "parcelle": [3, 4, 2], "cote": 1, "decalage": 55, "debut": "@clôture"},
+        {"type": "etiquette", "texte": "Chez le voisin", "parcelle": [3, 4, 3], "decalage": [0, -60], "style": "rouge", "debut": "@déborder"},
+        {"type": "titre", "texte": "*RISQUE* DE LITIGE", "y": 380, "style": "rouge", "taille": 66, "debut": "@voisin"}
+      ]
+    },
+    {
+      "sous_titre": "Le *bornage* fixe les limites de votre parcelle sur le terrain, avec des bornes posées et repérées.",
+      "camera": {"parcelle": [3, 4, 2], "zoom": 2.1},
+      "elements": [
+        {"type": "trace", "parcelle": [3, 4, 2], "debut": "@fixe", "duree": 2.2},
+        {"type": "titre", "texte": "LE *BORNAGE*", "y": 360, "taille": 80, "debut": 0.2},
+        {"type": "etiquette", "texte": "Limites fixées sur le terrain", "y": 1320, "x": 540, "style": "accent", "debut": "@bornes"}
+      ]
+    },
+    {
+      "sous_titre": "Nous mesurons chaque sommet avec des *instruments de précision*, puis nous dressons le *plan*.",
+      "fond": "courbes",
+      "transition": "pousse",
+      "elements": [
+        {"type": "titre", "texte": "MESURE &\n*PLAN DE BORNAGE*", "y": 470, "taille": 72, "debut": 0.2},
+        {"type": "etiquette", "texte": "Relevé de chaque sommet", "x": 540, "y": 800, "style": "clair", "taille": 46, "debut": "@sommet"},
+        {"type": "etiquette", "texte": "AutoCAD • Covadis • QGIS", "x": 540, "y": 960, "style": "vert", "taille": 46, "debut": "@instruments"},
+        {"type": "etiquette", "texte": "Plan de bornage remis", "x": 540, "y": 1120, "style": "accent", "taille": 46, "debut": "@plan"}
+      ]
+    },
+    {
+      "sous_titre": "Résultat : des *limites claires*, des voisins informés et un projet *sécurisé*.",
+      "fond": "grille",
+      "transition": "volet",
+      "elements": [
+        {"type": "titre", "texte": "RÉSULTAT", "y": 400, "style": "accent", "taille": 80, "debut": 0.15},
+        {"type": "liste", "y": 720, "taille": 48, "items": [
+          {"texte": "Limites claires", "debut": "@limites"},
+          {"texte": "Voisins informés", "debut": "@voisins"},
+          {"texte": "Projet sécurisé", "debut": "@projet"}
+        ]}
+      ]
+    },
+    {
+      "sous_titre": "Avant de construire, contactez *Géomètre Topo* sur WhatsApp.",
+      "fond": "degrade",
+      "transition": "fondu",
+      "sans_habillage": true,
+      "elements": [
+        {"type": "logo", "y": 640, "largeur": 760, "debut": 0.1},
+        {"type": "contact", "y": 1130, "debut": "@contactez"}
+      ]
+    }
+  ],
+  "couverture": {
+    "camera": {"parcelle": [3, 4, 2], "zoom": 1.7},
+    "elements": [
+      {"type": "trace", "parcelle": [3, 4, 2]},
+      {"type": "titre", "texte": "AVANT DE\n*CONSTRUIRE*", "y": 420, "taille": 96},
+      {"type": "tampon", "texte": "BORNEZ !", "x": 540, "y": 1180, "couleur": "accent", "taille": 110},
+      {"type": "etiquette", "texte": "WhatsApp +237 697 813 446", "x": 540, "y": 1560, "style": "vert", "taille": 46}
+    ]
+  }
+}
