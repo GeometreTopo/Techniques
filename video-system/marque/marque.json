@@ -28,6 +28,14 @@
     "similarity_boost": 0.8,
     "style": 0.15
   },
+  "voix_libre": {
+    "moteur": "chatterbox-multilingual",
+    "reference": "voix-libre/reference-fr-f1.flac",
+    "description": "voix féminine française, référence de la démo officielle Resemble AI (voir voix-libre/SOURCE.md)",
+    "exageration": 0.5,
+    "cfg": 0.5,
+    "graine": 1
+  },
   "audio": {
     "lufs": -16,
     "true_peak": -1.5,

@@ -2,7 +2,7 @@
 """Voix off gratuite et locale avec Chatterbox (Resemble AI, licence MIT), en secours d'ElevenLabs.
 
 À lancer avec le Python de l'environnement dédié (bash installer-voix-libre.sh) :
-    .venv-voix/bin/python moteur/voix_libre.py projets/<p> [--reference voix.wav] [--scenes 1,2] [--vers audio-libre]
+    .venv-voix/bin/python moteur/voix_libre.py projets/<p> [--scenes 1,2] [--vers audio-libre] [--reference voix.wav|integree]
 
 Chaque phrase est générée puis réécoutée par une transcription locale (faster-whisper) et contrôlée :
   - le surplus que le modèle ajoute parfois après la phrase (mots inventés, répétition) est coupé au premier silence ;
@@ -16,9 +16,10 @@ Ensuite, avec le Python habituel, la découpe en scènes et le calage des sous-t
     python3 moteur/voix.py aligner projets/<p> <vers>/voix-complete.wav <vers>/voix-complete.mots.json
 Cette dernière commande remplace audio/sceneNN.mp3 : seulement si le propriétaire a choisi cette voix.
 
-Voix : sans --reference, la voix intégrée au modèle. Avec --reference, la voix d'un enregistrement propre de 10 à 30 s,
-uniquement celle d'une personne qui a donné son accord (le propriétaire par exemple) : jamais « Rose » ni une voix d'un
-service tiers. Chaque fichier produit porte le filigrane inaudible « Perth » de Resemble AI.
+Voix : par défaut, la voix féminine française de marque/marque.json (« voix_libre » : référence, expressivité, graine).
+--reference integree : la voix intégrée au modèle (accent étranger). --reference fichier : un enregistrement propre de 10 à
+30 s, uniquement d'une personne qui a donné son accord : jamais « Rose » ni une voix d'un service tiers.
+Chaque fichier produit porte le filigrane inaudible « Perth » de Resemble AI.
 """
 import sys, os, re, json, time, argparse, difflib, warnings
 
@@ -92,15 +93,16 @@ def couper(x, sr, t_fin, t_parasite):
 def main():
     ap = argparse.ArgumentParser(description="Voix off locale (Chatterbox) pour un projet Géomètre Topo")
     ap.add_argument("projet")
-    ap.add_argument("--reference", help="enregistrement de 10 à 30 s d'une voix autorisée (wav ou mp3)")
+    ap.add_argument("--reference", help="« integree », ou un enregistrement de 10 à 30 s d'une voix autorisée "
+                                        "(défaut : la référence de marque.json)")
     ap.add_argument("--scenes", help="numéros de scènes, par exemple 1,2 (défaut : toutes)")
     ap.add_argument("--vers", default="audio-libre", help="dossier de sortie, relatif au projet (défaut : audio-libre)")
     ap.add_argument("--silence", type=float, default=0.6, help="silence entre deux scènes (s)")
-    ap.add_argument("--exageration", type=float, default=0.5, help="expressivité, 0.25 à 1 (défaut 0.5)")
-    ap.add_argument("--cfg", type=float, default=0.5, help="fidélité au rythme de la référence, 0 à 1 (défaut 0.5)")
+    ap.add_argument("--exageration", type=float, help="expressivité, 0.25 à 1 (défaut : marque.json, sinon 0.5)")
+    ap.add_argument("--cfg", type=float, help="fidélité au rythme de la référence, 0 à 1 (défaut : marque.json, sinon 0.5)")
     ap.add_argument("--essais", type=int, default=3, help="prises au plus par phrase (défaut 3)")
     ap.add_argument("--seuil", type=float, default=0.9, help="part des mots à retrouver pour accepter une prise")
-    ap.add_argument("--graine", type=int, default=1, help="graine du tirage (même graine, même voix)")
+    ap.add_argument("--graine", type=int, help="graine du tirage, même graine, même voix (défaut : marque.json, sinon 1)")
     ap.add_argument("--fils", type=int, default=max(1, (os.cpu_count() or 2) - 1), help="cœurs utilisés")
     a = ap.parse_args()
 
@@ -109,7 +111,15 @@ def main():
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     from faster_whisper import WhisperModel
 
-    sb, _ = charger(a.projet)
+    sb, mq = charger(a.projet)
+    vl = mq.get("voix_libre", {})
+    for cle, defaut in (("exageration", 0.5), ("cfg", 0.5), ("graine", 1)):
+        if getattr(a, cle) is None: setattr(a, cle, vl.get(cle, defaut))
+    if a.reference is None and vl.get("reference"):
+        a.reference = os.path.join(os.path.dirname(os.path.join(a.projet, sb.get("marque", "../../marque/marque.json"))),
+                                   vl["reference"])
+    if a.reference == "integree": a.reference = None
+    if a.reference and not os.path.exists(a.reference): sys.exit(f"Voix de référence introuvable : {a.reference}")
     choix = {int(n) for n in a.scenes.split(",")} if a.scenes else None
     textes = [(i + 1, texte_parle(sc)) for i, sc in enumerate(sb["scenes"])
               if texte_parle(sc) and (choix is None or i + 1 in choix)]
@@ -121,7 +131,8 @@ def main():
     m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
     if a.reference: m.prepare_conditionals(a.reference, exaggeration=a.exageration)
     w = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=a.fils)
-    print(f"Modèles chargés en {time.time() - t0:.0f} s", flush=True)
+    print(f"Modèles chargés en {time.time() - t0:.0f} s. Voix : {os.path.normpath(a.reference) if a.reference else 'intégrée'}"
+          f", expressivité {a.exageration}, cfg {a.cfg}, graine {a.graine}", flush=True)
 
     blanc = np.zeros(int(a.silence * m.sr), dtype=np.float32)
     morceaux, tous, t_cur, attendus, retrouves = [], [], 0.0, 0, 0

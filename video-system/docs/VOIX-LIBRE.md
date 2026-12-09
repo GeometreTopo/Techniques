@@ -27,9 +27,9 @@ Whisper « small », soit 3 min environ.
 ## Produire la voix d'un projet
 ```bash
 cd video-system
-.venv-voix/bin/python moteur/voix_libre.py projets/<p>                  # toutes les scènes
+.venv-voix/bin/python moteur/voix_libre.py projets/<p>                  # toutes les scènes, voix féminine française
 .venv-voix/bin/python moteur/voix_libre.py projets/<p> --scenes 1,2     # essai sur deux phrases
-.venv-voix/bin/python moteur/voix_libre.py projets/<p> --reference marque/voix-reference.wav
+.venv-voix/bin/python moteur/voix_libre.py projets/<p> --reference marque/voix-libre/autre-voix.wav   # autre voix
 ```
 La sortie va dans `projets/<p>/audio-libre/` (non versionné) : `voix-complete.wav` et `voix-complete.mots.json`.
 
@@ -54,13 +54,22 @@ python3 moteur/voix.py aligner projets/<p> projets/<p>/audio/voix-complete.mp3 p
 Ensuite, noter dans le bloc `"voix"` du storyboard : `"fournisseur": "Chatterbox (local)"`, la référence et la graine.
 Comme pour ElevenLabs, les MP3 retenus sont versionnés.
 
-## Voix de référence (voix maison)
-Sans `--reference`, Chatterbox parle avec sa voix intégrée. Pour une voix propre à Géomètre Topo :
+## Voix utilisée
+Par défaut, le script prend une **voix féminine française** : `marque/voix-libre/reference-fr-f1.flac`, déclarée dans
+`marque.json` (bloc `voix_libre` : référence, expressivité, cfg, graine). C'est la référence française de la démo officielle
+de Resemble AI. Son origine et ses limites sont décrites dans `marque/voix-libre/SOURCE.md`.
+- `--reference integree` donne la voix intégrée au modèle : hauteur moyenne 150 Hz, ni nettement féminine ni masculine,
+  accent étranger.
+- `--reference fichier` donne une autre voix (règles ci-dessous). Pour en changer durablement, remplacer la référence dans
+  `marque.json`.
+
+## Changer de voix (voix maison)
+Pour une voix enregistrée pour Géomètre Topo :
 - la référence doit être **uniquement** la voix du propriétaire, ou celle d'une personne qui a donné son accord par écrit.
   Jamais « Rose », jamais la voix d'un autre service, d'une personnalité ou d'une vidéo trouvée en ligne ;
 - 10 à 30 s de parole naturelle, une seule personne, au ton des vidéos (calme, rassurant) ;
 - pièce calme, sans musique ni écho, téléphone à 20 cm de la bouche. Fichier WAV ou MP3, à téléverser sur la branche de
-  travail dans `video-system/marque/` (GitHub : Add file › Upload files) ;
+  travail dans `video-system/marque/voix-libre/` (GitHub : Add file › Upload files) ;
 - garder la même référence et la même graine pour toutes les vidéos : une seule voix, toujours la même.
 
 Réglages :

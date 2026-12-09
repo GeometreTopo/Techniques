@@ -33,8 +33,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 - **Voix** : ElevenLabs, voix « Rose » (`J98ihvzfUhntVxCl0jCF`), modèle `eleven_v4`. Une seule voix par vidéo, toujours la même.
   Les crédits sont limités : toujours estimer le coût avant de générer, **ne jamais relancer une génération** (chaque appel est facturé),
   ne jamais régénérer pour « tester ». Les MP3 sont versionnés dans le dépôt. Jamais edge-tts « Denise » ni de voix robotique.
-  Secours gratuit et local : Chatterbox (`video-system/docs/VOIX-LIBRE.md`), seulement si les crédits manquent ou sur décision
-  du propriétaire après écoute. Jamais de clonage de « Rose » ni d'une voix sans l'accord de la personne.
+  Secours gratuit et local : Chatterbox, voix féminine française par défaut (`video-system/docs/VOIX-LIBRE.md`), seulement si
+  les crédits manquent ou sur décision du propriétaire après écoute. Jamais de clonage de « Rose » ni d'une voix sans l'accord
+  de la personne.
 - **Sécurité** : ne jamais versionner d'URL signée, de jeton ou de clé API.
 - **Git** : pousser sur la branche de développement indiquée par la session. Ne pas créer de pull request sans demande.
   `sortie/` n'est pas versionné : les vidéos se livrent avec SendUserFile.
