@@ -168,7 +168,9 @@ et vignette du fichier). Le rappeler dans le rapport et joindre aussi `couvertur
 - Écouter n'est pas possible : le calage repose sur la transcription mot à mot. Le dire dans le rapport si une scène est en horodatage estimé.
 
 ## 8. Livrer
-1. `SendUserFile` : `sortie/<p>/video.mp4`, `sortie/<p>/couverture.jpg`, `projets/<p>/publication.txt`.
+1. `SendUserFile` : `sortie/<p>/video.mp4`, `sortie/<p>/couverture.jpg` et le texte du post sous un nom qui identifie la vidéo
+   (le propriétaire reçoit sinon plusieurs « publication.txt ») : `cp projets/<p>/publication.txt sortie/<p>/<p>-texte-post.txt`.
+   Le texte commence par son titre en capitales.
 2. Rapport en 3 à 6 lignes, en français : ce qui a été fait (idées et effets retenus), durée, crédits ElevenLabs consommés,
    points à vérifier, limite connue.
 3. Versionner le projet : `git add video-system/projets/<p>` (storyboard, script, publication, audio MP3 et JSON), commit, push.
