@@ -17,7 +17,7 @@ deux comptes, sinon rien n'est envoyé. Mise en place et limites : docs/PUBLICAT
   python3 moteur/publier.py projets/<p> --conteneur ID publie sur Instagram une vidéo déjà envoyée
 Chaque envoi est noté dans projets/<p>/publications.json (identifiants et liens publics, jamais de jeton).
 """
-import argparse, datetime, hashlib, json, os, re, subprocess, sys, time, unicodedata
+import argparse, datetime, hashlib, json, os, re, shutil, subprocess, sys, time, unicodedata
 from zoneinfo import ZoneInfo
 
 import requests
@@ -115,12 +115,17 @@ def preparer(projet, source=None, rendre=False):
     moov en tête, sans liste d'édition ni vignette intégrée (la miniature est posée à part)."""
     nom = os.path.basename(projet.rstrip("/"))
     src = source or os.path.join(RACINE, "sortie", nom, "video.mp4")
+    fournie = os.path.join(projet, "video.mp4")                    # vidéo fournie par le propriétaire (versionnée)
+    if not source and not os.path.exists(src) and os.path.exists(fournie):
+        os.makedirs(os.path.dirname(src), exist_ok=True)
+        for f in ("video.mp4", "couverture.jpg"):
+            if os.path.exists(os.path.join(projet, f)): shutil.copy2(os.path.join(projet, f), os.path.join(os.path.dirname(src), f))
     if not os.path.exists(src) and rendre and not source:          # session neuve : sortie/ n'est pas versionné
         print("rendu final de la vidéo (quelques minutes)…", flush=True)
         subprocess.check_call([sys.executable, os.path.join(RACINE, "moteur", "rendu.py"), projet], cwd=RACINE)
     if not os.path.exists(src): raise ErreurMeta(f"vidéo introuvable : {src} (lancer le rendu final, ou --rendre)")
     sb = os.path.join(projet, "storyboard.json")
-    if not source and os.path.getmtime(sb) > os.path.getmtime(src) + 60:
+    if not source and os.path.exists(sb) and os.path.getmtime(sb) > os.path.getmtime(src) + 60:
         print(f"attention : storyboard modifié après le rendu de {os.path.relpath(src, RACINE)} ; vérifier que c'est la "
               "dernière version (sinon relancer le rendu final, ou choisir la vidéo avec --video)")
     dest = os.path.join(os.path.dirname(src), "publication-meta.mp4")
@@ -158,9 +163,12 @@ def legende(projet):
 
 def miniature_ms(projet):
     """Instagram choisit la miniature par instant : la couverture occupe le début de nos vidéos."""
-    sb = json.load(open(os.path.join(projet, "storyboard.json"), encoding="utf-8"))
-    couv = sb.get("couverture_en_ouverture", 0)
-    return int(min(couv / 2, 0.3) * 1000) if couv else 0
+    for nom in ("storyboard.json", "video.json"):                  # video.json : vidéo fournie par le propriétaire
+        f = os.path.join(projet, nom)
+        if os.path.exists(f):
+            couv = json.load(open(f, encoding="utf-8")).get("couverture_en_ouverture", 0)
+            return int(min(couv / 2, 0.3) * 1000) if couv else 0
+    return 0
 
 
 # ------------------------------------------------------------------ envoi des fichiers

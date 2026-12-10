@@ -71,6 +71,10 @@ Claude contrôle le rendu pendant l'attente (`rapport.json`, première image), p
 Ne pas archiver la session tant que des rappels sont en attente.
 Ne pas reprendre pour Instagram la copie que rend Facebook (champ `source`) : elle est en 720p à 1,5 Mbit/s.
 
+**Vidéo fournie par le propriétaire** (montée hors du moteur) : la placer dans `projets/<p>/video.mp4`, sans métadonnées,
+avec `couverture.jpg` et `video.json` (`"couverture_en_ouverture"` : durée en secondes de la miniature au début). Le script
+la copie dans `sortie/<p>/` si elle y manque. Pas besoin de `--rendre`. Exemple : `projets/006-on-fera-les-papiers-apres`.
+
 ## Ce que fait le script
 - **Vidéo envoyée.** C'est une copie `publication-meta.mp4` faite pour Meta : H.264 sans images B, GOP fermé de 2 s, AAC
   128 kbit/s 48 kHz stéréo, moov en tête, sans liste d'édition (Instagram les refuse) et sans vignette intégrée.
