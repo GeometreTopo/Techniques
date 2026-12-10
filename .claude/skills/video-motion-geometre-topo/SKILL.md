@@ -146,11 +146,17 @@ python3 moteur/rendu.py projets/<p>                # final : sortie/<p>/video.mp
 ```
 Le rendu final se répartit en tranches parallèles (cœurs − 1, au plus 4 ; `--parallele N` pour forcer).
 Compter environ 5 min pour 75 s de vidéo sur 4 cœurs. Lancer le rendu en arrière-plan et avancer la doc ou la publication pendant ce temps.
-Fichier à taille imposée (ex. 28 Mo pour un envoi) : `--taille 28 --sortie sortie/<p>-28mo`. Même définition, même cadence,
-même son : les tranches sont rendues sans perte, puis un seul encodage H.264 en deux passes (veryslow, réglage film) répartit
-le débit (plus pour l'herbe et le mouvement, moins pour les textes et les fonds unis). Compter 10 min de plus. `rapport.json`
-donne la taille obtenue et la SSIM par rapport à l'image sans perte (0,97 ou plus : différence invisible sur téléphone).
-Les images réelles (herbe, feuillage) sont les plus coûteuses : c'est là que la finesse baisse un peu si la taille est très serrée.
+Fichier à taille imposée (ex. 28 Mo ou 15 Mo pour un envoi) : `--taille 28 --sortie sortie/<p>-28mo`. Même définition, même
+cadence : les tranches sont rendues sans perte, puis un seul encodage H.264 en deux passes (veryslow) répartit le débit (plus
+pour le mouvement et les détails, moins pour les textes et les fonds unis). Réglage automatique : « film » s'il y a des plans
+filmés, « animation » pour les illustrations et le motion design (`"reglage_compression"` dans le storyboard pour l'imposer).
+La miniature d'ouverture reçoit 3 fois plus de débit (première image nette : c'est l'aperçu) et la vignette intégrée est une
+copie en 720 px de large. Si l'image tombe sous 1,5 Mbit/s, le son passe de 192 à 128 kbit/s (cas de 15 Mo pour 1 min 38).
+Compter 10 à 15 min de plus. `rapport.json` donne la taille, les débits, le réglage et la SSIM par rapport à l'image sans perte
+(0,97 ou plus : différence invisible sur téléphone). Les détails fins en mouvement (herbe, feuillage, carte entière qui défile)
+sont les plus coûteux : c'est là que la finesse baisse si la taille est très serrée.
+Le propriétaire demande « la miniature » : elle est déjà intégrée (couverture en première image 0,6 s, `couverture_en_ouverture`,
+et vignette du fichier). Le rappeler dans le rapport et joindre aussi `couverture.jpg`.
 
 ## 7. Contrôle avant livraison (obligatoire)
 - Regarder `planche-controle.jpg` (une image par scène) : aucun texte coupé ou hors cadre, aucun chevauchement, pas deux scènes

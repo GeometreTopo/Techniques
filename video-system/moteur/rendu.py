@@ -42,6 +42,7 @@ class Video(Interfaces, ChantierElements, Reel):
         self.fps = 15 if brouillon else self.sb.get("fps", 30)
         self.echelle = 0.5 if brouillon else 1.0
         self.taille = None                  # --taille : taille cible en Mo (tranches sans perte, puis H.264 en deux passes)
+        self.son_kbps = 192                 # débit AAC ; --taille le baisse à 128 kbit/s quand l'image manque de débit
         mopt = dict(self.sb.get("monde", {}))
         self.style = mopt.get("style", "plan")
         self.miniature = mopt.get("miniature", False)
@@ -890,15 +891,21 @@ class Video(Interfaces, ChantierElements, Reel):
         print(json.dumps({k: rapport[k] for k in ("video", "duree_s")}, ensure_ascii=False))
 
     def compresser(self, sortie, sans_perte):
-        """--taille : vidéo finale qui tient dans self.taille Mo (1 Mo = 1 000 000 octets, son compris), sans toucher à la définition,
-        à la cadence ni au son. Les tranches ont été encodées sans perte ; un seul encodage H.264 en deux passes (preset veryslow,
-        réglage film) donne le débit aux plans qui en ont besoin (herbe, mouvement) et l'économise sur les textes et les fonds unis.
+        """--taille : vidéo finale qui tient dans self.taille Mo (1 Mo = 1 000 000 octets, son compris), sans toucher à la définition
+        ni à la cadence. Les tranches ont été encodées sans perte ; un seul encodage H.264 en deux passes (preset veryslow, réglage
+        de reglage_compression) donne le débit aux plans qui en ont besoin (mouvement, détails) et l'économise sur les textes et les
+        fonds unis. Les images de la miniature d'ouverture reçoivent 3 fois plus de débit : la première image, qui sert d'aperçu,
+        reste nette. Taille très serrée (image sous 1,5 Mbit/s avec un son à 192 kbit/s) : le son passe à 128 kbit/s.
         La qualité obtenue est mesurée (SSIM par rapport aux images sans perte) et notée dans rapport.json."""
         cible = self.taille * 1e6; comp = os.path.join(sortie, "_compresse.mp4"); journal = os.path.join(sortie, "_passe")
         vig = self.vignette(sortie); vig = os.path.getsize(vig) if vig else 0
-        debit = ((cible * 0.985 - vig) * 8 / self.total - 192e3) / 1e3     # kbit/s pour l'image (son AAC 192 kbit/s, vignette à part)
-        base = ["ffmpeg", "-y", "-v", "error", "-i", sans_perte, "-an", "-c:v", "libx264", "-preset", "veryslow", "-tune", "film",
-                "-profile:v", "high", "-pix_fmt", "yuv420p", "-passlogfile", journal]
+        image = lambda son: ((cible * 0.985 - vig) * 8 / self.total - son * 1e3) / 1e3   # kbit/s pour l'image (vignette à part)
+        if image(192) < 1500: self.son_kbps = 128
+        debit = image(self.son_kbps); reglage = self.reglage_compression()
+        couv = round(self.sb.get("couverture_en_ouverture", 0) * self.fps)
+        zones = ["-x264-params", f"zones=0,{couv - 1},b=3"] if couv > 0 else []
+        base = ["ffmpeg", "-y", "-v", "error", "-i", sans_perte, "-an", "-c:v", "libx264", "-preset", "veryslow", "-tune", reglage,
+                "-profile:v", "high", "-pix_fmt", "yuv420p", *zones, "-passlogfile", journal]
         subprocess.check_call(base + ["-b:v", f"{debit:.0f}k", "-pass", "1", "-f", "null", os.devnull])
         for essai in range(3):
             subprocess.check_call(base + ["-b:v", f"{debit:.0f}k", "-pass", "2", "-movflags", "+faststart", comp])
@@ -910,16 +917,32 @@ class Video(Interfaces, ChantierElements, Reel):
                            capture_output=True, text=True)
         m = re.search(r"All:([0-9.]+)", r.stderr)
         for f in os.listdir(sortie):
-            if f.startswith("_passe") or f == "_compresse.mp4": os.remove(os.path.join(sortie, f))
+            if f.startswith("_passe") or f in ("_compresse.mp4", "_vignette.jpg"): os.remove(os.path.join(sortie, f))
         self.compression = {"taille_cible_mo": self.taille, "taille_mo": round(taille / 1e6, 2), "debit_image_kbps": round(debit),
+                            "debit_son_kbps": self.son_kbps, "reglage": reglage,
                             "ssim": round(float(m.group(1)), 4) if m else None}
         print("compression :", json.dumps(self.compression), flush=True)
 
+    def reglage_compression(self):
+        """Réglage x264 de --taille : « film » s'il y a des plans filmés (herbe, grain), sinon « animation » (illustrations,
+        motion design : aplats et traits nets, moins de blocs au même débit). "reglage_compression" dans le storyboard l'impose."""
+        if self.sb.get("reglage_compression"): return self.sb["reglage_compression"]
+        filme = any(str(p.get("fichier", "")).lower().endswith((".mp4", ".mov", ".m4v", ".webm"))
+                    for sc in self.scenes for p in (sc.get("plans") or []))
+        return "film" if filme else "animation"
+
     def vignette(self, sortie):
         """Miniature intégrée au fichier (vignette affichée par les téléphones et les explorateurs) : couverture.jpg,
-        sauf "miniature_integree": false dans le storyboard."""
+        sauf "miniature_integree": false dans le storyboard. Avec --taille, une copie en 720 px de large laisse le débit à l'image."""
         f = os.path.join(sortie, "couverture.jpg")
-        return f if self.sb.get("miniature_integree", True) and os.path.exists(f) else None
+        if not (self.sb.get("miniature_integree", True) and os.path.exists(f)): return None
+        if not self.taille: return f
+        v = os.path.join(sortie, "_vignette.jpg")
+        if not os.path.exists(v):
+            from PIL import Image
+            src = os.path.join(sortie, "couverture.png"); im = Image.open(src if os.path.exists(src) else f).convert("RGB")
+            im.resize((720, round(720 * im.height / im.width)), Image.LANCZOS).save(v, quality=88, optimize=True)
+        return v
 
     def mixer(self, sortie, muet):
         """Voix (une piste par scène) + musique avec ducking + bruitages synchronisés, normalisés à -16 LUFS / -1,5 dBTP."""
@@ -954,7 +977,7 @@ class Video(Interfaces, ChantierElements, Reel):
         vig = self.vignette(sortie); carte = []
         if vig: ins += ["-i", vig]; carte = ["-map", f"{k}:v", "-disposition:v:1", "attached_pic"]
         subprocess.check_call(["ffmpeg", "-y", "-v", "error"] + ins + ["-filter_complex", ";".join(filt),
-                               "-map", "0:v", "-map", "[aout]"] + carte + ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                               "-map", "0:v", "-map", "[aout]"] + carte + ["-c:v", "copy", "-c:a", "aac", "-b:a", f"{self.son_kbps}k", "-ar", "48000",
                                "-t", f"{total:.3f}", "-movflags", "+faststart", os.path.join(sortie, "video.mp4")])
         for f in ("_bruitages.wav", "_musique.wav"):
             if os.path.exists(os.path.join(sortie, f)): os.remove(os.path.join(sortie, f))

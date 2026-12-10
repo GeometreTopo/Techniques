@@ -16,6 +16,7 @@ Squelette prêt à remplir : `python3 moteur/nouveau.py "Titre de la vidéo"`.
   "bruitages": true,                             // bruitages synchronisés (défaut : oui)
   "couverture_en_ouverture": 0.6,                // la miniature en première image (s), puis fondu de 0,25 s vers la scène 1
   "miniature_integree": true,                    // couverture.jpg intégrée au MP4 comme vignette du fichier (défaut : oui)
+  "reglage_compression": "animation",            // --taille : réglage x264 imposé (défaut : « film » s'il y a des plans filmés, sinon « animation »)
   "scenes": [ { … } ],
   "couverture": { "camera": { … }, "elements": [ … ] }
 }
