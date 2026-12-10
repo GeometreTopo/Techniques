@@ -35,7 +35,12 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
   Post : « Contactez Géomètre Topo sur WhatsApp. » Histoire : « Je suis Géomètre Topo. Abonnez-vous et partagez cette vidéo. »
 - Durée : 25 à 45 s pour un post court, jusqu'à 2 min 40 pour un sujet pédagogique. Un texte dense peut dépasser : on garde tout le fond.
 - Reformuler quand on part d'un post existant. Garder les mots que le propriétaire impose.
-- Écrire aussi `publication.txt` : texte du post, appel à commenter s'il y en a un, hashtags du propriétaire.
+- Écrire aussi `publication.txt`, le texte du post : **court, il donne envie de regarder la vidéo** sans en reprendre tout le
+  contenu (ni la liste complète, ni les citations de loi). Dans l'ordre : titre en capitales ; accroche (1 ou 2 phrases) ;
+  « ▶️ Regardez la vidéo jusqu'au bout : » suivi de ce qu'elle apporte ; appel à commenter s'il y en a un ; contact
+  (« 📲 … contactez Géomètre Topo sur WhatsApp / appel : +237 697 813 446 », puis site et e-mail) ; encouragement :
+  « 🙏 Nos vidéos vous sont utiles ? Encouragez-nous avec un dépôt Orange Money au +237 697 813 446. Merci pour votre soutien ! » ;
+  hashtags du propriétaire. Modèle : `projets/005-acheter-terrain-cadastre/publication.txt`.
 
 ## 3. Choisir la mise en scène
 1. Lire `references/selection-geometre-topo.md` : les idées et effets retenus, avec l'élément du moteur qui les réalise.
