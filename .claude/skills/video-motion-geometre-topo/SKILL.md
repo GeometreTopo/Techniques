@@ -120,6 +120,11 @@ python3 moteur/rendu.py projets/<p>                # final : sortie/<p>/video.mp
 ```
 Le rendu final se répartit en tranches parallèles (cœurs − 1, au plus 4 ; `--parallele N` pour forcer).
 Compter environ 5 min pour 75 s de vidéo sur 4 cœurs. Lancer le rendu en arrière-plan et avancer la doc ou la publication pendant ce temps.
+Fichier à taille imposée (ex. 28 Mo pour un envoi) : `--taille 28 --sortie sortie/<p>-28mo`. Même définition, même cadence,
+même son : les tranches sont rendues sans perte, puis un seul encodage H.264 en deux passes (veryslow, réglage film) répartit
+le débit (plus pour l'herbe et le mouvement, moins pour les textes et les fonds unis). Compter 10 min de plus. `rapport.json`
+donne la taille obtenue et la SSIM par rapport à l'image sans perte (0,97 ou plus : différence invisible sur téléphone).
+Les images réelles (herbe, feuillage) sont les plus coûteuses : c'est là que la finesse baisse un peu si la taille est très serrée.
 
 ## 7. Contrôle avant livraison (obligatoire)
 - Regarder `planche-controle.jpg` (une image par scène) : aucun texte coupé ou hors cadre, aucun chevauchement, pas deux scènes

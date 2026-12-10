@@ -41,6 +41,7 @@ class Video(Interfaces, ChantierElements, Reel):
         self.C = {k: couleur(v) for k, v in self.pal.items()}
         self.fps = 15 if brouillon else self.sb.get("fps", 30)
         self.echelle = 0.5 if brouillon else 1.0
+        self.taille = None                  # --taille : taille cible en Mo (tranches sans perte, puis H.264 en deux passes)
         mopt = dict(self.sb.get("monde", {}))
         self.style = mopt.get("style", "plan")
         self.miniature = mopt.get("miniature", False)
@@ -818,7 +819,8 @@ class Video(Interfaces, ChantierElements, Reel):
         """Rend les images a..b-1 (30 i/s) et les encode en H.264 dans `chemin` (sans son)."""
         s = self.echelle
         cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{int(W * s)}x{int(H * s)}",
-               "-r", str(self.fps), "-i", "-", "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+               "-r", str(self.fps), "-i", "-", "-an", "-c:v", "libx264",
+               *(["-qp", "0", "-preset", "ultrafast"] if self.taille else ["-preset", "medium", "-crf", "18"]),
                "-pix_fmt", "yuv420p", "-movflags", "+faststart", chemin]
         pr = subprocess.Popen(cmd, stdin=subprocess.PIPE); TR = 0.45
         couv = self.sb.get("couverture_en_ouverture", 0)
@@ -855,7 +857,8 @@ class Video(Interfaces, ChantierElements, Reel):
             if self.d3 is not None:
                 from drone3d import fils_llvmpipe; env.setdefault("LP_NUM_THREADS", fils_llvmpipe(travailleurs))
             procs = [subprocess.Popen([sys.executable, os.path.abspath(__file__), self.dossier, "--tranche",
-                                       f"{bornes[k]}:{bornes[k + 1]}", "--vers", parts[k]] + (["--brouillon"] if self.brouillon else []),
+                                       f"{bornes[k]}:{bornes[k + 1]}", "--vers", parts[k]] + (["--brouillon"] if self.brouillon else [])
+                                      + (["--taille", str(self.taille)] if self.taille else []),
                                       env=env)
                      for k in range(travailleurs)]
             if any(p.wait() for p in procs): raise SystemExit("une tranche de rendu a échoué")
@@ -863,7 +866,8 @@ class Video(Interfaces, ChantierElements, Reel):
             open(liste, "w").write("".join(f"file '{os.path.basename(q)}'\n" for q in parts))
             subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", liste, "-c", "copy", tmp])
             for q in parts + [liste]: os.remove(q)
-        self.mixer(sortie, tmp)
+        if self.taille: self.compresser(sortie, tmp)
+        else: self.mixer(sortie, tmp)
         os.remove(tmp)
         self.couverture(sortie)
         instants = [sc["_debut"] + min(sc["_duree"] - 0.5, (sc["_mots"][-1][2] if sc["_mots"] else sc["_duree"] * 0.6) + 0.2)
@@ -872,8 +876,34 @@ class Video(Interfaces, ChantierElements, Reel):
         rapport = {"video": os.path.join(sortie, "video.mp4"), "duree_s": round(self.total, 2),
                    "scenes": [{"n": i + 1, "debut": round(sc["_debut"], 2), "duree": round(sc["_duree"], 2),
                                "voix": bool(sc["_audio"]), "horodatage": sc["_horodatage"]} for i, sc in enumerate(self.scenes)]}
+        if getattr(self, "compression", None): rapport["compression"] = self.compression
         json.dump(rapport, open(os.path.join(sortie, "rapport.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(json.dumps({k: rapport[k] for k in ("video", "duree_s")}, ensure_ascii=False))
+
+    def compresser(self, sortie, sans_perte):
+        """--taille : vidéo finale qui tient dans self.taille Mo (1 Mo = 1 000 000 octets, son compris), sans toucher à la définition,
+        à la cadence ni au son. Les tranches ont été encodées sans perte ; un seul encodage H.264 en deux passes (preset veryslow,
+        réglage film) donne le débit aux plans qui en ont besoin (herbe, mouvement) et l'économise sur les textes et les fonds unis.
+        La qualité obtenue est mesurée (SSIM par rapport aux images sans perte) et notée dans rapport.json."""
+        cible = self.taille * 1e6; comp = os.path.join(sortie, "_compresse.mp4"); journal = os.path.join(sortie, "_passe")
+        debit = (cible * 8 * 0.985 / self.total - 192e3) / 1e3              # kbit/s pour l'image (le son AAC prend 192 kbit/s)
+        base = ["ffmpeg", "-y", "-v", "error", "-i", sans_perte, "-an", "-c:v", "libx264", "-preset", "veryslow", "-tune", "film",
+                "-profile:v", "high", "-pix_fmt", "yuv420p", "-passlogfile", journal]
+        subprocess.check_call(base + ["-b:v", f"{debit:.0f}k", "-pass", "1", "-f", "null", os.devnull])
+        for essai in range(3):
+            subprocess.check_call(base + ["-b:v", f"{debit:.0f}k", "-pass", "2", "-movflags", "+faststart", comp])
+            self.mixer(sortie, comp)
+            taille = os.path.getsize(os.path.join(sortie, "video.mp4"))
+            if taille <= cible: break
+            debit *= cible / taille * 0.99                                  # un peu trop gros : on resserre et on refait la passe 2
+        r = subprocess.run(["ffmpeg", "-nostats", "-i", comp, "-i", sans_perte, "-lavfi", "[0:v][1:v]ssim", "-f", "null", "-"],
+                           capture_output=True, text=True)
+        m = re.search(r"All:([0-9.]+)", r.stderr)
+        for f in os.listdir(sortie):
+            if f.startswith("_passe") or f == "_compresse.mp4": os.remove(os.path.join(sortie, f))
+        self.compression = {"taille_cible_mo": self.taille, "taille_mo": round(taille / 1e6, 2), "debit_image_kbps": round(debit),
+                            "ssim": round(float(m.group(1)), 4) if m else None}
+        print("compression :", json.dumps(self.compression), flush=True)
 
     def mixer(self, sortie, muet):
         """Voix (une piste par scène) + musique avec ducking + bruitages synchronisés, normalisés à -16 LUFS / -1,5 dBTP."""
@@ -949,9 +979,10 @@ if __name__ == "__main__":
     ap.add_argument("--sortie")
     ap.add_argument("--parallele", type=int, default=max(1, min(4, (os.cpu_count() or 2) - 1)),
                     help="nombre de rendus en parallèle (défaut : nombre de cœurs - 1, au plus 4)")
+    ap.add_argument("--taille", type=float, help="taille cible du fichier en Mo, son compris (ex. 28) : même image, débit réparti en deux passes")
     ap.add_argument("--tranche", help=argparse.SUPPRESS); ap.add_argument("--vers", help=argparse.SUPPRESS)
     a = ap.parse_args()
-    v = Video(a.projet, a.brouillon)
+    v = Video(a.projet, a.brouillon); v.taille = a.taille
     if a.tranche:                       # appel interne d'un rendu parallèle
         d, f = (int(x) for x in a.tranche.split(":")); v.encoder(d, f, a.vers, etiquette=f"[{d // v.fps:>3d} s] "); sys.exit(0)
     nom = os.path.basename(os.path.abspath(a.projet).rstrip("/"))
