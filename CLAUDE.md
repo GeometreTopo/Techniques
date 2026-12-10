@@ -98,5 +98,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   Version ville isométrique jugée **« trop sombre »** (gardée dans `storyboard-v1-ville.json`). Version 2, sur sa méthode :
   **plan général puis détails** avec ses illustrations (une carte 3D + 12 images, agrandies ×4) : la caméra vole sur la carte,
   chaque détail sort de sa zone puis y rentre ; décor clair, sans dégradés sombres. Même voix, mêmes cartes de loi.
+- **Publication (10 décembre 2026)** : jeton de la Page en secret réseau (environnement par défaut, choix du propriétaire), app
+  Meta « Geometre Topo Publication » en ligne. Programmé à sa demande : 002 lundi 14 déc. 18 h, 003 mercredi 16 déc. 18 h,
+  004 samedi 19 déc. 7 h, 005 lundi 21 déc. 18 h (heure du Cameroun). Facebook est programmé chez Meta. Instagram passe par
+  des rappels de session (send_later) 50 min avant l'heure (`docs/PUBLICATION.md`). Suivi : `projets/<p>/publications.json`.
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.

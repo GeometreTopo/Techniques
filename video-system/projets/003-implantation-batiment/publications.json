@@ -16,5 +16,16 @@
   "conteneur": "18123794645055785",
   "expire": "2026-12-11T22:29+01:00",
   "empreinte": "02791d52e7962dde"
+ },
+ {
+  "date": "2026-12-10T22:56:49+01:00",
+  "reseau": "facebook",
+  "type": "reel",
+  "etat": "SCHEDULED",
+  "video_id": "2373729996720879",
+  "lien": "https://www.facebook.com/reel/2373729996720879/",
+  "heure": "2026-12-16T18:00:00+01:00",
+  "empreinte": "73eae24fee5c89eb",
+  "fichier": "sortie/003-implantation-batiment/publication-meta.mp4"
  }
 ]
