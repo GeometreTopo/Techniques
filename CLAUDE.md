@@ -30,8 +30,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 - **Contact** (ne pas modifier sans confirmation) : WhatsApp/appel +237 697 813 446 · geometre-topo.vercel.app ·
   geometretopogeometre@gmail.com. Le logo officiel est `video-system/marque/logo-geometre-topo.pdf`. Il porte « Géometre » sans accent
   grave : ne pas le retoucher ici.
-- **Texte du post** (`publication.txt`) : court, il conduit à regarder la vidéo au lieu d'en reprendre tout le contenu. Il finit par
-  une demande d'encouragement par **dépôt Orange Money au +237 697 813 446** (modèle et ordre des parties : voir le skill).
+- **Texte du post** (`publication.txt`) : court, il donne **un bref aperçu** de la vidéo pour inciter à la regarder, sans en reprendre
+  tout le contenu. Il demande un encouragement par **dépôt Orange Money au +237 697 813 446 en une courte phrase**
+  (modèle et ordre des parties : voir le skill).
 - **Réseaux** : les vidéos se publient sur la **Page Facebook « Géomètre Topo »** et le compte Instagram **@geometre_topo_**,
   seulement à la demande du propriétaire, avec `video-system/moteur/publier.py` (`video-system/docs/PUBLICATION.md`).
   Le jeton Meta ne passe jamais dans la conversation ni dans le dépôt.

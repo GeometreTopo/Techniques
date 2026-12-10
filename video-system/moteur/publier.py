@@ -11,7 +11,9 @@ deux comptes, sinon rien n'est envoyé. Mise en place et limites : docs/PUBLICAT
   python3 moteur/publier.py projets/<p> --essai        Facebook : brouillon ; Instagram : vidéo envoyée, non publiée (24 h)
   python3 moteur/publier.py projets/<p>                publie sur Facebook et Instagram
   python3 moteur/publier.py projets/<p> --quand "2026-12-11 18:00"   heure du Cameroun : Facebook programmé ; Instagram
-                                                       envoyé, à publier à l'heure dite avec --conteneur (moins de 24 h)
+                                                       envoyé puis publié à l'heure dite si elle est à moins de 2 h (le
+                                                       script attend), sinon à publier plus tard avec --conteneur (24 h)
+  python3 moteur/publier.py projets/<p> --reseaux instagram --quand "…" --rendre    session neuve : refait d'abord le rendu
   python3 moteur/publier.py projets/<p> --conteneur ID publie sur Instagram une vidéo déjà envoyée
 Chaque envoi est noté dans projets/<p>/publications.json (identifiants et liens publics, jamais de jeton).
 """
@@ -29,6 +31,7 @@ FUSEAU = ZoneInfo(CFG.get("fuseau", "Africa/Douala"))
 JETON = os.environ.get("META_PAGE_TOKEN")            # facultatif : sinon, le proxy ajoute le secret réseau
 REEL_FB_MAX = 90.0                                   # Reels Facebook publiés par l'API : 3 à 90 s
 IG_MAX, LEGENDE_MAX, HASHTAGS_MAX = 15 * 60, 2200, 30
+ATTENTE_MAX = 2 * 3600                               # Instagram : le script attend l'heure dite si elle est à moins de 2 h
 
 
 class ErreurMeta(Exception):
@@ -107,12 +110,15 @@ def liste_edition(f):
     return d.count(b"elst", i - 4, i - 4 + n)
 
 
-def preparer(projet, source=None):
+def preparer(projet, source=None, rendre=False):
     """Copie de la vidéo aux spécifications Meta : H.264 sans images B, GOP fermé de 2 s, AAC 128 kbit/s 48 kHz stéréo,
     moov en tête, sans liste d'édition ni vignette intégrée (la miniature est posée à part)."""
     nom = os.path.basename(projet.rstrip("/"))
     src = source or os.path.join(RACINE, "sortie", nom, "video.mp4")
-    if not os.path.exists(src): raise ErreurMeta(f"vidéo introuvable : {src} (lancer le rendu final)")
+    if not os.path.exists(src) and rendre and not source:          # session neuve : sortie/ n'est pas versionné
+        print("rendu final de la vidéo (quelques minutes)…", flush=True)
+        subprocess.check_call([sys.executable, os.path.join(RACINE, "moteur", "rendu.py"), projet], cwd=RACINE)
+    if not os.path.exists(src): raise ErreurMeta(f"vidéo introuvable : {src} (lancer le rendu final, ou --rendre)")
     sb = os.path.join(projet, "storyboard.json")
     if not source and os.path.getmtime(sb) > os.path.getmtime(src) + 60:
         print(f"attention : storyboard modifié après le rendu de {os.path.relpath(src, RACINE)} ; vérifier que c'est la "
@@ -270,6 +276,7 @@ def main():
     ap.add_argument("--reseaux", default="facebook,instagram")
     ap.add_argument("--video", help="vidéo source (défaut : sortie/<projet>/video.mp4, la pleine qualité)")
     ap.add_argument("--encore", action="store_true", help="republier une vidéo déjà publiée")
+    ap.add_argument("--rendre", action="store_true", help="refaire le rendu final s'il manque (session neuve)")
     a = ap.parse_args()
     projet = os.path.abspath(a.projet); reseaux = {r.strip() for r in a.reseaux.split(",") if r.strip()}
     nom = os.path.basename(projet.rstrip("/"))
@@ -280,7 +287,7 @@ def main():
             noter(projet, {**instagram_publier(ig, a.conteneur), **({"empreinte": pret["empreinte"]} if "empreinte" in pret else {})})
             return
         texte = legende(projet)
-        fichier, s = preparer(projet, a.video and os.path.abspath(a.video))
+        fichier, s = preparer(projet, a.video and os.path.abspath(a.video), a.rendre)
         if a.preparer: return
         page, ig = comptes()
         if a.verifier:
@@ -306,12 +313,16 @@ def main():
                 print("instagram : l'envoi expire après 24 h ; relancer avec --reseaux instagram moins de 23 h avant l'heure")
             else:
                 cid = instagram_envoyer(ig, fichier, texte, miniature_ms(projet))
-                if a.essai or quand:
+                reste = (quand - datetime.datetime.now(FUSEAU)).total_seconds() if quand else 0
+                if a.essai or reste > ATTENTE_MAX:
                     expire = (datetime.datetime.now(FUSEAU) + datetime.timedelta(hours=24)).isoformat(timespec="minutes")
                     noter(projet, {"reseau": "instagram", "etat": "PRET", "conteneur": cid, "expire": expire, "empreinte": emp,
                                    **({"heure": quand.isoformat()} if quand else {})})
                     print(f"pour publier : python3 moteur/publier.py projets/{nom} --conteneur {cid}")
                 else:
+                    if reste > 0:
+                        print(f"instagram : vidéo prête, publication à {quand:%H:%M} (dans {reste / 60:.0f} min)", flush=True)
+                        time.sleep(reste)
                     noter(projet, {**instagram_publier(ig, cid), "empreinte": emp})
     except ErreurMeta as e:
         sys.exit(f"publication arrêtée : {e}")

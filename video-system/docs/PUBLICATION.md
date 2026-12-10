@@ -60,8 +60,16 @@ Options :
 - `--video` : choisir une autre vidéo source. Par défaut, c'est la pleine qualité, `sortie/<p>/video.mp4`.
 - `--encore` : republier une vidéo déjà publiée. Sans cette option, le script refuse les doublons.
 
-`--quand` programme Facebook. Instagram n'a pas de programmation dans l'API : la vidéo est envoyée tout de suite, au plus
-23 h avant l'heure, puis Claude lance `--conteneur` à l'heure dite.
+`--quand` programme Facebook. Instagram n'a pas de programmation dans l'API. Une vidéo envoyée expire après 24 h, et
+`sortie/` disparaît d'une session à l'autre. Pour chaque date, un rappel (send_later) réveille donc la session environ
+50 min avant l'heure. Claude lance alors, en arrière-plan avec un délai de 2 h :
+```bash
+bash installer.sh && python3 moteur/publier.py projets/<p> --reseaux instagram --quand "2026-12-14 18:00" --rendre
+```
+Le script refait le rendu final si la vidéo manque, l'envoie à Instagram, attend l'heure, publie et note le lien.
+Claude contrôle le rendu pendant l'attente (`rapport.json`, première image), puis versionne `publications.json`.
+Ne pas archiver la session tant que des rappels sont en attente.
+Ne pas reprendre pour Instagram la copie que rend Facebook (champ `source`) : elle est en 720p à 1,5 Mbit/s.
 
 ## Ce que fait le script
 - **Vidéo envoyée.** C'est une copie `publication-meta.mp4` faite pour Meta : H.264 sans images B, GOP fermé de 2 s, AAC
