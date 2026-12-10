@@ -1,237 +1,279 @@
 {
  "titre": "Acheter un terrain : cadastre, conservation foncière, notaire",
  "graine": 7,
- "monde": {"style": "iso", "miniature": true, "terrains_nus": [[2, 3, 2], [4, 5, 1]]},
+ "monde": {"style": "plan"},
  "progression": {"etapes": 3, "libelles": ["Cadastre", "Conservation", "Notaire"]},
- "intentions": {"signature": "La caméra voyage dans la ville des administrations, du cadastre à la conservation foncière puis au notaire (idée n°1, effet n°2084 drone shot) ; la ville se relève en 3D à l'ouverture (idée n°2).", "soutien": ["Cartes « texte de loi » : référence, article, citation exacte et surlignage des mots clés (n°1169)", "Tracé de parcelle et bornes (n°5321)", "Tampons (n°1619)", "Flou de profondeur derrière les cartes (n°2004)"], "idees": ["n°1 ville des administrations", "n°3 fil rouge entre les 3 vérifications", "n°897 progression en 3 étapes nommées", "n°35 épingles numérotées", "n°982 dézoom de fin avec épingles cochées"]},
+ "intentions": {"signature": "Plan général puis détails (demande du propriétaire) : la carte 3D illustrée sert de monde continu ; la caméra vole d'un lieu à l'autre, le détail sort de sa zone de la carte comme une carte photo qui grandit, puis y rentre.", "soutien": ["Cartes « texte de loi » : référence, article, citation exacte et surlignage des mots clés (n°1169)", "Tracé de parcelle et bornes posé sur la carte (n°5321)", "Tampons (n°1619)", "Fissure qui se trace en rouge"], "idees": ["n°897 progression en 3 étapes nommées", "n°35 épingles numérotées", "n°982 dézoom de fin avec épingles cochées"], "images": "Carte 3D et 12 illustrations fournies par le propriétaire (agrandies ×4, couleurs ravivées), medias/."},
  "ecart": 0.35,
  "couverture_en_ouverture": 0.6,
+ "degrades": 0,
+ "vignettage": 0,
  "voix": {"fournisseur": "ElevenLabs", "voix": "Rose - Calme & engageante", "voice_id": "J98ihvzfUhntVxCl0jCF", "modele": "eleven_v4", "fichier": "audio/voix-complete.mp3", "prise": "I6GlTXqPiVEvyTdnRuQ5", "flow_id": "Uowr02IefrhVIFOSfb3e"},
  "scenes": [
   {
    "sous_titre": "Faut-il vraiment passer par le *cadastre* avant d'acheter un terrain au Cameroun ?",
    "pause": 0.6,
-   "camera": {"x": 1850, "y": 2215, "zoom": 0.62, "ecran": [-80, -190], "depart": {"vue": "ensemble", "iso": 0, "zoom": 0.33, "ecran": [0, -154]}, "voyage": 2.4},
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {"fichier": "medias/carte.jpg", "cadre": {"zoom": 1.0, "centre": [0.5, 0.5]}, "derive": 0.0, "mouvements": [{"debut": 0.0, "duree": 5.4, "zoom": 1.22, "centre": [0.42, 0.4]}]}
+   ],
    "elements": [
-    {"type": "surbrillance", "parcelle": [2, 3, 2], "couleur": "accent", "debut": 1.4},
-    {"type": "panneau", "parcelle": [2, 3, 2], "texte": "TERRAIN\nÀ VENDRE", "debut": 1.6},
-    {"type": "titre", "texte": "PASSER PAR\n*LE CADASTRE* ?", "y": 440, "taille": 84, "surligne": true, "debut": "@passer"},
-    {"type": "fil", "de": [2, 3, 2], "a": "cadastre", "couleur": "accent", "debut": "@cadastre", "duree": 1.0},
-    {"type": "personne", "role": "acheteur", "x": 170, "y": 1290, "taille": 440, "emotion": "inquiet", "geste": "menton", "debut": "@d'acheter"}
+    {"type": "titre", "texte": "PASSER PAR\n*LE CADASTRE* ?", "y": 430, "taille": 84, "surligne": true, "style": "clair", "debut": "@passer"},
+    {"type": "cible", "point": [0.444, 0.362], "rayon": [240, 78], "couleur": "accent", "debut": "@d'acheter"},
+    {"type": "etiquette", "texte": "Un terrain à vendre", "style": "accent", "point": [0.444, 0.336], "decalage": [0, -110], "pointe": true, "taille": 42, "debut": "@terrain"}
    ]
   },
   {
    "sous_titre": "Oui, c'est *indispensable*. Mais ce n'est que la première de *3 vérifications*.",
-   "camera": {"x": 1920, "y": 2200, "zoom": 0.5, "ecran": [0, 30]},
+   "fond": "video",
+   "transition": "coupe",
    "etape": 0,
-   "voyage": 1.1,
+   "plans": [
+    {"suite": true, "derive": 0.0, "mouvements": [{"debut": 0.1, "duree": 2.0, "zoom": 1.25, "centre": [0.47, 0.37]}]}
+   ],
    "elements": [
-    {"type": "tampon", "texte": "OUI, INDISPENSABLE", "couleur": "vert", "fond": "blanc", "x": 540, "y": 440, "taille": 70, "angle": -6, "debut": "@Oui", "fin": "@Mais"},
-    {"type": "titre", "texte": "*3 VÉRIFICATIONS*", "y": 430, "taille": 80, "surligne": true, "debut": "@Mais+0.25"},
-    {"type": "epingle", "lieu": "cadastre", "numero": 1, "debut": "@Mais+0.1"},
-    {"type": "fil", "de": "cadastre", "a": "conservation", "couleur": "accent", "debut": "@que", "duree": 0.7},
-    {"type": "epingle", "lieu": "conservation", "numero": 2, "debut": "@que+0.3"},
-    {"type": "fil", "de": "conservation", "a": "notaire", "couleur": "accent", "debut": "@première", "duree": 0.7},
-    {"type": "epingle", "lieu": "notaire", "numero": 3, "debut": "@première+0.3"}
+    {"type": "tampon", "texte": "OUI, INDISPENSABLE", "couleur": "vert", "fond": "blanc", "x": 540, "y": 1180, "taille": 70, "angle": -6, "debut": "@Oui", "fin": "@Mais"},
+    {"type": "epingle", "point": [0.442, 0.345], "numero": 1, "debut": "@Mais+0.1"},
+    {"type": "etiquette", "texte": "Cadastre", "style": "sombre", "point": [0.442, 0.345], "decalage": [150, -60], "taille": 38, "debut": "@Mais+0.3"},
+    {"type": "epingle", "point": [0.17, 0.44], "numero": 2, "debut": "@que+0.2"},
+    {"type": "etiquette", "texte": "Conservation foncière", "style": "sombre", "point": [0.17, 0.44], "decalage": [250, -45], "taille": 38, "debut": "@que+0.4"},
+    {"type": "epingle", "point": [0.605, 0.205], "numero": 3, "debut": "@première+0.2"},
+    {"type": "etiquette", "texte": "Notaire", "style": "sombre", "point": [0.605, 0.205], "decalage": [-175, -50], "taille": 38, "debut": "@première+0.4"},
+    {"type": "titre", "texte": "*3 VÉRIFICATIONS*", "y": 1210, "taille": 80, "surligne": true, "style": "clair", "debut": "@3"}
    ]
   },
   {
    "sous_titre": "*Un* : le géomètre assermenté et le cadastre fixent *l'identité physique* du terrain : limites, bornes, superficie.",
-   "camera": {"parcelle": [2, 3, 2], "zoom": 1.9, "ecran": [-60, 0]},
+   "fond": "video",
+   "transition": "coupe",
    "etape": 1,
-   "voyage": 1.2,
+   "plans": [
+    {"suite": true, "derive": 0.0, "mouvements": [{"debut": "@Un", "duree": 1.4, "zoom": 1.8, "centre": [0.35, 0.33]}]},
+    {"fichier": "medias/03-geometre.jpg", "debut": "@assermenté+0.05", "entree": "portail", "depuis": [0.075, 0.235, 0.19, 0.385], "fondu": 0.8, "cadre": {"zoom": 1.04, "centre": [0.42, 0.45]}, "derive": 0.018, "mouvements": []},
+    {"fichier": "medias/carte.jpg", "debut": "@l'identité-0.15", "entree": "retour", "vers": [0.075, 0.235, 0.19, 0.385], "fondu": 0.65, "cadre": {"zoom": 1.8, "centre": [0.35, 0.33]}, "derive": 0.0, "mouvements": [{"debut": "@l'identité+0.35", "duree": 1.2, "zoom": 2.2, "centre": [0.443, 0.362]}]}
+   ],
    "elements": [
-    {"type": "titre", "texte": "1 · *IDENTITÉ PHYSIQUE*", "y": 420, "taille": 68, "surligne": true, "debut": 0.1},
-    {"type": "personne", "role": "geometre", "x": 225, "y": 1290, "taille": 470, "geste": "tablette", "emotion": "content", "nom": "Géomètre assermenté", "style_nom": "accent", "debut": "@géomètre"},
-    {"type": "trace", "parcelle": [2, 3, 2], "debut": "@l'identité", "duree": 2.2},
-    {"type": "etiquette", "texte": "Limites", "style": "accent", "parcelle": [2, 3, 2], "decalage": [-170, -190], "taille": 40, "debut": "@limites"},
-    {"type": "etiquette", "texte": "Bornes", "style": "accent", "parcelle": [2, 3, 2], "decalage": [200, -120], "taille": 40, "debut": "@bornes"},
-    {"type": "etiquette", "texte": "Superficie", "style": "accent", "parcelle": [2, 3, 2], "decalage": [60, 40], "pointe": false, "taille": 40, "debut": "@superficie"}
+    {"type": "etiquette", "texte": "Géomètre assermenté", "style": "accent", "x": 540, "y": 1240, "taille": 44, "debut": "@assermenté+0.6", "fin": "@l'identité-0.3"},
+    {"type": "titre", "texte": "1 · *IDENTITÉ PHYSIQUE*", "y": 450, "taille": 66, "surligne": true, "style": "clair", "debut": "@physique"},
+    {"type": "contour", "points": [[0.252, 0.361], [0.442, 0.331], [0.635, 0.357], [0.471, 0.396]], "ferme": true, "sommets": true, "remplir": 0.28, "duree": 0.85, "couleur": "accent", "debut": "@limites-0.1"},
+    {"type": "etiquette", "texte": "Limites", "style": "accent", "point": [0.538, 0.344], "decalage": [40, -120], "pointe": true, "taille": 42, "debut": "@limites"},
+    {"type": "etiquette", "texte": "Bornes", "style": "accent", "point": [0.252, 0.361], "decalage": [110, -130], "pointe": true, "taille": 42, "debut": "@bornes"},
+    {"type": "etiquette", "texte": "Superficie", "style": "sombre", "point": [0.447, 0.364], "taille": 42, "debut": "@superficie"}
    ]
   },
   {
    "sous_titre": "Pour vendre, le notaire doit d'ailleurs fournir un *plan visé* par le cadastre.",
-   "camera": {"lieu": "cadastre", "zoom": 1.1, "ecran": [0, -230]},
+   "fond": "video",
+   "transition": "coupe",
    "etape": 1,
-   "flou": 6,
-   "voile": 0.15,
-   "voyage": 1.1,
+   "plans": [
+    {"suite": true, "derive": 0.0, "mouvements": [{"debut": 0.15, "duree": 1.0, "zoom": 2.2, "centre": [0.72, 0.465]}]},
+    {"fichier": "medias/04-plan.jpg", "debut": "@notaire", "entree": "portail", "depuis": [0.48, 0.4, 0.96, 0.53], "fondu": 0.75, "cadre": {"zoom": 1.12, "centre": [0.42, 0.62]}, "derive": 0.018, "mouvements": []}
+   ],
    "elements": [
-    {"type": "loi", "reference": "Décret n° 76/165 du 27 avril 1976, modifié par le décret n° 2005/481", "article": "ART. 23", "citation": "Le notaire ayant établi l'acte de vente adresse au conservateur foncier […] un plan de l'immeuble *dûment visé* par le chef de service départemental du *cadastre* […]", "y": 330, "debut": "@notaire", "surligne": "@visé"},
-    {"type": "document", "titre": "PLAN DE L'IMMEUBLE", "icone": "plan", "sceau": "vert", "depuis": "cadastre", "x": 540, "y": 1110, "echelle": 0.42, "angle": -4, "debut": "@plan"}
+    {"type": "loi", "reference": "Décret n° 76/165 du 27 avril 1976, modifié par le décret n° 2005/481", "article": "ART. 23", "citation": "Le notaire ayant établi l'acte de vente adresse au conservateur foncier […] un plan de l'immeuble *dûment visé* par le chef de service départemental du *cadastre* […]", "y": 300, "debut": "@doit", "surligne": "@visé"},
+    {"type": "tampon", "texte": "PLAN VISÉ", "couleur": "vert", "fond": "blanc", "x": 560, "y": 1180, "taille": 76, "angle": -7, "debut": "@visé"}
    ]
   },
   {
    "sous_titre": "*Deux* : la *conservation foncière* fixe l'identité juridique : le propriétaire, et les charges inscrites.",
-   "camera": {"lieu": "conservation", "zoom": 1.05, "ecran": [0, 130]},
+   "fond": "video",
+   "transition": "fondu",
    "etape": 2,
-   "voyage": 1.2,
+   "plans": [
+    {"suite": true, "mouvements": [], "derive": 0.012},
+    {"fichier": "medias/carte.jpg", "debut": 0.15, "entree": "retour", "vers": [0.48, 0.4, 0.96, 0.53], "fondu": 0.65, "cadre": {"zoom": 2.2, "centre": [0.72, 0.465]}, "derive": 0.0, "mouvements": [{"debut": 0.75, "duree": 1.3, "zoom": 2.2, "centre": [0.26, 0.49]}]},
+    {"fichier": "medias/05-archives.jpg", "debut": "@fixe", "entree": "portail", "depuis": [0.05, 0.4, 0.47, 0.575], "fondu": 0.8, "cadre": {"zoom": 1.05, "centre": [0.45, 0.42]}, "derive": 0.018, "mouvements": []}
+   ],
    "elements": [
-    {"type": "titre", "texte": "2 · *IDENTITÉ JURIDIQUE*", "y": 420, "taille": 68, "surligne": true, "debut": 0.1},
-    {"type": "document", "titre": "TITRE FONCIER", "icone": "certificat", "depuis": "conservation", "x": 690, "y": 1000, "echelle": 0.56, "debut": "@conservation"},
-    {"type": "personne", "role": "conservateur", "x": 225, "y": 1290, "taille": 470, "geste": "pointe", "emotion": "content", "nom": "Conservateur foncier", "debut": "@l'identité"},
-    {"type": "etiquette", "texte": "Le propriétaire", "style": "clair", "x": 700, "y": 610, "taille": 40, "debut": "@propriétaire"},
-    {"type": "etiquette", "texte": "Les charges inscrites", "style": "accent", "x": 700, "y": 1330, "taille": 40, "debut": "@charges"}
+    {"type": "titre", "texte": "2 · *IDENTITÉ JURIDIQUE*", "y": 420, "taille": 66, "surligne": true, "style": "clair", "debut": "@l'identité"},
+    {"type": "checklist", "titre": "TITRE FONCIER", "y": 820, "largeur": 820, "items": [{"texte": "Le propriétaire", "icone": "personne", "debut": "@propriétaire"}, {"texte": "Les charges inscrites", "icone": "document", "debut": "@charges"}], "debut": "@juridique"}
    ]
   },
   {
    "sous_titre": "Selon le décret de 1976, le titre foncier est *inattaquable, intangible et définitif*.",
-   "camera": {"lieu": "conservation", "zoom": 1.6, "ecran": [-200, 40]},
+   "fond": "video",
+   "transition": "coupe",
    "etape": 2,
-   "flou": 9,
-   "voile": 0.25,
+   "plans": [
+    {"fichier": "medias/06-registre.jpg", "cadre": {"zoom": 1.22, "centre": [0.56, 0.4]}, "derive": 0.012, "mouvements": []}
+   ],
    "elements": [
-    {"type": "loi", "reference": "Décret n° 76/165 du 27 avril 1976 fixant les conditions d'obtention du titre foncier", "article": "ART. 1", "citation": "Le titre foncier est la certification officielle de la propriété immobilière. […] le titre foncier est *inattaquable, intangible, définitif*.", "note": "Sous réserve des articles 2 (alinéa 3) et 24 du même décret.", "y": 360, "debut": 0.2, "surligne": "@inattaquable"},
-    {"type": "icone", "nom": "cadenas", "x": 540, "y": 1150, "taille": 170, "debut": "@intangible"}
+    {"type": "loi", "reference": "Décret n° 76/165 du 27 avril 1976 fixant les conditions d'obtention du titre foncier", "article": "ART. 1", "citation": "Le titre foncier est la certification officielle de la propriété immobilière. […] le titre foncier est *inattaquable, intangible, définitif*.", "note": "Sous réserve des articles 2 (alinéa 3) et 24 du même décret.", "y": 300, "debut": 0.25, "surligne": "@inattaquable"},
+    {"type": "cible", "point": [0.567, 0.505], "rayon": [150, 150], "couleur": "vert", "debut": "@intangible"}
    ]
   },
   {
    "sous_titre": "*Trois* : le *notaire*. L'acte de vente doit être notarié, à peine de *nullité*.",
-   "camera": {"lieu": "notaire", "zoom": 1.15, "ecran": [0, -200]},
+   "fond": "video",
+   "transition": "coupe",
    "etape": 3,
-   "voyage": 1.2,
+   "plans": [
+    {"suite": true, "mouvements": [], "derive": 0.012},
+    {"fichier": "medias/carte.jpg", "debut": 0.1, "entree": "retour", "vers": [0.05, 0.4, 0.47, 0.575], "fondu": 0.6, "cadre": {"zoom": 2.2, "centre": [0.26, 0.49]}, "derive": 0.0, "mouvements": [{"debut": 0.6, "duree": 1.0, "zoom": 2.6, "centre": [0.6, 0.215]}]},
+    {"fichier": "medias/07-signature.jpg", "debut": "@notaire+0.25", "entree": "portail", "depuis": [0.54, 0.19, 0.68, 0.245], "fondu": 0.75, "cadre": {"zoom": 1.05, "centre": [0.42, 0.5]}, "derive": 0.018, "mouvements": []}
+   ],
    "elements": [
-    {"type": "loi", "reference": "Ordonnance n° 74-1 du 6 juillet 1974 fixant le régime foncier", "article": "ART. 8", "citation": "Les actes constitutifs, translatifs ou extinctifs de droits réels immobiliers doivent *à peine de nullité*, être établis *en la forme notariée*.", "y": 330, "debut": "@notaire", "surligne": "@peine"},
-    {"type": "personne", "role": "notaire", "x": 225, "y": 1290, "taille": 440, "geste": "pointe", "emotion": "content", "nom": "Notaire", "debut": 0.15},
-    {"type": "document", "titre": "ACTE DE VENTE", "depuis": "notaire", "x": 730, "y": 1080, "echelle": 0.44, "signature": true, "debut": "@notarié"}
+    {"type": "epingle", "point": [0.605, 0.205], "numero": 3, "debut": 1.05, "fin": "@notaire+0.15"},
+    {"type": "loi", "reference": "Ordonnance n° 74-1 du 6 juillet 1974 fixant le régime foncier", "article": "ART. 8", "citation": "Les actes constitutifs, translatifs ou extinctifs de droits réels immobiliers doivent *à peine de nullité*, être établis *en la forme notariée*.", "y": 300, "debut": "@L'acte", "surligne": "@peine"}
    ]
   },
   {
    "sous_titre": "Une fois la vente inscrite au *livre foncier*, votre droit *s'impose à tous*, y compris aux héritiers du vendeur.",
-   "camera": {"parcelle": [2, 3, 2], "zoom": 1.4, "ecran": [0, 60]},
-   "etape": 4,
-   "flou": 5,
-   "voile": 0.1,
-   "voyage": 1.3,
+   "fond": "video",
+   "transition": "coupe",
+   "etape": 3,
+   "plans": [
+    {"suite": true, "mouvements": [], "derive": 0.012},
+    {"fichier": "medias/carte.jpg", "debut": 0.1, "entree": "retour", "vers": [0.54, 0.19, 0.68, 0.245], "fondu": 0.6, "cadre": {"zoom": 2.6, "centre": [0.6, 0.215]}, "derive": 0.0, "mouvements": [{"debut": 0.5, "duree": 0.9, "zoom": 1.5, "centre": [0.45, 0.45]}, {"debut": 1.15, "duree": 1.1, "zoom": 2.2, "centre": [0.27, 0.755]}]},
+    {"fichier": "medias/08-famille.jpg", "debut": "@foncier+0.1", "entree": "portail", "depuis": [0.075, 0.685, 0.45, 0.825], "fondu": 0.8, "cadre": {"zoom": 1.05, "centre": [0.5, 0.56]}, "derive": 0.018, "mouvements": []}
+   ],
    "elements": [
-    {"type": "surbrillance", "parcelle": [2, 3, 2], "couleur": "vert", "debut": 0.3},
-    {"type": "tampon", "texte": "INSCRIT AU LIVRE FONCIER", "couleur": "vert", "fond": "blanc", "x": 540, "y": 420, "taille": 56, "angle": -5, "debut": "@inscrite"},
-    {"type": "titre", "texte": "VOTRE DROIT\n*S'IMPOSE À TOUS*", "y": 650, "taille": 66, "surligne": true, "debut": "@droit"},
-    {"type": "personne", "role": "acheteur", "x": 250, "y": 1290, "taille": 460, "emotion": "content", "geste": "document", "nom": "Acheteur", "debut": 0.2},
-    {"type": "personne", "role": "famille", "x": 820, "y": 1290, "taille": 460, "emotion": "neutre", "geste": "hausse", "nom": "Héritiers du vendeur", "debut": "@héritiers"}
+    {"type": "tampon", "texte": "INSCRIT AU LIVRE FONCIER", "couleur": "vert", "fond": "blanc", "x": 540, "y": 420, "taille": 56, "angle": -5, "debut": "@inscrite", "fin": "@droit-0.2"},
+    {"type": "titre", "texte": "VOTRE DROIT\n*S'IMPOSE À TOUS*", "y": 430, "taille": 68, "surligne": true, "style": "clair", "debut": "@droit"},
+    {"type": "etiquette", "texte": "Y compris les héritiers du vendeur", "style": "accent", "x": 540, "y": 1250, "taille": 40, "debut": "@compris"}
    ]
   },
   {
    "sous_titre": "Et seul un terrain *immatriculé* peut être *hypothéqué* pour garantir un crédit.",
-   "camera": {"lieu": "banque", "zoom": 1.0, "ecran": [0, -230]},
-   "etape": 4,
-   "voyage": 1.2,
+   "fond": "video",
+   "transition": "flash",
+   "etape": 3,
+   "plans": [
+    {"suite": true, "mouvements": [], "derive": 0.012},
+    {"fichier": "medias/carte.jpg", "debut": 0.1, "entree": "retour", "vers": [0.075, 0.685, 0.45, 0.825], "fondu": 0.55, "cadre": {"zoom": 2.2, "centre": [0.27, 0.755]}, "derive": 0.0, "mouvements": [{"debut": 0.45, "duree": 0.9, "zoom": 2.2, "centre": [0.79, 0.6]}]},
+    {"fichier": "medias/09-banque.jpg", "debut": 1.35, "entree": "portail", "depuis": [0.6, 0.52, 0.99, 0.68], "fondu": 0.7, "cadre": {"zoom": 1.05, "centre": [0.5, 0.45]}, "derive": 0.018, "mouvements": []}
+   ],
    "elements": [
-    {"type": "loi", "reference": "Acte uniforme OHADA portant organisation des sûretés (15 décembre 2010)", "article": "ART. 192", "citation": "Sauf disposition contraire, seuls les immeubles présents et *immatriculés* peuvent faire l'objet d'une *hypothèque*.", "y": 340, "debut": 0.25, "surligne": "@hypothéqué"},
-    {"type": "etiquette", "texte": "Garantie pour un crédit", "style": "vert", "taille": 42, "debut": "@garantir", "x": 540, "y": 1330, "pointe": false}
+    {"type": "loi", "reference": "Acte uniforme OHADA portant organisation des sûretés (15 décembre 2010)", "article": "ART. 192", "citation": "Sauf disposition contraire, seuls les immeubles présents et *immatriculés* peuvent faire l'objet d'une *hypothèque*.", "y": 300, "debut": "@immatriculé", "surligne": "@hypothéqué"},
+    {"type": "etiquette", "texte": "Garantie pour un crédit", "style": "vert", "x": 540, "y": 1250, "taille": 42, "debut": "@garantir"}
    ]
   },
   {
    "sous_titre": "*Attention* : la vente d'un terrain non immatriculé au nom du vendeur est *nulle de plein droit*.",
-   "camera": {"parcelle": [4, 5, 1], "zoom": 1.3, "ecran": [0, -240]},
-   "teinte": "rouge",
-   "voile": 0.1,
-   "voyage": 1.3,
+   "fond": "video",
+   "transition": "fondu",
+   "plans": [
+    {"fichier": "medias/01-quartier.jpg", "cadre": {"zoom": 1.45, "centre": [0.6, 0.72]}, "derive": 0.014, "mouvements": []}
+   ],
    "elements": [
-    {"type": "surbrillance", "parcelle": [4, 5, 1], "couleur": "rouge", "debut": 0.3},
-    {"type": "panneau", "parcelle": [4, 5, 1], "texte": "À VENDRE", "debut": 0.4},
-    {"type": "loi", "reference": "Ordonnance n° 74-1 du 6 juillet 1974 fixant le régime foncier", "article": "ART. 8", "citation": "Sont également *nulles de plein droit* les cessions et locations de terrains urbains ou ruraux *non immatriculés au nom du vendeur* ou du bailleur.", "y": 330, "debut": "@vente", "surligne": "@nulle"},
-    {"type": "tampon", "texte": "VENTE NULLE", "fond": "blanc", "x": 560, "y": 1250, "taille": 92, "angle": -8, "debut": "@plein"}
+    {"type": "loi", "reference": "Ordonnance n° 74-1 du 6 juillet 1974 fixant le régime foncier", "article": "ART. 8", "citation": "Sont également *nulles de plein droit* les cessions et locations de terrains urbains ou ruraux *non immatriculés au nom du vendeur* ou du bailleur.", "y": 300, "debut": "@vente", "surligne": "@nulle"},
+    {"type": "cible", "point": [0.62, 0.8], "rayon": [230, 80], "couleur": "rouge", "debut": "@non"},
+    {"type": "tampon", "texte": "VENTE NULLE", "fond": "blanc", "x": 560, "y": 1010, "taille": 92, "angle": -8, "debut": "@nulle"}
    ]
   },
   {
    "sous_titre": "Vendre un même terrain à *2 personnes* est passible *d'amende* et de *prison*.",
-   "camera": {"parcelle": [2, 3, 2], "zoom": 1.35, "ecran": [0, -120]},
-   "teinte": "rouge",
-   "flou": 6,
-   "voile": 0.2,
+   "fond": "video",
+   "transition": "fondu",
+   "plans": [
+    {"fichier": "medias/02-parcelle.jpg", "cadre": {"zoom": 1.1, "centre": [0.55, 0.62]}, "derive": 0.014, "mouvements": []}
+   ],
    "elements": [
-    {"type": "personne", "role": "acheteur", "x": 240, "y": 1290, "taille": 420, "geste": "document", "emotion": "surpris", "nom": "Acheteur 1", "style_nom": "rouge", "debut": 0.2},
-    {"type": "personne", "role": "acheteuse", "x": 840, "y": 1290, "taille": 420, "geste": "document", "emotion": "surpris", "nom": "Acheteur 2", "style_nom": "rouge", "debut": "@2"},
-    {"type": "loi", "reference": "Ordonnance n° 74-1 du 6 juillet 1974, art. 8", "article": "PEINES", "citation": "[…] passibles d'une amende de *25.000 à 100.000 francs* et d'un emprisonnement de *15 jours à 3 ans* ou d'une de ces deux peines seulement.", "note": "Mêmes peines pour « ceux qui vendent ou louent un même terrain à plus d'une personne ».", "y": 320, "debut": 0.2, "surligne": "@d'amende"}
+    {"type": "loi", "reference": "Ordonnance n° 74-1 du 6 juillet 1974, art. 8", "article": "PEINES", "citation": "[…] passibles d'une amende de *25.000 à 100.000 francs* et d'un emprisonnement de *15 jours à 3 ans* ou d'une de ces deux peines seulement.", "note": "Mêmes peines pour « ceux qui vendent ou louent un même terrain à plus d'une personne ».", "y": 300, "debut": 0.2, "surligne": "@d'amende"},
+    {"type": "etiquette", "texte": "1 terrain, 2 acheteurs", "style": "rouge", "x": 540, "y": 1180, "taille": 46, "debut": "@personnes"}
    ]
   },
   {
    "sous_titre": "Et si *2 titres fonciers* couvrent le même terrain, ils sont *tous déclarés nuls*.",
-   "camera": {"lieu": "conservation", "zoom": 1.2, "ecran": [0, 200]},
-   "flou": 7,
-   "voile": 0.2,
-   "voyage": 1.2,
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {"fichier": "medias/05-archives.jpg", "cadre": {"zoom": 1.12, "centre": [0.5, 0.45]}, "derive": 0.012, "mouvements": []}
+   ],
    "elements": [
-    {"type": "titre", "texte": "2 TITRES, *1 TERRAIN*", "y": 420, "taille": 76, "surligne": true, "debut": 0.1},
-    {"type": "document", "titre": "TITRE FONCIER", "icone": "certificat", "depuis": "conservation", "x": 380, "y": 930, "echelle": 0.5, "angle": -8, "debut": "@2"},
-    {"type": "document", "titre": "TITRE FONCIER", "icone": "certificat", "depuis": "conservation", "x": 710, "y": 960, "echelle": 0.5, "angle": 7, "debut": "@titres"},
+    {"type": "titre", "texte": "2 TITRES, *1 TERRAIN*", "y": 420, "taille": 76, "surligne": true, "style": "clair", "debut": 0.1},
+    {"type": "document", "titre": "TITRE FONCIER", "icone": "certificat", "x": 370, "y": 930, "echelle": 0.5, "angle": -8, "debut": "@2"},
+    {"type": "document", "titre": "TITRE FONCIER", "icone": "certificat", "x": 710, "y": 960, "echelle": 0.5, "angle": 7, "debut": "@titres"},
     {"type": "tampon", "texte": "TOUS NULS", "fond": "blanc", "x": 540, "y": 980, "taille": 110, "angle": -10, "debut": "@tous"},
-    {"type": "etiquette", "texte": "Décret n° 76/165, article 2", "style": "clair", "x": 540, "y": 1330, "taille": 36, "debut": "@même"}
+    {"type": "etiquette", "texte": "Décret n° 76/165, article 2", "style": "sombre", "x": 540, "y": 1300, "taille": 36, "debut": "@même"}
    ]
   },
   {
    "sous_titre": "Une circulaire de 2026 le rappelle : les *attestations de chefferie* ne permettent *aucune vente*.",
-   "camera": {"parcelle": [4, 5, 1], "zoom": 0.9, "ecran": [0, -100]},
-   "flou": 8,
-   "voile": 0.3,
-   "voyage": 1.3,
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {"suite": true, "mouvements": [], "derive": 0.012},
+    {"fichier": "medias/carte.jpg", "debut": 0.1, "entree": "retour", "vers": [0.05, 0.4, 0.47, 0.575], "fondu": 0.6, "cadre": {"zoom": 2.2, "centre": [0.26, 0.49]}, "derive": 0.0, "mouvements": [{"debut": 0.55, "duree": 1.4, "zoom": 2.0, "centre": [0.72, 0.85]}]},
+    {"fichier": "medias/10-village.jpg", "debut": "@attestations-0.35", "entree": "portail", "depuis": [0.47, 0.78, 0.97, 0.93], "fondu": 0.8, "cadre": {"zoom": 1.1, "centre": [0.5, 0.6]}, "derive": 0.018, "mouvements": []}
+   ],
    "elements": [
-    {"type": "loi", "reference": "Lettre-circulaire n° 0001/MINDCAF/CAB/LC du 20 février 2026", "article": "POINT 9", "citation": "Il en découle que l'ARDFC et l'AJPTER *ne peuvent servir de base à aucune transaction* foncière ou immobilière.", "note": "ARDFC et AJPTER : attestations signées par le chef traditionnel de 3e degré.", "y": 320, "debut": "@circulaire", "surligne": "@aucune"},
+    {"type": "loi", "reference": "Lettre-circulaire n° 0001/MINDCAF/CAB/LC du 20 février 2026", "article": "POINT 9", "citation": "Il en découle que l'ARDFC et l'AJPTER *ne peuvent servir de base à aucune transaction* foncière ou immobilière.", "note": "ARDFC et AJPTER : attestations signées par le chef traditionnel de 3e degré.", "y": 300, "debut": "@circulaire", "surligne": "@aucune"},
     {"type": "document", "titre": "ATTESTATION DE CHEFFERIE", "icone": "document", "x": 540, "y": 1090, "echelle": 0.42, "angle": -4, "debut": "@attestations"},
     {"type": "tampon", "texte": "AUCUNE VENTE", "fond": "blanc", "x": 560, "y": 1110, "taille": 84, "angle": -9, "debut": "@permettent"}
    ]
   },
   {
    "sous_titre": "Sans ces vérifications : *argent perdu*, *procès interminables*, *familles divisées*.",
-   "camera": {"lieu": "tribunal", "zoom": 0.95, "ecran": [0, -280]},
-   "teinte": "rouge",
-   "voile": 0.15,
-   "voyage": 1.4,
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {"suite": true, "mouvements": [], "derive": 0.012},
+    {"fichier": "medias/carte.jpg", "debut": 0.1, "entree": "retour", "vers": [0.47, 0.78, 0.97, 0.93], "fondu": 0.6, "cadre": {"zoom": 2.0, "centre": [0.72, 0.85]}, "derive": 0.0, "mouvements": [{"debut": 0.45, "duree": 1.0, "zoom": 2.4, "centre": [0.445, 0.63]}]},
+    {"fichier": "medias/11-tribunal.jpg", "debut": 1.55, "entree": "portail", "depuis": [0.25, 0.57, 0.64, 0.69], "fondu": 0.8, "cadre": {"zoom": 1.05, "centre": [0.45, 0.55]}, "derive": 0.018, "mouvements": []}
+   ],
    "elements": [
-    {"type": "fil", "de": [2, 3, 2], "a": "tribunal", "debut": 0.2, "duree": 1.0},
     {"type": "titre", "texte": "SANS CES *VÉRIFICATIONS*", "style": "rouge", "y": 420, "taille": 66, "surligne": true, "debut": 0.1},
-    {"type": "liste", "y": 660, "taille": 50, "items": [{"texte": "Argent perdu", "icone": "argent", "couleur": "rouge", "debut": "@argent"}, {"texte": "Procès interminables", "icone": "balance", "couleur": "rouge", "debut": "@procès"}, {"texte": "Familles divisées", "icone": "groupe", "couleur": "rouge", "debut": "@familles"}]}
+    {"type": "liste", "y": 700, "taille": 50, "items": [{"texte": "Argent perdu", "icone": "argent", "couleur": "rouge", "debut": "@argent"}, {"texte": "Procès interminables", "icone": "balance", "couleur": "rouge", "debut": "@procès"}, {"texte": "Familles divisées", "icone": "groupe", "couleur": "rouge", "debut": "@familles"}]}
    ]
   },
   {
    "sous_titre": "Acheter sans passer par le cadastre, c'est *bâtir sans fondations* : ça ne fait pas long feu.",
-   "camera": {"vue": "ensemble", "zoom": 0.42, "ecran": [0, -100], "x": 2400, "y": 2300},
-   "flou": 6,
-   "voile": 0.35,
-   "voyage": 1.3,
+   "fond": "video",
+   "transition": "fondu",
+   "plans": [
+    {"suite": true, "mouvements": [], "derive": 0.012},
+    {"fichier": "medias/carte.jpg", "debut": 0.1, "entree": "retour", "vers": [0.25, 0.57, 0.64, 0.69], "fondu": 0.6, "cadre": {"zoom": 2.4, "centre": [0.445, 0.63]}, "derive": 0.0, "mouvements": [{"debut": 0.45, "duree": 1.2, "zoom": 2.6, "centre": [0.83, 0.35]}]},
+    {"fichier": "medias/12-mur-fissure.jpg", "debut": "@c'est-0.3", "entree": "portail", "depuis": [0.7, 0.3, 0.96, 0.4], "fondu": 0.8, "cadre": {"zoom": 1.12, "centre": [0.42, 0.5]}, "derive": 0.018, "mouvements": []}
+   ],
    "elements": [
-    {"type": "titre", "texte": "SANS CADASTRE,\n*BÂTIR SANS FONDATIONS*", "y": 520, "taille": 68, "surligne": true, "largeur": 940, "debut": "@sans"},
-    {"type": "icone", "nom": "maison", "x": 540, "y": 1000, "taille": 220, "couleur": "rouge", "anneau": "rouge", "debut": "@bâtir"},
-    {"type": "etiquette", "texte": "Ça ne fait pas long feu", "style": "rouge", "x": 540, "y": 1300, "taille": 44, "debut": "@ça"}
+    {"type": "contour", "points": [[0.675, 0.243], [0.659, 0.269], [0.648, 0.287], [0.624, 0.315], [0.603, 0.318], [0.593, 0.328], [0.588, 0.344], [0.568, 0.362], [0.548, 0.375], [0.522, 0.395], [0.498, 0.426], [0.479, 0.447], [0.469, 0.463], [0.451, 0.481], [0.436, 0.496], [0.418, 0.517], [0.398, 0.535], [0.376, 0.555], [0.358, 0.573], [0.324, 0.594], [0.31, 0.615], [0.296, 0.633], [0.283, 0.647], [0.265, 0.659], [0.248, 0.677], [0.227, 0.695], [0.203, 0.713], [0.183, 0.723], [0.165, 0.741], [0.159, 0.757]], "duree": 1.3, "couleur": "rouge", "epaisseur": 9, "debut": "@fondations"},
+    {"type": "titre", "texte": "SANS CADASTRE,\n*BÂTIR SANS FONDATIONS*", "y": 420, "taille": 62, "surligne": true, "style": "clair", "largeur": 940, "debut": "@bâtir"},
+    {"type": "etiquette", "texte": "Ça ne fait pas long feu", "style": "rouge", "x": 720, "y": 1250, "taille": 44, "debut": "@ça"}
    ]
   },
   {
    "sous_titre": "Avant de payer, faites contrôler les *bornes* sur place, et le *titre* à la conservation foncière.",
-   "camera": {"parcelle": [2, 3, 2], "zoom": 1.7, "ecran": [0, -300]},
+   "fond": "video",
+   "transition": "coupe",
    "etape": 4,
-   "voyage": 1.3,
+   "plans": [
+    {"fichier": "medias/03-geometre.jpg", "cadre": {"zoom": 1.08, "centre": [0.47, 0.35]}, "derive": 0.012, "mouvements": []}
+   ],
    "elements": [
-    {"type": "trace", "parcelle": [2, 3, 2], "debut": "@bornes", "duree": 1.6},
-    {"type": "checklist", "titre": "AVANT DE PAYER", "y": 330, "items": [{"texte": "Bornes contrôlées", "icone": "borne", "debut": "@bornes"}, {"texte": "Titre vérifié", "icone": "certificat", "debut": "@titre"}, {"texte": "Acte notarié", "icone": "signature", "debut": "@conservation"}]},
-    {"type": "personne", "role": "geometre", "x": 850, "y": 1290, "taille": 430, "geste": "tablette", "emotion": "content", "nom": "Géomètre", "style_nom": "accent", "debut": 0.3}
+    {"type": "checklist", "titre": "AVANT DE PAYER", "y": 850, "items": [{"texte": "Bornes contrôlées", "icone": "borne", "debut": "@bornes"}, {"texte": "Titre vérifié", "icone": "certificat", "debut": "@titre"}, {"texte": "Acte notarié", "icone": "signature", "debut": "@conservation"}]}
    ]
   },
   {
    "sous_titre": "Contactez *Géomètre Topo* sur WhatsApp.",
    "pause": 0.3,
-   "camera": {"vue": "ensemble", "zoom": 0.36, "ecran": [0, -150], "x": 2400, "y": 2300},
+   "fond": "video",
    "etape": 4,
-   "voile": 0.4,
-   "flou": 3,
-   "voyage": 1.4,
+   "plans": [
+    {"suite": true, "mouvements": [], "derive": 0.012},
+    {"fichier": "medias/carte.jpg", "debut": 0.05, "entree": "retour", "vers": [0.075, 0.235, 0.19, 0.385], "fondu": 0.7, "cadre": {"zoom": 1.8, "centre": [0.35, 0.33]}, "derive": 0.0, "mouvements": [{"debut": 0.45, "duree": 2.2, "zoom": 1.0, "centre": [0.5, 0.5]}]}
+   ],
    "elements": [
-    {"type": "logo", "y": 430, "largeur": 520, "debut": 0.1},
-    {"type": "epingle", "lieu": "cadastre", "numero": 1, "taille": 32, "coche": 0.4, "debut": 0.2},
-    {"type": "epingle", "lieu": "conservation", "numero": 2, "taille": 32, "coche": 0.6, "debut": 0.3},
-    {"type": "epingle", "lieu": "notaire", "numero": 3, "taille": 32, "coche": 0.8, "debut": 0.4},
+    {"type": "logo", "y": 430, "largeur": 520, "fond": "fond", "debut": 0.1},
+    {"type": "epingle", "point": [0.442, 0.345], "numero": 1, "taille": 32, "coche": 1.0, "debut": 0.8},
+    {"type": "epingle", "point": [0.17, 0.44], "numero": 2, "taille": 32, "coche": 1.2, "debut": 0.9},
+    {"type": "epingle", "point": [0.605, 0.205], "numero": 3, "taille": 32, "coche": 1.4, "debut": 1.0},
     {"type": "bouton", "texte": "WhatsApp  +237 697 813 446", "icone": "telephone", "style": "vert", "y": 1200, "taille": 44, "debut": "@Contactez", "clic": "@WhatsApp"},
     {"type": "etiquette", "texte": "geometre-topo.vercel.app", "style": "clair", "x": 540, "y": 1320, "taille": 40, "debut": "@Topo"}
    ]
   }
  ],
  "couverture": {
-  "camera": {"lieu": "cadastre", "zoom": 1.0, "ecran": [0, -120]},
+  "fond": "video",
+  "plans": [
+   {"fichier": "medias/carte.jpg", "zoom": [1.12, 1.12], "centre": [0.45, 0.42]}
+  ],
   "elements": [
    {"type": "etiquette", "texte": "CE QUE DIT LA LOI", "x": 540, "y": 300, "style": "accent", "taille": 46},
-   {"type": "titre", "texte": "PASSER PAR\n*LE CADASTRE* ?", "y": 520, "taille": 104, "surligne": true},
-   {"type": "tampon", "texte": "OUI, MAIS PAS SEUL", "x": 410, "y": 910, "taille": 72, "angle": -8, "fond": "blanc"},
-   {"type": "personne", "role": "geometre", "x": 880, "y": 1420, "taille": 520, "emotion": "content", "geste": "pointe"},
+   {"type": "titre", "texte": "PASSER PAR\n*LE CADASTRE* ?", "y": 520, "taille": 104, "surligne": true},
+   {"type": "tampon", "texte": "OUI, MAIS PAS SEUL", "x": 540, "y": 900, "taille": 72, "angle": -8, "fond": "blanc"},
    {"type": "etiquette", "texte": "WhatsApp +237 697 813 446", "x": 540, "y": 1600, "style": "vert", "taille": 46}
   ]
  }

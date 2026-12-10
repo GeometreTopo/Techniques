@@ -111,6 +111,8 @@ class Video(Interfaces, ChantierElements, Reel):
         m = re.match(r"@([^+\-]+)([+\-][\d.]+)?$", str(spec).strip())
         if not m: return defaut
         cible, dec = normalise(m.group(1)), float(m.group(2) or 0)
+        for mot, d, _ in sc["_mots"]:              # le mot exact d'abord : « @ça » ne doit pas tomber sur « cadastre »
+            if normalise(mot) == cible: return d + dec
         for mot, d, _ in sc["_mots"]:
             if normalise(mot).startswith(cible): return d + dec
         print(f"  ! déclencheur introuvable : {spec}", file=sys.stderr); return defaut
@@ -269,10 +271,12 @@ class Video(Interfaces, ChantierElements, Reel):
             kt = ease_out(t / 0.35) if idx is not None else 1
             c.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Color=couleur(self.pal[sc["teinte"]], 255 * 0.17 * kt)))
         hb, ab, ah = (0.74, 165, 105) if (self.d3 is not None and f == "monde") else (0.74, 175, 125) if f == "video" else (0.68, 230, 150)
-        sh = skia.GradientShader.MakeLinear([(0, H * hb), (0, H)], [couleur(self.pal["fond"], 0), couleur(self.pal["fond"], ab)])
-        c.drawRect(skia.Rect.MakeXYWH(0, H * hb, W, H * (1 - hb)), skia.Paint(Shader=sh))
-        sh2 = skia.GradientShader.MakeLinear([(0, 0), (0, 300)], [couleur(self.pal["fond"], ah), couleur(self.pal["fond"], 0)])
-        c.drawRect(skia.Rect.MakeXYWH(0, 0, W, 300), skia.Paint(Shader=sh2))
+        fd = sc.get("degrades", self.sb.get("degrades", 1.0))     # 0 : aucun assombrissement en haut et en bas (décor clair)
+        if fd > 0:
+            sh = skia.GradientShader.MakeLinear([(0, H * hb), (0, H)], [couleur(self.pal["fond"], 0), couleur(self.pal["fond"], ab * fd)])
+            c.drawRect(skia.Rect.MakeXYWH(0, H * hb, W, H * (1 - hb)), skia.Paint(Shader=sh))
+            sh2 = skia.GradientShader.MakeLinear([(0, 0), (0, 300)], [couleur(self.pal["fond"], ah * fd), couleur(self.pal["fond"], 0)])
+            c.drawRect(skia.Rect.MakeXYWH(0, 0, W, 300), skia.Paint(Shader=sh2))
         if self.drone is not None and f == "monde" and self.drone.get("viseur", True) and not sc.get("sans_viseur"):
             self.viseur(c, T, idx)
         # éléments d'interface
@@ -418,7 +422,10 @@ class Video(Interfaces, ChantierElements, Reel):
 
     # -------- éléments d'interface (coordonnées écran)
     def position(self, el, P, defaut=(W / 2, 600)):
-        """Position écran d'un élément : x/y, ou accroché à une parcelle / un lieu de la ville (+ "decalage")."""
+        """Position écran d'un élément : x/y, accroché à une parcelle / un lieu de la ville, ou à un point de l'image du plan
+        en cours ("point": [u, v] en fractions de l'image, fond "video") ; "decalage" : [dx, dy]."""
+        if "point" in el:
+            x, y = self.vers_ecran_norm(*el["point"]); dx, dy = el.get("decalage", [0, 0]); return x + dx, y + dy
         if "parcelle" in el or "lieu" in el:
             if "lieu" in el:
                 L = self.monde.lieu(el["lieu"]); x, y = L["centre"]; h = el.get("hauteur", L["h"] + 40)
@@ -922,6 +929,8 @@ class Video(Interfaces, ChantierElements, Reel):
         if not musique: synth_musique(mus, total, tempo=self.sb.get("tempo", 96))
         evts = list(self.sons) if self.sb.get("bruitages", True) else []
         for i, sc in enumerate(self.scenes[1:], 1):
+            if self.scenes[i - 1].get("transition") == "coupe" and (sc.get("plans") or [{}])[0].get("suite"):
+                continue                     # la caméra continue sans coupure : ses propres mouvements ont leur son
             evts.append((sc["_debut"] - 0.25, "whoosh", 0.9 if self.fond(sc) == "monde" else 0.6))
         sfx = os.path.join(sortie, "_bruitages.wav"); piste_bruitages(sfx, evts, total)
         ins = ["-i", muet, "-stream_loop", "-1", "-i", mus, "-i", sfx]; filt = []; voix = []; k = 3

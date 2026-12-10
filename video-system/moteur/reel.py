@@ -105,19 +105,65 @@ class Reel:
             res.append((p, debuts[j], fin))
         return res
 
-    def cadrage_plan(self, p, k, w0, h0):
-        """Zoom lent (Ken Burns) : (s, ox, oy) tel qu'un point (x, y) de l'image tombe en ((x - ox) * s, (y - oy) * s)."""
-        z0, z1 = p.get("zoom", [1.0, 1.06]); ce = p.get("centre", [0.5, 0.5])
-        if isinstance(ce[0], (list, tuple)): cx, cy = lerp(ce[0][0], ce[1][0], k), lerp(ce[0][1], ce[1][1], k)
-        else: cx, cy = ce
-        z = lerp(z0, z1, k); s = max(W / w0, H / h0) * z
-        ww, wh = W / s, H / s
+    def cadre_plan(self, sc, p, d, fin, t):
+        """Cadrage d'un plan à l'instant t de la scène (début du plan : d) : (zoom, cx, cy), centre en fraction de l'image.
+        Sans "mouvements" : zoom lent (Ken Burns) de "zoom": [z0, z1] sur toute la durée du plan, "centre" fixe ou [[x0, y0], [x1, y1]].
+        Avec "mouvements": [{"debut": s|"@mot", "duree": s, "zoom": z, "centre": [x, y]}, …] : la caméra part de "cadre"
+        ({"zoom", "centre"}) et rejoint chaque cadrage en douceur (zoom géométrique) ; "derive" : zoom lent continu (par seconde).
+        "suite": true (premier plan d'une scène) : départ là où le dernier plan de la scène précédente s'est arrêté."""
+        mv = p.get("mouvements")
+        if mv is None and not p.get("suite"):
+            z0, z1 = p.get("zoom", [1.0, 1.06]); ce = p.get("centre", [0.5, 0.5]); k = clamp((t - d) / max(0.1, fin - d))
+            if isinstance(ce[0], (list, tuple)): cx, cy = lerp(ce[0][0], ce[1][0], k), lerp(ce[0][1], ce[1][1], k)
+            else: cx, cy = ce
+            return lerp(z0, z1, k), cx, cy
+        if p.get("suite"): z, cx, cy = self.cadre_fin_precedente(sc)
+        else:
+            cd = p.get("cadre", {}); z = cd.get("zoom", 1.0); cx, cy = cd.get("centre", [0.5, 0.5])
+        for m in mv or []:
+            t0 = self.instant(sc, m.get("debut"), d)
+            if t <= t0: break
+            kk = ease_in_out(clamp((t - t0) / max(0.05, m.get("duree", 1.2))))
+            z1 = m.get("zoom", z); c1 = m.get("centre", [cx, cy])
+            z = z * (z1 / z) ** kk; cx = lerp(cx, c1[0], kk); cy = lerp(cy, c1[1], kk)
+        return z * (1 + p.get("derive", 0.012) * max(0.0, t - d)), cx, cy
+
+    def index_scene(self, sc):
+        return next((i for i, s in enumerate(self.scenes) if s is sc), None)
+
+    def cadre_fin_precedente(self, sc):
+        """Cadrage du dernier plan de la scène précédente à sa dernière image (raccord sans coupure d'une scène à l'autre)."""
+        i = self.index_scene(sc)
+        if not i: return 1.0, 0.5, 0.5
+        if not hasattr(self, "_fins"): self._fins = {}
+        if i not in self._fins:
+            pr = self.scenes[i - 1]; p, d, fin = self.plans_scene(pr)[-1]
+            self._fins[i] = self.cadre_plan(pr, p, d, fin, pr["_duree"])
+        return self._fins[i]
+
+    def fichier_plan(self, sc, p):
+        if "fichier" in p: return p["fichier"]
+        i = self.index_scene(sc)                     # "suite" sans fichier : même image que la fin de la scène précédente
+        pr = self.scenes[i - 1]; return self.fichier_plan(pr, self.plans_scene(pr)[-1][0])
+
+    @staticmethod
+    def cadrage(z, cx, cy, w0, h0):
+        """(s, ox, oy) tel qu'un point (x, y) de l'image tombe en ((x - ox) * s, (y - oy) * s) ; l'image couvre tout l'écran."""
+        s = max(W / w0, H / h0) * max(1.0, z); ww, wh = W / s, H / s
         wx = min(max(cx * w0, ww / 2), w0 - ww / 2); wy = min(max(cy * h0, wh / 2), h0 - wh / 2)
         return s, wx - ww / 2, wy - wh / 2
 
-    def dessine_un_plan(self, c, p, tp, k, alpha=1.0):
-        """Dessine un plan (vidéo ou photo) à tp secondes de son début ; renvoie son cadrage."""
-        f = self.chemin_projet(p["fichier"]); est_video = f.lower().endswith((".mp4", ".mov", ".m4v", ".webm"))
+    def photo(self, f):
+        """Photo ou illustration décodée une fois, avec ses mipmaps : un grand dézoom reste net, sans scintillement."""
+        if not hasattr(self, "_photos"): self._photos = {}
+        if f not in self._photos: self._photos[f] = image(f).makeRasterImage().withDefaultMipmaps()
+        return self._photos[f]
+
+    def dessine_un_plan(self, c, sc, p, d, fin, t, alpha=1.0):
+        """Dessine un plan (vidéo ou photo) à l'instant t de la scène ; renvoie son cadrage (s, ox, oy, w0, h0)."""
+        tp = t - d
+        f = self.chemin_projet(self.fichier_plan(sc, p)); est_video = f.lower().endswith((".mp4", ".mov", ".m4v", ".webm"))
+        echant = skia.SamplingOptions(skia.FilterMode.kLinear)
         if est_video:
             L = self.lecteur(p["fichier"]); w0, h0 = L.w0, L.h0
             tc = max(0.0, p.get("depart", 0.0) + tp * p.get("vitesse", 1.0))      # tp < 0 : avant le début de la scène (fondu)
@@ -126,33 +172,74 @@ class Reel:
             ims = [(L.image(i0), 1.0)]
             if fr > 0.08 and p.get("vitesse", 1.0) < 0.95 and i0 + 1 < L.n: ims.append((L.image(i0 + 1), fr))   # fondu d'images (ralenti)
         else:
-            im = image(f); w0, h0 = im.width(), im.height(); ims = [(im, 1.0)]
-        s, ox, oy = self.cadrage_plan(p, k, w0, h0)
+            im = self.photo(f); w0, h0 = im.width(), im.height(); ims = [(im, 1.0)]
+            echant = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
+        s, ox, oy = self.cadrage(*self.cadre_plan(sc, p, d, fin, t), w0, h0)
         c.save(); c.translate(-ox * s, -oy * s); c.scale(s, s)
         fl = p.get("flou", 0)
         for im, a in ims:
             pt = skia.Paint(AntiAlias=True); pt.setAlphaf(alpha * a)
             if fl: pt.setImageFilter(skia.ImageFilters.Blur(fl / s, fl / s, skia.TileMode.kClamp))
-            c.drawImageRect(im, skia.Rect.MakeWH(im.width(), im.height()), skia.Rect.MakeWH(w0, h0),
-                            skia.SamplingOptions(skia.FilterMode.kLinear), pt)
+            c.drawImageRect(im, skia.Rect.MakeWH(im.width(), im.height()), skia.Rect.MakeWH(w0, h0), echant, pt)
         c.restore()
-        return s, ox, oy
+        return s, ox, oy, w0, h0
+
+    @staticmethod
+    def boite_portail(tf, zone):
+        """Zone [u0, v0, u1, v1] (fractions de l'image d'un plan) -> rectangle écran au format de l'écran (9:16) qui la contient."""
+        s, ox, oy, w0, h0 = tf
+        x0, y0 = (zone[0] * w0 - ox) * s, (zone[1] * h0 - oy) * s; x1, y1 = (zone[2] * w0 - ox) * s, (zone[3] * h0 - oy) * s
+        h = max(y1 - y0, (x1 - x0) * H / W); w = h * W / H
+        return (x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h
+
+    def dessine_carte_plan(self, c, rect, dessin, alpha=1.0, bord=0.0, rayon=0.0, ombre=0.0):
+        """Dessine un plan plein écran réduit dans `rect` (x, y, w, h au format de l'écran) : carte photo à bord blanc et ombre."""
+        x, y, w, h = rect; k = w / W
+        r = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y, w, h), rayon, rayon)
+        if ombre > 0:
+            c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y + 18, w, h), rayon, rayon),
+                        skia.Paint(AntiAlias=True, Color=skia.Color(10, 25, 60, int(110 * ombre * alpha)),
+                                   MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 22)))
+        pt = skia.Paint(); pt.setAlphaf(alpha); c.saveLayer(None, pt)
+        c.save(); c.clipRRect(r, True); c.translate(x, y); c.scale(k, k); dessin(c); c.restore()
+        if bord > 0.3:
+            c.drawRRect(r, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=bord, Color=skia.Color(255, 255, 255, 245)))
+        c.restore()
 
     def dessine_plans(self, c, sc, t):
-        """Fond "video" : plan en cours, fondu avec le précédent, flash blanc, vignettage léger."""
-        c.drawColor(self.C["fond"]); self._tf = (1.0, 0.0, 0.0)
+        """Fond "video" : plan en cours et son entrée ("entree" : "fondu" par défaut, "portail" : le plan sort d'une zone du plan
+        précédent ("depuis": [u0, v0, u1, v1]) et grandit jusqu'au plein écran ; "retour" : le plan précédent rentre dans une
+        zone du nouveau plan ("vers": [u0, v0, u1, v1])), flash blanc, vignettage léger."""
+        c.drawColor(self.C["fond"]); self._tf = (1.0, 0.0, 0.0, W, H)
         plans = self.plans_scene(sc)
         actifs = [(j, x) for j, x in enumerate(plans) if x[1] <= t + 1e-6]
         if not actifs and plans: actifs = [(0, plans[0])]
         if not actifs: return
         j, (p, d, fin) = actifs[-1]
         fondu = p.get("fondu", 0.2) if j > 0 else 0.0
-        if j > 0 and fondu > 0 and t - d < fondu:                 # fondu enchaîné : le plan précédent continue dessous
-            pp, dp, fp = plans[j - 1]
-            self.dessine_un_plan(c, pp, t - dp, clamp((t - dp) / max(0.1, fp - dp)))
-            self._tf = self.dessine_un_plan(c, p, t - d, clamp((t - d) / max(0.1, fin - d)), ease_in_out((t - d) / fondu))
+        mode = p.get("entree", "fondu")
+        if j > 0 and fondu > 0 and t - d < fondu:
+            pp, dp, fp = plans[j - 1]; kf = ease_in_out((t - d) / fondu)
+            if mode == "portail":                  # le détail sort de sa zone de la carte et grandit jusqu'au plein écran
+                tf0 = self.dessine_un_plan(c, sc, pp, dp, fp, t)
+                x0, y0, w0, h0 = self.boite_portail(tf0, p["depuis"])
+                rect = (lerp(x0, 0, kf), lerp(y0, 0, kf), lerp(w0, W, kf), lerp(h0, H, kf))
+                res = {}
+                def dessin(cc): res["tf"] = self.dessine_un_plan(cc, sc, p, d, fin, t)
+                self.dessine_carte_plan(c, rect, dessin, alpha=ease_out(clamp((t - d) / (0.22 * fondu))),
+                                        bord=10 * (1 - kf), rayon=40 * (1 - kf), ombre=1 - kf)
+                self._tf = res["tf"]
+            elif mode == "retour":                 # le détail rentre dans sa zone de la carte
+                self._tf = self.dessine_un_plan(c, sc, p, d, fin, t)
+                x1, y1, w1, h1 = self.boite_portail(self._tf, p["vers"])
+                rect = (lerp(0, x1, kf), lerp(0, y1, kf), lerp(W, w1, kf), lerp(H, h1, kf))
+                self.dessine_carte_plan(c, rect, lambda cc: self.dessine_un_plan(cc, sc, pp, dp, fp, t),
+                                        alpha=1 - ease_in_out(clamp((kf - 0.55) / 0.45)), bord=10 * kf, rayon=40 * kf, ombre=kf)
+            else:                                  # fondu enchaîné : le plan précédent continue dessous
+                self.dessine_un_plan(c, sc, pp, dp, fp, t)
+                self._tf = self.dessine_un_plan(c, sc, p, d, fin, t, kf)
         else:
-            self._tf = self.dessine_un_plan(c, p, t - d, clamp((t - d) / max(0.1, fin - d)))
+            self._tf = self.dessine_un_plan(c, sc, p, d, fin, t)
         if p.get("flash") and 0 <= t - d < 0.3:
             c.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Color=skia.Color(255, 255, 255, int(215 * (1 - ease_out((t - d) / 0.3))))))
         vg = self.sb.get("vignettage", 0.35)
@@ -163,11 +250,51 @@ class Reel:
 
     def vers_ecran(self, x, y):
         """Point (x, y) en pixels de l'image du plan en cours -> écran."""
-        s, ox, oy = getattr(self, "_tf", (1.0, 0.0, 0.0)); return (x - ox) * s, (y - oy) * s
+        s, ox, oy = getattr(self, "_tf", (1.0, 0.0, 0.0, W, H))[:3]; return (x - ox) * s, (y - oy) * s
+
+    def vers_ecran_norm(self, u, v):
+        """Point (u, v) en fractions (0 à 1) de l'image du plan en cours -> écran (indépendant de la définition de l'image)."""
+        s, ox, oy, w0, h0 = getattr(self, "_tf", (1.0, 0.0, 0.0, W, H)); return (u * w0 - ox) * s, (v * h0 - oy) * s
 
     def point_element(self, el, defaut=(W / 2, 900)):
         if "image" in el: return self.vers_ecran(*el["image"])
+        if "point" in el:
+            x, y = self.vers_ecran_norm(*el["point"]); dx, dy = el.get("decalage", [0, 0]); return x + dx, y + dy
         return el.get("x", defaut[0]), el.get("y", defaut[1])
+
+    # -------- tracé sur l'image
+    def el_contour(self, c, sc, el, k, a, cam):
+        """Tracé posé sur l'image du plan en cours : "points" [[u, v], …] en fractions de l'image, tracé en "duree" s.
+        "ferme": true -> polygone (limite de parcelle) ; "sommets": true -> une borne à chaque sommet, posée au passage du trait ;
+        "remplir": opacité de l'intérieur une fois tracé ; "couleur", "epaisseur"."""
+        pts = [self.vers_ecran_norm(u, v) for u, v in el["points"]]; ferme = el.get("ferme", False)
+        du = el.get("duree", 1.2); kk = ease_in_out(clamp(k / du)); nom = el.get("couleur", "accent")
+        coul = self.C[nom]; ep = el.get("epaisseur", 9)
+        pa = skia.Path(); pa.moveTo(*pts[0])
+        for q in pts[1:]: pa.lineTo(*q)
+        if ferme: pa.close()
+        pt = skia.Paint(); pt.setAlphaf(a); c.saveLayer(None, pt)
+        if el.get("remplir") and ferme:
+            kr = ease_out(clamp((k - du) / 0.5))
+            if kr > 0: c.drawPath(pa, skia.Paint(AntiAlias=True, Color=couleur(self.pal[nom], int(255 * el["remplir"] * kr))))
+        halo = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=ep * 2.6, StrokeCap=skia.Paint.kRound_Cap,
+                          StrokeJoin=skia.Paint.kRound_Join, Color=skia.Color(255, 255, 255, 150),
+                          MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, ep * 0.7))
+        trait = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=ep, StrokeCap=skia.Paint.kRound_Cap,
+                           StrokeJoin=skia.Paint.kRound_Join, Color=coul)
+        rogne(halo, kk); rogne(trait, kk)
+        c.drawPath(pa, halo); c.drawPath(pa, trait)
+        if el.get("sommets"):
+            seg = [math.dist(pts[i], pts[(i + 1) % len(pts)]) for i in range(len(pts) - (0 if ferme else 1))]
+            tot = sum(seg) or 1; cum = 0.0
+            for i, q in enumerate(pts):
+                kb = overshoot(clamp((kk - cum / tot) / 0.12))
+                if kb > 0:
+                    r = ep * 1.5 * kb
+                    c.drawCircle(*q, r + 5, skia.Paint(AntiAlias=True, Color=self.C["blanc"]))
+                    c.drawCircle(*q, r, skia.Paint(AntiAlias=True, Color=self.C["rouge"]))
+                if i < len(seg): cum += seg[i]
+        c.restore()
 
     # -------- plan à courbes de niveau (géométrie anonymisée : moteur/plan_pdf.py)
     def plan_json(self, fichier):

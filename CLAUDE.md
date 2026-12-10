@@ -53,6 +53,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/chantier.py` | Décor chantier dans la ville : terrain en pente, plan au sol, implantation, station totale, bâtiment, cartes plan et profil, relevé `scan` et repères `annotation` de la vue drone |
 | `video-system/moteur/drone3d.py`, `site3d.py`, `rendu3d.py`, `maillage.py` | Vue drone 3D (style `drone3d`) : branchement dans le moteur, décor du quartier et du chantier, rendu OpenGL ensoleillé (moderngl, ombres, brume), maillages low-poly |
 | `video-system/moteur/reel.py` | Images réelles (fond `video`) : plans vidéo et photos de terrain, zooms lents, ralentis, arrêt sur image ; éléments `plan_courbes` (plan réel sur carte ou projeté au sol) et `cible` |
+| `video-system/moteur/illustrations.py`, `installer-agrandissement.sh` | Illustrations du propriétaire : découpe d'une planche, voile blanc retiré, agrandissement ×4 (Real-ESRGAN anime 6B, CPU, environnement à part), copies quadrillées pour relever les coordonnées |
 | `video-system/moteur/medias.py` | Prépare les vidéos et photos du propriétaire (recette `medias/recette.json` : extraits, recadrage sans visage, stabilisation, étalonnage) et leurs planches de contrôle |
 | `video-system/moteur/plan_pdf.py` | Plan topographique PDF → géométrie anonymisée (`medias/plan-courbes.json`) : courbes, parcelle, bornes, bâtiment ; aucun texte ni nom ni coordonnée géoréférencée |
 | `video-system/moteur/voix.py` | Voix : script, découpage, alignement mot à mot (`aligner`) |
@@ -86,6 +87,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   un post du propriétaire, **reformulé en géomètre et vérifié sur les textes** à sa demande : le cadastre (identité physique),
   la conservation foncière (identité juridique) et le notaire (acte authentique) ; risques chiffrés par la loi. Nouvel élément
   `loi` : cartes de citation exacte (ordonnance 74-1 art. 8, décret 76/165 art. 1, 2 et 23, Acte uniforme OHADA sûretés
-  art. 192, lettre-circulaire MINDCAF du 20 février 2026). Voix Rose (prise B), ville isométrique.
+  art. 192, lettre-circulaire MINDCAF du 20 février 2026). Voix Rose (prise B).
+  Version ville isométrique jugée **« trop sombre »** (gardée dans `storyboard-v1-ville.json`). Version 2, sur sa méthode :
+  **plan général puis détails** avec ses illustrations (une carte 3D + 12 images, agrandies ×4) : la caméra vole sur la carte,
+  chaque détail sort de sa zone puis y rentre ; décor clair, sans dégradés sombres. Même voix, mêmes cartes de loi.
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.

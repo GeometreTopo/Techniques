@@ -546,8 +546,16 @@ class Interfaces:
                         kp = el.get("parcelle_debut", kc + el.get("courbes", 1.6) * 0.75); ev.append((T0 + kp, "trace", 0.35))
                         ev += [(T0 + kp + el.get("duree_parcelle", 1.0) * b / 5 + 0.1, "pop", 0.3) for b in range(5)]
                 elif ty == "cible": ev += [(T0, "trace", 0.35), (T0 + 0.5, "pop", 0.45)]
+                elif ty == "contour":
+                    ev.append((T0, "trace", 0.4)); n = len(el.get("points", []))
+                    if el.get("sommets"): ev += [(T0 + el.get("duree", 1.2) * i / max(1, n), "pop", 0.3) for i in range(n)]
                 if ty == "bouton" and el.get("clic"):
                     tcl = self.instant(sc, el.get("clic"), None)
                     if tcl is not None: ev.append((d0 + tcl, "clic", 0.8))
+            if sc.get("fond") == "video" and hasattr(self, "plans_scene"):     # détail qui sort de la carte ou y rentre
+                for j, (p, dp, _) in enumerate(self.plans_scene(sc)):
+                    if j and p.get("entree") in ("portail", "retour"): ev.append((d0 + dp, "whoosh", 0.5))
+                    for m in p.get("mouvements") or []:          # vol de la caméra (pas les zooms lents)
+                        if m.get("duree", 1.2) <= 2.0: ev.append((d0 + self.instant(sc, m.get("debut"), dp), "whoosh", 0.35))
         if hasattr(self, "sons_chantier"): ev += self.sons_chantier()
         return ev

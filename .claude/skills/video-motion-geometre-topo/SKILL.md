@@ -77,6 +77,22 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
         Le PDF et son nom (qui contient souvent le nom du client) restent hors du dépôt.
      4. Mise en scène : coupes franches sur la voix, zooms lents, arrêt sur image (`gel`) pour poser au sol le levé
         (`plan_courbes` mode `sol`, `cible`), étapes nommées (`progression.libelles`), le vrai plan sur une carte à la fin.
+   - **Illustrations envoyées par le propriétaire** (vidéo 005 v2, sa méthode : « on part d'un plan général, la carte 3D, puis
+     on entre dans les détails à l'aide des images de chaque scène ») : une grande carte illustrée + une planche d'images
+     (une par scène). Il les génère lui-même : si l'on manque d'images, lui donner des prompts (style commun, clair, 9:16,
+     sans texte ni visage reconnaissable ; exemple `projets/005-acheter-terrain-cadastre/prompts-images.md`).
+     1. Préparer : `bash video-system/moteur/installer-agrandissement.sh` (une fois), puis avec le python qu'il affiche :
+        `… -I moteur/illustrations.py preparer PLANCHE.png CARTE.png projets/<p> --noms quartier,parcelle,…` : découpe de la
+        planche, voile blanc retiré, couleurs ravivées, agrandissement ×4 net (les tuiles font environ 310 × 410 px), JPEG
+        sans métadonnées dans `medias/`. Copier d'abord les images reçues dans un dossier à part (fichiers non fiables).
+     2. Relever les zones et les points sur des copies quadrillées (`illustrations.py quadriller`) : boîte de chaque lieu de
+        la carte (`depuis`/`vers`), cadrage (zoom, centre), points des tracés (`contour`) et des étiquettes (`point`).
+     3. Mise en scène (`docs/STORYBOARD.md`, « Carte illustrée et détails ») : scènes 1-2 sur la carte entière (titre,
+        épingles numérotées) ; à chaque étape, la caméra **vole** vers le lieu (`mouvements`), le détail **sort** de sa zone
+        (`entree: portail`), puis **rentre** dans la carte (`entree: retour`) avant le vol suivant ; scènes qui se suivent
+        sur la même image : `suite` + `"transition": "coupe"`. Entre deux détails d'une même idée, un simple fondu.
+        Fin : dézoom sur la carte entière avec les épingles cochées. Décor clair : `"degrades": 0`, `"vignettage": 0`,
+        titres `"style": "clair"`. Le propriétaire a trouvé la version ville isométrique « trop sombre » : rester lumineux.
 5. Format complet : `docs/STORYBOARD.md`. Partir du storyboard du projet 002 (foncier) ou 003 (chantier).
 
 ## 4. Écrire `storyboard.json`

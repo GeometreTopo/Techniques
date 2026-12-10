@@ -89,6 +89,33 @@ est la plus naturelle ; avec `fondu`, la scène suivante joue déjà pendant le 
 (mode `sol`) se posent en pixels de l'image du plan en cours (`"image": [x, y]`, `"quad"`) et suivent son zoom : les poser sur
 une photo ou un arrêt sur image (`gel`), pas sur une vidéo qui bouge.
 
+### Carte illustrée et détails (vidéo 005 v2 : « plan général, puis détails »)
+Une grande illustration (la carte 3D du propriétaire, `medias/carte.jpg`) sert de monde continu : la caméra y **vole** d'un
+lieu à l'autre, le **détail** (une illustration de la scène) **sort de sa zone** de la carte comme une carte photo à bord blanc
+qui grandit jusqu'au plein écran, puis **y rentre** quand on repart. Préparer les images avec `moteur/illustrations.py`.
+```json
+"plans": [{"suite": true, "mouvements": [{"debut": "@Un", "duree": 1.4, "zoom": 1.8, "centre": [0.35, 0.33]}]},
+          {"fichier": "medias/03-geometre.jpg", "debut": "@assermenté", "entree": "portail",
+           "depuis": [0.075, 0.235, 0.19, 0.385], "fondu": 0.8, "cadre": {"zoom": 1.04, "centre": [0.42, 0.45]}, "mouvements": []},
+          {"fichier": "medias/carte.jpg", "debut": "@l'identité", "entree": "retour", "vers": [0.075, 0.235, 0.19, 0.385],
+           "fondu": 0.65, "cadre": {"zoom": 1.8, "centre": [0.35, 0.33]}, "derive": 0,
+           "mouvements": [{"debut": "@l'identité+0.35", "duree": 1.2, "zoom": 2.2, "centre": [0.443, 0.362]}]}]
+```
+| Champ d'un plan | Rôle |
+|---|---|
+| `mouvements` | caméra par étapes : chaque étape part à `debut` (s ou `"@mot"`, depuis le début de la scène), dure `duree` et rejoint `zoom` et `centre` (0..1 de l'image) en douceur. Remplace `zoom`/`centre` |
+| `cadre` | cadrage de départ `{"zoom", "centre"}` (zoom 1 = toute l'image à l'écran ; jamais moins de 1) |
+| `derive` | zoom lent continu, par seconde (défaut 0,012 avec des mouvements ; 0 = image fixe entre deux mouvements) |
+| `suite` | premier plan d'une scène : repart exactement du cadrage de la fin de la scène précédente (même image si `fichier` est absent). Avec `"transition": "coupe"` sur la scène précédente, aucune coupure |
+| `entree` | `fondu` (défaut), `portail` (le plan sort de la zone `depuis` du plan précédent et grandit jusqu'au plein écran), `retour` (le plan précédent rentre dans la zone `vers` du nouveau plan) ; durée : `fondu` |
+| `depuis`, `vers` | zone `[u0, v0, u1, v1]` en fractions de l'image de la carte |
+
+Éléments accrochés à l'image du plan en cours : `"point": [u, v]` (fractions de l'image, indépendant de sa définition) pour
+`etiquette`, `epingle`, `tampon`, `cible`… (+ `"decalage": [dx, dy]`) ; ils suivent la caméra. Élément `contour` : tracé posé
+sur l'image (limite de parcelle, fissure). Réglages globaux d'un décor clair : `"degrades": 0` (aucun assombrissement en haut
+et en bas, aussi par scène) et `"vignettage": 0`. Relever les coordonnées sur une copie quadrillée de l'image (outil
+`illustrations.py grille`). Les éléments se dessinent dans l'ordre de la liste : un tracé avant un titre passe dessous.
+
 ### Chantier (`"chantier"` dans une scène)
 Couches animées de 0 à 1 ; leur valeur passe d'une scène à l'autre. Une valeur seule (`"relief": 1`) anime en 0,9 s depuis le
 début de la scène ; sinon `{"a": 1, "debut": "@mot", "duree": 2.5, "de": 0}`. Une couche qui redescend s'efface en fondu.
@@ -212,6 +239,7 @@ En `drone3d`, la couverture accepte aussi `"instant"` (temps vu par les engins, 
 | `commentaire` | `texte` (`ACHAT`), `frappe` (début de la saisie), `pas` (s par lettre), `envoi` (clic sur Envoyer), `invite` |
 | `bouton` | `texte`, `icone`, `style`, `taille`, `pulse`, `clic` (curseur et clic sur un mot), `apres` (libellé après le clic) |
 | `notification` | `titre`, `texte`, `icone`, `couleur`, `y` : glisse depuis le haut |
+| `contour` | tracé sur l'image du plan en cours (vidéo 005 v2) : `points` `[[u, v], …]` en fractions de l'image, `duree` du tracé, `ferme` (polygone), `sommets` (une borne rouge posée au passage du trait), `remplir` (opacité de l'intérieur une fois tracé), `couleur`, `epaisseur`. Limite de parcelle, fissure, itinéraire |
 | `loi` | carte « texte de loi » (vidéo 005) : `reference` (texte et date, dans le bandeau), `article` (pastille : `ART. 8`, `POINT 9`), `citation` (le texte **exact**, guillemets ajoutés ; `[…]` pour une coupure ; `*mots clés*` surlignés), `surligne` (instant du surlignage, s ou `"@mot"`), `note` (précision en petit, par exemple une réserve), `y` (haut de la carte), `largeur`, `taille`, `icone` (`balance` par défaut). Les lignes de la citation apparaissent l'une après l'autre ; bruitage papier, puis tracé au surlignage. Ne citer qu'un texte lu dans sa source primaire |
 | `barres` | `titre`, `items: [{"label", "valeur", "style", "marque", "debut"}]` : comparaison sans chiffres inventés (longueurs relatives) |
 | `epingle` | `lieu`/`parcelle`, `decalage`, `numero` ou `icone`, `texte`, `coche` (instant où elle devient verte et cochée), `taille` |
