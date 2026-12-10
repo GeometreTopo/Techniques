@@ -13,6 +13,7 @@ Les médias se préparent avec moteur/medias.py (recadrage sans visage, stabilis
   cible        : cercle tireté posé au sol (ellipse), avec un symbole et une étiquette.
 """
 import os, json, math, subprocess, random
+from collections import OrderedDict
 import numpy as np
 import skia
 
@@ -25,7 +26,8 @@ COULEURS_COURBES = {"normale": "#1FA25A", "intermediaire": "#E2A200", "maitresse
 
 # ------------------------------------------------------------------ lecture des vidéos image par image
 class Lecteur:
-    """Décode une vidéo à la demande (ffmpeg en flux continu) ; reprend au bon endroit si l'on recule ou saute loin."""
+    """Décode une vidéo à la demande (ffmpeg en flux continu) ; reprend au bon endroit si l'on recule ou saute loin.
+    Le cache garde les dernières images utilisées : deux scènes peuvent lire le même clip à deux instants pendant un fondu."""
     def __init__(self, chemin, echelle=1.0):
         self.chemin = chemin
         out = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -36,7 +38,7 @@ class Lecteur:
         n = st.get("nb_frames")
         self.n = int(n) if n and n != "N/A" else max(1, int(float(st.get("duration", 1)) * self.fps))
         self.w, self.h = max(2, int(self.w0 * echelle) // 2 * 2), max(2, int(self.h0 * echelle) // 2 * 2)
-        self.proc = None; self.suiv = 0; self.cache = {}
+        self.proc = None; self.suiv = 0; self.cache = OrderedDict()
 
     def fermer(self):
         if self.proc:
@@ -54,7 +56,7 @@ class Lecteur:
 
     def image(self, i):
         i = max(0, min(self.n - 1, int(i)))
-        if i in self.cache: return self.cache[i]
+        if i in self.cache: self.cache.move_to_end(i); return self.cache[i]
         if self.proc is None or i < self.suiv or i > self.suiv + 45: self._ouvrir(i)
         taille = self.w * self.h * 4
         while self.suiv <= i:
@@ -65,8 +67,9 @@ class Lecteur:
             if self.suiv >= i - 2:
                 self.cache[self.suiv] = skia.Image.fromarray(np.frombuffer(buf, np.uint8).reshape(self.h, self.w, 4).copy(),
                                                              colorType=skia.kRGBA_8888_ColorType)
+                self.cache.move_to_end(self.suiv)
+                while len(self.cache) > 8: self.cache.popitem(last=False)     # oublie l'image utilisée il y a le plus longtemps
             self.suiv += 1
-        for k in sorted(self.cache)[:-4]: del self.cache[k]
         return self.cache[i]
 
     def image_vide(self):
@@ -88,7 +91,7 @@ class Reel:
         if p in self._usage: self._usage.remove(p)
         self._usage.append(p)
         for q in self._usage[:-3]:                      # au plus 3 décodeurs ouverts par processus de rendu
-            self._lecteurs[q].fermer()
+            self._lecteurs[q].fermer(); self._lecteurs[q].cache.clear()
         return self._lecteurs[p]
 
     def plans_scene(self, sc):
