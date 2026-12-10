@@ -28,6 +28,7 @@ bash installer-voix-libre.sh && .venv-voix/bin/python moteur/voix_libre.py proje
 python3 moteur/rendu.py projets/<p> --brouillon              # demi-résolution, 15 i/s
 python3 moteur/rendu.py projets/<p>                          # version finale, rendue en parallèle sur les cœurs disponibles
 python3 moteur/rendu.py projets/<p> --taille 28 --sortie sortie/<p>-28mo   # fichier limité à 28 Mo (ou 15), même définition, miniature intégrée
+python3 moteur/publier.py projets/<p> --verifier             # Facebook « Géomètre Topo » et Instagram @geometre_topo (docs/PUBLICATION.md)
 ```
 
 Sorties dans `sortie/<projet>/` (non versionné) : `video.mp4`, `couverture.jpg/png`, `planche-controle.jpg`, `rapport.json`.

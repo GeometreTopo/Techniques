@@ -32,6 +32,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   grave : ne pas le retoucher ici.
 - **Texte du post** (`publication.txt`) : court, il conduit à regarder la vidéo au lieu d'en reprendre tout le contenu. Il finit par
   une demande d'encouragement par **dépôt Orange Money au +237 697 813 446** (modèle et ordre des parties : voir le skill).
+- **Réseaux** : les vidéos se publient sur la **Page Facebook « Géomètre Topo »** et le compte Instagram **@geometre_topo**,
+  seulement à la demande du propriétaire, avec `video-system/moteur/publier.py` (`video-system/docs/PUBLICATION.md`).
+  Le jeton Meta ne passe jamais dans la conversation ni dans le dépôt.
 - **Voix** : ElevenLabs, voix « Rose » (`J98ihvzfUhntVxCl0jCF`), modèle `eleven_v4`. Une seule voix par vidéo, toujours la même.
   Les crédits sont limités : toujours estimer le coût avant de générer, **ne jamais relancer une génération** (chaque appel est facturé),
   ne jamais régénérer pour « tester ». Les MP3 sont versionnés dans le dépôt. Jamais edge-tts « Denise » ni de voix robotique.
@@ -58,6 +61,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/illustrations.py`, `installer-agrandissement.sh` | Illustrations du propriétaire : découpe d'une planche, voile blanc retiré, agrandissement ×4 (Real-ESRGAN anime 6B, CPU, environnement à part), copies quadrillées pour relever les coordonnées |
 | `video-system/moteur/medias.py` | Prépare les vidéos et photos du propriétaire (recette `medias/recette.json` : extraits, recadrage sans visage, stabilisation, étalonnage) et leurs planches de contrôle |
 | `video-system/moteur/plan_pdf.py` | Plan topographique PDF → géométrie anonymisée (`medias/plan-courbes.json`) : courbes, parcelle, bornes, bâtiment ; aucun texte ni nom ni coordonnée géoréférencée |
+| `video-system/moteur/publier.py` | Publication Facebook et Instagram (API Meta) : vérification des comptes visés, copie aux spécifications Meta, brouillon, programmation, suivi dans `projets/<p>/publications.json` |
 | `video-system/moteur/voix.py` | Voix : script, découpage, alignement mot à mot (`aligner`) |
 | `video-system/moteur/voix_libre.py`, `installer-voix-libre.sh` | Voix libre Chatterbox (gratuite, locale, contrôlée par transcription) : `docs/VOIX-LIBRE.md` |
 | `video-system/moteur/nouveau.py` | Crée un nouveau dossier de projet numéroté |

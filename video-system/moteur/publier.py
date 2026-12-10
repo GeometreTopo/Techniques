@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""Publication d'une vidéo sur la Page Facebook « Géomètre Topo » et le compte Instagram @geometre_topo (API Graph de Meta).
+
+Le jeton de Page n'est jamais écrit dans le dépôt ni dans la conversation. Le proxy de l'environnement l'ajoute aux requêtes
+(secrets réseau de graph.facebook.com, rupload.facebook.com et graph-video.facebook.com). À défaut, la variable META_PAGE_TOKEN.
+Les comptes visés sont dans marque/marque.json ("reseaux") : chaque envoi commence par vérifier que le jeton ouvre bien ces
+deux comptes, sinon rien n'est envoyé. Mise en place et limites : docs/PUBLICATION.md.
+
+  python3 moteur/publier.py projets/<p> --verifier     jeton, Page, compte Instagram, vidéo et texte (rien n'est envoyé)
+  python3 moteur/publier.py projets/<p> --preparer     sortie/<p>/publication-meta.mp4 aux spécifications Meta (hors ligne)
+  python3 moteur/publier.py projets/<p> --essai        Facebook : brouillon ; Instagram : vidéo envoyée, non publiée (24 h)
+  python3 moteur/publier.py projets/<p>                publie sur Facebook et Instagram
+  python3 moteur/publier.py projets/<p> --quand "2026-12-11 18:00"   heure du Cameroun : Facebook programmé ; Instagram
+                                                       envoyé, à publier à l'heure dite avec --conteneur (moins de 24 h)
+  python3 moteur/publier.py projets/<p> --conteneur ID publie sur Instagram une vidéo déjà envoyée
+Chaque envoi est noté dans projets/<p>/publications.json (identifiants et liens publics, jamais de jeton).
+"""
+import argparse, datetime, hashlib, json, os, re, subprocess, sys, time, unicodedata
+from zoneinfo import ZoneInfo
+
+import requests
+
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MARQUE = json.load(open(os.path.join(RACINE, "marque", "marque.json"), encoding="utf-8"))
+CFG = MARQUE["reseaux"]
+VERSION = CFG.get("graph_version", "v27.0")
+GRAPH = f"https://graph.facebook.com/{VERSION}"
+FUSEAU = ZoneInfo(CFG.get("fuseau", "Africa/Douala"))
+JETON = os.environ.get("META_PAGE_TOKEN")            # facultatif : sinon, le proxy ajoute le secret réseau
+REEL_FB_MAX = 90.0                                   # Reels Facebook publiés par l'API : 3 à 90 s
+IG_MAX, LEGENDE_MAX, HASHTAGS_MAX = 15 * 60, 2200, 30
+
+
+class ErreurMeta(Exception):
+    pass
+
+
+def entetes(hote="graph"):
+    """Authentification ajoutée par le script seulement si META_PAGE_TOKEN existe (rupload attend « OAuth »)."""
+    if not JETON: return {}
+    return {"Authorization": ("OAuth " if hote == "rupload" else "Bearer ") + JETON}
+
+
+def reponse(r, quoi):
+    try: d = r.json()
+    except ValueError: d = {"texte": r.text[:300]}
+    if r.status_code >= 400 or (isinstance(d, dict) and "error" in d):
+        e = d.get("error", {}) if isinstance(d, dict) else {}
+        msg = e.get("error_user_msg") or e.get("message") or d
+        raise ErreurMeta(f"{quoi} : {msg} (HTTP {r.status_code}, code {e.get('code')}/{e.get('error_subcode')})")
+    return d
+
+
+def graph(methode, chemin, **kw):
+    url = chemin if chemin.startswith("https://") else f"{GRAPH}/{chemin.lstrip('/')}"
+    hote = "rupload" if "rupload.facebook.com" in url else "graph"
+    h = {**entetes(hote), **kw.pop("headers", {})}
+    r = requests.request(methode, url, headers=h, timeout=kw.pop("timeout", 120), **kw)
+    return reponse(r, f"{methode} {url.split('?')[0].replace(GRAPH, '')}")
+
+
+def norm(s):
+    s = unicodedata.normalize("NFD", s or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+# ------------------------------------------------------------------ comptes visés
+def comptes():
+    """(id de la Page, id du compte Instagram), après vérification des noms. Le jeton doit être celui de la Page."""
+    try:
+        moi = graph("GET", "me", params={"fields": "id,name"})
+    except ErreurMeta as e:
+        if "active access token" in str(e) or "code 190" in str(e) or "code 2500" in str(e):
+            raise ErreurMeta("aucun jeton valable : ajouter le jeton de la Page (docs/PUBLICATION.md)") from e
+        raise
+    if norm(moi.get("name")) != norm(CFG["facebook_page"]):
+        raise ErreurMeta(f"le jeton ouvre « {moi.get('name')} », pas la Page « {CFG['facebook_page']} » "
+                         "(il faut le jeton de cette Page, pris dans me/accounts)")
+    ig = graph("GET", moi["id"], params={"fields": "instagram_business_account{id,username}"}).get("instagram_business_account")
+    if not ig:
+        raise ErreurMeta(f"aucun compte Instagram professionnel relié à la Page « {moi['name']} »")
+    if norm(ig.get("username")) != norm(CFG["instagram"]):
+        raise ErreurMeta(f"la Page est reliée à @{ig.get('username')}, pas à @{CFG['instagram']}")
+    print(f"comptes : Page Facebook « {moi['name']} » ({moi['id']}) et Instagram @{ig['username']} ({ig['id']})")
+    return moi["id"], ig["id"]
+
+
+# ------------------------------------------------------------------ vidéo et texte
+def sonde(f):
+    p = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
+        "format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels,bit_rate:"
+        "stream_disposition=attached_pic", "-of", "json", f]))
+    v = next(s for s in p["streams"] if s["codec_type"] == "video" and not s.get("disposition", {}).get("attached_pic"))
+    a = next((s for s in p["streams"] if s["codec_type"] == "audio"), None)
+    n, d = (int(x) for x in v["r_frame_rate"].split("/"))
+    return {"duree": float(p["format"]["duration"]), "octets": int(p["format"]["size"]), "largeur": v["width"],
+            "hauteur": v["height"], "ips": n / d, "video": v["codec_name"], "son": a and a["codec_name"],
+            "son_hz": a and int(a.get("sample_rate", 0)), "pistes": len(p["streams"])}
+
+
+def liste_edition(f):
+    """Nombre de listes d'édition (atome elst) : Instagram les refuse."""
+    with open(f, "rb") as fh: d = fh.read()
+    i = d.find(b"moov")
+    if i < 4: return 0
+    n = int.from_bytes(d[i - 4:i], "big")
+    return d.count(b"elst", i - 4, i - 4 + n)
+
+
+def preparer(projet, source=None):
+    """Copie de la vidéo aux spécifications Meta : H.264 sans images B, GOP fermé de 2 s, AAC 128 kbit/s 48 kHz stéréo,
+    moov en tête, sans liste d'édition ni vignette intégrée (la miniature est posée à part)."""
+    nom = os.path.basename(projet.rstrip("/"))
+    src = source or os.path.join(RACINE, "sortie", nom, "video.mp4")
+    if not os.path.exists(src): raise ErreurMeta(f"vidéo introuvable : {src} (lancer le rendu final)")
+    sb = os.path.join(projet, "storyboard.json")
+    if not source and os.path.getmtime(sb) > os.path.getmtime(src) + 60:
+        print(f"attention : storyboard modifié après le rendu de {os.path.relpath(src, RACINE)} ; vérifier que c'est la "
+              "dernière version (sinon relancer le rendu final, ou choisir la vidéo avec --video)")
+    dest = os.path.join(os.path.dirname(src), "publication-meta.mp4")
+    if not (os.path.exists(dest) and os.path.getmtime(dest) > os.path.getmtime(src)):
+        print(f"préparation de {os.path.relpath(dest, RACINE)} (quelques minutes)…", flush=True)
+        subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", src, "-map", "0:v:0", "-map", "0:a:0", "-map_metadata", "-1",
+                               "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-profile:v", "high", "-pix_fmt", "yuv420p",
+                               "-r", "30", "-g", "60", "-keyint_min", "60", "-sc_threshold", "0", "-bf", "0",
+                               "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
+                               "-movflags", "+faststart", "-use_editlist", "0", dest])
+    s = sonde(dest)
+    defauts = []
+    if not 3 <= s["duree"] <= IG_MAX: defauts.append(f"durée {s['duree']:.1f} s hors de 3 s à 15 min")
+    if s["octets"] > 300e6: defauts.append("plus de 300 Mo")
+    if s["video"] != "h264" or s["son"] != "aac" or s["son_hz"] > 48000: defauts.append("codecs")
+    if not 23 <= s["ips"] <= 60: defauts.append(f"{s['ips']:.0f} i/s")
+    if liste_edition(dest): defauts.append("liste d'édition")
+    if defauts: raise ErreurMeta(f"{dest} ne respecte pas les spécifications Meta : {', '.join(defauts)}")
+    print(f"vidéo : {s['largeur']}×{s['hauteur']}, {s['ips']:.0f} i/s, {s['duree']:.1f} s, {s['octets'] / 1e6:.1f} Mo"
+          + ("" if s["duree"] <= REEL_FB_MAX else " (plus de 90 s : vidéo classique sur Facebook, Reel sur Instagram)"))
+    return dest, s
+
+
+def legende(projet):
+    f = os.path.join(projet, "publication.txt")
+    if not os.path.exists(f): raise ErreurMeta(f"{f} manquant")
+    t = open(f, encoding="utf-8").read().strip()
+    nh, nm = len(re.findall(r"(?<!\w)#\w", t)), len(re.findall(r"(?<!\w)@\w", t))
+    if len(t) > LEGENDE_MAX or nh > HASHTAGS_MAX or nm > 20:
+        raise ErreurMeta(f"texte trop long pour Instagram : {len(t)} caractères, {nh} hashtags, {nm} mentions "
+                         f"(maximum {LEGENDE_MAX}, {HASHTAGS_MAX}, 20)")
+    print(f"texte : {len(t)} caractères, {nh} hashtags — « {t.splitlines()[0][:70]} »")
+    return t
+
+
+def miniature_ms(projet):
+    """Instagram choisit la miniature par instant : la couverture occupe le début de nos vidéos."""
+    sb = json.load(open(os.path.join(projet, "storyboard.json"), encoding="utf-8"))
+    couv = sb.get("couverture_en_ouverture", 0)
+    return int(min(couv / 2, 0.3) * 1000) if couv else 0
+
+
+# ------------------------------------------------------------------ envoi des fichiers
+def envoyer(url, fichier):
+    taille = os.path.getsize(fichier)
+    with open(fichier, "rb") as fh:
+        r = requests.post(url, data=fh, timeout=1800,
+                          headers={**entetes("rupload"), "offset": "0", "file_size": str(taille)})
+    d = reponse(r, "envoi de la vidéo")
+    if d.get("success") is False: raise ErreurMeta(f"envoi de la vidéo refusé : {d}")
+
+
+def attendre_facebook(vid, brouillon):
+    for _ in range(90):
+        st = graph("GET", vid, params={"fields": "status"}).get("status", {})
+        if st.get("video_status") == "error":
+            raise ErreurMeta(f"Facebook n'a pas pu traiter la vidéo : {json.dumps(st, ensure_ascii=False)[:400]}")
+        fini = st.get("processing_phase", {}).get("status") == "complete"
+        if fini and (brouillon or st.get("publishing_phase", {}).get("status") in ("complete", "not_started", None)):
+            return st
+        time.sleep(10)
+    print("Facebook : traitement encore en cours (la publication se terminera côté Meta)")
+
+
+def facebook(page, fichier, duree, texte, etat, quand, couverture):
+    """Reel (3 à 90 s) ou vidéo classique de la Page au-delà. etat : PUBLISHED, DRAFT ou SCHEDULED."""
+    ia = bool(CFG.get("etiquette_ia", False))
+    if duree <= REEL_FB_MAX:
+        d = graph("POST", f"{page}/video_reels", json={"upload_phase": "start"})
+        vid = d["video_id"]
+        envoyer(d.get("upload_url") or f"https://rupload.facebook.com/video-upload/{VERSION}/{vid}", fichier)
+        p = {"upload_phase": "finish", "video_id": vid, "video_state": etat, "description": texte,
+             "is_ai_generated": str(ia).lower()}
+        if etat == "SCHEDULED": p["scheduled_publish_time"] = str(int(quand.timestamp()))
+        graph("POST", f"{page}/video_reels", data=p)
+        sorte = "reel"
+    else:
+        p = {"description": texte}
+        if etat == "DRAFT": p["published"] = "false"
+        if etat == "SCHEDULED": p.update(published="false", scheduled_publish_time=str(int(quand.timestamp())))
+        with open(fichier, "rb") as fh:
+            r = requests.post(f"https://graph-video.facebook.com/{VERSION}/{page}/videos", data=p, timeout=1800,
+                              files={"source": (os.path.basename(fichier), fh, "video/mp4")}, headers=entetes())
+        vid = reponse(r, "vidéo Facebook")["id"]
+        sorte = "video"
+    attendre_facebook(vid, etat != "PUBLISHED")
+    try:
+        with open(couverture, "rb") as fh:
+            graph("POST", f"{vid}/thumbnails", data={"is_preferred": "true"}, files={"source": ("couverture.jpg", fh, "image/jpeg")})
+    except (ErreurMeta, OSError) as e:
+        print(f"miniature Facebook non posée ({e}) : Facebook garde la sienne")
+    lien = graph("GET", vid, params={"fields": "permalink_url"}).get("permalink_url", "")
+    if lien.startswith("/"): lien = "https://www.facebook.com" + lien
+    return {"reseau": "facebook", "type": sorte, "etat": etat, "video_id": vid, "lien": lien,
+            **({"heure": quand.isoformat()} if etat == "SCHEDULED" else {})}
+
+
+def instagram_envoyer(ig, fichier, texte, offset_ms):
+    d = graph("POST", f"{ig}/media", data={"media_type": "REELS", "upload_type": "resumable", "caption": texte,
+                                            "share_to_feed": "true", "thumb_offset": str(offset_ms)})
+    cid = d["id"]
+    envoyer(d.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{VERSION}/{cid}", fichier)
+    for _ in range(60):
+        st = graph("GET", cid, params={"fields": "status_code,status"})
+        if st.get("status_code") == "FINISHED": return cid
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            raise ErreurMeta(f"Instagram n'a pas pu traiter la vidéo : {st.get('status')}")
+        time.sleep(15)
+    raise ErreurMeta(f"Instagram : traitement trop long (conteneur {cid})")
+
+
+def instagram_publier(ig, cid):
+    mid = graph("POST", f"{ig}/media_publish", data={"creation_id": cid})["id"]
+    lien = graph("GET", mid, params={"fields": "permalink"}).get("permalink", "")
+    return {"reseau": "instagram", "etat": "PUBLISHED", "conteneur": cid, "media_id": mid, "lien": lien}
+
+
+# ------------------------------------------------------------------ suivi
+def journal(projet):
+    f = os.path.join(projet, "publications.json")
+    return f, (json.load(open(f, encoding="utf-8")) if os.path.exists(f) else [])
+
+
+def noter(projet, entree):
+    f, j = journal(projet)
+    entree = {"date": datetime.datetime.now(FUSEAU).isoformat(timespec="seconds"), **entree}
+    j.append(entree)
+    json.dump(j, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"{entree['reseau']} : {entree['etat']} {entree.get('lien') or entree.get('conteneur', '')}")
+
+
+def empreinte(fichier, texte):
+    h = hashlib.sha256(texte.encode())
+    with open(fichier, "rb") as fh:
+        for bloc in iter(lambda: fh.read(1 << 20), b""): h.update(bloc)
+    return h.hexdigest()[:16]
+
+
+def deja_publie(projet, reseau, emp):
+    return any(e["reseau"] == reseau and e.get("empreinte") == emp and e["etat"] in ("PUBLISHED", "SCHEDULED")
+               for e in journal(projet)[1])
+
+
+# ------------------------------------------------------------------ commande
+def main():
+    ap = argparse.ArgumentParser(description="Publication Facebook et Instagram (API Graph de Meta)")
+    ap.add_argument("projet")
+    ap.add_argument("--verifier", action="store_true", help="vérifier jeton, comptes, vidéo et texte, sans rien envoyer")
+    ap.add_argument("--preparer", action="store_true", help="préparer la vidéo aux spécifications Meta, hors ligne")
+    ap.add_argument("--essai", action="store_true", help="Facebook en brouillon, Instagram envoyé sans publication")
+    ap.add_argument("--quand", help="« AAAA-MM-JJ HH:MM », heure du Cameroun")
+    ap.add_argument("--conteneur", help="publier sur Instagram une vidéo déjà envoyée (id du conteneur)")
+    ap.add_argument("--reseaux", default="facebook,instagram")
+    ap.add_argument("--video", help="vidéo source (défaut : sortie/<projet>/video.mp4, la pleine qualité)")
+    ap.add_argument("--encore", action="store_true", help="republier une vidéo déjà publiée")
+    a = ap.parse_args()
+    projet = os.path.abspath(a.projet); reseaux = {r.strip() for r in a.reseaux.split(",") if r.strip()}
+    nom = os.path.basename(projet.rstrip("/"))
+    try:
+        if a.conteneur:
+            _, ig = comptes()
+            pret = next((e for e in journal(projet)[1] if e.get("conteneur") == a.conteneur), {})
+            noter(projet, {**instagram_publier(ig, a.conteneur), **({"empreinte": pret["empreinte"]} if "empreinte" in pret else {})})
+            return
+        texte = legende(projet)
+        fichier, s = preparer(projet, a.video and os.path.abspath(a.video))
+        if a.preparer: return
+        page, ig = comptes()
+        if a.verifier:
+            print("tout est prêt : rien n'a été envoyé"); return
+        quand = None
+        if a.quand:
+            quand = datetime.datetime.strptime(a.quand, "%Y-%m-%d %H:%M").replace(tzinfo=FUSEAU)
+            ecart = (quand - datetime.datetime.now(FUSEAU)).total_seconds()
+            if not 600 < ecart < 29 * 86400: raise ErreurMeta("l'heure doit être entre 10 min et 29 jours d'ici")
+        emp = empreinte(fichier, texte)
+        couverture = os.path.join(os.path.dirname(fichier), "couverture.jpg")
+        if "facebook" in reseaux:
+            if deja_publie(projet, "facebook", emp) and not a.essai and not a.encore:
+                print("facebook : déjà publiée (--encore pour republier)")
+            else:
+                etat = "DRAFT" if a.essai else ("SCHEDULED" if quand else "PUBLISHED")
+                noter(projet, {**facebook(page, fichier, s["duree"], texte, etat, quand, couverture), "empreinte": emp,
+                               "fichier": os.path.relpath(fichier, RACINE)})
+        if "instagram" in reseaux:
+            if deja_publie(projet, "instagram", emp) and not a.essai and not a.encore:
+                print("instagram : déjà publiée (--encore pour republier)")
+            elif quand and (quand - datetime.datetime.now(FUSEAU)).total_seconds() > 23 * 3600:
+                print("instagram : l'envoi expire après 24 h ; relancer avec --reseaux instagram moins de 23 h avant l'heure")
+            else:
+                cid = instagram_envoyer(ig, fichier, texte, miniature_ms(projet))
+                if a.essai or quand:
+                    expire = (datetime.datetime.now(FUSEAU) + datetime.timedelta(hours=24)).isoformat(timespec="minutes")
+                    noter(projet, {"reseau": "instagram", "etat": "PRET", "conteneur": cid, "expire": expire, "empreinte": emp,
+                                   **({"heure": quand.isoformat()} if quand else {})})
+                    print(f"pour publier : python3 moteur/publier.py projets/{nom} --conteneur {cid}")
+                else:
+                    noter(projet, {**instagram_publier(ig, cid), "empreinte": emp})
+    except ErreurMeta as e:
+        sys.exit(f"publication arrêtée : {e}")
+    except requests.RequestException as e:
+        sys.exit(f"publication arrêtée : réseau ({type(e).__name__})")
+
+
+if __name__ == "__main__":
+    main()

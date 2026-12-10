@@ -1,0 +1,74 @@
+# Publication sur Facebook et Instagram
+
+Comptes visés (`marque/marque.json`, section `"reseaux"`) : la **Page Facebook « Géomètre Topo »** et le compte Instagram
+**@geometre_topo**. Avant chaque envoi, `moteur/publier.py` vérifie que le jeton ouvre bien ces deux comptes. Sinon, il n'envoie rien.
+
+## Règles
+- Publier **seulement à la demande du propriétaire** (« publie la 005 », « publie la 003 demain à 18 h »).
+- La première fois, faire un essai invisible (`--essai`) : un brouillon sur Facebook, et une vidéo envoyée sur Instagram mais pas publiée.
+- Tout envoi est noté dans `projets/<p>/publications.json` (identifiants et liens publics), qui se versionne.
+- Le jeton ne passe jamais dans la conversation ni dans le dépôt.
+
+## Mise en place (une seule fois, par le propriétaire, gratuite)
+1. Passer @geometre_topo en compte professionnel (Entreprise), puis le relier à la Page Géomètre Topo :
+   sur la Page, Paramètres → Comptes liés → Instagram.
+2. Ouvrir un compte développeur sur developers.facebook.com, avec le compte qui administre la Page.
+   Créer l'app « Geometre Topo Publication » (type Entreprise) et la laisser en mode Développement : le propriétaire administre
+   l'app, la Page et le compte, donc Meta n'a pas besoin de la valider.
+3. Obtenir le jeton de Page :
+   - dans l'Explorateur de l'API Graph, demander un token utilisateur avec ces autorisations : `pages_show_list`,
+     `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`, `instagram_content_publish`, `business_management` et
+     `ads_read` (exigée quand la Page est gérée dans un portefeuille Business) ;
+   - dans la fenêtre de Meta, cocher la Page Géomètre Topo et @geometre_topo ;
+   - dans le Débogueur de token d'accès, cliquer sur « Extend Access Token » ;
+   - revenir dans l'Explorateur et lancer `me/accounts?fields=name,access_token,instagram_business_account` ;
+   - garder l'`access_token` de la Page « Géomètre Topo ». Le Débogueur doit indiquer « Expire : Jamais ».
+4. Enregistrer le jeton comme secret réseau de l'environnement, dans le formulaire sécurisé que Claude ouvre, ou dans les
+   réglages de l'environnement. Un secret par hôte :
+   - `graph.facebook.com` : `Authorization: Bearer <jeton>` ;
+   - `rupload.facebook.com` : envoi des fichiers, `Authorization: OAuth <jeton>` selon la doc Meta ;
+   - `graph-video.facebook.com` : vidéos de plus de 90 s sur Facebook.
+
+   À défaut, utiliser la variable d'environnement `META_PAGE_TOKEN` : le script pose alors lui-même l'en-tête.
+
+Le jeton devient invalide si le mot de passe Facebook change ou si l'app est retirée. Il faut alors refaire l'étape 3.
+
+## Commandes
+```bash
+python3 moteur/publier.py projets/<p> --verifier        # jeton, comptes, vidéo, texte : rien n'est envoyé
+python3 moteur/publier.py projets/<p> --preparer        # sortie/<p>/publication-meta.mp4, hors ligne
+python3 moteur/publier.py projets/<p> --essai           # brouillon Facebook + Instagram envoyé sans publication (24 h)
+python3 moteur/publier.py projets/<p>                   # publie sur les deux
+python3 moteur/publier.py projets/<p> --quand "2026-12-11 18:00"   # heure du Cameroun
+python3 moteur/publier.py projets/<p> --conteneur <id>  # publie sur Instagram une vidéo déjà envoyée
+```
+
+Options :
+- `--reseaux facebook` ou `--reseaux instagram` : publier sur un seul réseau.
+- `--video` : choisir une autre vidéo source. Par défaut, c'est la pleine qualité, `sortie/<p>/video.mp4`.
+- `--encore` : republier une vidéo déjà publiée. Sans cette option, le script refuse les doublons.
+
+`--quand` programme Facebook. Instagram n'a pas de programmation dans l'API : la vidéo est envoyée tout de suite, au plus
+23 h avant l'heure, puis Claude lance `--conteneur` à l'heure dite.
+
+## Ce que fait le script
+- **Vidéo envoyée.** C'est une copie `publication-meta.mp4` faite pour Meta : H.264 sans images B, GOP fermé de 2 s, AAC
+  128 kbit/s 48 kHz stéréo, moov en tête, sans liste d'édition (Instagram les refuse) et sans vignette intégrée.
+  Le script prévient si le storyboard a changé après le rendu : la vidéo n'est peut-être pas la dernière version.
+- **Texte.** Il reprend `publication.txt` tel quel. Le script vérifie les limites d'Instagram : 2 200 caractères,
+  30 hashtags, 20 mentions.
+- **Miniature.** Facebook reçoit `couverture.jpg`. Instagram prend l'image à 0,3 s : c'est la couverture quand le
+  storyboard a `couverture_en_ouverture`.
+- **Étiquette IA.** Le réglage `"etiquette_ia"` de `marque.json` coche l'option « contenu généré par IA » des Reels
+  Facebook. Le propriétaire décide.
+
+## Limites de Meta (documentation officielle, API v27.0)
+- **Reels Facebook publiés par l'API :** 3 à 90 s, 30 par 24 h. Au-delà de 90 s, le script publie une vidéo classique de la Page.
+  La programmation va de 10 min à 29 jours.
+- **Reels Instagram :** 3 s à 15 min, 300 Mo au plus, 100 publications par 24 h. Une vidéo envoyée et non publiée expire après 24 h.
+
+Sources :
+- [Reels Publishing API](https://developers.facebook.com/docs/video-api/guides/reels-publishing)
+- [Instagram Content Publishing](https://developers.facebook.com/docs/instagram-platform/content-publishing)
+- [IG User Media](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media)
+- [Resumable uploads](https://developers.facebook.com/docs/instagram-platform/content-publishing/resumable-uploads)

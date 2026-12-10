@@ -18,6 +18,13 @@
     "site": "geometre-topo.vercel.app",
     "email": "geometretopogeometre@gmail.com"
   },
+  "reseaux": {
+    "facebook_page": "Géomètre Topo",
+    "instagram": "geometre_topo",
+    "graph_version": "v27.0",
+    "fuseau": "Africa/Douala",
+    "etiquette_ia": false
+  },
   "voix": {
     "fournisseur": "elevenlabs",
     "voice_id": "J98ihvzfUhntVxCl0jCF",
