@@ -1,0 +1,74 @@
+{
+ "mots": [
+  {
+   "mot": "Avoir",
+   "debut": 0.0,
+   "fin": 0.32
+  },
+  {
+   "mot": "payé",
+   "debut": 0.4,
+   "fin": 0.6
+  },
+  {
+   "mot": "votre",
+   "debut": 0.64,
+   "fin": 0.88
+  },
+  {
+   "mot": "terrain",
+   "debut": 0.96,
+   "fin": 1.36
+  },
+  {
+   "mot": "ne",
+   "debut": 1.44,
+   "fin": 1.52
+  },
+  {
+   "mot": "garantit",
+   "debut": 1.6,
+   "fin": 2.08
+  },
+  {
+   "mot": "pas",
+   "debut": 2.16,
+   "fin": 2.24
+  },
+  {
+   "mot": "que",
+   "debut": 2.32,
+   "fin": 2.4
+  },
+  {
+   "mot": "vous",
+   "debut": 2.48,
+   "fin": 2.56
+  },
+  {
+   "mot": "aurez",
+   "debut": 2.6,
+   "fin": 2.8
+  },
+  {
+   "mot": "la",
+   "debut": 2.88,
+   "fin": 2.96
+  },
+  {
+   "mot": "même",
+   "debut": 3.08,
+   "fin": 3.2
+  },
+  {
+   "mot": "superficie",
+   "debut": 3.36,
+   "fin": 3.84
+  },
+  {
+   "mot": "demain.",
+   "debut": 3.92,
+   "fin": 4.16
+  }
+ ]
+}

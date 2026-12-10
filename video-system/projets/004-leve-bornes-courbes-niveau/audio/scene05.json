@@ -1,0 +1,79 @@
+{
+ "mots": [
+  {
+   "mot": "Il",
+   "debut": 0.06,
+   "fin": 0.06
+  },
+  {
+   "mot": "a",
+   "debut": 0.096,
+   "fin": 0.136
+  },
+  {
+   "mot": "fallu",
+   "debut": 0.176,
+   "fin": 0.416
+  },
+  {
+   "mot": "échanger",
+   "debut": 0.456,
+   "fin": 0.896
+  },
+  {
+   "mot": "avec",
+   "debut": 1.016,
+   "fin": 1.136
+  },
+  {
+   "mot": "le",
+   "debut": 1.176,
+   "fin": 1.216
+  },
+  {
+   "mot": "voisinage",
+   "debut": 1.256,
+   "fin": 1.856
+  },
+  {
+   "mot": "et",
+   "debut": 1.936,
+   "fin": 2.096
+  },
+  {
+   "mot": "sensibiliser",
+   "debut": 2.176,
+   "fin": 2.896
+  },
+  {
+   "mot": "chacun",
+   "debut": 2.976,
+   "fin": 3.456
+  },
+  {
+   "mot": "à",
+   "debut": 3.496,
+   "fin": 3.536
+  },
+  {
+   "mot": "l'entretien",
+   "debut": 3.616,
+   "fin": 4.096
+  },
+  {
+   "mot": "de",
+   "debut": 4.136,
+   "fin": 4.176
+  },
+  {
+   "mot": "son",
+   "debut": 4.256,
+   "fin": 4.336
+  },
+  {
+   "mot": "espace.",
+   "debut": 4.416,
+   "fin": 4.976
+  }
+ ]
+}

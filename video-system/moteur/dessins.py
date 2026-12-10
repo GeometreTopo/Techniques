@@ -44,6 +44,13 @@ def _ligne(x0, y0, x1, y1): return _poly([(x0, y0), (x1, y1)])
 def _cercle(x, y, r): p = skia.Path(); p.addCircle(x, y, r); return p
 def _rr(x, y, w, h, r): p = skia.Path(); p.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y, w, h), r, r)); return p
 
+def rogne(p, k):
+    """Tracé partiel : le pinceau p ne dessine que la fraction k (0 à 1) du chemin.
+    Skia renvoie None pour une fraction qui vaut 1 une fois arrondie en float32 : le chemin reste alors entier."""
+    if k < 1:
+        pe = skia.TrimPathEffect.Make(0, max(0.0, k))
+        if pe is not None: p.setPathEffect(pe)
+
 def _courbe(*segments):
     """_courbe((x0,y0), ('c', x1,y1,x2,y2,x3,y3), ('q', x1,y1,x2,y2), ('l', x,y)…)"""
     p = skia.Path(); p.moveTo(*segments[0])
@@ -110,6 +117,8 @@ def _icones():
     I["fleche"] = [(_ligne(-36, 0, 32, 0), "t"), (_poly([(12, -20), (34, 0), (12, 20)]), "t")]
     I["drapeau"] = [(_ligne(-26, 40, -26, -38), "t"), (_poly([(-26, -36), (30, -26), (-26, -6)], True), "p")]
     I["etoile"] = [(_etoile(0, 0, 38, 16), "p")]
+    I["oeil"] = [(_courbe((-42, 0), ("q", 0, -44, 42, 0), ("q", 0, 44, -42, 0), ("z",)), "t"), (_cercle(0, 0, 15), "t"),
+                 (_cercle(0, 0, 7), "p")]
     return I
 
 
@@ -141,7 +150,7 @@ def dessine_icone(c, nom, x, y, taille, coul, k=1.0, epaisseur=7.5, coul_plein=N
             p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=epaisseur, StrokeCap=skia.Paint.kRound_Cap,
                            StrokeJoin=skia.Paint.kRound_Join, Color=coul)
             p.setAlphaf(alpha)
-            if kt < 1: p.setPathEffect(skia.TrimPathEffect.Make(0, kt))
+            rogne(p, kt)
             c.drawPath(chemin, p)
     c.restore()
 

@@ -1,0 +1,109 @@
+{
+ "note": "Plans tirés des vidéos et photos de terrain du 6 décembre 2026 (envoyées par le propriétaire, non versionnées). Recadrages choisis pour qu'aucun visage n'apparaisse : appareil, mains, borne, sol. Préparer : python3 moteur/medias.py preparer projets/004-leve-bornes-courbes-niveau --sources DOSSIER ; contrôler : python3 moteur/medias.py planche projets/004-leve-bornes-courbes-niveau",
+ "etalonnage": "eq=contrast=1.06:saturation=1.12:gamma=0.98",
+ "crf": 24,
+ "plans": {
+  "route": {
+   "source": "20261206_103704_1.mp4",
+   "debut": 0.0,
+   "fin": 3.2,
+   "stabiliser": true
+  },
+  "marche": {
+   "source": "20261206_103704_2.mp4",
+   "debut": 0.0,
+   "fin": 1.2,
+   "stabiliser": true
+  },
+  "canne-sol": {
+   "source": "20261206_104534.mp4",
+   "debut": 0.0,
+   "fin": 0.6
+  },
+  "controleur": {
+   "source": "20261206_104534.mp4",
+   "debut": 0.68,
+   "fin": 1.15
+  },
+  "controleur-fixe": {
+   "source": "20261206_104534.mp4",
+   "instant": 0.86
+  },
+  "fouille": {
+   "source": "20261206_104556_1.mp4",
+   "debut": 3.4,
+   "fin": 6.0,
+   "recadrage": [
+    0,
+    700,
+    686,
+    1220
+   ],
+   "stabiliser": true
+  },
+  "pointe": {
+   "source": "20261206_105225_1.mp4",
+   "debut": 0.45,
+   "fin": 1.75,
+   "recadrage": [
+    430,
+    220,
+    650,
+    1156
+   ]
+  },
+  "borne-herbes": {
+   "source": "20261206_105523_1.mp4",
+   "debut": 1.6,
+   "fin": 5.2,
+   "stabiliser": true
+  },
+  "mur-voisin": {
+   "source": "20261206_105523_1.mp4",
+   "debut": 8.2,
+   "fin": 9.2
+  },
+  "cultures": {
+   "source": "20261206_104534.mp4",
+   "debut": 3.4,
+   "fin": 7.0,
+   "stabiliser": true
+  },
+  "parcelle": {
+   "source": "20261206_104534.mp4",
+   "debut": 7.4,
+   "fin": 8.9,
+   "stabiliser": true
+  },
+  "parcelle2": {
+   "source": "20261206_104556_1.mp4",
+   "debut": 0.0,
+   "fin": 2.5,
+   "stabiliser": true
+  },
+  "cabane": {
+   "source": "20261206_105505.mp4",
+   "debut": 3.5,
+   "fin": 6.2,
+   "stabiliser": true
+  },
+  "photo-canne": {
+   "source": "b4b59ac7-image.jpg",
+   "recadrage": [
+    880,
+    1789,
+    1262,
+    2243
+   ]
+  },
+  "photo-borne": {
+   "source": "fd305131-image.jpg",
+   "recadrage": [
+    492,
+    447,
+    2013,
+    3579
+   ]
+  }
+ }
+}

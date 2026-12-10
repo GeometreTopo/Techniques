@@ -13,10 +13,11 @@ import skia
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from monde import Monde, centre, chemin, perimetre_partiel, LARGEUR, HAUTEUR
-from dessins import police, POLICES, dessine_icone, dessine_personne, dessine_curseur
+from dessins import police, POLICES, dessine_icone, dessine_personne, dessine_curseur, rogne
 from ville import Projection, dessine_ville, enseigne
 from interfaces import Interfaces
 from chantier import ChantierElements
+from reel import Reel
 from sons import synth_musique, piste_bruitages
 
 W, H = 1080, 1920
@@ -29,7 +30,7 @@ from outils import _img
 MONDE_TYPES = ("trace", "cloture", "surbrillance", "emprise", "fil", "panneau")
 
 # ------------------------------------------------------------------ moteur
-class Video(Interfaces, ChantierElements):
+class Video(Interfaces, ChantierElements, Reel):
     def __init__(self, dossier, brouillon=False):
         self.dossier = os.path.abspath(dossier); self.brouillon = brouillon
         self.sb = json.load(open(os.path.join(self.dossier, "storyboard.json"), encoding="utf-8"))
@@ -251,6 +252,10 @@ class Video(Interfaces, ChantierElements):
             if flou > 0.3: self.flouter(c, surf, 0, H, flou, degrade=False)
             elif self.miniature and self.style == "iso":
                 self.flouter(c, surf, 0, H * 0.24, 7, degrade="haut"); self.flouter(c, surf, H * 0.72, H, 7, degrade="bas")
+        elif f == "video":                  # images réelles : plans vidéo et photos (moteur/reel.py)
+            self.dessine_plans(c, sc, t)
+            flou = self.rampe(idx, sc, t, "flou")
+            if flou > 0.3: self.flouter(c, surf, 0, H, flou, degrade=False)
         elif f == "image":
             c.drawColor(self.C["fond"])
             dessine_image(c, self.chemin_projet(sc["image"]), (0, 0, W, H), k=t / sc["_duree"],
@@ -262,7 +267,7 @@ class Video(Interfaces, ChantierElements):
         if sc.get("teinte"):
             kt = ease_out(t / 0.35) if idx is not None else 1
             c.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Color=couleur(self.pal[sc["teinte"]], 255 * 0.17 * kt)))
-        hb, ab, ah = (0.74, 165, 105) if (self.d3 is not None and f == "monde") else (0.68, 230, 150)   # 3D : plus lumineux
+        hb, ab, ah = (0.74, 165, 105) if (self.d3 is not None and f == "monde") else (0.74, 175, 125) if f == "video" else (0.68, 230, 150)
         sh = skia.GradientShader.MakeLinear([(0, H * hb), (0, H)], [couleur(self.pal["fond"], 0), couleur(self.pal["fond"], ab)])
         c.drawRect(skia.Rect.MakeXYWH(0, H * hb, W, H * (1 - hb)), skia.Paint(Shader=sh))
         sh2 = skia.GradientShader.MakeLinear([(0, 0), (0, 300)], [couleur(self.pal["fond"], ah), couleur(self.pal["fond"], 0)])
@@ -486,6 +491,8 @@ class Video(Interfaces, ChantierElements):
         c.save(); c.translate(x, y); c.rotate(el.get("angle", -9)); c.scale(s, s)
         pt = skia.Paint(); pt.setAlphaf(a * clamp(k / 0.15)); c.saveLayer(None, pt)
         r = skia.Rect.MakeXYWH(-lw / 2 - 40, -lh / 2 - 26, lw + 80, lh + 44)
+        if el.get("fond"):                  # fond clair derrière le tampon (lisible sur une image réelle)
+            c.drawRRect(skia.RRect.MakeRectXY(r, 18, 18), skia.Paint(AntiAlias=True, Color=couleur(self.pal.get(el["fond"], el["fond"]), 232)))
         c.drawRRect(skia.RRect.MakeRectXY(r, 18, 18), skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=12, Color=coul))
         dessine_texte(c, el["texte"], 0, -lh / 2 + taille * 0.86, taille, coul, coul, ombre=False)
         c.restore(); c.restore()
@@ -601,7 +608,7 @@ class Video(Interfaces, ChantierElements):
             ksg = clamp((k - 0.75) / 0.7)
             if ksg > 0:
                 p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=6, StrokeCap=skia.Paint.kRound_Cap, Color=self.C["fond2"])
-                if ksg < 1: p.setPathEffect(skia.TrimPathEffect.Make(0, ksg))
+                rogne(p, ksg)
                 sg = skia.Path(); sg.moveTo(-w / 2 + 60, h / 2 - 110)
                 sg.cubicTo(-w / 2 + 90, h / 2 - 190, -w / 2 + 120, h / 2 - 40, -w / 2 + 150, h / 2 - 110)
                 sg.cubicTo(-w / 2 + 175, h / 2 - 170, -w / 2 + 200, h / 2 - 60, -w / 2 + 240, h / 2 - 120)
@@ -749,27 +756,35 @@ class Video(Interfaces, ChantierElements):
         c.drawCircle(*b, 3.2, skia.Paint(AntiAlias=True, Color=skia.Color(255, 235, 230)))
 
     def progression(self, c, sc, t, idx):
-        """Barre d'étapes en haut (format « 5 éléments », idées n°897/898) : étapes faites cochées, étape en cours en jaune."""
-        pr = self.sb["progression"]; n = pr.get("etapes", 5); e = sc["etape"]
+        """Barre d'étapes en haut (format « 5 éléments », idées n°897/898) : étapes faites cochées, étape en cours en jaune.
+        "libelles" (facultatif) : nom de chaque étape écrit à droite de sa pastille."""
+        pr = self.sb["progression"]; n = pr.get("etapes", 5); e = sc["etape"]; lib = pr.get("libelles")
         prev = self.scenes[idx - 1].get("etape") if idx else None
         entree = ease_out(t / 0.5) if prev is None and idx is not None else 1.0
-        y = 250 - (1 - entree) * 120; x0, x1 = 205, 875; r = 27
+        y = 250 - (1 - entree) * 120; r = 27; fl = police(30, "ExtraBold")
+        if lib:
+            larg = [fl.measureText(l) for l in lib]; items = [2 * r + 14 + w for w in larg]
+            gap = min(110, max(36, (760 - sum(items)) / max(1, n - 1))); x = W / 2 - (sum(items) + gap * (n - 1)) / 2; xs = []
+            for it in items: xs.append(x + r); x += it + gap
+            bx0, bx1 = xs[0] - r - 26, xs[-1] - r + items[-1] + 30
+        else:
+            x0, x1 = 205, 875; xs = [x0 + (x1 - x0) * i / (n - 1) for i in range(n)]; bx0, bx1 = x0 - 50, x1 + 50
         pt = skia.Paint(); pt.setAlphaf(entree); c.saveLayer(None, pt)
-        boite(c, (x0 - 50, y - 44, x1 - x0 + 100, 88), couleur(self.pal["fond"], 215), rayon=44, ombre=False,
+        boite(c, (bx0, y - 44, bx1 - bx0, 88), couleur(self.pal["fond"], 215), rayon=44, ombre=False,
               contour=couleur("#FFFFFF", 40))
         for i in range(n - 1):
-            xa = x0 + (x1 - x0) * i / (n - 1); xb = x0 + (x1 - x0) * (i + 1) / (n - 1)
-            fait = i + 1 < e or (i + 1 == e and False)
-            c.drawLine(xa + r, y, xb - r, y, skia.Paint(AntiAlias=True, StrokeWidth=6, Style=skia.Paint.kStroke_Style,
-                       Color=self.C["vert"] if i + 1 < e else couleur("#FFFFFF", 60)))
+            xa = xs[i] + r + (14 + larg[i] + 12 if lib else 0); xb = xs[i + 1] - r - (12 if lib else 0)
+            if xb > xa + 4:
+                c.drawLine(xa, y, xb, y, skia.Paint(AntiAlias=True, StrokeWidth=6, Style=skia.Paint.kStroke_Style,
+                           Color=self.C["vert"] if i + 1 < e else couleur("#FFFFFF", 60)))
         for i in range(n):
-            num = i + 1; x = x0 + (x1 - x0) * i / (n - 1)
+            num = i + 1; x = xs[i]
             if num < e:
                 kc = ease_out(t / 0.45) if (prev is not None and num == prev and num == e - 1) else 1.0
                 c.drawCircle(x, y, r, skia.Paint(AntiAlias=True, Color=self.C["vert"]))
                 p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=6, StrokeCap=skia.Paint.kRound_Cap,
                                StrokeJoin=skia.Paint.kRound_Join, Color=self.C["blanc"])
-                if kc < 1: p.setPathEffect(skia.TrimPathEffect.Make(0, kc))
+                rogne(p, kc)
                 c.drawPath(chemin([(x - 11, y + 1), (x - 3, y + 9), (x + 12, y - 8)], False), p)
             elif num == e:
                 kp = overshoot(t / 0.45); pul = 1 + 0.08 * math.sin(t * 5)
@@ -782,6 +797,9 @@ class Video(Interfaces, ChantierElements):
                 c.drawCircle(x, y, r, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=3, Color=couleur("#FFFFFF", 110)))
                 f = police(28, "Bold"); txt = str(num)
                 c.drawString(txt, x - f.measureText(txt) / 2, y + 10, f, skia.Paint(AntiAlias=True, Color=couleur("#FFFFFF", 170)))
+            if lib:
+                coul = self.C["accent"] if num == e else couleur("#FFFFFF", 235 if num < e else 150)
+                c.drawString(lib[i], x + r + 14, y + 11, fl, skia.Paint(AntiAlias=True, Color=coul))
         c.restore()
 
     # ------------------------------------------------------------------ transitions entre scènes
@@ -815,8 +833,9 @@ class Video(Interfaces, ChantierElements):
             if idx + 1 < len(self.scenes) and sc["_duree"] - t < TR:
                 nx = self.scenes[idx + 1]; tr = sc.get("transition", "auto")
                 if tr == "auto": tr = "camera" if self.fond(sc) == "monde" and self.fond(nx) == "monde" else "fondu"
-                if tr != "camera" and tr != "coupe":
-                    img = self.compose(img, self.image_scene(idx + 1, 0.0), tr, 1 - (sc["_duree"] - t) / TR)
+                if tr != "camera" and tr != "coupe":     # une scène vidéo suivante joue déjà pendant le fondu
+                    t_nx = -(sc["_duree"] - t) if self.fond(nx) == "video" else 0.0
+                    img = self.compose(img, self.image_scene(idx + 1, t_nx), tr, 1 - (sc["_duree"] - t) / TR)
             pr.stdin.write(img.tobytes())
             if (fi - a) % (self.fps * 5) == 0: print(f"  {etiquette}rendu {T:5.1f}/{self.total:.1f} s", flush=True)
         pr.stdin.close(); pr.wait()

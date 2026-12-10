@@ -1,0 +1,64 @@
+{
+ "mots": [
+  {
+   "mot": "N'achetez",
+   "debut": 0.06,
+   "fin": 0.333
+  },
+  {
+   "mot": "pas",
+   "debut": 0.373,
+   "fin": 0.413
+  },
+  {
+   "mot": "un",
+   "debut": 0.493,
+   "fin": 0.573
+  },
+  {
+   "mot": "terrain",
+   "debut": 0.653,
+   "fin": 0.973
+  },
+  {
+   "mot": "pour",
+   "debut": 1.053,
+   "fin": 1.133
+  },
+  {
+   "mot": "partir",
+   "debut": 1.253,
+   "fin": 1.453
+  },
+  {
+   "mot": "ailleurs",
+   "debut": 1.533,
+   "fin": 2.013
+  },
+  {
+   "mot": "et",
+   "debut": 2.093,
+   "fin": 2.173
+  },
+  {
+   "mot": "laisser",
+   "debut": 2.226,
+   "fin": 2.413
+  },
+  {
+   "mot": "le",
+   "debut": 2.493,
+   "fin": 2.573
+  },
+  {
+   "mot": "temps",
+   "debut": 2.653,
+   "fin": 2.733
+  },
+  {
+   "mot": "passer.",
+   "debut": 2.853,
+   "fin": 3.225
+  }
+ ]
+}

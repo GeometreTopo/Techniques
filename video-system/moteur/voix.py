@@ -156,6 +156,7 @@ def aligner(projet, fichier, mots_json, marge_av=0.06, marge_ap=0.10):
     Les coupes tombent au milieu du vrai silence (mesuré) entre deux phrases ; chaque scène reçoit
     audio/sceneNN.mp3 et audio/sceneNN.json (temps de chaque mot du sous-titre, relatifs au fichier)."""
     import difflib
+    fichier, mots_json = (f if os.path.exists(f) else os.path.join(projet, f) for f in (fichier, mots_json))   # relatif au projet
     sb, _ = charger(projet)
     trans = _mots_transcription(mots_json)
     tn = [_norm(t) for t, _, _ in trans]

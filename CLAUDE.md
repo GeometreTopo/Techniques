@@ -33,10 +33,14 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 - **Voix** : ElevenLabs, voix « Rose » (`J98ihvzfUhntVxCl0jCF`), modèle `eleven_v4`. Une seule voix par vidéo, toujours la même.
   Les crédits sont limités : toujours estimer le coût avant de générer, **ne jamais relancer une génération** (chaque appel est facturé),
   ne jamais régénérer pour « tester ». Les MP3 sont versionnés dans le dépôt. Jamais edge-tts « Denise » ni de voix robotique.
+  Exception : une voix masculine si le propriétaire la demande (vidéo 004 : « Tony », `M4ZqLOXSFqxSkn9RDxFO`).
   Secours gratuit et local : Chatterbox, voix féminine française par défaut (`video-system/docs/VOIX-LIBRE.md`), seulement si
   les crédits manquent ou sur décision du propriétaire après écoute. Jamais de clonage de « Rose » ni d'une voix sans l'accord
   de la personne.
 - **Sécurité** : ne jamais versionner d'URL signée, de jeton ou de clé API.
+- **Confidentialité des images de terrain** : le visage du propriétaire ne doit pas se voir (cadrer appareil, mains, borne,
+  sol) ; aucun nom de client (ni à l'écran, ni dans un nom de fichier versionné) ; aucune position GPS (les photos du
+  téléphone en contiennent : `medias.py` les retire) ; ne versionner que des dérivés contrôlés.
 - **Git** : pousser sur la branche de développement indiquée par la session. Ne pas créer de pull request sans demande.
   `sortie/` n'est pas versionné : les vidéos se livrent avec SendUserFile.
 
@@ -48,6 +52,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/monde.py` | Le monde continu : ville isométrique des administrations ou plan cadastral |
 | `video-system/moteur/chantier.py` | Décor chantier dans la ville : terrain en pente, plan au sol, implantation, station totale, bâtiment, cartes plan et profil, relevé `scan` et repères `annotation` de la vue drone |
 | `video-system/moteur/drone3d.py`, `site3d.py`, `rendu3d.py`, `maillage.py` | Vue drone 3D (style `drone3d`) : branchement dans le moteur, décor du quartier et du chantier, rendu OpenGL ensoleillé (moderngl, ombres, brume), maillages low-poly |
+| `video-system/moteur/reel.py` | Images réelles (fond `video`) : plans vidéo et photos de terrain, zooms lents, ralentis, arrêt sur image ; éléments `plan_courbes` (plan réel sur carte ou projeté au sol) et `cible` |
+| `video-system/moteur/medias.py` | Prépare les vidéos et photos du propriétaire (recette `medias/recette.json` : extraits, recadrage sans visage, stabilisation, étalonnage) et leurs planches de contrôle |
+| `video-system/moteur/plan_pdf.py` | Plan topographique PDF → géométrie anonymisée (`medias/plan-courbes.json`) : courbes, parcelle, bornes, bâtiment ; aucun texte ni nom ni coordonnée géoréférencée |
 | `video-system/moteur/voix.py` | Voix : script, découpage, alignement mot à mot (`aligner`) |
 | `video-system/moteur/voix_libre.py`, `installer-voix-libre.sh` | Voix libre Chatterbox (gratuite, locale, contrôlée par transcription) : `docs/VOIX-LIBRE.md` |
 | `video-system/moteur/nouveau.py` | Crée un nouveau dossier de projet numéroté |
@@ -56,7 +63,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/docs/VOIX-LIBRE.md` | Voix gratuite Chatterbox (installation, voix de référence) et évaluation d'Open Higgsfield |
 | `video-system/references/` | Catalogues du propriétaire (1000 idées, 10 000 effets), sélection retenue, skill v1, exemples à dépasser |
 | `video-system/marque/` | Logo, palette, contact, réglages voix et audio (`marque.json`), présentation de l'entreprise |
-| `video-system/projets/NNN-titre/` | Une vidéo par dossier : `storyboard.json`, `script-voix.txt`, `publication.txt`, `audio/` |
+| `video-system/projets/NNN-titre/` | Une vidéo par dossier : `storyboard.json`, `script-voix.txt`, `publication.txt`, `audio/`, `medias/` (images réelles préparées) |
 
 ## Historique
 - `001-bornage-demo` : démonstration muette du moteur.
@@ -70,5 +77,10 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   Version 3, demandée par le propriétaire (« recommencez de zéro », rendu trop sombre) : **vraie 3D ensoleillée**, drone à 30 m
   qui fait le tour complet du chantier (360°), zoom sur le remblai, chantier embelli (palissade, stockage rangé, base vie,
   cônes, aménagement paysager final). Même voix, mêmes sous-titres. La v2 est gardée dans `storyboard-v2-drone.json`.
+- `004-leve-bornes-courbes-niveau` : « Retour de terrain » d'après les vidéos, photos et le plan PDF du propriétaire (levé :
+  bornes repérées puis implantées, levé dense, plan à courbes ; constat : bornes déplacées, voisinage ; conseil). Première vidéo
+  en **images réelles** (`fond: video`) : plans recadrés **sans visage** (appareil, mains, borne, sol), aucun nom de client.
+  Le vrai plan, anonymisé, se pose au sol puis se trace sur une carte. **Voix masculine à sa demande** : ElevenLabs « Tony »
+  (`M4ZqLOXSFqxSkn9RDxFO`, eleven_v4, prise A). Les clips, photos et PDF d'origine ne sont pas versionnés (seulement les dérivés).
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.

@@ -1,0 +1,69 @@
+{
+ "mots": [
+  {
+   "mot": "Ensuite,",
+   "debut": 0.099,
+   "fin": 0.707
+  },
+  {
+   "mot": "un",
+   "debut": 0.787,
+   "fin": 0.867
+  },
+  {
+   "mot": "levé",
+   "debut": 0.947,
+   "fin": 1.187
+  },
+  {
+   "mot": "dense,",
+   "debut": 1.427,
+   "fin": 1.827
+  },
+  {
+   "mot": "point",
+   "debut": 1.947,
+   "fin": 2.067
+  },
+  {
+   "mot": "par",
+   "debut": 2.147,
+   "fin": 2.307
+  },
+  {
+   "mot": "point,",
+   "debut": 2.427,
+   "fin": 2.787
+  },
+  {
+   "mot": "pour",
+   "debut": 2.867,
+   "fin": 2.947
+  },
+  {
+   "mot": "obtenir",
+   "debut": 3.027,
+   "fin": 3.427
+  },
+  {
+   "mot": "les",
+   "debut": 3.507,
+   "fin": 3.667
+  },
+  {
+   "mot": "courbes",
+   "debut": 3.747,
+   "fin": 3.987
+  },
+  {
+   "mot": "de",
+   "debut": 4.027,
+   "fin": 4.067
+  },
+  {
+   "mot": "niveau.",
+   "debut": 4.147,
+   "fin": 4.467
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "mots": [
+  {
+   "mot": "Retour",
+   "debut": 0.06,
+   "fin": 0.263
+  },
+  {
+   "mot": "de",
+   "debut": 0.343,
+   "fin": 0.383
+  },
+  {
+   "mot": "terrain",
+   "debut": 0.423,
+   "fin": 0.743
+  },
+  {
+   "mot": ":",
+   "debut": 0.743,
+   "fin": 1.276
+  },
+  {
+   "mot": "nous",
+   "debut": 1.276,
+   "fin": 1.383
+  },
+  {
+   "mot": "devions",
+   "debut": 1.463,
+   "fin": 1.703
+  },
+  {
+   "mot": "produire",
+   "debut": 1.863,
+   "fin": 2.183
+  },
+  {
+   "mot": "un",
+   "debut": 2.263,
+   "fin": 2.343
+  },
+  {
+   "mot": "levé",
+   "debut": 2.423,
+   "fin": 2.583
+  },
+  {
+   "mot": "topographique.",
+   "debut": 2.663,
+   "fin": 3.463
+  }
+ ]
+}

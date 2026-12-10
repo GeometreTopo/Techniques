@@ -1,0 +1,59 @@
+{
+ "mots": [
+  {
+   "mot": "D'abord,",
+   "debut": 0.06,
+   "fin": 0.659
+  },
+  {
+   "mot": "repérer",
+   "debut": 0.739,
+   "fin": 1.139
+  },
+  {
+   "mot": "les",
+   "debut": 1.219,
+   "fin": 1.299
+  },
+  {
+   "mot": "bornes,",
+   "debut": 1.459,
+   "fin": 1.859
+  },
+  {
+   "mot": "puis",
+   "debut": 1.939,
+   "fin": 2.179
+  },
+  {
+   "mot": "délimiter",
+   "debut": 2.259,
+   "fin": 2.739
+  },
+  {
+   "mot": "le",
+   "debut": 2.779,
+   "fin": 2.819
+  },
+  {
+   "mot": "terrain",
+   "debut": 2.899,
+   "fin": 3.299
+  },
+  {
+   "mot": "en",
+   "debut": 3.339,
+   "fin": 3.379
+  },
+  {
+   "mot": "les",
+   "debut": 3.459,
+   "fin": 3.539
+  },
+  {
+   "mot": "implantant.",
+   "debut": 3.619,
+   "fin": 4.162
+  }
+ ]
+}

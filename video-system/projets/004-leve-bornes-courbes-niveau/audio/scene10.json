@@ -1,0 +1,59 @@
+{
+ "mots": [
+  {
+   "mot": "Un",
+   "debut": 0.06,
+   "fin": 0.083
+  },
+  {
+   "mot": "doute",
+   "debut": 0.123,
+   "fin": 0.323
+  },
+  {
+   "mot": "sur",
+   "debut": 0.363,
+   "fin": 0.403
+  },
+  {
+   "mot": "vos",
+   "debut": 0.483,
+   "fin": 0.563
+  },
+  {
+   "mot": "bornes",
+   "debut": 0.643,
+   "fin": 0.883
+  },
+  {
+   "mot": "?",
+   "debut": 0.883,
+   "fin": 1.55
+  },
+  {
+   "mot": "Contactez",
+   "debut": 1.55,
+   "fin": 1.763
+  },
+  {
+   "mot": "Géomètre",
+   "debut": 1.843,
+   "fin": 2.323
+  },
+  {
+   "mot": "Topo",
+   "debut": 2.403,
+   "fin": 2.803
+  },
+  {
+   "mot": "sur",
+   "debut": 2.883,
+   "fin": 2.963
+  },
+  {
+   "mot": "WhatsApp.",
+   "debut": 3.203,
+   "fin": 3.683
+  }
+ ]
+}

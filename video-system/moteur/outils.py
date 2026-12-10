@@ -29,7 +29,7 @@ def segments(texte):
     out, accent = [], False
     for ligne_i, ligne in enumerate(texte.split("\n")):
         if ligne_i: out.append(("\n", False))
-        for mot in ligne.split():
+        for mot in (m for m in ligne.split(" ") if m.strip()):      # espace insécable (« bornes\u00a0? ») : mots soudés
             a0 = mot.startswith("*"); a1 = "*" in (mot[1:] if a0 else mot)
             if a0: accent = True
             out.append((mot.replace("*", ""), accent))

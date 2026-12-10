@@ -8,7 +8,7 @@ Catalogue « 1000 idées » : 887 chat qui raconte, 901 clavier qui tape, 911 po
 import math
 import skia
 from outils import clamp, ease_out, ease_in_out, overshoot, lerp, couleur, segments, mise_en_lignes, boite, dessine_texte, mesure_texte
-from dessins import police, dessine_icone, dessine_personne, dessine_curseur, _etoile
+from dessins import police, dessine_icone, dessine_personne, dessine_curseur, _etoile, rogne
 from monde import centre
 
 W, H = 1080, 1920
@@ -100,7 +100,7 @@ class Interfaces:
             kc = ease_out((t_sc - tc) / 0.35)
             p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=r * 0.16, StrokeCap=skia.Paint.kRound_Cap,
                            StrokeJoin=skia.Paint.kRound_Join, Color=self.C["vert"])
-            if kc < 1: p.setPathEffect(skia.TrimPathEffect.Make(0, kc))
+            rogne(p, kc)
             pa = skia.Path(); pa.moveTo(cx - r * 0.3, cy); pa.lineTo(cx - r * 0.08, cy + r * 0.22); pa.lineTo(cx + r * 0.32, cy - r * 0.22)
             c.drawPath(pa, p)
         elif el.get("numero") is not None:
@@ -410,7 +410,7 @@ class Interfaces:
             if kc > 0:
                 p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=9, StrokeCap=skia.Paint.kRound_Cap,
                                StrokeJoin=skia.Paint.kRound_Join, Color=self.C["blanc"])
-                if kc < 1: p.setPathEffect(skia.TrimPathEffect.Make(0, kc))
+                rogne(p, kc)
                 pa = skia.Path(); pa.moveTo(bx + 15, by + 31); pa.lineTo(bx + 26, by + 43); pa.lineTo(bx + 46, by + 18); c.drawPath(pa, p)
             if it.get("icone"):
                 dessine_icone(c, it["icone"], bx + 112, by + 30, 54, self.C["fond"], coul_plein=self.C["accent"], epaisseur=8)
@@ -472,6 +472,14 @@ class Interfaces:
                     for i, it in enumerate(el["items"]):
                         ti = self.instant(sc, it.get("debut"), tb + 0.35 + 0.5 * i); ev.append((d0 + ti, "glisse", 0.5))
                 elif ty == "emprise": ev.append((T0, "grave", 0.6))
+                elif ty == "plan_courbes":          # images réelles : mesures du levé, tracé des courbes, bornes
+                    tp = el.get("points", 0)
+                    if tp: ev += [(T0 + 0.15 + tp * 0.85 * i / 6, "pop", 0.22) for i in range(6)]
+                    kc = el.get("courbes_debut", tp * 0.55 if tp else 0.0); ev.append((T0 + kc, "trace", 0.4))
+                    if el.get("parcelle", True):
+                        kp = el.get("parcelle_debut", kc + el.get("courbes", 1.6) * 0.75); ev.append((T0 + kp, "trace", 0.35))
+                        ev += [(T0 + kp + el.get("duree_parcelle", 1.0) * b / 5 + 0.1, "pop", 0.3) for b in range(5)]
+                elif ty == "cible": ev += [(T0, "trace", 0.35), (T0 + 0.5, "pop", 0.45)]
                 if ty == "bouton" and el.get("clic"):
                     tcl = self.instant(sc, el.get("clic"), None)
                     if tcl is not None: ev.append((d0 + tcl, "clic", 0.8))

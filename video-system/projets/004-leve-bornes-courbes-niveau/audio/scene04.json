@@ -1,0 +1,59 @@
+{
+ "mots": [
+  {
+   "mot": "Sur",
+   "debut": 0.06,
+   "fin": 0.092
+  },
+  {
+   "mot": "place,",
+   "debut": 0.172,
+   "fin": 0.892
+  },
+  {
+   "mot": "constat",
+   "debut": 1.052,
+   "fin": 1.372
+  },
+  {
+   "mot": ":",
+   "debut": 1.372,
+   "fin": 1.959
+  },
+  {
+   "mot": "les",
+   "debut": 1.959,
+   "fin": 2.012
+  },
+  {
+   "mot": "bornes",
+   "debut": 2.092,
+   "fin": 2.492
+  },
+  {
+   "mot": "n'étaient",
+   "debut": 2.532,
+   "fin": 2.892
+  },
+  {
+   "mot": "plus",
+   "debut": 3.012,
+   "fin": 3.132
+  },
+  {
+   "mot": "aux",
+   "debut": 3.212,
+   "fin": 3.292
+  },
+  {
+   "mot": "endroits",
+   "debut": 3.372,
+   "fin": 3.612
+  },
+  {
+   "mot": "prévus.",
+   "debut": 3.652,
+   "fin": 4.071
+  }
+ ]
+}

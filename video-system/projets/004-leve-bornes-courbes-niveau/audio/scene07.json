@@ -1,0 +1,59 @@
+{
+ "mots": [
+  {
+   "mot": "Résultat",
+   "debut": 0.06,
+   "fin": 0.499
+  },
+  {
+   "mot": ":",
+   "debut": 0.499,
+   "fin": 1.032
+  },
+  {
+   "mot": "un",
+   "debut": 1.032,
+   "fin": 1.059
+  },
+  {
+   "mot": "plan",
+   "debut": 1.219,
+   "fin": 1.379
+  },
+  {
+   "mot": "du",
+   "debut": 1.459,
+   "fin": 1.499
+  },
+  {
+   "mot": "terrain",
+   "debut": 1.539,
+   "fin": 1.939
+  },
+  {
+   "mot": "avec",
+   "debut": 2.019,
+   "fin": 2.259
+  },
+  {
+   "mot": "ses",
+   "debut": 2.379,
+   "fin": 2.499
+  },
+  {
+   "mot": "courbes",
+   "debut": 2.579,
+   "fin": 2.819
+  },
+  {
+   "mot": "de",
+   "debut": 2.859,
+   "fin": 2.899
+  },
+  {
+   "mot": "niveau.",
+   "debut": 2.979,
+   "fin": 3.299
+  }
+ ]
+}

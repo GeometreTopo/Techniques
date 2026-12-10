@@ -1,0 +1,9 @@
+{
+ "note": "Recette d'extraction du plan à courbes (moteur/plan_pdf.py). Le PDF source n'est pas versionné : son nom et son cartouche portent le nom du client. Zone et exclusions en points PDF : on garde la zone du dessin, sans le plan de situation, le cartouche ni le tableau des coordonnées.",
+ "page": 1,
+ "echelle": 500,
+ "zone": [60, 262, 476, 820],
+ "exclure": [[391, 641, 523, 701]],
+ "courbes": {"rgb(0%, 100%, 0%)": "normale", "rgb(100%, 100%, 0%)": "intermediaire", "rgb(100%, 0%, 0%)": "maitresse"},
+ "noirs": {"parcelle": [20], "batiment": [39], "hachures": [[21, 38]], "voies": [[40, 51]]}
+}

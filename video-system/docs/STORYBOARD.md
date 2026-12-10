@@ -8,7 +8,7 @@ Squelette prêt à remplir : `python3 moteur/nouveau.py "Titre de la vidéo"`.
   "titre": "Achat de terrain : les 5 éléments",
   "graine": 7,                                   // tirage de la ville (même graine = même ville)
   "monde": {"style": "iso", "miniature": true, "terrains_nus": [[2, 3, 2]]},
-  "progression": {"etapes": 5},                  // barre d'étapes 1..5 en haut de l'écran (optionnel)
+  "progression": {"etapes": 5},                  // barre d'étapes 1..5 en haut de l'écran (optionnel) ; "libelles": ["Bornes", …] nomme les étapes
   "intentions": {"signature": "…", "soutien": ["…"], "idees": ["…"]},   // numéros des catalogues retenus
   "ecart": 0.35,                                 // silence entre deux scènes quand la voix est découpée
   "voix": {"fournisseur": "ElevenLabs", "voice_id": "J98ihvzfUhntVxCl0jCF", "modele": "eleven_v4", "fichier": "audio/voix-complete.mp3"},
@@ -51,7 +51,7 @@ La même référence donne toujours la même parcelle.
 | `voile` | 0..1 : assombrit le décor |
 | `teinte` | `rouge`, `accent`… : teinte légère du décor (alerte) |
 | `etape` | étape courante de la barre de progression (`0` : barre vide ; `k` : 1..k-1 cochées, k en cours ; `n+1` : tout coché) |
-| `fond` | `monde` (défaut), `image`, `courbes`, `grille`, `degrade` |
+| `fond` | `monde` (défaut), `video` (images réelles, voir « Images réelles »), `image`, `courbes`, `grille`, `degrade` |
 | `transition` | `auto`, `fondu`, `pousse`, `volet`, `flash`, `coupe` (entre deux scènes « monde », la caméra fait la transition) |
 | `duree` | sans voix : durée (s) ; sinon donnée par la voix |
 | `sans_habillage` | masque logo et barre de progression |
@@ -59,6 +59,33 @@ La même référence donne toujours la même parcelle.
 | `elements` | liste d'éléments (ci-dessous) |
 
 Flou, voile et teinte glissent en 0,6 s depuis la valeur de la scène précédente (mise au point, pas de coupe).
+
+### Images réelles (`"fond": "video"`, vidéo 004)
+Les vidéos et photos de terrain du propriétaire se préparent d'abord avec `moteur/medias.py` (recette `medias/recette.json` :
+extrait, recadrage 9:16 **sans visage**, stabilisation, étalonnage) ; seuls ces dérivés sont versionnés, jamais les originaux.
+```json
+"fond": "video",
+"plans": [{"fichier": "medias/route.mp4", "depart": 0.3, "zoom": [1.0, 1.08], "centre": [0.5, 0.55]},
+          {"fichier": "medias/marche.mp4", "debut": "@levé-0.35", "vitesse": 0.5, "fondu": 0.18},
+          {"fichier": "medias/parcelle.mp4", "debut": "@levé", "depart": 0.3, "gel": 1.3, "flash": true},
+          {"fichier": "medias/photo-canne.jpg", "debut": 2.4, "flou": 16}]
+```
+| Champ d'un plan | Rôle |
+|---|---|
+| `fichier` | vidéo (`.mp4`) ou photo (`.jpg`), 1080 × 1920 de préférence |
+| `debut` | début du plan dans la scène (s ou `"@mot"`) ; le plan dure jusqu'au suivant. Défaut : 0 pour le premier |
+| `depart` | seconde de la vidéo où le plan commence (défaut 0) |
+| `vitesse` | 1 = normale ; 0,5 = ralenti (images fondues entre elles). Une vidéo trop courte reste sur sa dernière image |
+| `gel` | arrêt sur image à cette seconde de la vidéo (pour poser un repère ou le levé au sol) |
+| `zoom`, `centre` | zoom lent `[début, fin]` (défaut `[1, 1.06]`) vers `centre: [x, y]` (0..1 de l'image), ou `[[x0, y0], [x1, y1]]` pour un panoramique |
+| `fondu` | fondu enchaîné depuis le plan précédent (s, défaut 0,2 ; 0 = coupe sèche) |
+| `flash` | éclair blanc au début du plan |
+| `flou` | flou du plan (rayon) : fond d'un écran de contact |
+
+Réglage global `"vignettage": 0.32` (assombrit les bords). Entre deux scènes vidéo, `"transition": "coupe"` (coupe franche)
+est la plus naturelle ; avec `fondu`, la scène suivante joue déjà pendant le fondu. Les éléments `cible` et `plan_courbes`
+(mode `sol`) se posent en pixels de l'image du plan en cours (`"image": [x, y]`, `"quad"`) et suivent son zoom : les poser sur
+une photo ou un arrêt sur image (`gel`), pas sur une vidéo qui bouge.
 
 ### Chantier (`"chantier"` dans une scène)
 Couches animées de 0 à 1 ; leur valeur passe d'une scène à l'autre. Une valeur seule (`"relief": 1`) anime en 0,9 s depuis le
@@ -170,7 +197,7 @@ En `drone3d`, la couverture accepte aussi `"instant"` (temps vu par les engins, 
 |---|---|
 | `titre` | `texte` (`\n`, `*accent*`), `style` (`sombre`, `clair`, `rouge`, `accent`, `vert`), `taille`, `largeur`, `surligne` (coup de surligneur sur les mots clés), `delai_surligne` |
 | `etiquette` | `texte`, `style`, `taille`, `pointe` |
-| `tampon` | `texte`, `couleur`, `angle`, `taille` |
+| `tampon` | `texte`, `couleur`, `angle`, `taille`, `fond` (couleur de fond, par exemple `"blanc"` sur une image réelle) |
 | `document` | `titre`, `numero`, `icone`, `couleur`, `sceau`, `echelle`, `angle`, `depuis` (la fiche sort du bâtiment ou de la parcelle), `signature` (une signature se trace) |
 | `liste` | `items: [{"texte", "icone", "couleur", "debut"}]` (`icone` : `ok`, `non` ou une icône de la bibliothèque), `barre` (texte rayé), `y`, `taille` |
 | `checklist` | `titre`, `items: [{"texte", "icone"}]`, `depart`, `pas` : coches en cascade |
@@ -190,13 +217,16 @@ En `drone3d`, la couverture accepte aussi `"instant"` (temps vu par les engins, 
 | `badge` | `symbole` (`?`, `!`, `≠`), `couleur`, `rayon` |
 | `texte` | `lignes` (cascade), `taille`, `y` |
 | `image` | `fichier`, `rect: [x, y, l, h]`, `cadre`, `kenburns` |
+| `plan_courbes` | plan topographique réel **anonymisé** (`medias/plan-courbes.json`, produit par `moteur/plan_pdf.py` : aucun texte, mètres relatifs). `mode` : `carte` (carte papier dans `rect`, `titre` en bandeau, nord et `barre_echelle` en m) ou `sol` (projeté au sol d'un plan réel : `quad` = 4 coins en pixels de l'image, haut-gauche, haut-droit, bas-droit, bas-gauche). `cadrage` (`[x0, y0, x1, y1]` en m, défaut : la parcelle + `marge`), `points` (durée de l'apparition des points du levé, 0 = sans), `pas` (m), `courbes` (durée du tracé des courbes, en vague depuis la parcelle), `courbes_debut`, `parcelle_debut`, `duree_parcelle`, `parcelle`, `batiment`, `voies`, `noms_bornes` |
+| `cible` | cercle tireté posé au sol (ellipse) qui se trace et pulse : `x`, `y` ou `image: [x, y]` (pixels de l'image du plan), `rayon: [rx, ry]`, `symbole` (`?`), `texte` (étiquette au-dessus), `couleur`, `hauteur` |
 | `logo` | `y`, `largeur` ; `fond` (couleur de la palette, par exemple `"fond"`) : cartouche derrière le logo, pour un décor clair (vue drone 3D) |
 | `contact` | `y`, `lignes` optionnelles `[["vert", "WhatsApp …"], ["clair", "site"]]` |
 
 ### Bibliothèque
 - **Icônes** : alerte, argent, balance, banque, borne, bulle, cadastre, cadenas, certificat, cloche, coche, coeur, croix,
-  document, drapeau, envoyer, epingle, etoile, fleche, groupe, horloge, loupe, maison, partage, personne, plan, route,
+  document, drapeau, envoyer, epingle, etoile, fleche, groupe, horloge, loupe, maison, oeil, partage, personne, plan, route,
   sablier, signature, stylo, tampon, telephone.
+- **Espace insécable** : dans un titre, `bornes\u00a0?` garde le point d'interrogation avec son mot.
 - **Rôles** : acheteur, acheteuse, vendeur, geometre (casque, gilet), notaire (costume, cravate), conservateur, famille.
 - **Gestes** : repos, salut, pointe, tete (mains sur la tête), telephone, document, tablette, argent, menton, hausse, bras_croises.
 - **Émotions** : neutre, content, inquiet, surpris, presse.

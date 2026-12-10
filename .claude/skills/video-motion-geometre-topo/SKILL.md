@@ -56,6 +56,19 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
      `amenagement` en plus des couches chantier, une étape nommée par scène avec `annotation` (`ancre`). Modèle :
      `projets/003-implantation-batiment/storyboard.json`. Il préfère un rendu lumineux et ensoleillé, des détails de chantier
      visibles et un chantier bien aménagé. Les versions 2,5D restent possibles (`storyboard-v1-ville.json`, `storyboard-v2-drone.json`).
+   - **Retour de terrain avec ses vidéos et photos** (vidéo 004) : images réelles (`"fond": "video"`, `"plans"`), voir
+     `docs/STORYBOARD.md`, « Images réelles ». Modèle : `projets/004-leve-bornes-courbes-niveau/storyboard.json`.
+     1. Analyser chaque clip (planches toutes les 0,2 s : `ffmpeg … fps=5,scale=180:320,tile`) : noter les passages utiles, les
+        déchets à couper et **où apparaissent les visages** (le propriétaire ne veut pas que son visage se voie : cadrer sur
+        l'appareil, les mains, la borne, le sol, les pieds ; une personne de dos ou une ombre passe).
+     2. Écrire `medias/recette.json` puis `python3 -I moteur/medias.py preparer projets/<p> --sources DOSSIER` (extraits,
+        recadrage 9:16, stabilisation, étalonnage) et contrôler **chaque** planche : `python3 -I moteur/medias.py planche projets/<p>`.
+        Ne versionner que ces dérivés, jamais les originaux ; ne garder que les plans utilisés (poids du dépôt).
+     3. Un plan PDF du client : `python3 -I moteur/plan_pdf.py extraire PLAN.pdf medias/plan-recette.json medias/plan-courbes.json`
+        (tracés seulement : aucun texte, aucun nom, aucune coordonnée géoréférencée), puis `plan_pdf.py voir` pour vérifier.
+        Le PDF et son nom (qui contient souvent le nom du client) restent hors du dépôt.
+     4. Mise en scène : coupes franches sur la voix, zooms lents, arrêt sur image (`gel`) pour poser au sol le levé
+        (`plan_courbes` mode `sol`, `cible`), étapes nommées (`progression.libelles`), le vrai plan sur une carte à la fin.
 5. Format complet : `docs/STORYBOARD.md`. Partir du storyboard du projet 002 (foncier) ou 003 (chantier).
 
 ## 4. Écrire `storyboard.json`
@@ -80,7 +93,8 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
 ## 5. Voix off avec le connecteur ElevenLabs
 1. `python3 moteur/voix.py script projets/<p>` : texte complet, une balise `[pause]` entre les scènes.
 2. `creative_list_voices` (recherche « Rose », langue fr) pour confirmer `J98ihvzfUhntVxCl0jCF` ; `creative_get_model_guide eleven_v4`
-   la première fois dans la session.
+   la première fois dans la session. Si le propriétaire demande une **voix masculine** : « Tony - Warm, Dynamic Podcast Narrator »
+   (`M4ZqLOXSFqxSkn9RDxFO`, français, léger accent africain), retenue pour la vidéo 004 ; le noter dans `"voix"` du storyboard.
 3. `creative_create_flow` (nom sans accents), puis `creative_generate_speech` avec `estimate_only: true` : vérifier le coût et le
    solde (`account_get_usage`). Ensuite **une seule** génération réelle (même flow_id, `eleven_v4`, voice_id de Rose,
    `generations_count` par défaut : 2 prises). Ne jamais relancer l'appel.
