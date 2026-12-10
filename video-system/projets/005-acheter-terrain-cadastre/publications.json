@@ -1,0 +1,13 @@
+[
+ {
+  "date": "2026-12-10T22:59:08+01:00",
+  "reseau": "facebook",
+  "type": "video",
+  "etat": "SCHEDULED",
+  "video_id": "1465659029062087",
+  "lien": "https://www.facebook.com/reel/1465659029062087/",
+  "heure": "2026-12-21T18:00:00+01:00",
+  "empreinte": "9b2166d63dbb8140",
+  "fichier": "sortie/005-acheter-terrain-cadastre/publication-meta.mp4"
+ }
+]
