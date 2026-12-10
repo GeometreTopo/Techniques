@@ -76,6 +76,8 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
 - Déclencher les apparitions sur les mots de la voix : `"debut": "@titre"`, `"@foncier+0.2"`. Un élément déclenché sur le dernier mot
   reste trop peu à l'écran : choisir un mot plus tôt ou ajouter `"pause": 0.5` à la scène.
 - Couverture obligatoire (`"couverture"`) : accroche en capitales, un élément fort (tampon, document, parcelle), le logo.
+  La miniature est intégrée à la vidéo : première image pendant 0,6 s (`"couverture_en_ouverture": 0.6`, puis fondu) et
+  vignette du fichier MP4 (automatique). Les réseaux et WhatsApp la montrent ainsi sans envoi séparé.
 - Avant de payer la voix, vérifier le visuel sans encoder (durées estimées) :
   `python3 moteur/apercu.py projets/<p> --couverture` puis regarder `sortie/<p>-apercu/planche.jpg` ;
   `--scene N --pas 0.5` pour le déroulé d'une scène (accroche, chat, commentaire), `--temps 0,0.6` pour la toute première image.

@@ -44,6 +44,7 @@ def squelette(titre, contact):
             "idees": ["À ÉCRIRE : 2 ou 3 idées de mise en scène (numéros du catalogue des 1000 idées)"],
         },
         "ecart": 0.35,
+        "couverture_en_ouverture": 0.6,     # la miniature en première image, puis fondu vers la scène 1
         "voix": {"fournisseur": "ElevenLabs", "voix": "Rose", "voice_id": "J98ihvzfUhntVxCl0jCF", "modele": "eleven_v4",
                  "fichier": "audio/voix-complete.mp3"},
         "scenes": [

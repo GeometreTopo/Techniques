@@ -823,8 +823,8 @@ class Video(Interfaces, ChantierElements, Reel):
                *(["-qp", "0", "-preset", "ultrafast"] if self.taille else ["-preset", "medium", "-crf", "18"]),
                "-pix_fmt", "yuv420p", "-movflags", "+faststart", chemin]
         pr = subprocess.Popen(cmd, stdin=subprocess.PIPE); TR = 0.45
-        couv = self.sb.get("couverture_en_ouverture", 0)
-        img_couv = self.image_couverture() if couv else None
+        couv = self.sb.get("couverture_en_ouverture", 0)       # miniature en ouverture (s), puis fondu de 0,25 s vers la scène 1
+        img_couv = self.image_couverture() if couv and a < (couv + 0.25) * self.fps else None
         for fi in range(a, b):
             T = fi / self.fps
             if img_couv is not None and T < couv:
@@ -838,6 +838,8 @@ class Video(Interfaces, ChantierElements, Reel):
                 if tr != "camera" and tr != "coupe":     # une scène vidéo suivante joue déjà pendant le fondu
                     t_nx = -(sc["_duree"] - t) if self.fond(nx) == "video" else 0.0
                     img = self.compose(img, self.image_scene(idx + 1, t_nx), tr, 1 - (sc["_duree"] - t) / TR)
+            if img_couv is not None and T < couv + 0.25:
+                img = self.compose(img_couv, img, "fondu", (T - couv) / 0.25)
             pr.stdin.write(img.tobytes())
             if (fi - a) % (self.fps * 5) == 0: print(f"  {etiquette}rendu {T:5.1f}/{self.total:.1f} s", flush=True)
         pr.stdin.close(); pr.wait()
@@ -866,10 +868,10 @@ class Video(Interfaces, ChantierElements, Reel):
             open(liste, "w").write("".join(f"file '{os.path.basename(q)}'\n" for q in parts))
             subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", liste, "-c", "copy", tmp])
             for q in parts + [liste]: os.remove(q)
+        self.couverture(sortie)
         if self.taille: self.compresser(sortie, tmp)
         else: self.mixer(sortie, tmp)
         os.remove(tmp)
-        self.couverture(sortie)
         instants = [sc["_debut"] + min(sc["_duree"] - 0.5, (sc["_mots"][-1][2] if sc["_mots"] else sc["_duree"] * 0.6) + 0.2)
                     for sc in self.scenes]
         planche(os.path.join(sortie, "video.mp4"), os.path.join(sortie, "planche-controle.jpg"), instants)
@@ -886,7 +888,8 @@ class Video(Interfaces, ChantierElements, Reel):
         réglage film) donne le débit aux plans qui en ont besoin (herbe, mouvement) et l'économise sur les textes et les fonds unis.
         La qualité obtenue est mesurée (SSIM par rapport aux images sans perte) et notée dans rapport.json."""
         cible = self.taille * 1e6; comp = os.path.join(sortie, "_compresse.mp4"); journal = os.path.join(sortie, "_passe")
-        debit = (cible * 8 * 0.985 / self.total - 192e3) / 1e3              # kbit/s pour l'image (le son AAC prend 192 kbit/s)
+        vig = self.vignette(sortie); vig = os.path.getsize(vig) if vig else 0
+        debit = ((cible * 0.985 - vig) * 8 / self.total - 192e3) / 1e3     # kbit/s pour l'image (son AAC 192 kbit/s, vignette à part)
         base = ["ffmpeg", "-y", "-v", "error", "-i", sans_perte, "-an", "-c:v", "libx264", "-preset", "veryslow", "-tune", "film",
                 "-profile:v", "high", "-pix_fmt", "yuv420p", "-passlogfile", journal]
         subprocess.check_call(base + ["-b:v", f"{debit:.0f}k", "-pass", "1", "-f", "null", os.devnull])
@@ -904,6 +907,12 @@ class Video(Interfaces, ChantierElements, Reel):
         self.compression = {"taille_cible_mo": self.taille, "taille_mo": round(taille / 1e6, 2), "debit_image_kbps": round(debit),
                             "ssim": round(float(m.group(1)), 4) if m else None}
         print("compression :", json.dumps(self.compression), flush=True)
+
+    def vignette(self, sortie):
+        """Miniature intégrée au fichier (vignette affichée par les téléphones et les explorateurs) : couverture.jpg,
+        sauf "miniature_integree": false dans le storyboard."""
+        f = os.path.join(sortie, "couverture.jpg")
+        return f if self.sb.get("miniature_integree", True) and os.path.exists(f) else None
 
     def mixer(self, sortie, muet):
         """Voix (une piste par scène) + musique avec ducking + bruitages synchronisés, normalisés à -16 LUFS / -1,5 dBTP."""
@@ -933,8 +942,10 @@ class Video(Interfaces, ChantierElements, Reel):
         lufs = A.get("lufs", -16) if voix else -18
         filt.append(f"{base}amix=inputs={nb}:normalize=0:dropout_transition=0,"
                     f"loudnorm=I={lufs}:TP={A.get('true_peak', -1.5) - 0.5}:LRA=11,aresample=48000[aout]")   # 0,5 dB de marge pour l'AAC
+        vig = self.vignette(sortie); carte = []
+        if vig: ins += ["-i", vig]; carte = ["-map", f"{k}:v", "-disposition:v:1", "attached_pic"]
         subprocess.check_call(["ffmpeg", "-y", "-v", "error"] + ins + ["-filter_complex", ";".join(filt),
-                               "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                               "-map", "0:v", "-map", "[aout]"] + carte + ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                                "-t", f"{total:.3f}", "-movflags", "+faststart", os.path.join(sortie, "video.mp4")])
         for f in ("_bruitages.wav", "_musique.wav"):
             if os.path.exists(os.path.join(sortie, f)): os.remove(os.path.join(sortie, f))

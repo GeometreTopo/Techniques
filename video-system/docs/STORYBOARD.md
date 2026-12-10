@@ -14,6 +14,8 @@ Squelette prêt à remplir : `python3 moteur/nouveau.py "Titre de la vidéo"`.
   "voix": {"fournisseur": "ElevenLabs", "voice_id": "J98ihvzfUhntVxCl0jCF", "modele": "eleven_v4", "fichier": "audio/voix-complete.mp3"},
   "tempo": 96,                                   // musique générée (si pas de "musique": "fichier.mp3")
   "bruitages": true,                             // bruitages synchronisés (défaut : oui)
+  "couverture_en_ouverture": 0.6,                // la miniature en première image (s), puis fondu de 0,25 s vers la scène 1
+  "miniature_integree": true,                    // couverture.jpg intégrée au MP4 comme vignette du fichier (défaut : oui)
   "scenes": [ { … } ],
   "couverture": { "camera": { … }, "elements": [ … ] }
 }
