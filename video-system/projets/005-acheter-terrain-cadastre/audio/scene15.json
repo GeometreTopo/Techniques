@@ -1,0 +1,89 @@
+{
+ "mots": [
+  {
+   "mot": "Acheter",
+   "debut": 0.157,
+   "fin": 0.424
+  },
+  {
+   "mot": "sans",
+   "debut": 0.504,
+   "fin": 0.664
+  },
+  {
+   "mot": "passer",
+   "debut": 0.744,
+   "fin": 0.984
+  },
+  {
+   "mot": "par",
+   "debut": 1.024,
+   "fin": 1.064
+  },
+  {
+   "mot": "le",
+   "debut": 1.144,
+   "fin": 1.184
+  },
+  {
+   "mot": "cadastre,",
+   "debut": 1.224,
+   "fin": 1.944
+  },
+  {
+   "mot": "c'est",
+   "debut": 1.997,
+   "fin": 2.104
+  },
+  {
+   "mot": "bâtir",
+   "debut": 2.144,
+   "fin": 2.584
+  },
+  {
+   "mot": "sans",
+   "debut": 2.664,
+   "fin": 2.744
+  },
+  {
+   "mot": "fondations",
+   "debut": 2.824,
+   "fin": 3.304
+  },
+  {
+   "mot": ":",
+   "debut": 3.304,
+   "fin": 3.704
+  },
+  {
+   "mot": "ça",
+   "debut": 3.704,
+   "fin": 3.784
+  },
+  {
+   "mot": "ne",
+   "debut": 3.824,
+   "fin": 3.864
+  },
+  {
+   "mot": "fait",
+   "debut": 3.944,
+   "fin": 4.024
+  },
+  {
+   "mot": "pas",
+   "debut": 4.064,
+   "fin": 4.104
+  },
+  {
+   "mot": "long",
+   "debut": 4.184,
+   "fin": 4.264
+  },
+  {
+   "mot": "feu.",
+   "debut": 4.344,
+   "fin": 4.516
+  }
+ ]
+}

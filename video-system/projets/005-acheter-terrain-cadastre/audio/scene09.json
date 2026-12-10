@@ -1,0 +1,64 @@
+{
+ "mots": [
+  {
+   "mot": "Et",
+   "debut": 0.205,
+   "fin": 0.245
+  },
+  {
+   "mot": "seul",
+   "debut": 0.285,
+   "fin": 0.404
+  },
+  {
+   "mot": "un",
+   "debut": 0.485,
+   "fin": 0.525
+  },
+  {
+   "mot": "terrain",
+   "debut": 0.565,
+   "fin": 0.885
+  },
+  {
+   "mot": "immatriculé",
+   "debut": 0.965,
+   "fin": 1.684
+  },
+  {
+   "mot": "peut",
+   "debut": 1.765,
+   "fin": 1.925
+  },
+  {
+   "mot": "être",
+   "debut": 2.044,
+   "fin": 2.165
+  },
+  {
+   "mot": "hypothéqué",
+   "debut": 2.245,
+   "fin": 2.805
+  },
+  {
+   "mot": "pour",
+   "debut": 2.885,
+   "fin": 2.965
+  },
+  {
+   "mot": "garantir",
+   "debut": 3.044,
+   "fin": 3.364
+  },
+  {
+   "mot": "un",
+   "debut": 3.445,
+   "fin": 3.525
+  },
+  {
+   "mot": "crédit.",
+   "debut": 3.605,
+   "fin": 3.865
+  }
+ ]
+}

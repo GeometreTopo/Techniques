@@ -82,5 +82,10 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   en **images réelles** (`fond: video`) : plans recadrés **sans visage** (appareil, mains, borne, sol), aucun nom de client.
   Le vrai plan, anonymisé, se pose au sol puis se trace sur une carte. **Voix masculine à sa demande** : ElevenLabs « Tony »
   (`M4ZqLOXSFqxSkn9RDxFO`, eleven_v4, prise A). Les clips, photos et PDF d'origine ne sont pas versionnés (seulement les dérivés).
+- `005-acheter-terrain-cadastre` : « Faut-il vraiment passer par le cadastre avant d'acheter un terrain au Cameroun ? », d'après
+  un post du propriétaire, **reformulé en géomètre et vérifié sur les textes** à sa demande : le cadastre (identité physique),
+  la conservation foncière (identité juridique) et le notaire (acte authentique) ; risques chiffrés par la loi. Nouvel élément
+  `loi` : cartes de citation exacte (ordonnance 74-1 art. 8, décret 76/165 art. 1, 2 et 23, Acte uniforme OHADA sûretés
+  art. 192, lettre-circulaire MINDCAF du 20 février 2026). Voix Rose (prise B), ville isométrique.
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.

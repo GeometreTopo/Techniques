@@ -1,0 +1,54 @@
+{
+ "mots": [
+  {
+   "mot": "Sans",
+   "debut": 0.16,
+   "fin": 0.32
+  },
+  {
+   "mot": "ces",
+   "debut": 0.4,
+   "fin": 0.48
+  },
+  {
+   "mot": "vérifications",
+   "debut": 0.507,
+   "fin": 1.28
+  },
+  {
+   "mot": ":",
+   "debut": 1.28,
+   "fin": 1.893
+  },
+  {
+   "mot": "argent",
+   "debut": 1.893,
+   "fin": 2.0
+  },
+  {
+   "mot": "perdu,",
+   "debut": 2.08,
+   "fin": 2.72
+  },
+  {
+   "mot": "procès",
+   "debut": 2.88,
+   "fin": 3.2
+  },
+  {
+   "mot": "interminables,",
+   "debut": 3.28,
+   "fin": 4.24
+  },
+  {
+   "mot": "familles",
+   "debut": 4.28,
+   "fin": 4.64
+  },
+  {
+   "mot": "divisées.",
+   "debut": 4.72,
+   "fin": 5.132
+  }
+ ]
+}

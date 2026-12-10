@@ -212,6 +212,7 @@ En `drone3d`, la couverture accepte aussi `"instant"` (temps vu par les engins, 
 | `commentaire` | `texte` (`ACHAT`), `frappe` (début de la saisie), `pas` (s par lettre), `envoi` (clic sur Envoyer), `invite` |
 | `bouton` | `texte`, `icone`, `style`, `taille`, `pulse`, `clic` (curseur et clic sur un mot), `apres` (libellé après le clic) |
 | `notification` | `titre`, `texte`, `icone`, `couleur`, `y` : glisse depuis le haut |
+| `loi` | carte « texte de loi » (vidéo 005) : `reference` (texte et date, dans le bandeau), `article` (pastille : `ART. 8`, `POINT 9`), `citation` (le texte **exact**, guillemets ajoutés ; `[…]` pour une coupure ; `*mots clés*` surlignés), `surligne` (instant du surlignage, s ou `"@mot"`), `note` (précision en petit, par exemple une réserve), `y` (haut de la carte), `largeur`, `taille`, `icone` (`balance` par défaut). Les lignes de la citation apparaissent l'une après l'autre ; bruitage papier, puis tracé au surlignage. Ne citer qu'un texte lu dans sa source primaire |
 | `barres` | `titre`, `items: [{"label", "valeur", "style", "marque", "debut"}]` : comparaison sans chiffres inventés (longueurs relatives) |
 | `epingle` | `lieu`/`parcelle`, `decalage`, `numero` ou `icone`, `texte`, `coche` (instant où elle devient verte et cochée), `taille` |
 | `icone` | `nom`, `taille`, `couleur`, `fond`, `anneau`, `legende`, `pulse`, `duree_trace` : icône qui se dessine |

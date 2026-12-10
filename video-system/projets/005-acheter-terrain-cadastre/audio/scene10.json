@@ -1,0 +1,89 @@
+{
+ "mots": [
+  {
+   "mot": "Attention",
+   "debut": 0.473,
+   "fin": 0.566
+  },
+  {
+   "mot": ":",
+   "debut": 0.566,
+   "fin": 0.966
+  },
+  {
+   "mot": "la",
+   "debut": 0.966,
+   "fin": 1.046
+  },
+  {
+   "mot": "vente",
+   "debut": 1.126,
+   "fin": 1.366
+  },
+  {
+   "mot": "d'un",
+   "debut": 1.406,
+   "fin": 1.526
+  },
+  {
+   "mot": "terrain",
+   "debut": 1.726,
+   "fin": 1.926
+  },
+  {
+   "mot": "non",
+   "debut": 2.006,
+   "fin": 2.086
+  },
+  {
+   "mot": "immatriculé",
+   "debut": 2.126,
+   "fin": 2.806
+  },
+  {
+   "mot": "au",
+   "debut": 2.886,
+   "fin": 2.966
+  },
+  {
+   "mot": "nom",
+   "debut": 3.046,
+   "fin": 3.126
+  },
+  {
+   "mot": "du",
+   "debut": 3.206,
+   "fin": 3.286
+  },
+  {
+   "mot": "vendeur",
+   "debut": 3.393,
+   "fin": 3.846
+  },
+  {
+   "mot": "est",
+   "debut": 3.966,
+   "fin": 4.086
+  },
+  {
+   "mot": "nulle",
+   "debut": 4.166,
+   "fin": 4.406
+  },
+  {
+   "mot": "de",
+   "debut": 4.486,
+   "fin": 4.566
+  },
+  {
+   "mot": "plein",
+   "debut": 4.606,
+   "fin": 4.726
+  },
+  {
+   "mot": "droit.",
+   "debut": 4.806,
+   "fin": 4.985
+  }
+ ]
+}

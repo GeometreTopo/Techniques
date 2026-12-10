@@ -1,0 +1,74 @@
+{
+ "mots": [
+  {
+   "mot": "Et",
+   "debut": 0.135,
+   "fin": 0.162
+  },
+  {
+   "mot": "si",
+   "debut": 0.242,
+   "fin": 0.402
+  },
+  {
+   "mot": "2",
+   "debut": 0.482,
+   "fin": 0.562
+  },
+  {
+   "mot": "titres",
+   "debut": 0.642,
+   "fin": 0.962
+  },
+  {
+   "mot": "fonciers",
+   "debut": 1.042,
+   "fin": 1.362
+  },
+  {
+   "mot": "couvrent",
+   "debut": 1.442,
+   "fin": 1.682
+  },
+  {
+   "mot": "le",
+   "debut": 1.762,
+   "fin": 1.842
+  },
+  {
+   "mot": "même",
+   "debut": 1.922,
+   "fin": 2.082
+  },
+  {
+   "mot": "terrain,",
+   "debut": 2.242,
+   "fin": 2.642
+  },
+  {
+   "mot": "ils",
+   "debut": 2.722,
+   "fin": 2.882
+  },
+  {
+   "mot": "sont",
+   "debut": 2.922,
+   "fin": 3.122
+  },
+  {
+   "mot": "tous",
+   "debut": 3.162,
+   "fin": 3.362
+  },
+  {
+   "mot": "déclarés",
+   "debut": 3.442,
+   "fin": 3.842
+  },
+  {
+   "mot": "nuls.",
+   "debut": 3.922,
+   "fin": 4.117
+  }
+ ]
+}

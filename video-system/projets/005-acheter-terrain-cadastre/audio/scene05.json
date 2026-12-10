@@ -1,0 +1,79 @@
+{
+ "mots": [
+  {
+   "mot": "Deux",
+   "debut": 0.173,
+   "fin": 0.533
+  },
+  {
+   "mot": ":",
+   "debut": 0.533,
+   "fin": 0.866
+  },
+  {
+   "mot": "la",
+   "debut": 0.866,
+   "fin": 0.893
+  },
+  {
+   "mot": "conservation",
+   "debut": 0.973,
+   "fin": 1.533
+  },
+  {
+   "mot": "foncière",
+   "debut": 1.613,
+   "fin": 2.173
+  },
+  {
+   "mot": "fixe",
+   "debut": 2.333,
+   "fin": 2.613
+  },
+  {
+   "mot": "l'identité",
+   "debut": 2.653,
+   "fin": 3.133
+  },
+  {
+   "mot": "juridique",
+   "debut": 3.293,
+   "fin": 3.853
+  },
+  {
+   "mot": ":",
+   "debut": 3.853,
+   "fin": 4.226
+  },
+  {
+   "mot": "le",
+   "debut": 4.226,
+   "fin": 4.253
+  },
+  {
+   "mot": "propriétaire,",
+   "debut": 4.333,
+   "fin": 5.293
+  },
+  {
+   "mot": "et",
+   "debut": 5.333,
+   "fin": 5.373
+  },
+  {
+   "mot": "les",
+   "debut": 5.453,
+   "fin": 5.533
+  },
+  {
+   "mot": "charges",
+   "debut": 5.613,
+   "fin": 5.853
+  },
+  {
+   "mot": "inscrites.",
+   "debut": 5.933,
+   "fin": 6.343
+  }
+ ]
+}

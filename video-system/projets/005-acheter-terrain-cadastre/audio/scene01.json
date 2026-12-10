@@ -1,0 +1,69 @@
+{
+ "mots": [
+  {
+   "mot": "Faut-il",
+   "debut": 0.0,
+   "fin": 0.4
+  },
+  {
+   "mot": "vraiment",
+   "debut": 0.48,
+   "fin": 0.88
+  },
+  {
+   "mot": "passer",
+   "debut": 0.96,
+   "fin": 1.2
+  },
+  {
+   "mot": "par",
+   "debut": 1.24,
+   "fin": 1.28
+  },
+  {
+   "mot": "le",
+   "debut": 1.36,
+   "fin": 1.44
+  },
+  {
+   "mot": "cadastre",
+   "debut": 1.52,
+   "fin": 2.0
+  },
+  {
+   "mot": "avant",
+   "debut": 2.08,
+   "fin": 2.24
+  },
+  {
+   "mot": "d'acheter",
+   "debut": 2.267,
+   "fin": 2.56
+  },
+  {
+   "mot": "un",
+   "debut": 2.6,
+   "fin": 2.64
+  },
+  {
+   "mot": "terrain",
+   "debut": 2.72,
+   "fin": 2.96
+  },
+  {
+   "mot": "au",
+   "debut": 3.0,
+   "fin": 3.04
+  },
+  {
+   "mot": "Cameroun",
+   "debut": 3.08,
+   "fin": 3.52
+  },
+  {
+   "mot": "?",
+   "debut": 3.52,
+   "fin": 3.52
+  }
+ ]
+}

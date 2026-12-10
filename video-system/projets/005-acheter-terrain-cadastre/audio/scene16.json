@@ -1,0 +1,84 @@
+{
+ "mots": [
+  {
+   "mot": "Avant",
+   "debut": 0.179,
+   "fin": 0.274
+  },
+  {
+   "mot": "de",
+   "debut": 0.314,
+   "fin": 0.354
+  },
+  {
+   "mot": "payer,",
+   "debut": 0.434,
+   "fin": 0.994
+  },
+  {
+   "mot": "faites",
+   "debut": 1.074,
+   "fin": 1.234
+  },
+  {
+   "mot": "contrôler",
+   "debut": 1.314,
+   "fin": 1.714
+  },
+  {
+   "mot": "les",
+   "debut": 1.754,
+   "fin": 1.794
+  },
+  {
+   "mot": "bornes",
+   "debut": 1.874,
+   "fin": 2.114
+  },
+  {
+   "mot": "sur",
+   "debut": 2.194,
+   "fin": 2.274
+  },
+  {
+   "mot": "place,",
+   "debut": 2.354,
+   "fin": 2.914
+  },
+  {
+   "mot": "et",
+   "debut": 2.954,
+   "fin": 2.994
+  },
+  {
+   "mot": "le",
+   "debut": 3.074,
+   "fin": 3.154
+  },
+  {
+   "mot": "titre",
+   "debut": 3.234,
+   "fin": 3.554
+  },
+  {
+   "mot": "à",
+   "debut": 3.634,
+   "fin": 3.674
+  },
+  {
+   "mot": "la",
+   "debut": 3.714,
+   "fin": 3.754
+  },
+  {
+   "mot": "conservation",
+   "debut": 3.794,
+   "fin": 4.354
+  },
+  {
+   "mot": "foncière.",
+   "debut": 4.434,
+   "fin": 4.89
+  }
+ ]
+}

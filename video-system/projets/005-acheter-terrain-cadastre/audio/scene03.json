@@ -1,0 +1,89 @@
+{
+ "mots": [
+  {
+   "mot": "Un",
+   "debut": 0.103,
+   "fin": 0.183
+  },
+  {
+   "mot": ":",
+   "debut": 0.183,
+   "fin": 0.716
+  },
+  {
+   "mot": "le",
+   "debut": 0.716,
+   "fin": 0.743
+  },
+  {
+   "mot": "géomètre",
+   "debut": 0.823,
+   "fin": 1.223
+  },
+  {
+   "mot": "assermenté",
+   "debut": 1.383,
+   "fin": 1.863
+  },
+  {
+   "mot": "et",
+   "debut": 1.943,
+   "fin": 2.023
+  },
+  {
+   "mot": "le",
+   "debut": 2.063,
+   "fin": 2.103
+  },
+  {
+   "mot": "cadastre",
+   "debut": 2.183,
+   "fin": 2.743
+  },
+  {
+   "mot": "fixent",
+   "debut": 2.903,
+   "fin": 3.223
+  },
+  {
+   "mot": "l'identité",
+   "debut": 3.25,
+   "fin": 3.703
+  },
+  {
+   "mot": "physique",
+   "debut": 3.863,
+   "fin": 4.263
+  },
+  {
+   "mot": "du",
+   "debut": 4.303,
+   "fin": 4.343
+  },
+  {
+   "mot": "terrain",
+   "debut": 4.423,
+   "fin": 4.743
+  },
+  {
+   "mot": ":",
+   "debut": 4.743,
+   "fin": 5.143
+  },
+  {
+   "mot": "limites,",
+   "debut": 5.143,
+   "fin": 5.863
+  },
+  {
+   "mot": "bornes,",
+   "debut": 6.023,
+   "fin": 6.423
+  },
+  {
+   "mot": "superficie.",
+   "debut": 6.583,
+   "fin": 7.092
+  }
+ ]
+}

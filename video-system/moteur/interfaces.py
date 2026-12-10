@@ -359,6 +359,68 @@ class Interfaces:
         texte_gauche(c, el.get("texte", ""), x0 + 170, y + 120, 36, couleur("#4A5570"), "SemiBold", maxw=w - 220)
         c.restore()
 
+    def el_loi(self, c, sc, el, k, a, P):
+        """Carte « texte de loi » : bandeau avec la référence du texte et la pastille d'article, citation exacte entre
+        guillemets dont les lignes apparaissent l'une après l'autre ; les *mots clés* reçoivent un coup de surligneur
+        (effet n°1169) à l'instant "surligne" (s ou "@mot"). "note" : précision en petit sous la citation."""
+        x = el.get("x", W / 2); y = el.get("y", 760); w = el.get("largeur", 920); x0 = x - w / 2; t_sc = self._t
+        taille = el.get("taille", 44); pad = 46; interl = 1.26
+        ref, art, note = el.get("reference", ""), el.get("article", ""), el.get("note")
+        fa = police(34, "Black"); wa = fa.measureText(art) + 44 if art else 0
+        fr = police(32, "Bold"); lref = mise_en_lignes(segments(ref), fr, w - 2 * pad - 96 - wa - 20)
+        hb = max(128, 50 + len(lref) * 40 + 30)
+        fc = police(taille, "Bold"); cit = "« " + el.get("citation", "").strip() + " »"
+        lcit = mise_en_lignes(segments(cit), fc, w - 2 * pad); esp = fc.measureText(" ")
+        fn = police(30, "SemiBold"); lnote = mise_en_lignes(segments(note), fn, w - 2 * pad) if note else []
+        hc = hb + pad * 0.9 + len(lcit) * taille * interl + (len(lnote) * 38 + 18 if lnote else 0) + pad * 0.6
+        c.translate(0, (1 - ease_out(k / 0.5)) * 90)
+        pt = skia.Paint(); pt.setAlphaf(a * clamp(k / 0.25)); c.saveLayer(None, pt)
+        boite(c, (x0, y, w, hc), couleur("#FBF8F1"), rayon=30)
+        c.save(); c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x0, y, w, hc), 30, 30), True)
+        c.drawRect(skia.Rect.MakeXYWH(x0, y, w, hb), skia.Paint(Color=self.C["fond"]))
+        c.drawRect(skia.Rect.MakeXYWH(x0, y + hb, 12, hc - hb), skia.Paint(Color=self.C["accent"]))
+        fp = police(300, "Black"); c.drawString("§", x0 + w - 190, y + hc + 40, fp, skia.Paint(AntiAlias=True, Color=skia.Color(13, 27, 75, 14)))
+        c.restore()
+        c.drawCircle(x0 + pad + 40, y + hb / 2, 44, skia.Paint(AntiAlias=True, Color=self.C["fond2"]))
+        dessine_icone(c, el.get("icone", "balance"), x0 + pad + 40, y + hb / 2, 58, self.C["accent"], k=clamp(k / 0.7), epaisseur=8)
+        yr = y + hb / 2 - (len(lref) - 1) * 20 + 12
+        for li, ligne in enumerate(lref):
+            c.drawString(" ".join(m for m, _, _ in ligne), x0 + pad + 104, yr + li * 40, fr, skia.Paint(AntiAlias=True, Color=self.C["blanc"]))
+        if art:
+            ka = overshoot((k - 0.2) / 0.4)
+            if ka > 0:
+                ax = x0 + w - pad - wa / 2; c.save(); c.translate(ax, y + hb / 2); c.scale(ka, ka)
+                c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-wa / 2, -32, wa, 64), 32, 32), skia.Paint(AntiAlias=True, Color=self.C["accent"]))
+                c.drawString(art, -fa.measureText(art) / 2, 12, fa, skia.Paint(AntiAlias=True, Color=self.C["fond"]))
+                c.restore()
+        t0 = t_sc - k; ts = self.instant(sc, el.get("surligne"), None)
+        ts = ts if ts is not None else t0 + 0.45 + 0.16 * len(lcit) + 0.25
+        yy = y + hb + pad * 0.9 + taille * 0.86; ia = 0
+        for li, ligne in enumerate(lcit):
+            kl = ease_out((k - 0.35 - 0.16 * li) / 0.35)
+            if kl <= 0: break
+            px = x0 + pad + 8; py = yy + li * taille * interl + (1 - kl) * 24
+            for j, (mot, ac, mw) in enumerate(ligne):
+                if ac:
+                    kk = ease_out((t_sc - ts - 0.12 * ia) / 0.35); ia += 1
+                    if kk > 0:
+                        # le surligneur couvre le mot sans les guillemets ni la ponctuation finale, et relie deux mots surlignés
+                        coeur = mot.replace("« ", "").replace(" »", ""); fin = coeur.rstrip(".,;:")
+                        dx = fc.measureText(mot[:mot.index(coeur)]) if coeur in mot else 0
+                        suite = j + 1 < len(ligne) and ligne[j + 1][1] and fin == coeur
+                        hw = fc.measureText(fin) + (esp if suite else 0)
+                        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(px + dx - 8, py - taille * 0.95, (hw + 16) * kk, taille * 1.2), 9, 9),
+                                    skia.Paint(AntiAlias=True, Color=skia.ColorSetA(self.C["accent"], 235)))
+                p = skia.Paint(AntiAlias=True, Color=self.C["fond"]); p.setAlphaf(kl)
+                c.drawString(mot, px, py, fc, p); px += mw + esp
+        if lnote:
+            kn = clamp((k - 0.5 - 0.16 * len(lcit)) / 0.4)
+            yn = yy + len(lcit) * taille * interl - taille * 0.86 + 18 + 30
+            for li, ligne in enumerate(lnote):
+                p = skia.Paint(AntiAlias=True, Color=couleur("#5A6684")); p.setAlphaf(kn)
+                c.drawString(" ".join(m for m, _, _ in ligne), x0 + pad + 8, yn + li * 38, fn, p)
+        c.restore()
+
     # ------------------------------------------------------------ infographie
     def el_barres(self, c, sc, el, k, a, P):
         """Comparaison en barres (effet n°7992), sans chiffres inventés : les longueurs disent l'écart."""
@@ -440,6 +502,10 @@ class Interfaces:
                 elif ty == "tampon": ev.append((T0 + 0.22, "tampon", 1.0))
                 elif ty == "document":
                     ev.append((T0, "papier", 0.8)); ev.append((T0 + 0.55, "tampon", 0.45))
+                elif ty == "loi":
+                    ev.append((T0, "papier", 0.7))
+                    ts = self.instant(sc, el.get("surligne"), None)
+                    if ts is not None: ev.append((d0 + ts, "trace", 0.3))
                 elif ty == "liste":
                     for i, it in enumerate(el["items"]):
                         ti = self.instant(sc, it.get("debut"), self.instant(sc, el.get("debut"), 0.2) + 0.5 * i)

@@ -19,6 +19,14 @@ python3 moteur/nouveau.py "titre court du sujet"     # crée projets/NNN-titre-c
 - Repérer l'angle : danger concret, conseil, histoire vécue, pédagogie.
 - **Ne rien inventer** (lois, prix, délais, cas clients). Garder les affirmations du propriétaire. Noter pour le rapport final ce qui
   mérite une vérification (ex. un article de loi cité sans référence), sans bloquer la production.
+- Quand le propriétaire demande de **vérifier, reformuler ou citer des textes de loi** (vidéo 005) : lire les textes dans leur source
+  primaire (FAOLEX `faolex.fao.org`, `a-mla.org`, Journal officiel OHADA ; `curl` puis `pdftotext`, fichiers téléchargés dans leur
+  propre dossier du scratchpad), recopier les citations mot pour mot, corriger les confusions du texte (cadastre = identité
+  physique ; conservation foncière = identité juridique, titre foncier, livre foncier ; notaire = acte authentique) et lister dans
+  le rapport chaque correction avec sa source. Textes de base déjà vérifiés : ordonnance n° 74-1 du 6 juillet 1974 (art. 8),
+  décret n° 76/165 du 27 avril 1976 modifié par le décret n° 2005/481 (art. 1, 2, 13, 14, 23, 35, 37, 41), loi n° 80-22 du
+  14 juillet 1980, Acte uniforme OHADA sur les sûretés de 2010 (art. 192), lettre-circulaire n° 0001/MINDCAF/CAB/LC du 20 février 2026.
+  À l'écran : élément `loi` (référence, article, citation exacte, mots clés surlignés).
 
 ## 2. Écrire le script (`script-voix.txt`)
 Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-script.md`.

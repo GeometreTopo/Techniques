@@ -1,0 +1,79 @@
+{
+ "mots": [
+  {
+   "mot": "Une",
+   "debut": 0.153,
+   "fin": 0.18
+  },
+  {
+   "mot": "circulaire",
+   "debut": 0.3,
+   "fin": 0.66
+  },
+  {
+   "mot": "de",
+   "debut": 0.74,
+   "fin": 0.82
+  },
+  {
+   "mot": "2026",
+   "debut": 0.9,
+   "fin": 1.46
+  },
+  {
+   "mot": "le",
+   "debut": 1.62,
+   "fin": 1.7
+  },
+  {
+   "mot": "rappelle",
+   "debut": 1.78,
+   "fin": 2.1
+  },
+  {
+   "mot": ":",
+   "debut": 2.1,
+   "fin": 2.607
+  },
+  {
+   "mot": "les",
+   "debut": 2.607,
+   "fin": 2.66
+  },
+  {
+   "mot": "attestations",
+   "debut": 2.74,
+   "fin": 3.3
+  },
+  {
+   "mot": "de",
+   "debut": 3.34,
+   "fin": 3.38
+  },
+  {
+   "mot": "chefferie",
+   "debut": 3.46,
+   "fin": 3.94
+  },
+  {
+   "mot": "ne",
+   "debut": 4.02,
+   "fin": 4.18
+  },
+  {
+   "mot": "permettent",
+   "debut": 4.26,
+   "fin": 4.66
+  },
+  {
+   "mot": "aucune",
+   "debut": 4.74,
+   "fin": 4.98
+  },
+  {
+   "mot": "vente.",
+   "debut": 5.06,
+   "fin": 5.406
+  }
+ ]
+}

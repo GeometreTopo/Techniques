@@ -1,0 +1,69 @@
+{
+ "mots": [
+  {
+   "mot": "Pour",
+   "debut": 0.149,
+   "fin": 0.181
+  },
+  {
+   "mot": "vendre,",
+   "debut": 0.261,
+   "fin": 0.741
+  },
+  {
+   "mot": "le",
+   "debut": 0.781,
+   "fin": 0.821
+  },
+  {
+   "mot": "notaire",
+   "debut": 0.901,
+   "fin": 1.221
+  },
+  {
+   "mot": "doit",
+   "debut": 1.261,
+   "fin": 1.381
+  },
+  {
+   "mot": "d'ailleurs",
+   "debut": 1.421,
+   "fin": 1.621
+  },
+  {
+   "mot": "fournir",
+   "debut": 1.701,
+   "fin": 2.021
+  },
+  {
+   "mot": "un",
+   "debut": 2.101,
+   "fin": 2.261
+  },
+  {
+   "mot": "plan",
+   "debut": 2.381,
+   "fin": 2.501
+  },
+  {
+   "mot": "visé",
+   "debut": 2.661,
+   "fin": 2.981
+  },
+  {
+   "mot": "par",
+   "debut": 3.061,
+   "fin": 3.141
+  },
+  {
+   "mot": "le",
+   "debut": 3.181,
+   "fin": 3.221
+  },
+  {
+   "mot": "cadastre.",
+   "debut": 3.301,
+   "fin": 3.831
+  }
+ ]
+}

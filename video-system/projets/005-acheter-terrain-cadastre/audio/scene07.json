@@ -1,0 +1,74 @@
+{
+ "mots": [
+  {
+   "mot": "Trois",
+   "debut": 0.202,
+   "fin": 0.49
+  },
+  {
+   "mot": ":",
+   "debut": 0.49,
+   "fin": 0.783
+  },
+  {
+   "mot": "le",
+   "debut": 0.783,
+   "fin": 0.81
+  },
+  {
+   "mot": "notaire.",
+   "debut": 0.89,
+   "fin": 1.85
+  },
+  {
+   "mot": "L'acte",
+   "debut": 1.93,
+   "fin": 2.25
+  },
+  {
+   "mot": "de",
+   "debut": 2.29,
+   "fin": 2.33
+  },
+  {
+   "mot": "vente",
+   "debut": 2.41,
+   "fin": 2.73
+  },
+  {
+   "mot": "doit",
+   "debut": 2.77,
+   "fin": 2.97
+  },
+  {
+   "mot": "être",
+   "debut": 3.09,
+   "fin": 3.21
+  },
+  {
+   "mot": "notarié,",
+   "debut": 3.29,
+   "fin": 4.01
+  },
+  {
+   "mot": "à",
+   "debut": 4.09,
+   "fin": 4.17
+  },
+  {
+   "mot": "peine",
+   "debut": 4.21,
+   "fin": 4.41
+  },
+  {
+   "mot": "de",
+   "debut": 4.49,
+   "fin": 4.57
+  },
+  {
+   "mot": "nullité.",
+   "debut": 4.65,
+   "fin": 5.02
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "mots": [
+  {
+   "mot": "Oui,",
+   "debut": 0.06,
+   "fin": 0.54
+  },
+  {
+   "mot": "c'est",
+   "debut": 0.62,
+   "fin": 0.86
+  },
+  {
+   "mot": "indispensable.",
+   "debut": 0.94,
+   "fin": 1.98
+  },
+  {
+   "mot": "Mais",
+   "debut": 2.1,
+   "fin": 2.22
+  },
+  {
+   "mot": "ce",
+   "debut": 2.3,
+   "fin": 2.38
+  },
+  {
+   "mot": "n'est",
+   "debut": 2.46,
+   "fin": 2.54
+  },
+  {
+   "mot": "que",
+   "debut": 2.58,
+   "fin": 2.62
+  },
+  {
+   "mot": "la",
+   "debut": 2.7,
+   "fin": 2.86
+  },
+  {
+   "mot": "première",
+   "debut": 2.98,
+   "fin": 3.34
+  },
+  {
+   "mot": "de",
+   "debut": 3.42,
+   "fin": 3.58
+  },
+  {
+   "mot": "3",
+   "debut": 3.66,
+   "fin": 3.82
+  },
+  {
+   "mot": "vérifications.",
+   "debut": 3.86,
+   "fin": 4.59
+  }
+ ]
+}

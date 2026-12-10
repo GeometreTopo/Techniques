@@ -1,0 +1,69 @@
+{
+ "mots": [
+  {
+   "mot": "Selon",
+   "debut": 0.201,
+   "fin": 0.313
+  },
+  {
+   "mot": "le",
+   "debut": 0.393,
+   "fin": 0.433
+  },
+  {
+   "mot": "décret",
+   "debut": 0.473,
+   "fin": 0.793
+  },
+  {
+   "mot": "de",
+   "debut": 0.873,
+   "fin": 0.913
+  },
+  {
+   "mot": "1976,",
+   "debut": 0.953,
+   "fin": 2.393
+  },
+  {
+   "mot": "le",
+   "debut": 2.433,
+   "fin": 2.473
+  },
+  {
+   "mot": "titre",
+   "debut": 2.553,
+   "fin": 2.793
+  },
+  {
+   "mot": "foncier",
+   "debut": 2.953,
+   "fin": 3.433
+  },
+  {
+   "mot": "est",
+   "debut": 3.553,
+   "fin": 3.673
+  },
+  {
+   "mot": "inattaquable,",
+   "debut": 3.753,
+   "fin": 4.633
+  },
+  {
+   "mot": "intangible",
+   "debut": 4.713,
+   "fin": 5.433
+  },
+  {
+   "mot": "et",
+   "debut": 5.513,
+   "fin": 5.593
+  },
+  {
+   "mot": "définitif.",
+   "debut": 5.673,
+   "fin": 6.479
+  }
+ ]
+}

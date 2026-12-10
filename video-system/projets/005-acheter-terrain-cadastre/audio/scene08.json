@@ -1,0 +1,99 @@
+{
+ "mots": [
+  {
+   "mot": "Une",
+   "debut": 0.16,
+   "fin": 0.192
+  },
+  {
+   "mot": "fois",
+   "debut": 0.272,
+   "fin": 0.352
+  },
+  {
+   "mot": "la",
+   "debut": 0.392,
+   "fin": 0.432
+  },
+  {
+   "mot": "vente",
+   "debut": 0.512,
+   "fin": 0.712
+  },
+  {
+   "mot": "inscrite",
+   "debut": 0.752,
+   "fin": 1.072
+  },
+  {
+   "mot": "au",
+   "debut": 1.152,
+   "fin": 1.192
+  },
+  {
+   "mot": "livre",
+   "debut": 1.232,
+   "fin": 1.472
+  },
+  {
+   "mot": "foncier,",
+   "debut": 1.552,
+   "fin": 2.192
+  },
+  {
+   "mot": "votre",
+   "debut": 2.272,
+   "fin": 2.512
+  },
+  {
+   "mot": "droit",
+   "debut": 2.592,
+   "fin": 2.832
+  },
+  {
+   "mot": "s'impose",
+   "debut": 2.872,
+   "fin": 3.232
+  },
+  {
+   "mot": "à",
+   "debut": 3.392,
+   "fin": 3.419
+  },
+  {
+   "mot": "tous,",
+   "debut": 3.445,
+   "fin": 4.032
+  },
+  {
+   "mot": "y",
+   "debut": 4.112,
+   "fin": 4.192
+  },
+  {
+   "mot": "compris",
+   "debut": 4.272,
+   "fin": 4.672
+  },
+  {
+   "mot": "aux",
+   "debut": 4.752,
+   "fin": 4.832
+  },
+  {
+   "mot": "héritiers",
+   "debut": 4.872,
+   "fin": 5.232
+  },
+  {
+   "mot": "du",
+   "debut": 5.272,
+   "fin": 5.312
+  },
+  {
+   "mot": "vendeur.",
+   "debut": 5.392,
+   "fin": 5.783
+  }
+ ]
+}

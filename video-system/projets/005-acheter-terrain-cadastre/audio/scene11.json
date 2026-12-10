@@ -1,0 +1,69 @@
+{
+ "mots": [
+  {
+   "mot": "Vendre",
+   "debut": 0.16,
+   "fin": 0.413
+  },
+  {
+   "mot": "un",
+   "debut": 0.493,
+   "fin": 0.573
+  },
+  {
+   "mot": "même",
+   "debut": 0.653,
+   "fin": 0.733
+  },
+  {
+   "mot": "terrain",
+   "debut": 0.813,
+   "fin": 1.133
+  },
+  {
+   "mot": "à",
+   "debut": 1.213,
+   "fin": 1.373
+  },
+  {
+   "mot": "2",
+   "debut": 1.413,
+   "fin": 1.533
+  },
+  {
+   "mot": "personnes",
+   "debut": 1.693,
+   "fin": 2.093
+  },
+  {
+   "mot": "est",
+   "debut": 2.173,
+   "fin": 2.253
+  },
+  {
+   "mot": "passible",
+   "debut": 2.333,
+   "fin": 2.813
+  },
+  {
+   "mot": "d'amende",
+   "debut": 2.853,
+   "fin": 3.373
+  },
+  {
+   "mot": "et",
+   "debut": 3.413,
+   "fin": 3.453
+  },
+  {
+   "mot": "de",
+   "debut": 3.533,
+   "fin": 3.613
+  },
+  {
+   "mot": "prison.",
+   "debut": 3.693,
+   "fin": 4.004
+  }
+ ]
+}
