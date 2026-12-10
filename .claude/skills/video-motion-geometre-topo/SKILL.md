@@ -181,5 +181,5 @@ et vignette du fichier). Le rappeler dans le rapport et joindre aussi `couvertur
 3. Versionner le projet : `git add video-system/projets/<p>` (storyboard, script, publication, audio MP3 et JSON), commit, push.
 
 ## Ce que le skill ne fait pas
-Publier sans qu'on le demande. Sur Facebook (Page « Géomètre Topo ») et Instagram (@geometre_topo), on publie seulement quand
+Publier sans qu'on le demande. Sur Facebook (Page « Géomètre Topo ») et Instagram (@geometre_topo_), on publie seulement quand
 le propriétaire le dit (« publie la 00X »), avec `moteur/publier.py` : voir `docs/PUBLICATION.md`.

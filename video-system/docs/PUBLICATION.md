@@ -1,7 +1,7 @@
 # Publication sur Facebook et Instagram
 
 Comptes visés (`marque/marque.json`, section `"reseaux"`) : la **Page Facebook « Géomètre Topo »** et le compte Instagram
-**@geometre_topo**. Avant chaque envoi, `moteur/publier.py` vérifie que le jeton ouvre bien ces deux comptes. Sinon, il n'envoie rien.
+**@geometre_topo_**. Avant chaque envoi, `moteur/publier.py` vérifie que le jeton ouvre bien ces deux comptes. Sinon, il n'envoie rien.
 
 ## Règles
 - Publier **seulement à la demande du propriétaire** (« publie la 005 », « publie la 003 demain à 18 h »).
@@ -10,28 +10,40 @@ Comptes visés (`marque/marque.json`, section `"reseaux"`) : la **Page Facebook 
 - Le jeton ne passe jamais dans la conversation ni dans le dépôt.
 
 ## Mise en place (une seule fois, par le propriétaire, gratuite)
-1. Passer @geometre_topo en compte professionnel (Entreprise), puis le relier à la Page Géomètre Topo :
+1. Passer @geometre_topo_ en compte professionnel (Entreprise), puis le relier à la Page Géomètre Topo :
    sur la Page, Paramètres → Comptes liés → Instagram.
 2. Ouvrir un compte développeur sur developers.facebook.com, avec le compte qui administre la Page.
-   Créer l'app « Geometre Topo Publication » (type Entreprise) et la laisser en mode Développement : le propriétaire administre
-   l'app, la Page et le compte, donc Meta n'a pas besoin de la valider.
+   Créer l'app « Geometre Topo Publication » (developers.facebook.com/apps/creation : Autre, puis Entreprise).
+   Pas d'examen Meta : le propriétaire administre l'app, la Page et le compte.
 3. Obtenir le jeton de Page :
    - dans l'Explorateur de l'API Graph, demander un token utilisateur avec ces autorisations : `pages_show_list`,
      `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`, `instagram_content_publish`, `business_management` et
      `ads_read` (exigée quand la Page est gérée dans un portefeuille Business) ;
-   - dans la fenêtre de Meta, cocher la Page Géomètre Topo et @geometre_topo ;
+   - dans la fenêtre de Meta, cocher la Page Géomètre Topo et @geometre_topo_ ;
    - dans le Débogueur de token d'accès, cliquer sur « Extend Access Token » ;
    - revenir dans l'Explorateur et lancer `me/accounts?fields=name,access_token,instagram_business_account` ;
-   - garder l'`access_token` de la Page « Géomètre Topo ». Le Débogueur doit indiquer « Expire : Jamais ».
-4. Enregistrer le jeton comme secret réseau de l'environnement, dans le formulaire sécurisé que Claude ouvre, ou dans les
-   réglages de l'environnement. Un secret par hôte :
-   - `graph.facebook.com` : `Authorization: Bearer <jeton>` ;
-   - `rupload.facebook.com` : envoi des fichiers, `Authorization: OAuth <jeton>` selon la doc Meta ;
+   - garder l'`access_token` de la Page « Géomètre Topo » (il commence par EAA, sans guillemet ni espace).
+     Le Débogueur doit indiquer « Expire : Jamais ».
+4. Passer l'app **en ligne** (Live). En mode Développement, Meta ne montre les publications qu'aux personnes qui ont un rôle
+   dans l'app. Dans Paramètres de l'app → Général :
+   - URL de la politique de confidentialité : `https://geometre-topo.vercel.app/confidentialite` ;
+   - suppression des données : « URL des instructions », même lien ; catégorie : Entreprises et pages ;
+   - cliquer sur « Enregistrer les modifications » **avant** de basculer « Mode de l'application » sur Live.
+     Sinon Meta répond « URL de Politique de confidentialité non valide ».
+5. Enregistrer le jeton comme secret réseau de l'environnement, dans le formulaire sécurisé que Claude ouvre. Un formulaire
+   par hôte, avec le même jeton et le préfixe Bearer :
+   - `graph.facebook.com` : comptes et publications ;
+   - `rupload.facebook.com` : envoi des fichiers. La doc Meta montre « OAuth », mais « Bearer » fonctionne
+     (essai réussi le 10 décembre 2026) ;
    - `graph-video.facebook.com` : vidéos de plus de 90 s sur Facebook.
+
+   Le propriétaire a choisi son environnement par défaut. Le secret sert donc à toutes ses sessions.
+   Contrôle : `curl -s https://graph.facebook.com/v27.0/me?fields=name` doit répondre « Géomètre Topo ».
+   L'erreur `190 Bad signature` signale un jeton abîmé au copier-coller : rouvrir le formulaire et le recoller.
 
    À défaut, utiliser la variable d'environnement `META_PAGE_TOKEN` : le script pose alors lui-même l'en-tête.
 
-Le jeton devient invalide si le mot de passe Facebook change ou si l'app est retirée. Il faut alors refaire l'étape 3.
+Le jeton devient invalide si le mot de passe Facebook change ou si l'app est retirée. Il faut alors refaire les étapes 3 et 5.
 
 ## Commandes
 ```bash

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publication d'une vidéo sur la Page Facebook « Géomètre Topo » et le compte Instagram @geometre_topo (API Graph de Meta).
+"""Publication d'une vidéo sur la Page Facebook « Géomètre Topo » et le compte Instagram @geometre_topo_ (API Graph de Meta).
 
 Le jeton de Page n'est jamais écrit dans le dépôt ni dans la conversation. Le proxy de l'environnement l'ajoute aux requêtes
 (secrets réseau de graph.facebook.com, rupload.facebook.com et graph-video.facebook.com). À défaut, la variable META_PAGE_TOKEN.
@@ -79,7 +79,7 @@ def comptes():
     ig = graph("GET", moi["id"], params={"fields": "instagram_business_account{id,username}"}).get("instagram_business_account")
     if not ig:
         raise ErreurMeta(f"aucun compte Instagram professionnel relié à la Page « {moi['name']} »")
-    if norm(ig.get("username")) != norm(CFG["instagram"]):
+    if (ig.get("username") or "").lower() != CFG["instagram"].lstrip("@").lower():   # nom exact
         raise ErreurMeta(f"la Page est reliée à @{ig.get('username')}, pas à @{CFG['instagram']}")
     print(f"comptes : Page Facebook « {moi['name']} » ({moi['id']}) et Instagram @{ig['username']} ({ig['id']})")
     return moi["id"], ig["id"]

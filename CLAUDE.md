@@ -32,7 +32,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   grave : ne pas le retoucher ici.
 - **Texte du post** (`publication.txt`) : court, il conduit à regarder la vidéo au lieu d'en reprendre tout le contenu. Il finit par
   une demande d'encouragement par **dépôt Orange Money au +237 697 813 446** (modèle et ordre des parties : voir le skill).
-- **Réseaux** : les vidéos se publient sur la **Page Facebook « Géomètre Topo »** et le compte Instagram **@geometre_topo**,
+- **Réseaux** : les vidéos se publient sur la **Page Facebook « Géomètre Topo »** et le compte Instagram **@geometre_topo_**,
   seulement à la demande du propriétaire, avec `video-system/moteur/publier.py` (`video-system/docs/PUBLICATION.md`).
   Le jeton Meta ne passe jamais dans la conversation ni dans le dépôt.
 - **Voix** : ElevenLabs, voix « Rose » (`J98ihvzfUhntVxCl0jCF`), modèle `eleven_v4`. Une seule voix par vidéo, toujours la même.

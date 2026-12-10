@@ -1,0 +1,20 @@
+[
+ {
+  "date": "2026-12-10T22:29:22+01:00",
+  "reseau": "facebook",
+  "type": "reel",
+  "etat": "DRAFT",
+  "video_id": "1721011123016520",
+  "lien": "https://www.facebook.com/reel/1721011123016520/",
+  "empreinte": "02791d52e7962dde",
+  "fichier": "sortie/003-implantation-batiment/publication-meta.mp4"
+ },
+ {
+  "date": "2026-12-10T22:29:48+01:00",
+  "reseau": "instagram",
+  "etat": "PRET",
+  "conteneur": "18123794645055785",
+  "expire": "2026-12-11T22:29+01:00",
+  "empreinte": "02791d52e7962dde"
+ }
+]
