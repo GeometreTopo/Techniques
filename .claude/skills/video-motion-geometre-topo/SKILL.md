@@ -170,6 +170,9 @@ et vignette du fichier). Le rappeler dans le rapport et joindre aussi `couvertur
 - `rapport.json` : voix présente partout, `"horodatage": "reel"` pour toutes les scènes, durée cohérente.
 - Niveau sonore : `ffmpeg -i video.mp4 -af ebur128=peak=true -f null -` → environ −16 LUFS, crête ≤ −1,5 dBTP.
 - Le rendu doit se terminer sans « déclencheur introuvable ».
+- **Voix de la vidéo finale** : `.venv-voix/bin/python moteur/controle_voix.py projets/<p>` (Whisper large-v3 sur la bande son
+  de `video.mp4`) doit afficher « Tous les mots du script sont entendus ». Un mot manquant vient souvent de la découpe en
+  scènes ou d'un bruitage posé dessus (`"muet": true` sur l'élément) : corriger, refaire le rendu, recontrôler.
 - Écouter n'est pas possible : le calage repose sur la transcription mot à mot. Le dire dans le rapport si une scène est en horodatage estimé.
 
 ## 8. Livrer

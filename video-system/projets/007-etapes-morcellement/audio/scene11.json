@@ -3,82 +3,82 @@
   {
    "mot": "Si",
    "debut": 0.06,
-   "fin": 0.196
+   "fin": 0.201
   },
   {
    "mot": "ce",
-   "debut": 0.196,
-   "fin": 0.376
+   "debut": 0.201,
+   "fin": 0.381
   },
   {
    "mot": "contenu",
-   "debut": 0.376,
-   "fin": 0.836
+   "debut": 0.381,
+   "fin": 0.841
   },
   {
    "mot": "vous",
-   "debut": 0.836,
-   "fin": 0.996
+   "debut": 0.841,
+   "fin": 1.001
   },
   {
    "mot": "a",
-   "debut": 0.996,
-   "fin": 1.116
+   "debut": 1.001,
+   "fin": 1.121
   },
   {
    "mot": "intéressé,",
-   "debut": 1.116,
-   "fin": 1.916
+   "debut": 1.121,
+   "fin": 1.921
   },
   {
    "mot": "laissez",
-   "debut": 2.436,
-   "fin": 2.736
+   "debut": 2.441,
+   "fin": 2.741
   },
   {
    "mot": "un",
-   "debut": 2.736,
-   "fin": 2.856
+   "debut": 2.741,
+   "fin": 2.861
   },
   {
    "mot": "pouce",
-   "debut": 2.856,
-   "fin": 3.136
+   "debut": 2.861,
+   "fin": 3.141
   },
   {
    "mot": "bleu",
-   "debut": 3.136,
-   "fin": 3.576
+   "debut": 3.141,
+   "fin": 3.581
   },
   {
    "mot": "et",
-   "debut": 3.576,
-   "fin": 3.796
+   "debut": 3.581,
+   "fin": 3.801
   },
   {
    "mot": "abonnez-vous",
-   "debut": 3.796,
-   "fin": 4.396
+   "debut": 3.801,
+   "fin": 4.401
   },
   {
    "mot": "pour",
-   "debut": 4.396,
-   "fin": 4.576
+   "debut": 4.401,
+   "fin": 4.581
   },
   {
    "mot": "ne",
-   "debut": 4.576,
-   "fin": 4.716
+   "debut": 4.581,
+   "fin": 4.721
   },
   {
    "mot": "rien",
-   "debut": 4.716,
-   "fin": 4.916
+   "debut": 4.721,
+   "fin": 4.921
   },
   {
    "mot": "rater.",
-   "debut": 4.916,
-   "fin": 5.276
+   "debut": 4.921,
+   "fin": 5.281
   }
  ]
 }

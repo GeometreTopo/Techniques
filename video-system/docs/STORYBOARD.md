@@ -270,6 +270,9 @@ Les bruitages sont posés automatiquement d'après les éléments : pop (titres,
 ding (coche), erreur (croix), message (chat), alerte, frappe et clic (commentaire, bouton), tracé, glissé (barres),
 grave (emprise), whoosh à chaque changement de scène. La musique est générée (nappe, arpège, basse, percussions légères)
 et s'efface sous la voix (ducking). Mixage final : −16 LUFS, crête −1,5 dBTP.
+`"muet": true` sur un élément, ou sur un mouvement de caméra d'un plan, coupe ses bruitages : à mettre quand des pops
+tombent sur un mot important de la voix (vidéo 007 : les bornes du tracé et le vol de caméra masquaient « au cadastre »).
+Contrôle : transcrire la bande son de la vidéo finale (Whisper large-v3) et la comparer au script.
 
 ## Vérifier sans encoder
 ```bash

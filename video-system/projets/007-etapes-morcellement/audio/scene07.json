@@ -3,72 +3,72 @@
   {
    "mot": "Mais",
    "debut": 0.06,
-   "fin": 0.209
+   "fin": 0.21
   },
   {
    "mot": "tout",
-   "debut": 0.209,
-   "fin": 0.389
+   "debut": 0.21,
+   "fin": 0.39
   },
   {
    "mot": "ceci",
-   "debut": 0.389,
-   "fin": 0.729
+   "debut": 0.39,
+   "fin": 0.73
   },
   {
    "mot": "ne",
-   "debut": 0.729,
-   "fin": 0.849
+   "debut": 0.73,
+   "fin": 0.85
   },
   {
    "mot": "garantit",
-   "debut": 0.849,
-   "fin": 1.349
+   "debut": 0.85,
+   "fin": 1.35
   },
   {
    "mot": "pas",
-   "debut": 1.349,
-   "fin": 1.529
+   "debut": 1.35,
+   "fin": 1.53
   },
   {
    "mot": "que",
-   "debut": 1.529,
-   "fin": 1.729
+   "debut": 1.53,
+   "fin": 1.73
   },
   {
    "mot": "le",
-   "debut": 1.729,
-   "fin": 1.869
+   "debut": 1.73,
+   "fin": 1.87
   },
   {
    "mot": "terrain",
-   "debut": 1.869,
-   "fin": 2.149
+   "debut": 1.87,
+   "fin": 2.15
   },
   {
    "mot": "est",
-   "debut": 2.149,
-   "fin": 2.289
+   "debut": 2.15,
+   "fin": 2.29
   },
   {
    "mot": "déjà",
-   "debut": 2.289,
-   "fin": 2.509
+   "debut": 2.29,
+   "fin": 2.51
   },
   {
    "mot": "vraiment",
-   "debut": 2.509,
-   "fin": 2.809
+   "debut": 2.51,
+   "fin": 2.81
   },
   {
    "mot": "à",
-   "debut": 2.809,
-   "fin": 3.049
+   "debut": 2.81,
+   "fin": 3.05
   },
   {
    "mot": "vous.",
-   "debut": 3.049,
-   "fin": 3.169
+   "debut": 3.05,
+   "fin": 3.17
   }
  ]
 }

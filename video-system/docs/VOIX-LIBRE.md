@@ -47,8 +47,9 @@ Pour chaque phrase, le script :
 À la fin, le script affiche un bilan, par exemple « 77/80 mots retrouvés ». Une phrase sous 90 % est signalée
 « à réécouter », avec ce que la transcription a entendu.
 
-**Contrôle indépendant** : la transcription « small » du script se trompe parfois (« Tupo » pour « Topo »). Avant de
-brancher la voix, relire la voix complète avec Whisper « large-v3 » et comparer au script, phrase par phrase.
+**Contrôle indépendant** : la transcription « small » du script se trompe parfois (« Tupo » pour « Topo »). Après le
+rendu, `.venv-voix/bin/python moteur/controle_voix.py projets/<p>` transcrit la bande son de la vidéo finale avec Whisper
+« large-v3 » et liste les mots du script non entendus, scène par scène (voir le skill, étape 7).
 
 **Refaire une phrase** sans toucher aux autres : relancer dans le même dossier avec `--scenes`, par exemple
 `--scenes 4,8`, et si besoin une autre `--graine`. Seules ces phrases sont générées ; les autres sont reprises de

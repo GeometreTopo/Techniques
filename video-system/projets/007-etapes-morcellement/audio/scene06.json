@@ -3,32 +3,32 @@
   {
    "mot": "Vous",
    "debut": 0.06,
-   "fin": 0.166
+   "fin": 0.137
   },
   {
    "mot": "obtenez",
-   "debut": 0.166,
-   "fin": 0.626
+   "debut": 0.137,
+   "fin": 0.597
   },
   {
    "mot": "un",
-   "debut": 0.626,
-   "fin": 0.706
+   "debut": 0.597,
+   "fin": 0.697
   },
   {
    "mot": "dossier",
-   "debut": 0.706,
-   "fin": 1.046
+   "debut": 0.697,
+   "fin": 1.017
   },
   {
    "mot": "technique",
-   "debut": 1.046,
-   "fin": 1.426
+   "debut": 1.017,
+   "fin": 1.357
   },
   {
    "mot": "complet.",
-   "debut": 1.426,
-   "fin": 1.806
+   "debut": 1.357,
+   "fin": 1.757
   }
  ]
 }

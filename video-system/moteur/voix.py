@@ -128,6 +128,21 @@ def _norm(mot):
     return CHIFFRES.get(m, m)
 
 
+def _son(n):
+    """Forme sonore approchée d'un mot normalisé, pour ne pas compter comme faute une orthographe que l'oreille ne
+    distingue pas : « sécurisée » = « sécurisé », « terriens » = « terrien », « morsellement » = « morcellement »."""
+    s = re.sub(r"c(?=[eiy])", "s", n)
+    s = re.sub(r"(.)\1+", r"\1", s)
+    return re.sub(r"(?:es|s|x|e)$", "", s) if len(s) > 3 else s
+
+
+def _ressemble(a, b, seuil=0.6):
+    """Deux mots normalisés qui se ressemblent assez (même son, ou orthographe voisine : « s'écuviser » ~ « sécurisé »)."""
+    import difflib
+    sa, sb_ = _son(a), _son(b)
+    return sa == sb_ or difflib.SequenceMatcher(None, sa, sb_).ratio() >= seuil
+
+
 def _mots_transcription(chemin):
     d = json.load(open(chemin, encoding="utf-8"))
     if isinstance(d, dict):
@@ -154,7 +169,10 @@ def _silences(fichier, seuil="-40dB", duree_min=0.2):
 def aligner(projet, fichier, mots_json, marge_av=0.06, marge_ap=0.10):
     """Découpe une voix off complète en scènes d'après sa transcription horodatée.
     Les coupes tombent au milieu du vrai silence (mesuré) entre deux phrases ; chaque scène reçoit
-    audio/sceneNN.mp3 et audio/sceneNN.json (temps de chaque mot du sous-titre, relatifs au fichier)."""
+    audio/sceneNN.mp3 et audio/sceneNN.json (temps de chaque mot du sous-titre, relatifs au fichier).
+    Un mot que la transcription a mal écrit (« s'écuviser » pour « sécurisé ») garde son temps s'il est à sa place et
+    ressemble assez ; un mot entendu sans correspondance avant le silence qui sépare deux phrases reste dans la scène
+    qui finit : la découpe ne doit jamais couper un mot dit."""
     import difflib
     fichier, mots_json = (f if os.path.exists(f) else os.path.join(projet, f) for f in (fichier, mots_json))   # relatif au projet
     sb, _ = charger(projet)
@@ -167,11 +185,21 @@ def aligner(projet, fichier, mots_json, marge_av=0.06, marge_ap=0.10):
     ln = [_norm(m) for _, m in legendes]
     idx_l = [k for k, n in enumerate(ln) if n]; idx_t = [k for k, n in enumerate(tn) if n]
     sm = difflib.SequenceMatcher(None, [ln[k] for k in idx_l], [tn[k] for k in idx_t], autojunk=False)
-    temps = [None] * len(legendes)
+    temps, utilises = [None] * len(legendes), set()
     for a, b, n in sm.get_matching_blocks():
         for j in range(n):
-            _, d, f = trans[idx_t[b + j]]; temps[idx_l[a + j]] = [d, f]
+            _, d, f = trans[idx_t[b + j]]; temps[idx_l[a + j]] = [d, f]; utilises.add(idx_t[b + j])
+    proches = []                        # même place, orthographe voisine
+    for tag, a1, a2, b1, b2 in sm.get_opcodes():
+        if tag != "replace": continue
+        jb = b1
+        for ia in range(a1, a2):
+            for jj in range(jb, min(b2, jb + 2)):
+                if _ressemble(ln[idx_l[ia]], tn[idx_t[jj]]):
+                    _, d, f = trans[idx_t[jj]]; temps[idx_l[ia]] = [d, f]; utilises.add(idx_t[jj])
+                    proches.append(f"{legendes[idx_l[ia]][1]} ~ {trans[idx_t[jj]][0]}"); jb = jj + 1; break
     trouves = sum(1 for k in idx_l if temps[k])
+    estimes = {k for k in range(len(legendes)) if not temps[k]}
     scenes = sorted(set(i for i, _ in legendes))
     par_scene = {i: [k for k, (s, _) in enumerate(legendes) if s == i] for i in scenes}
     # mots sans temps (signes « » ou mots non retrouvés) : bornés à leur propre scène
@@ -188,6 +216,7 @@ def aligner(projet, fichier, mots_json, marge_av=0.06, marge_ap=0.10):
     sil = _silences(fichier)
     debut_parole = {i: min(temps[k][0] for k in par_scene[i]) for i in scenes}
     fin_parole = {i: max(temps[k][1] for k in par_scene[i]) for i in scenes}
+    orphelins = [(d, f) for k, (_, d, f) in enumerate(trans) if k not in utilises and tn[k]]
     coupes = {}
     for n in range(len(scenes) - 1):
         i, j = scenes[n], scenes[n + 1]
@@ -195,10 +224,15 @@ def aligner(projet, fichier, mots_json, marge_av=0.06, marge_ap=0.10):
         fen = [(s0, s1) for s0, s1 in sil if s1 > f - 1.0 and s0 < d + 0.5]
         if fen:
             s0, s1 = max(fen, key=lambda x: x[1] - x[0])
-            fin_parole[i] = min(fin_parole[i], s0); debut_parole[j] = max(min(debut_parole[j], s1), s1 - 0.02)
+            entre = [(t0, t1) for t0, t1 in orphelins if t0 >= f - 0.01 and t1 <= d + 0.01]
+            f = max([f] + [t1 for t0, t1 in entre if t1 <= s0 + 0.05])           # mot entendu avant le silence
+            d = min([d] + [t0 for t0, t1 in entre if t0 >= s1 - 0.05])           # mot entendu après le silence
+            fin_parole[i] = min(f, s0); debut_parole[j] = max(min(d, s1), s1 - 0.02)
             coupes[n] = (s0 + s1) / 2
         else:
             coupes[n] = (f + d) / 2
+    der = scenes[-1]                    # dernière scène : les mots entendus après son dernier mot retrouvé lui restent
+    fin_parole[der] = max([fin_parole[der]] + [t1 for t0, t1 in orphelins if t0 >= fin_parole[der] - 0.01])
     os.makedirs(os.path.join(projet, "audio"), exist_ok=True)
     print(f"mots du script retrouvés dans la transcription : {trouves}/{len(idx_l)} ({trouves / max(1, len(idx_l)):.0%})")
     for n, i in enumerate(scenes):
@@ -209,16 +243,19 @@ def aligner(projet, fichier, mots_json, marge_av=0.06, marge_ap=0.10):
         subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", fichier, "-ss", f"{a:.3f}", "-to", f"{b:.3f}",
                                "-af", "afade=t=in:d=0.02,areverse,afade=t=in:d=0.05,areverse",
                                "-c:a", "libmp3lame", "-q:a", "2", base + ".mp3"])
+        ks = par_scene[i]
+        dernier_sur = max((k for k in ks if k not in estimes), default=None)
         mots = []
-        for k in par_scene[i]:
+        for k in ks:
             d, f = temps[k]
             d = min(max(d, debut_parole[i]), fin_parole[i]); f = min(max(f, d), fin_parole[i])
+            if k in estimes and dernier_sur is not None and k > dernier_sur: f = fin_parole[i]   # fin de phrase estimée
             mots.append({"mot": legendes[k][1], "debut": round(d - a, 3), "fin": round(f - a, 3)})
         json.dump({"mots": mots}, open(base + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"  scène {i + 1:2d} : {a:6.2f} -> {b:6.2f} s (parole {debut_parole[i]:6.2f} -> {fin_parole[i]:6.2f})")
-    ops = sm.get_opcodes()
-    manquants = [legendes[idx_l[k]][1] for tag, a1, a2, _, _ in ops if tag in ("replace", "delete") for k in range(a1, a2)]
-    ajoutes = [trans[idx_t[k]][0] for tag, _, _, b1, b2 in ops if tag in ("replace", "insert") for k in range(b1, b2)]
+    manquants = [legendes[k][1] for k in idx_l if k in estimes]
+    ajoutes = [trans[k][0] for k in idx_t if k not in utilises]
+    if proches: print("  retrouvés à l'orthographe près :", ", ".join(proches))
     if manquants: print("  non retrouvés (à vérifier à l'écoute) :", " ".join(manquants))
     if ajoutes: print("  entendus en plus / autrement :", " ".join(ajoutes))
     return trouves / max(1, len(idx_l))

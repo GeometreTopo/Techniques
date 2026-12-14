@@ -277,7 +277,8 @@
        "centre": [
         0.64,
         0.41
-       ]
+       ],
+       "muet": true
       }
      ]
     },
@@ -352,7 +353,8 @@
      "duree": 0.9,
      "couleur": "accent",
      "debut": "@morcellement",
-     "fin": "@obtenez"
+     "fin": "@obtenez",
+     "muet": true
     },
     {
      "type": "equation",
@@ -367,7 +369,7 @@
       {
        "texte": "Cadastre",
        "icone": "cadastre",
-       "debut": "@cadastre"
+       "debut": "@cadastre+0.45"
       }
      ],
      "debut": "@demande",

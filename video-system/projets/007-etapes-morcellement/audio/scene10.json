@@ -3,11 +3,11 @@
   {
    "mot": "Vous",
    "debut": 0.06,
-   "fin": 0.182
+   "fin": 0.183
   },
   {
    "mot": "obtenez",
-   "debut": 0.182,
+   "debut": 0.183,
    "fin": 0.643
   },
   {
@@ -18,21 +18,21 @@
   {
    "mot": "un",
    "debut": 0.923,
-   "fin": 1.402
+   "fin": 1.403
   },
   {
    "mot": "acte",
-   "debut": 1.402,
-   "fin": 1.822
+   "debut": 1.403,
+   "fin": 1.823
   },
   {
    "mot": "de",
-   "debut": 1.822,
-   "fin": 1.902
+   "debut": 1.823,
+   "fin": 1.903
   },
   {
    "mot": "vente.",
-   "debut": 1.902,
+   "debut": 1.903,
    "fin": 2.316
   }
  ]

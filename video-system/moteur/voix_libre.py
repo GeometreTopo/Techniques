@@ -31,7 +31,7 @@ os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
 warnings.filterwarnings("ignore")
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
-from voix import charger, texte_parle, _norm
+from voix import charger, texte_parle, _norm, _son
 
 
 def preparer(texte):
@@ -59,14 +59,6 @@ def ecouter(w, x, sr):
             else:
                 mots.append({"text": t, "start": float(m.start), "end": float(m.end)})
     return mots
-
-
-def _son(n):
-    """Forme sonore approchée d'un mot normalisé, pour ne pas compter comme faute une orthographe que l'oreille ne
-    distingue pas : « sécurisée » = « sécurisé », « terriens » = « terrien », « morsellement » = « morcellement »."""
-    s = re.sub(r"c(?=[eiy])", "s", n)
-    s = re.sub(r"(.)\1+", r"\1", s)
-    return re.sub(r"(?:es|s|x|e)$", "", s) if len(s) > 3 else s
 
 
 def controler(attendu, mots):

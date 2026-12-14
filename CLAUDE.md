@@ -67,6 +67,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/publier.py` | Publication Facebook et Instagram (API Meta) : vérification des comptes visés, copie aux spécifications Meta, brouillon, programmation, suivi dans `projets/<p>/publications.json` |
 | `video-system/moteur/voix.py` | Voix : script, découpage, alignement mot à mot (`aligner`) |
 | `video-system/moteur/voix_libre.py`, `installer-voix-libre.sh` | Voix libre Chatterbox (gratuite, locale, contrôlée par transcription) : `docs/VOIX-LIBRE.md` |
+| `video-system/moteur/controle_voix.py` | Contrôle de la vidéo finie : bande son transcrite (Whisper large-v3), mots du script non entendus |
 | `video-system/moteur/nouveau.py` | Crée un nouveau dossier de projet numéroté |
 | `video-system/docs/STORYBOARD.md` | Format du storyboard et liste de tous les éléments animés |
 | `video-system/docs/VOIX.md`, `docs/METHODE.md` | Méthode voix, charte éditoriale, contrôle |
@@ -110,6 +111,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   `equation` (terme + terme = résultat) et option `ajuste` des plans (illustration entière sur fond flouté).
   **Voix du propriétaire copiée de ses notes avec Chatterbox**, à sa demande (gratuit, local). Ses notes s'arrêtent à l'acte de
   vente : l'inscription à la conservation foncière n'a pas été ajoutée (à proposer s'il le souhaite).
+  Il a relevé que « sécurisé », « terrien » et « morcellement » n'étaient pas dits : la découpe en scènes coupait un dernier
+  mot mal écrit par la transcription, et des bruitages masquaient « cadastre ». Corrigé (découpe, option `muet`) et
+  contrôle ajouté : `controle_voix.py` sur la vidéo finale avant chaque livraison.
 - **Publication (10 décembre 2026)** : jeton de la Page en secret réseau (environnement par défaut, choix du propriétaire), app
   Meta « Geometre Topo Publication » en ligne. Programmé à sa demande : 002 lundi 14 déc. 18 h, 006 mercredi 16 déc. 18 h, 003 mercredi 23 déc. 18 h,
   004 samedi 19 déc. 7 h, 005 lundi 21 déc. 18 h (heure du Cameroun). Facebook est programmé chez Meta. Instagram passe par

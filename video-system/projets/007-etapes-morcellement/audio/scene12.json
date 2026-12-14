@@ -3,82 +3,82 @@
   {
    "mot": "Besoin",
    "debut": 0.06,
-   "fin": 0.312
+   "fin": 0.313
   },
   {
    "mot": "d'un",
-   "debut": 0.312,
-   "fin": 0.672
+   "debut": 0.313,
+   "fin": 0.673
   },
   {
    "mot": "suivi",
-   "debut": 0.672,
-   "fin": 1.012
+   "debut": 0.673,
+   "fin": 1.013
   },
   {
    "mot": "particulier",
-   "debut": 1.012,
-   "fin": 1.552
+   "debut": 1.013,
+   "fin": 1.553
   },
   {
    "mot": "pour",
-   "debut": 1.552,
-   "fin": 1.752
+   "debut": 1.553,
+   "fin": 1.753
   },
   {
    "mot": "votre",
-   "debut": 1.752,
-   "fin": 1.952
+   "debut": 1.753,
+   "fin": 1.953
   },
   {
    "mot": "dossier",
-   "debut": 1.952,
-   "fin": 2.452
+   "debut": 1.953,
+   "fin": 2.453
   },
   {
    "mot": "?",
-   "debut": 2.452,
-   "fin": 2.932
+   "debut": 2.453,
+   "fin": 2.933
   },
   {
    "mot": "Laissez",
-   "debut": 2.932,
-   "fin": 3.372
+   "debut": 2.933,
+   "fin": 3.373
   },
   {
    "mot": "un",
-   "debut": 3.372,
-   "fin": 3.452
+   "debut": 3.373,
+   "fin": 3.453
   },
   {
    "mot": "commentaire",
-   "debut": 3.452,
-   "fin": 4.092
+   "debut": 3.453,
+   "fin": 4.093
   },
   {
    "mot": ":",
-   "debut": 4.092,
-   "fin": 4.292
+   "debut": 4.093,
+   "fin": 4.293
   },
   {
    "mot": "Géomètre",
-   "debut": 4.292,
-   "fin": 4.752
+   "debut": 4.293,
+   "fin": 4.753
   },
   {
    "mot": "Topo",
-   "debut": 4.752,
-   "fin": 5.212
+   "debut": 4.753,
+   "fin": 5.213
   },
   {
    "mot": "vous",
-   "debut": 5.212,
-   "fin": 5.452
+   "debut": 5.213,
+   "fin": 5.453
   },
   {
    "mot": "accompagne.",
-   "debut": 5.452,
-   "fin": 5.992
+   "debut": 5.453,
+   "fin": 5.993
   }
  ]
 }

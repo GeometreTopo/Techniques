@@ -556,6 +556,7 @@ class Interfaces:
             d0 = sc["_debut"]
             for j, el in enumerate(sc.get("elements", [])):
                 ty = el.get("type")
+                if el.get("muet"): continue          # bruitages coupés (ex. pops sur un mot important de la voix)
                 t0 = self.instant(sc, el.get("debut"), 0.3 if ty in ("trace", "surbrillance", "emprise", "cloture", "fil", "panneau") else 0.2 + 0.25 * j)
                 if t0 < 0: continue                  # élément déjà là avant le début de la scène (repris de la précédente) : muet
                 T0 = d0 + t0
@@ -630,6 +631,6 @@ class Interfaces:
                 for j, (p, dp, _) in enumerate(self.plans_scene(sc)):
                     if j and p.get("entree") in ("portail", "retour"): ev.append((d0 + dp, "whoosh", 0.5))
                     for m in p.get("mouvements") or []:          # vol de la caméra (pas les zooms lents)
-                        if m.get("duree", 1.2) <= 2.0: ev.append((d0 + self.instant(sc, m.get("debut"), dp), "whoosh", 0.35))
+                        if m.get("duree", 1.2) <= 2.0 and not m.get("muet"): ev.append((d0 + self.instant(sc, m.get("debut"), dp), "whoosh", 0.35))
         if hasattr(self, "sons_chantier"): ev += self.sons_chantier()
         return ev
