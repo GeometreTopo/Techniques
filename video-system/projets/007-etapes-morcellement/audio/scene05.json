@@ -1,0 +1,79 @@
+{
+ "mots": [
+  {
+   "mot": "Vous",
+   "debut": 0.06,
+   "fin": 0.166
+  },
+  {
+   "mot": "faites",
+   "debut": 0.166,
+   "fin": 0.366
+  },
+  {
+   "mot": "alors",
+   "debut": 0.366,
+   "fin": 0.626
+  },
+  {
+   "mot": "plusieurs",
+   "debut": 0.626,
+   "fin": 0.966
+  },
+  {
+   "mot": "démarches",
+   "debut": 0.966,
+   "fin": 1.546
+  },
+  {
+   "mot": "pour",
+   "debut": 1.546,
+   "fin": 1.646
+  },
+  {
+   "mot": "mettre",
+   "debut": 1.646,
+   "fin": 1.866
+  },
+  {
+   "mot": "à",
+   "debut": 1.866,
+   "fin": 2.046
+  },
+  {
+   "mot": "jour",
+   "debut": 2.046,
+   "fin": 2.306
+  },
+  {
+   "mot": "le",
+   "debut": 2.306,
+   "fin": 2.846
+  },
+  {
+   "mot": "titre",
+   "debut": 2.846,
+   "fin": 3.066
+  },
+  {
+   "mot": "foncier",
+   "debut": 3.066,
+   "fin": 3.646
+  },
+  {
+   "mot": "du",
+   "debut": 3.646,
+   "fin": 3.806
+  },
+  {
+   "mot": "propriétaire",
+   "debut": 3.806,
+   "fin": 4.506
+  },
+  {
+   "mot": "terrien.",
+   "debut": 4.506,
+   "fin": 4.506
+  }
+ ]
+}

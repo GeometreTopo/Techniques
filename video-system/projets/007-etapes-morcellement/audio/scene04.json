@@ -1,0 +1,44 @@
+{
+ "mots": [
+  {
+   "mot": "Mais",
+   "debut": 0.06,
+   "fin": 0.25
+  },
+  {
+   "mot": "votre",
+   "debut": 0.25,
+   "fin": 0.53
+  },
+  {
+   "mot": "terrain",
+   "debut": 0.53,
+   "fin": 0.91
+  },
+  {
+   "mot": "n'est",
+   "debut": 0.91,
+   "fin": 1.11
+  },
+  {
+   "mot": "pas",
+   "debut": 1.11,
+   "fin": 1.23
+  },
+  {
+   "mot": "pour",
+   "debut": 1.23,
+   "fin": 1.41
+  },
+  {
+   "mot": "autant",
+   "debut": 1.41,
+   "fin": 1.63
+  },
+  {
+   "mot": "sécurisé.",
+   "debut": 1.63,
+   "fin": 1.63
+  }
+ ]
+}

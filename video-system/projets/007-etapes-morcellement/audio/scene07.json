@@ -1,0 +1,74 @@
+{
+ "mots": [
+  {
+   "mot": "Mais",
+   "debut": 0.06,
+   "fin": 0.209
+  },
+  {
+   "mot": "tout",
+   "debut": 0.209,
+   "fin": 0.389
+  },
+  {
+   "mot": "ceci",
+   "debut": 0.389,
+   "fin": 0.729
+  },
+  {
+   "mot": "ne",
+   "debut": 0.729,
+   "fin": 0.849
+  },
+  {
+   "mot": "garantit",
+   "debut": 0.849,
+   "fin": 1.349
+  },
+  {
+   "mot": "pas",
+   "debut": 1.349,
+   "fin": 1.529
+  },
+  {
+   "mot": "que",
+   "debut": 1.529,
+   "fin": 1.729
+  },
+  {
+   "mot": "le",
+   "debut": 1.729,
+   "fin": 1.869
+  },
+  {
+   "mot": "terrain",
+   "debut": 1.869,
+   "fin": 2.149
+  },
+  {
+   "mot": "est",
+   "debut": 2.149,
+   "fin": 2.289
+  },
+  {
+   "mot": "déjà",
+   "debut": 2.289,
+   "fin": 2.509
+  },
+  {
+   "mot": "vraiment",
+   "debut": 2.509,
+   "fin": 2.809
+  },
+  {
+   "mot": "à",
+   "debut": 2.809,
+   "fin": 3.049
+  },
+  {
+   "mot": "vous.",
+   "debut": 3.049,
+   "fin": 3.169
+  }
+ ]
+}

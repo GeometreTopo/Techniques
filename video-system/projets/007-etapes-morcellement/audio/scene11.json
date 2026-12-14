@@ -1,0 +1,84 @@
+{
+ "mots": [
+  {
+   "mot": "Si",
+   "debut": 0.06,
+   "fin": 0.196
+  },
+  {
+   "mot": "ce",
+   "debut": 0.196,
+   "fin": 0.376
+  },
+  {
+   "mot": "contenu",
+   "debut": 0.376,
+   "fin": 0.836
+  },
+  {
+   "mot": "vous",
+   "debut": 0.836,
+   "fin": 0.996
+  },
+  {
+   "mot": "a",
+   "debut": 0.996,
+   "fin": 1.116
+  },
+  {
+   "mot": "intéressé,",
+   "debut": 1.116,
+   "fin": 1.916
+  },
+  {
+   "mot": "laissez",
+   "debut": 2.436,
+   "fin": 2.736
+  },
+  {
+   "mot": "un",
+   "debut": 2.736,
+   "fin": 2.856
+  },
+  {
+   "mot": "pouce",
+   "debut": 2.856,
+   "fin": 3.136
+  },
+  {
+   "mot": "bleu",
+   "debut": 3.136,
+   "fin": 3.576
+  },
+  {
+   "mot": "et",
+   "debut": 3.576,
+   "fin": 3.796
+  },
+  {
+   "mot": "abonnez-vous",
+   "debut": 3.796,
+   "fin": 4.396
+  },
+  {
+   "mot": "pour",
+   "debut": 4.396,
+   "fin": 4.576
+  },
+  {
+   "mot": "ne",
+   "debut": 4.576,
+   "fin": 4.716
+  },
+  {
+   "mot": "rien",
+   "debut": 4.716,
+   "fin": 4.916
+  },
+  {
+   "mot": "rater.",
+   "debut": 4.916,
+   "fin": 5.276
+  }
+ ]
+}

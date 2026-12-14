@@ -1,0 +1,89 @@
+{
+ "mots": [
+  {
+   "mot": "Si",
+   "debut": 0.0,
+   "fin": 0.26
+  },
+  {
+   "mot": "vous",
+   "debut": 0.26,
+   "fin": 0.4
+  },
+  {
+   "mot": "avez",
+   "debut": 0.4,
+   "fin": 0.58
+  },
+  {
+   "mot": "de",
+   "debut": 0.58,
+   "fin": 0.72
+  },
+  {
+   "mot": "l'argent",
+   "debut": 0.72,
+   "fin": 1.08
+  },
+  {
+   "mot": "et",
+   "debut": 1.08,
+   "fin": 1.26
+  },
+  {
+   "mot": "que",
+   "debut": 1.26,
+   "fin": 1.42
+  },
+  {
+   "mot": "vous",
+   "debut": 1.42,
+   "fin": 1.66
+  },
+  {
+   "mot": "vous",
+   "debut": 1.66,
+   "fin": 1.8
+  },
+  {
+   "mot": "rapprochez",
+   "debut": 1.8,
+   "fin": 2.3
+  },
+  {
+   "mot": "d'un",
+   "debut": 2.3,
+   "fin": 2.46
+  },
+  {
+   "mot": "propriétaire",
+   "debut": 2.46,
+   "fin": 3.1
+  },
+  {
+   "mot": "terrien,",
+   "debut": 3.1,
+   "fin": 4.18
+  },
+  {
+   "mot": "vous",
+   "debut": 4.18,
+   "fin": 4.4
+  },
+  {
+   "mot": "êtes",
+   "debut": 4.4,
+   "fin": 4.6
+  },
+  {
+   "mot": "un",
+   "debut": 4.6,
+   "fin": 4.88
+  },
+  {
+   "mot": "acquéreur.",
+   "debut": 4.88,
+   "fin": 5.453
+  }
+ ]
+}

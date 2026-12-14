@@ -1,0 +1,74 @@
+{
+ "mots": [
+  {
+   "mot": "Il",
+   "debut": 0.06,
+   "fin": 0.165
+  },
+  {
+   "mot": "fait",
+   "debut": 0.165,
+   "fin": 0.345
+  },
+  {
+   "mot": "la",
+   "debut": 0.345,
+   "fin": 0.465
+  },
+  {
+   "mot": "mise",
+   "debut": 0.465,
+   "fin": 0.625
+  },
+  {
+   "mot": "à",
+   "debut": 0.625,
+   "fin": 0.765
+  },
+  {
+   "mot": "jour",
+   "debut": 0.765,
+   "fin": 0.945
+  },
+  {
+   "mot": "juridique",
+   "debut": 0.945,
+   "fin": 1.605
+  },
+  {
+   "mot": "de",
+   "debut": 1.605,
+   "fin": 1.845
+  },
+  {
+   "mot": "tout",
+   "debut": 1.845,
+   "fin": 2.005
+  },
+  {
+   "mot": "ce",
+   "debut": 2.005,
+   "fin": 2.165
+  },
+  {
+   "mot": "qui",
+   "debut": 2.165,
+   "fin": 2.305
+  },
+  {
+   "mot": "concerne",
+   "debut": 2.305,
+   "fin": 2.845
+  },
+  {
+   "mot": "votre",
+   "debut": 2.845,
+   "fin": 3.025
+  },
+  {
+   "mot": "parcelle.",
+   "debut": 3.025,
+   "fin": 3.645
+  }
+ ]
+}

@@ -1,0 +1,789 @@
+{
+ "words": [
+  {
+   "text": "Si",
+   "start": 0.0,
+   "end": 0.26
+  },
+  {
+   "text": "vous",
+   "start": 0.26,
+   "end": 0.4
+  },
+  {
+   "text": "avez",
+   "start": 0.4,
+   "end": 0.58
+  },
+  {
+   "text": "de",
+   "start": 0.58,
+   "end": 0.72
+  },
+  {
+   "text": "l'argent",
+   "start": 0.72,
+   "end": 1.08
+  },
+  {
+   "text": "et",
+   "start": 1.08,
+   "end": 1.26
+  },
+  {
+   "text": "que",
+   "start": 1.26,
+   "end": 1.42
+  },
+  {
+   "text": "vous",
+   "start": 1.42,
+   "end": 1.66
+  },
+  {
+   "text": "vous",
+   "start": 1.66,
+   "end": 1.8
+  },
+  {
+   "text": "rapprochez",
+   "start": 1.8,
+   "end": 2.3
+  },
+  {
+   "text": "d'un",
+   "start": 2.3,
+   "end": 2.46
+  },
+  {
+   "text": "propriétaire",
+   "start": 2.46,
+   "end": 3.1
+  },
+  {
+   "text": "terriens,",
+   "start": 3.1,
+   "end": 3.56
+  },
+  {
+   "text": "vous",
+   "start": 4.18,
+   "end": 4.4
+  },
+  {
+   "text": "êtes",
+   "start": 4.4,
+   "end": 4.6
+  },
+  {
+   "text": "un",
+   "start": 4.6,
+   "end": 4.88
+  },
+  {
+   "text": "acquereur.",
+   "start": 4.88,
+   "end": 5.48
+  },
+  {
+   "text": "Si",
+   "start": 6.1,
+   "end": 6.654
+  },
+  {
+   "text": "vous",
+   "start": 6.654,
+   "end": 6.794
+  },
+  {
+   "text": "achetez",
+   "start": 6.794,
+   "end": 7.214
+  },
+  {
+   "text": "des",
+   "start": 7.214,
+   "end": 7.314
+  },
+  {
+   "text": "bornes",
+   "start": 7.314,
+   "end": 7.894
+  },
+  {
+   "text": "et",
+   "start": 7.894,
+   "end": 8.014
+  },
+  {
+   "text": "faites",
+   "start": 8.014,
+   "end": 8.234
+  },
+  {
+   "text": "venir",
+   "start": 8.234,
+   "end": 8.514
+  },
+  {
+   "text": "un",
+   "start": 8.514,
+   "end": 8.834
+  },
+  {
+   "text": "géomètre",
+   "start": 8.834,
+   "end": 9.314
+  },
+  {
+   "text": "sur",
+   "start": 9.314,
+   "end": 9.514
+  },
+  {
+   "text": "le",
+   "start": 9.514,
+   "end": 9.654
+  },
+  {
+   "text": "terrain,",
+   "start": 9.654,
+   "end": 9.934
+  },
+  {
+   "text": "vous",
+   "start": 10.534,
+   "end": 10.614
+  },
+  {
+   "text": "obtenez",
+   "start": 10.614,
+   "end": 11.114
+  },
+  {
+   "text": "un",
+   "start": 11.114,
+   "end": 11.294
+  },
+  {
+   "text": "plan",
+   "start": 11.294,
+   "end": 11.514
+  },
+  {
+   "text": "de",
+   "start": 11.514,
+   "end": 11.654
+  },
+  {
+   "text": "bornage.",
+   "start": 11.654,
+   "end": 12.234
+  },
+  {
+   "text": "Si",
+   "start": 12.854,
+   "end": 13.068
+  },
+  {
+   "text": "vous",
+   "start": 13.068,
+   "end": 13.208
+  },
+  {
+   "text": "adressez",
+   "start": 13.208,
+   "end": 13.668
+  },
+  {
+   "text": "ensuite",
+   "start": 13.668,
+   "end": 13.868
+  },
+  {
+   "text": "une",
+   "start": 13.868,
+   "end": 14.128
+  },
+  {
+   "text": "demande",
+   "start": 14.128,
+   "end": 14.468
+  },
+  {
+   "text": "de",
+   "start": 14.468,
+   "end": 14.688
+  },
+  {
+   "text": "morcellement",
+   "start": 14.688,
+   "end": 15.308
+  },
+  {
+   "text": "au",
+   "start": 15.308,
+   "end": 15.548
+  },
+  {
+   "text": "cadastre,",
+   "start": 15.548,
+   "end": 16.068
+  },
+  {
+   "text": "vous",
+   "start": 16.588,
+   "end": 16.688
+  },
+  {
+   "text": "obtenez",
+   "start": 16.688,
+   "end": 17.188
+  },
+  {
+   "text": "un",
+   "start": 17.188,
+   "end": 17.388
+  },
+  {
+   "text": "numéro",
+   "start": 17.388,
+   "end": 17.708
+  },
+  {
+   "text": "d'enregistrement.",
+   "start": 17.708,
+   "end": 18.568
+  },
+  {
+   "text": "mais",
+   "start": 19.233,
+   "end": 19.493
+  },
+  {
+   "text": "votre",
+   "start": 19.493,
+   "end": 19.773
+  },
+  {
+   "text": "terrain",
+   "start": 19.773,
+   "end": 20.153
+  },
+  {
+   "text": "n'est",
+   "start": 20.153,
+   "end": 20.353
+  },
+  {
+   "text": "pas",
+   "start": 20.353,
+   "end": 20.473
+  },
+  {
+   "text": "pour",
+   "start": 20.473,
+   "end": 20.653
+  },
+  {
+   "text": "autant",
+   "start": 20.653,
+   "end": 20.873
+  },
+  {
+   "text": "s'écuviser.",
+   "start": 20.873,
+   "end": 21.573
+  },
+  {
+   "text": "Vous",
+   "start": 22.273,
+   "end": 22.453
+  },
+  {
+   "text": "faites",
+   "start": 22.453,
+   "end": 22.653
+  },
+  {
+   "text": "alors",
+   "start": 22.653,
+   "end": 22.913
+  },
+  {
+   "text": "plusieurs",
+   "start": 22.913,
+   "end": 23.253
+  },
+  {
+   "text": "démarches",
+   "start": 23.253,
+   "end": 23.833
+  },
+  {
+   "text": "pour",
+   "start": 23.833,
+   "end": 23.933
+  },
+  {
+   "text": "mettre",
+   "start": 23.933,
+   "end": 24.153
+  },
+  {
+   "text": "à",
+   "start": 24.153,
+   "end": 24.333
+  },
+  {
+   "text": "jour",
+   "start": 24.333,
+   "end": 24.593
+  },
+  {
+   "text": "le",
+   "start": 24.593,
+   "end": 25.133
+  },
+  {
+   "text": "titre",
+   "start": 25.133,
+   "end": 25.353
+  },
+  {
+   "text": "foncier",
+   "start": 25.353,
+   "end": 25.933
+  },
+  {
+   "text": "du",
+   "start": 25.933,
+   "end": 26.093
+  },
+  {
+   "text": "propriétaire",
+   "start": 26.093,
+   "end": 26.793
+  },
+  {
+   "text": "terriens.",
+   "start": 26.793,
+   "end": 27.173
+  },
+  {
+   "text": "vous",
+   "start": 27.833,
+   "end": 27.989
+  },
+  {
+   "text": "obtenez",
+   "start": 27.989,
+   "end": 28.449
+  },
+  {
+   "text": "un",
+   "start": 28.449,
+   "end": 28.529
+  },
+  {
+   "text": "dossier",
+   "start": 28.529,
+   "end": 28.869
+  },
+  {
+   "text": "technique",
+   "start": 28.869,
+   "end": 29.249
+  },
+  {
+   "text": "complet.",
+   "start": 29.249,
+   "end": 29.629
+  },
+  {
+   "text": "Mais",
+   "start": 30.367,
+   "end": 30.585
+  },
+  {
+   "text": "tout",
+   "start": 30.585,
+   "end": 30.765
+  },
+  {
+   "text": "ceci",
+   "start": 30.765,
+   "end": 31.105
+  },
+  {
+   "text": "ne",
+   "start": 31.105,
+   "end": 31.225
+  },
+  {
+   "text": "garantit",
+   "start": 31.225,
+   "end": 31.725
+  },
+  {
+   "text": "pas",
+   "start": 31.725,
+   "end": 31.905
+  },
+  {
+   "text": "que",
+   "start": 31.905,
+   "end": 32.105
+  },
+  {
+   "text": "le",
+   "start": 32.105,
+   "end": 32.245
+  },
+  {
+   "text": "terrain",
+   "start": 32.245,
+   "end": 32.525
+  },
+  {
+   "text": "est",
+   "start": 32.525,
+   "end": 32.665
+  },
+  {
+   "text": "déjà",
+   "start": 32.665,
+   "end": 32.885
+  },
+  {
+   "text": "vraiment",
+   "start": 32.885,
+   "end": 33.185
+  },
+  {
+   "text": "à",
+   "start": 33.185,
+   "end": 33.425
+  },
+  {
+   "text": "vous.",
+   "start": 33.425,
+   "end": 33.545
+  },
+  {
+   "text": "Vous",
+   "start": 34.264,
+   "end": 34.504
+  },
+  {
+   "text": "vous",
+   "start": 34.504,
+   "end": 34.584
+  },
+  {
+   "text": "rendez",
+   "start": 34.584,
+   "end": 34.824
+  },
+  {
+   "text": "alors",
+   "start": 34.824,
+   "end": 35.004
+  },
+  {
+   "text": "chez",
+   "start": 35.004,
+   "end": 35.164
+  },
+  {
+   "text": "un",
+   "start": 35.164,
+   "end": 35.384
+  },
+  {
+   "text": "notaire",
+   "start": 35.384,
+   "end": 35.884
+  },
+  {
+   "text": "avec",
+   "start": 35.884,
+   "end": 36.284
+  },
+  {
+   "text": "votre",
+   "start": 36.284,
+   "end": 36.524
+  },
+  {
+   "text": "dossier",
+   "start": 36.524,
+   "end": 36.944
+  },
+  {
+   "text": "de",
+   "start": 36.944,
+   "end": 37.044
+  },
+  {
+   "text": "morcelement.",
+   "start": 37.044,
+   "end": 37.584
+  },
+  {
+   "text": "Il",
+   "start": 38.304,
+   "end": 38.477
+  },
+  {
+   "text": "fait",
+   "start": 38.477,
+   "end": 38.657
+  },
+  {
+   "text": "la",
+   "start": 38.657,
+   "end": 38.777
+  },
+  {
+   "text": "mise",
+   "start": 38.777,
+   "end": 38.937
+  },
+  {
+   "text": "à",
+   "start": 38.937,
+   "end": 39.077
+  },
+  {
+   "text": "jour",
+   "start": 39.077,
+   "end": 39.257
+  },
+  {
+   "text": "juridique",
+   "start": 39.257,
+   "end": 39.917
+  },
+  {
+   "text": "de",
+   "start": 39.917,
+   "end": 40.157
+  },
+  {
+   "text": "tout",
+   "start": 40.157,
+   "end": 40.317
+  },
+  {
+   "text": "ce",
+   "start": 40.317,
+   "end": 40.477
+  },
+  {
+   "text": "qui",
+   "start": 40.477,
+   "end": 40.617
+  },
+  {
+   "text": "concerne",
+   "start": 40.617,
+   "end": 41.157
+  },
+  {
+   "text": "votre",
+   "start": 41.157,
+   "end": 41.337
+  },
+  {
+   "text": "parcelle.",
+   "start": 41.337,
+   "end": 41.957
+  },
+  {
+   "text": "Vous",
+   "start": 42.675,
+   "end": 42.855
+  },
+  {
+   "text": "obtenez",
+   "start": 42.855,
+   "end": 43.316
+  },
+  {
+   "text": "ainsi",
+   "start": 43.316,
+   "end": 43.596
+  },
+  {
+   "text": "un",
+   "start": 43.596,
+   "end": 44.075
+  },
+  {
+   "text": "acte",
+   "start": 44.075,
+   "end": 44.495
+  },
+  {
+   "text": "de",
+   "start": 44.495,
+   "end": 44.575
+  },
+  {
+   "text": "vente.",
+   "start": 44.575,
+   "end": 44.995
+  },
+  {
+   "text": "Si",
+   "start": 45.645,
+   "end": 45.823
+  },
+  {
+   "text": "ce",
+   "start": 45.823,
+   "end": 46.003
+  },
+  {
+   "text": "contenu",
+   "start": 46.003,
+   "end": 46.463
+  },
+  {
+   "text": "vous",
+   "start": 46.463,
+   "end": 46.623
+  },
+  {
+   "text": "a",
+   "start": 46.623,
+   "end": 46.743
+  },
+  {
+   "text": "intéressé,",
+   "start": 46.743,
+   "end": 47.543
+  },
+  {
+   "text": "laissez",
+   "start": 48.063,
+   "end": 48.363
+  },
+  {
+   "text": "un",
+   "start": 48.363,
+   "end": 48.483
+  },
+  {
+   "text": "pouce",
+   "start": 48.483,
+   "end": 48.763
+  },
+  {
+   "text": "bleu",
+   "start": 48.763,
+   "end": 49.203
+  },
+  {
+   "text": "et",
+   "start": 49.203,
+   "end": 49.423
+  },
+  {
+   "text": "abonnez-vous",
+   "start": 49.423,
+   "end": 50.023
+  },
+  {
+   "text": "pour",
+   "start": 50.023,
+   "end": 50.203
+  },
+  {
+   "text": "ne",
+   "start": 50.203,
+   "end": 50.343
+  },
+  {
+   "text": "rien",
+   "start": 50.343,
+   "end": 50.543
+  },
+  {
+   "text": "rater.",
+   "start": 50.543,
+   "end": 50.903
+  },
+  {
+   "text": "besoin",
+   "start": 51.601,
+   "end": 51.915
+  },
+  {
+   "text": "d'un",
+   "start": 51.915,
+   "end": 52.275
+  },
+  {
+   "text": "suivi",
+   "start": 52.275,
+   "end": 52.615
+  },
+  {
+   "text": "particulier",
+   "start": 52.615,
+   "end": 53.155
+  },
+  {
+   "text": "pour",
+   "start": 53.155,
+   "end": 53.355
+  },
+  {
+   "text": "votre",
+   "start": 53.355,
+   "end": 53.555
+  },
+  {
+   "text": "dossier.",
+   "start": 53.555,
+   "end": 54.055
+  },
+  {
+   "text": "Laissez",
+   "start": 54.535,
+   "end": 54.975
+  },
+  {
+   "text": "un",
+   "start": 54.975,
+   "end": 55.055
+  },
+  {
+   "text": "commentaire,",
+   "start": 55.055,
+   "end": 55.695
+  },
+  {
+   "text": "géomètre",
+   "start": 55.895,
+   "end": 56.355
+  },
+  {
+   "text": "Tupo",
+   "start": 56.355,
+   "end": 56.815
+  },
+  {
+   "text": "vous",
+   "start": 56.815,
+   "end": 57.055
+  },
+  {
+   "text": "accompagne.",
+   "start": 57.055,
+   "end": 57.595
+  }
+ ]
+}

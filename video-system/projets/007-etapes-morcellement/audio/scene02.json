@@ -1,0 +1,99 @@
+{
+ "mots": [
+  {
+   "mot": "Si",
+   "debut": 0.06,
+   "fin": 0.373
+  },
+  {
+   "mot": "vous",
+   "debut": 0.373,
+   "fin": 0.513
+  },
+  {
+   "mot": "achetez",
+   "debut": 0.513,
+   "fin": 0.933
+  },
+  {
+   "mot": "des",
+   "debut": 0.933,
+   "fin": 1.033
+  },
+  {
+   "mot": "bornes",
+   "debut": 1.033,
+   "fin": 1.613
+  },
+  {
+   "mot": "et",
+   "debut": 1.613,
+   "fin": 1.733
+  },
+  {
+   "mot": "faites",
+   "debut": 1.733,
+   "fin": 1.953
+  },
+  {
+   "mot": "venir",
+   "debut": 1.953,
+   "fin": 2.233
+  },
+  {
+   "mot": "un",
+   "debut": 2.233,
+   "fin": 2.553
+  },
+  {
+   "mot": "géomètre",
+   "debut": 2.553,
+   "fin": 3.033
+  },
+  {
+   "mot": "sur",
+   "debut": 3.033,
+   "fin": 3.233
+  },
+  {
+   "mot": "le",
+   "debut": 3.233,
+   "fin": 3.373
+  },
+  {
+   "mot": "terrain,",
+   "debut": 3.373,
+   "fin": 3.653
+  },
+  {
+   "mot": "vous",
+   "debut": 4.253,
+   "fin": 4.333
+  },
+  {
+   "mot": "obtenez",
+   "debut": 4.333,
+   "fin": 4.833
+  },
+  {
+   "mot": "un",
+   "debut": 4.833,
+   "fin": 5.013
+  },
+  {
+   "mot": "plan",
+   "debut": 5.013,
+   "fin": 5.233
+  },
+  {
+   "mot": "de",
+   "debut": 5.233,
+   "fin": 5.373
+  },
+  {
+   "mot": "bornage.",
+   "debut": 5.373,
+   "fin": 5.928
+  }
+ ]
+}

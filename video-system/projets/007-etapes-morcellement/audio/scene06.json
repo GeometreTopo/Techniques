@@ -1,0 +1,34 @@
+{
+ "mots": [
+  {
+   "mot": "Vous",
+   "debut": 0.06,
+   "fin": 0.166
+  },
+  {
+   "mot": "obtenez",
+   "debut": 0.166,
+   "fin": 0.626
+  },
+  {
+   "mot": "un",
+   "debut": 0.626,
+   "fin": 0.706
+  },
+  {
+   "mot": "dossier",
+   "debut": 0.706,
+   "fin": 1.046
+  },
+  {
+   "mot": "technique",
+   "debut": 1.046,
+   "fin": 1.426
+  },
+  {
+   "mot": "complet.",
+   "debut": 1.426,
+   "fin": 1.806
+  }
+ ]
+}

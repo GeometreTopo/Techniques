@@ -1,0 +1,64 @@
+{
+ "mots": [
+  {
+   "mot": "Vous",
+   "debut": 0.06,
+   "fin": 0.204
+  },
+  {
+   "mot": "vous",
+   "debut": 0.204,
+   "fin": 0.284
+  },
+  {
+   "mot": "rendez",
+   "debut": 0.284,
+   "fin": 0.524
+  },
+  {
+   "mot": "alors",
+   "debut": 0.524,
+   "fin": 0.704
+  },
+  {
+   "mot": "chez",
+   "debut": 0.704,
+   "fin": 0.864
+  },
+  {
+   "mot": "un",
+   "debut": 0.864,
+   "fin": 1.084
+  },
+  {
+   "mot": "notaire,",
+   "debut": 1.084,
+   "fin": 1.584
+  },
+  {
+   "mot": "avec",
+   "debut": 1.584,
+   "fin": 1.984
+  },
+  {
+   "mot": "votre",
+   "debut": 1.984,
+   "fin": 2.224
+  },
+  {
+   "mot": "dossier",
+   "debut": 2.224,
+   "fin": 2.644
+  },
+  {
+   "mot": "de",
+   "debut": 2.644,
+   "fin": 2.744
+  },
+  {
+   "mot": "morcellement.",
+   "debut": 2.744,
+   "fin": 2.744
+  }
+ ]
+}

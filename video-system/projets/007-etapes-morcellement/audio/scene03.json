@@ -1,0 +1,79 @@
+{
+ "mots": [
+  {
+   "mot": "Si",
+   "debut": 0.06,
+   "fin": 0.242
+  },
+  {
+   "mot": "vous",
+   "debut": 0.242,
+   "fin": 0.382
+  },
+  {
+   "mot": "adressez",
+   "debut": 0.382,
+   "fin": 0.841
+  },
+  {
+   "mot": "ensuite",
+   "debut": 0.841,
+   "fin": 1.042
+  },
+  {
+   "mot": "une",
+   "debut": 1.042,
+   "fin": 1.302
+  },
+  {
+   "mot": "demande",
+   "debut": 1.302,
+   "fin": 1.642
+  },
+  {
+   "mot": "de",
+   "debut": 1.642,
+   "fin": 1.862
+  },
+  {
+   "mot": "morcellement",
+   "debut": 1.862,
+   "fin": 2.482
+  },
+  {
+   "mot": "au",
+   "debut": 2.482,
+   "fin": 2.722
+  },
+  {
+   "mot": "cadastre,",
+   "debut": 2.722,
+   "fin": 3.242
+  },
+  {
+   "mot": "vous",
+   "debut": 3.762,
+   "fin": 3.861
+  },
+  {
+   "mot": "obtenez",
+   "debut": 3.861,
+   "fin": 4.361
+  },
+  {
+   "mot": "un",
+   "debut": 4.361,
+   "fin": 4.562
+  },
+  {
+   "mot": "numéro",
+   "debut": 4.562,
+   "fin": 4.881
+  },
+  {
+   "mot": "d'enregistrement.",
+   "debut": 4.881,
+   "fin": 5.742
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "mots": [
+  {
+   "mot": "Vous",
+   "debut": 0.06,
+   "fin": 0.182
+  },
+  {
+   "mot": "obtenez",
+   "debut": 0.182,
+   "fin": 0.643
+  },
+  {
+   "mot": "ainsi",
+   "debut": 0.643,
+   "fin": 0.923
+  },
+  {
+   "mot": "un",
+   "debut": 0.923,
+   "fin": 1.402
+  },
+  {
+   "mot": "acte",
+   "debut": 1.402,
+   "fin": 1.822
+  },
+  {
+   "mot": "de",
+   "debut": 1.822,
+   "fin": 1.902
+  },
+  {
+   "mot": "vente.",
+   "debut": 1.902,
+   "fin": 2.316
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "mots": [
+  {
+   "mot": "Besoin",
+   "debut": 0.06,
+   "fin": 0.312
+  },
+  {
+   "mot": "d'un",
+   "debut": 0.312,
+   "fin": 0.672
+  },
+  {
+   "mot": "suivi",
+   "debut": 0.672,
+   "fin": 1.012
+  },
+  {
+   "mot": "particulier",
+   "debut": 1.012,
+   "fin": 1.552
+  },
+  {
+   "mot": "pour",
+   "debut": 1.552,
+   "fin": 1.752
+  },
+  {
+   "mot": "votre",
+   "debut": 1.752,
+   "fin": 1.952
+  },
+  {
+   "mot": "dossier",
+   "debut": 1.952,
+   "fin": 2.452
+  },
+  {
+   "mot": "?",
+   "debut": 2.452,
+   "fin": 2.932
+  },
+  {
+   "mot": "Laissez",
+   "debut": 2.932,
+   "fin": 3.372
+  },
+  {
+   "mot": "un",
+   "debut": 3.372,
+   "fin": 3.452
+  },
+  {
+   "mot": "commentaire",
+   "debut": 3.452,
+   "fin": 4.092
+  },
+  {
+   "mot": ":",
+   "debut": 4.092,
+   "fin": 4.292
+  },
+  {
+   "mot": "Géomètre",
+   "debut": 4.292,
+   "fin": 4.752
+  },
+  {
+   "mot": "Topo",
+   "debut": 4.752,
+   "fin": 5.212
+  },
+  {
+   "mot": "vous",
+   "debut": 5.212,
+   "fin": 5.452
+  },
+  {
+   "mot": "accompagne.",
+   "debut": 5.452,
+   "fin": 5.992
+  }
+ ]
+}
