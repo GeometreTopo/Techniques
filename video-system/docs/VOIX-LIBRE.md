@@ -60,6 +60,8 @@ Par défaut, le script prend une **voix féminine française** : `marque/voix-li
 de Resemble AI. Son origine et ses limites sont décrites dans `marque/voix-libre/SOURCE.md`.
 - `--reference integree` donne la voix intégrée au modèle : hauteur moyenne 150 Hz, ni nettement féminine ni masculine,
   accent étranger.
+- `--reference marque/voix-libre/reference-proprietaire.flac` donne **la voix du propriétaire** (vidéo 007, à sa demande),
+  copiée de ses notes vocales, avec `--exageration 0.7 --cfg 0.5` pour une voix plus vive que ses notes (voir `SOURCE.md`).
 - `--reference fichier` donne une autre voix (règles ci-dessous). Pour en changer durablement, remplacer la référence dans
   `marque.json`.
 

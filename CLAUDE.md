@@ -40,6 +40,8 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   Les crédits sont limités : toujours estimer le coût avant de générer, **ne jamais relancer une génération** (chaque appel est facturé),
   ne jamais régénérer pour « tester ». Les MP3 sont versionnés dans le dépôt. Jamais edge-tts « Denise » ni de voix robotique.
   Exception : une voix masculine si le propriétaire la demande (vidéo 004 : « Tony », `M4ZqLOXSFqxSkn9RDxFO`).
+  Autre exception : **sa propre voix**, copiée de ses notes vocales avec Chatterbox, quand il la demande (vidéo 007 :
+  `marque/voix-libre/reference-proprietaire.flac`, expressivité 0,7, cfg 0,5, graine 1).
   Secours gratuit et local : Chatterbox, voix féminine française par défaut (`video-system/docs/VOIX-LIBRE.md`), seulement si
   les crédits manquent ou sur décision du propriétaire après écoute. Jamais de clonage de « Rose » ni d'une voix sans l'accord
   de la personne.
@@ -101,6 +103,13 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 - `006-on-fera-les-papiers-apres` : « On fera les papiers après, c'est le piège n°1 ». **Vidéo fournie par le propriétaire**
   (montage hors moteur, 44,6 s, miniature en ouverture), versionnée dans le projet (`video.mp4`, `couverture.jpg`,
   `video.json`) pour que la session puisse la publier sur Instagram. Elle tutoie et dit « ma page » : laissée telle quelle.
+- `007-etapes-morcellement` : « Vous avez l'argent ? Le terrain n'est pas encore à vous », d'après **6 notes vocales** du
+  propriétaire (passées du tutoiement au vouvoiement) : acquéreur, plan de bornage, numéro d'enregistrement au cadastre, dossier
+  technique, acte de vente chez le notaire ; deux « Mais » (pas encore sécurisé, pas encore à vous). Sur sa méthode « plan général
+  puis détails » : sa carte 3D (un chemin relie les lieux) et 12 illustrations (planche découpée, agrandies ×4). Nouvel élément
+  `equation` (terme + terme = résultat) et option `ajuste` des plans (illustration entière sur fond flouté).
+  **Voix du propriétaire copiée de ses notes avec Chatterbox**, à sa demande (gratuit, local). Ses notes s'arrêtent à l'acte de
+  vente : l'inscription à la conservation foncière n'a pas été ajoutée (à proposer s'il le souhaite).
 - **Publication (10 décembre 2026)** : jeton de la Page en secret réseau (environnement par défaut, choix du propriétaire), app
   Meta « Geometre Topo Publication » en ligne. Programmé à sa demande : 002 lundi 14 déc. 18 h, 006 mercredi 16 déc. 18 h, 003 mercredi 23 déc. 18 h,
   004 samedi 19 déc. 7 h, 005 lundi 21 déc. 18 h (heure du Cameroun). Facebook est programmé chez Meta. Instagram passe par

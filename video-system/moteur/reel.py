@@ -174,7 +174,15 @@ class Reel:
         else:
             im = self.photo(f); w0, h0 = im.width(), im.height(); ims = [(im, 1.0)]
             echant = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
-        s, ox, oy = self.cadrage(*self.cadre_plan(sc, p, d, fin, t), w0, h0)
+        ajuste = p.get("ajuste") and not est_video
+        if ajuste:          # image entière en largeur, centrée en "ajuste_y" ; au-dessus et au-dessous, la même image floutée
+            z, cx, cy = self.cadre_plan(sc, p, d, fin, t)
+            s = W / w0 * max(1.0, z); ww = W / s
+            ox = min(max(cx * w0, ww / 2), w0 - ww / 2) - ww / 2; oy = cy * h0 - p.get("ajuste_y", 960) / s
+            self.fond_flou(c, f, alpha)
+            c.saveLayer(None, None)
+        else:
+            s, ox, oy = self.cadrage(*self.cadre_plan(sc, p, d, fin, t), w0, h0)
         c.save(); c.translate(-ox * s, -oy * s); c.scale(s, s)
         fl = p.get("flou", 0)
         for im, a in ims:
@@ -182,7 +190,26 @@ class Reel:
             if fl: pt.setImageFilter(skia.ImageFilters.Blur(fl / s, fl / s, skia.TileMode.kClamp))
             c.drawImageRect(im, skia.Rect.MakeWH(im.width(), im.height()), skia.Rect.MakeWH(w0, h0), echant, pt)
         c.restore()
+        if ajuste:          # bords haut et bas fondus dans le flou (48 px)
+            y0, y1 = -oy * s, (h0 - oy) * s; e = 48 / max(1.0, y1 - y0)
+            sh = skia.GradientShader.MakeLinear([(0, y0), (0, y1)], [skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 255),
+                                                skia.Color(0, 0, 0, 255), skia.Color(0, 0, 0, 0)], [0.0, e, 1 - e, 1.0])
+            c.drawRect(skia.Rect.MakeXYWH(0, y0, W, y1 - y0), skia.Paint(Shader=sh, BlendMode=skia.BlendMode.kDstIn))
+            c.restore()
         return s, ox, oy, w0, h0
+
+    def fond_flou(self, c, f, alpha=1.0):
+        """Fond d'un plan "ajuste" : la même image, très floutée (réduite à 120 px de large puis agrandie), éclaircie d'un voile."""
+        if not hasattr(self, "_flous"): self._flous = {}
+        if f not in self._flous:
+            from PIL import Image as PImage, ImageFilter
+            im = PImage.open(f).convert("RGB"); r = im.resize((120, max(8, round(120 * im.height / im.width))), PImage.LANCZOS)
+            r = r.filter(ImageFilter.GaussianBlur(4)).convert("RGBA")
+            self._flous[f] = skia.Image.fromarray(__import__("numpy").asarray(r).copy())
+        im = self._flous[f]; s = max(W / im.width(), H / im.height()); w, h = im.width() * s, im.height() * s
+        pt = skia.Paint(AntiAlias=True); pt.setAlphaf(alpha)
+        c.drawImageRect(im, skia.Rect.MakeXYWH((W - w) / 2, (H - h) / 2, w, h), skia.SamplingOptions(skia.FilterMode.kLinear), pt)
+        c.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Color=skia.Color(255, 255, 255, int(46 * alpha))))
 
     @staticmethod
     def boite_portail(tf, zone):

@@ -483,6 +483,71 @@ class Interfaces:
             c.restore(); yy += pas_l
         c.restore()
 
+    def el_equation(self, c, sc, el, k, a, P):
+        """Addition d'étape (vidéo 007) : [terme 1] + [terme 2] = [RÉSULTAT], chaque morceau sur son mot.
+        "termes": [{"texte", "icone", "debut"}], "resultat": {"texte", "icone", "debut", "couleur"}, "y" (centre de la première
+        ligne, défaut 360), "taille" (texte des termes, défaut 40). Des termes trop larges pour une ligne passent l'un sous l'autre."""
+        t_sc = self._t; y = el.get("y", 360); tl = el.get("taille", 40); termes = el.get("termes", []); res = el.get("resultat")
+        f = police(tl, "ExtraBold"); hp = tl + 54; sl = 76                      # hauteur d'une pastille, place d'un signe
+        t_el = self.instant(sc, el.get("debut"), 0)
+        quand = lambda d, j: self.instant(sc, d, t_el + 0.6 * j)
+        pt = skia.Paint(); pt.setAlphaf(a); c.saveLayer(None, pt)
+
+        def pastille(x0, yc, texte, icone, kk, resultat=False, coul="accent"):
+            if kk <= 0: return
+            ff = police(tl * 1.22, "Black") if resultat else f; h = hp * (1.2 if resultat else 1.0); d_ic = h - 22
+            w = ff.measureText(texte) + (d_ic + 66 if icone else 64)
+            s = overshoot(kk / 0.42) * (1 + (0.35 * (1 - ease_out(kk / 0.3)) if resultat else 0))
+            c.save(); c.translate(x0 + w / 2, yc); c.scale(s, s); c.translate(-(x0 + w / 2), -yc)
+            p2 = skia.Paint(); p2.setAlphaf(clamp(kk / 0.18)); c.saveLayer(None, p2)
+            if resultat and kk < 0.9:                                            # onde lumineuse à l'arrivée
+                r = ease_out(kk / 0.9)
+                c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x0 - 26 * r, yc - h / 2 - 26 * r, w + 52 * r, h + 52 * r),
+                            h / 2 + 26 * r, h / 2 + 26 * r), skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style,
+                            StrokeWidth=8, Color=couleur(self.pal[coul], int(200 * (1 - r)))))
+            boite(c, (x0, yc - h / 2, w, h), self.C[coul] if resultat else self.C["blanc"], rayon=h / 2)
+            tx = x0 + 32
+            if icone:
+                cx = x0 + 11 + d_ic / 2
+                c.drawCircle(cx, yc, d_ic / 2, skia.Paint(AntiAlias=True, Color=self.C["fond"] if not resultat else self.C["blanc"]))
+                dessine_icone(c, icone, cx, yc, d_ic * 0.62, self.C["blanc"] if not resultat else self.C["fond"],
+                              k=clamp(kk / 0.6), coul_plein=self.C["accent"], epaisseur=max(5, d_ic * 0.09))
+                tx = x0 + d_ic + 34
+            c.drawString(texte, tx, yc + (tl * 1.22 if resultat else tl) * 0.36, ff, skia.Paint(AntiAlias=True, Color=self.C["fond"]))
+            c.restore(); c.restore()
+            return w
+
+        def signe(x, yc, s, kk):
+            if kk <= 0: return
+            r = 30 * overshoot(kk / 0.4)
+            c.drawCircle(x, yc, r, skia.Paint(AntiAlias=True, Color=self.C["fond"]))
+            p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=7, StrokeCap=skia.Paint.kRound_Cap, Color=self.C["accent"])
+            if s == "+": c.drawLine(x - r * 0.45, yc, x + r * 0.45, yc, p); c.drawLine(x, yc - r * 0.45, x, yc + r * 0.45, p)
+            else: c.drawLine(x - r * 0.45, yc - r * 0.2, x + r * 0.45, yc - r * 0.2, p); c.drawLine(x - r * 0.45, yc + r * 0.2, x + r * 0.45, yc + r * 0.2, p)
+
+        largeurs = [f.measureText(tm["texte"]) + ((hp - 22) + 66 if tm.get("icone") else 64) for tm in termes]
+        une_ligne = sum(largeurs) + sl * (len(termes) - 1) <= 1000
+        yl = y
+        if une_ligne:
+            x = W / 2 - (sum(largeurs) + sl * (len(termes) - 1)) / 2
+            for j, (tm, w) in enumerate(zip(termes, largeurs)):
+                kk = t_sc - quand(tm.get("debut"), j)
+                if j: signe(x - sl / 2, yl, "+", kk)
+                pastille(x, yl, tm["texte"], tm.get("icone"), kk); x += w + sl
+        else:
+            for j, (tm, w) in enumerate(zip(termes, largeurs)):
+                kk = t_sc - quand(tm.get("debut"), j)
+                if j: signe(W / 2, yl - hp / 2 - 38, "+", kk)
+                pastille(W / 2 - w / 2, yl, tm["texte"], tm.get("icone"), kk)
+                if j < len(termes) - 1: yl += hp + 76
+        if res:
+            kk = t_sc - quand(res.get("debut"), len(termes)); hr = hp * 1.2
+            ff = police(tl * 1.22, "Black"); wr = ff.measureText(res["texte"]) + ((hr - 22) + 66 if res.get("icone") else 64)
+            yr = yl + hp / 2 + 34 + hr / 2; x = W / 2 - (wr + sl) / 2
+            signe(x + sl / 2 - 8, yr, "=", kk)
+            pastille(x + sl, yr, res["texte"], res.get("icone"), kk, resultat=True, coul=res.get("couleur", "accent"))
+        c.restore()
+
     # ------------------------------------------------------------ bruitages
     def planifier_sons(self):
         """Bruitages synchronisés sur les apparitions (instant absolu, type, volume)."""
@@ -492,6 +557,7 @@ class Interfaces:
             for j, el in enumerate(sc.get("elements", [])):
                 ty = el.get("type")
                 t0 = self.instant(sc, el.get("debut"), 0.3 if ty in ("trace", "surbrillance", "emprise", "cloture", "fil", "panneau") else 0.2 + 0.25 * j)
+                if t0 < 0: continue                  # élément déjà là avant le début de la scène (repris de la précédente) : muet
                 T0 = d0 + t0
                 if ty in ("titre", "etiquette", "badge", "icone", "personne", "texte", "panneau", "notification", "bouton"):
                     ev.append((T0, "pop", 0.55))
@@ -546,6 +612,14 @@ class Interfaces:
                         kp = el.get("parcelle_debut", kc + el.get("courbes", 1.6) * 0.75); ev.append((T0 + kp, "trace", 0.35))
                         ev += [(T0 + kp + el.get("duree_parcelle", 1.0) * b / 5 + 0.1, "pop", 0.3) for b in range(5)]
                 elif ty == "cible": ev += [(T0, "trace", 0.35), (T0 + 0.5, "pop", 0.45)]
+                elif ty == "equation":
+                    te = self.instant(sc, el.get("debut"), 0)
+                    for i, tm in enumerate(el.get("termes", [])):
+                        ti = self.instant(sc, tm.get("debut"), te + 0.6 * i)
+                        if ti >= 0: ev.append((d0 + ti, "pop", 0.5))          # termes repris de la scène précédente : muets
+                    if el.get("resultat"):
+                        tr = self.instant(sc, el["resultat"].get("debut"), te + 0.6 * len(el.get("termes", [])))
+                        ev += [(d0 + tr, "pop", 0.45), (d0 + tr + 0.12, "ding", 0.5)]
                 elif ty == "contour":
                     ev.append((T0, "trace", 0.4)); n = len(el.get("points", []))
                     if el.get("sommets"): ev += [(T0 + el.get("duree", 1.2) * i / max(1, n), "pop", 0.3) for i in range(n)]

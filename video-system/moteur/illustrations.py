@@ -6,6 +6,7 @@
     python3 moteur/illustrations.py quadriller image.jpg 0.2 0.3 0.7 0.42 0.01 grille.jpg    # copie quadrillée (coordonnées)
     <python du venv> moteur/illustrations.py agrandir entree.png sortie.png                   # ×4 (Real-ESRGAN anime 6B, CPU)
     <python du venv> moteur/illustrations.py preparer planche.png carte.png projets/<p> --noms a,b,...  # tout d'un coup
+                                                    # (« - » à la place d'un nom : case de la planche ignorée)
 
 Agrandissement : `bash moteur/installer-agrandissement.sh` crée un environnement à part (torch CPU, spandrel, modèle
 Real-ESRGAN anime 6B, empreinte vérifiée) et affiche le python à utiliser. Sans lui, `--simple` agrandit en Lanczos (flou).
@@ -31,7 +32,8 @@ def bandes(profil, seuil):
 
 
 def tuiles(chemin):
-    """Repère les gouttières claires et uniformes d'une planche ; renvoie les boîtes des tuiles, ligne par ligne."""
+    """Repère les gouttières claires et uniformes d'une planche ; renvoie les boîtes des tuiles, ligne par ligne.
+    Les colonnes sont cherchées ligne par ligne : une planche peut avoir 2 cases sur une ligne et 3 sur la suivante."""
     a = np.asarray(Image.open(chemin).convert("RGB")).astype(int); H, W, _ = a.shape
     clair = a.min(axis=2) > 238
     def coupes(prof, n):
@@ -39,8 +41,12 @@ def tuiles(chemin):
         bords, x = [], 0
         for b0, b1 in bs: bords.append((x, b0 - 1)); x = b1 + 1
         bords.append((x, n - 1)); return bords
-    cols, ligs = coupes(clair.mean(axis=0), W), coupes(clair.mean(axis=1), H)
-    return [(x0 + 2, y0 + 2, x1 - 1, y1 - 1) for (y0, y1) in ligs for (x0, x1) in cols]
+    res = []
+    for (y0, y1) in coupes(clair.mean(axis=1), H):
+        m = min(20, (y1 - y0) // 8)                                                 # sans les bords de la ligne
+        for (x0, x1) in coupes(clair[y0 + m:y1 - m + 1].mean(axis=0), W):
+            res.append((x0 + 2, y0 + 2, x1 - 1, y1 - 1))
+    return res
 
 
 def raviver(im, voile=68, saturation=1.2):
@@ -122,7 +128,8 @@ def main():
         dst = os.path.join(x.projet, "medias"); os.makedirs(dst, exist_ok=True); noms = x.noms.split(",")
         bt = tuiles(x.planche); im = Image.open(x.planche)
         if len(bt) != len(noms): sys.exit(f"{len(bt)} tuiles trouvées pour {len(noms)} noms")
-        for i, (b, nom) in enumerate(zip(bt, noms)):
+        gardees = [(b, nom) for b, nom in zip(bt, noms) if nom != "-"]              # « - » : case ignorée (mini-carte…)
+        for i, (b, nom) in enumerate(gardees):
             jpeg(agrandir(raviver(im.crop(b), x.voile, x.saturation), x.simple), os.path.join(dst, f"{i + 1:02d}-{nom}.jpg"))
         if x.carte != "-":
             jpeg(agrandir(raviver(Image.open(x.carte), x.voile_carte, x.saturation_carte), x.simple), os.path.join(dst, "carte.jpg"))
