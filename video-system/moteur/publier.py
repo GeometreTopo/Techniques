@@ -15,9 +15,12 @@ deux comptes, sinon rien n'est envoyé. Mise en place et limites : docs/PUBLICAT
                                                        script attend), sinon à publier plus tard avec --conteneur (24 h)
   python3 moteur/publier.py projets/<p> --reseaux instagram --quand "…" --rendre    session neuve : refait d'abord le rendu
   python3 moteur/publier.py projets/<p> --conteneur ID publie sur Instagram une vidéo déjà envoyée
+  python3 moteur/publier.py projets/<p> --url URL      Instagram va chercher la vidéo à cette adresse publique (video_url)
+Instagram : une vidéo fournie et versionnée (projets/<p>/video.mp4, poussée) part par son adresse GitHub publique ; sinon
+le fichier est envoyé directement, voie que Meta réserve aux applications « Facebook Login for Business » (refus au hasard).
 Chaque envoi est noté dans projets/<p>/publications.json (identifiants et liens publics, jamais de jeton).
 """
-import argparse, datetime, hashlib, json, os, re, shutil, subprocess, sys, time, unicodedata
+import argparse, datetime, hashlib, json, os, re, shutil, struct, subprocess, sys, time, unicodedata
 from zoneinfo import ZoneInfo
 
 import requests
@@ -32,6 +35,7 @@ JETON = os.environ.get("META_PAGE_TOKEN")            # facultatif : sinon, le pr
 REEL_FB_MAX = 90.0                                   # Reels Facebook publiés par l'API : 3 à 90 s
 IG_MAX, LEGENDE_MAX, HASHTAGS_MAX = 15 * 60, 2200, 30
 ATTENTE_MAX = 2 * 3600                               # Instagram : le script attend l'heure dite si elle est à moins de 2 h
+MORCEAU_US, MORCEAUX_MAX = 1_000_000, 900            # son et image regroupés par seconde (voir morceaux())
 
 
 class ErreurMeta(Exception):
@@ -110,9 +114,32 @@ def liste_edition(f):
     return d.count(b"elst", i - 4, i - 4 + n)
 
 
+def morceaux(f):
+    """Plus grand nombre de morceaux (chunks, atome stco) d'une piste. Par défaut, ffmpeg entrelace image par image (environ
+    30 morceaux par seconde) ; la copie Meta regroupe le son et l'image par seconde, comme les fichiers des téléphones."""
+    n = 0
+    with open(f, "rb") as fh:
+        def boites(debut, fin):
+            while debut + 8 <= fin:
+                fh.seek(debut); taille, nom = struct.unpack(">I4s", fh.read(8)); entete = 8
+                if taille == 1: taille, entete = struct.unpack(">Q", fh.read(8))[0], 16
+                elif taille == 0: taille = fin - debut
+                if taille < entete: return
+                yield nom, debut + entete, debut + taille
+                debut += taille
+        def fouille(debut, fin):
+            nonlocal n
+            for nom, d, e in boites(debut, fin):
+                if nom in (b"moov", b"trak", b"mdia", b"minf", b"stbl"): fouille(d, e)
+                elif nom in (b"stco", b"co64"):
+                    fh.seek(d + 4); n = max(n, struct.unpack(">I", fh.read(4))[0])
+        fouille(0, os.path.getsize(f))
+    return n
+
+
 def preparer(projet, source=None, rendre=False):
     """Copie de la vidéo aux spécifications Meta : H.264 sans images B, GOP fermé de 2 s, AAC 128 kbit/s 48 kHz stéréo,
-    moov en tête, sans liste d'édition ni vignette intégrée (la miniature est posée à part)."""
+    son et image regroupés par seconde, moov en tête, sans liste d'édition ni vignette intégrée (la miniature est posée à part)."""
     nom = os.path.basename(projet.rstrip("/"))
     src = source or os.path.join(RACINE, "sortie", nom, "video.mp4")
     fournie = os.path.join(projet, "video.mp4")                    # vidéo fournie par le propriétaire (versionnée)
@@ -135,7 +162,13 @@ def preparer(projet, source=None, rendre=False):
                                "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-profile:v", "high", "-pix_fmt", "yuv420p",
                                "-r", "30", "-g", "60", "-keyint_min", "60", "-sc_threshold", "0", "-bf", "0",
                                "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
-                               "-movflags", "+faststart", "-use_editlist", "0", dest])
+                               "-chunk_duration", str(MORCEAU_US), "-movflags", "+faststart", "-use_editlist", "0", dest])
+    elif morceaux(dest) > MORCEAUX_MAX:                             # copie faite avant le 14 déc. 2026 : regroupée sans réencoder
+        print(f"regroupement par seconde de {os.path.relpath(dest, RACINE)} (sans réencodage)…", flush=True)
+        tmp = dest[:-4] + "-regroupe.mp4"
+        subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", dest, "-map", "0", "-c", "copy", "-map_metadata", "-1",
+                               "-chunk_duration", str(MORCEAU_US), "-movflags", "+faststart", "-use_editlist", "0", tmp])
+        os.replace(tmp, dest)
     s = sonde(dest)
     defauts = []
     if not 3 <= s["duree"] <= IG_MAX: defauts.append(f"durée {s['duree']:.1f} s hors de 3 s à 15 min")
@@ -226,11 +259,27 @@ def facebook(page, fichier, duree, texte, etat, quand, couverture):
             **({"heure": quand.isoformat()} if etat == "SCHEDULED" else {})}
 
 
-def instagram_envoyer(ig, fichier, texte, offset_ms):
-    d = graph("POST", f"{ig}/media", data={"media_type": "REELS", "upload_type": "resumable", "caption": texte,
-                                            "share_to_feed": "true", "thumb_offset": str(offset_ms)})
+def url_publique(projet):
+    """Adresse publique de projets/<p>/video.mp4 (vidéo fournie, versionnée) si le fichier est poussé tel quel sur GitHub."""
+    chemin = os.path.relpath(os.path.join(projet, "video.mp4"), os.path.dirname(RACINE))
+    def git(*a): return subprocess.run(["git", *a], cwd=os.path.dirname(RACINE), capture_output=True, text=True)
+    amont = git("rev-parse", "@{u}").stdout.strip()
+    depot = re.search(r"github\.com[/:]([^/\s]+/[^/.\s]+)", git("remote", "get-url", "origin").stdout.strip())
+    if not (amont and depot and os.path.exists(os.path.join(projet, "video.mp4"))): return None
+    if git("cat-file", "-e", f"{amont}:{chemin}").returncode or git("diff", "--quiet", amont, "--", chemin).returncode: return None
+    url = f"https://raw.githubusercontent.com/{depot.group(1)}/{amont}/{chemin}"
+    try: ok = requests.head(url, timeout=30, allow_redirects=True).status_code == 200
+    except requests.RequestException: ok = False
+    return url if ok else None
+
+
+def instagram_envoyer(ig, fichier, texte, offset_ms, url=None):
+    """Conteneur Reel. Avec url, Instagram va chercher la vidéo publique (video_url) : c'est la voie sûre, car l'envoi
+    direct (resumable) est réservé aux applications en « Facebook Login for Business » ; le nôtre est refusé au hasard."""
+    p = {"media_type": "REELS", "caption": texte, "share_to_feed": "true", "thumb_offset": str(offset_ms)}
+    d = graph("POST", f"{ig}/media", data={**p, **({"video_url": url} if url else {"upload_type": "resumable"})})
     cid = d["id"]
-    envoyer(d.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{VERSION}/{cid}", fichier)
+    if not url: envoyer(d.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{VERSION}/{cid}", fichier)
     for _ in range(60):
         st = graph("GET", cid, params={"fields": "status_code,status"})
         if st.get("status_code") == "FINISHED": return cid
@@ -238,6 +287,15 @@ def instagram_envoyer(ig, fichier, texte, offset_ms):
             raise ErreurMeta(f"Instagram n'a pas pu traiter la vidéo : {st.get('status')}")
         time.sleep(15)
     raise ErreurMeta(f"Instagram : traitement trop long (conteneur {cid})")
+
+
+def instagram_doublon(ig, texte):
+    """Lien d'une publication récente du compte qui commence par le même texte (publiée à la main, par exemple), sinon None."""
+    tete = norm(texte.splitlines()[0])[:60]
+    for m in graph("GET", f"{ig}/media", params={"fields": "caption,permalink", "limit": "12"}).get("data", []):
+        if tete and norm((m.get("caption") or "").strip().split("\n")[0])[:60] == tete:
+            return m.get("permalink") or m.get("id")
+    return None
 
 
 def instagram_publier(ig, cid):
@@ -283,6 +341,7 @@ def main():
     ap.add_argument("--conteneur", help="publier sur Instagram une vidéo déjà envoyée (id du conteneur)")
     ap.add_argument("--reseaux", default="facebook,instagram")
     ap.add_argument("--video", help="vidéo source (défaut : sortie/<projet>/video.mp4, la pleine qualité)")
+    ap.add_argument("--url", help="Instagram : adresse publique de la vidéo (video_url) au lieu de l'envoi direct")
     ap.add_argument("--encore", action="store_true", help="republier une vidéo déjà publiée")
     ap.add_argument("--rendre", action="store_true", help="refaire le rendu final s'il manque (session neuve)")
     a = ap.parse_args()
@@ -292,6 +351,9 @@ def main():
         if a.conteneur:
             _, ig = comptes()
             pret = next((e for e in journal(projet)[1] if e.get("conteneur") == a.conteneur), {})
+            lien = None if a.encore else instagram_doublon(ig, legende(projet))
+            if lien:
+                noter(projet, {"reseau": "instagram", "etat": "DEJA_SUR_LE_COMPTE", "lien": lien, "conteneur": a.conteneur}); return
             noter(projet, {**instagram_publier(ig, a.conteneur), **({"empreinte": pret["empreinte"]} if "empreinte" in pret else {})})
             return
         texte = legende(projet)
@@ -320,7 +382,14 @@ def main():
             elif quand and (quand - datetime.datetime.now(FUSEAU)).total_seconds() > 23 * 3600:
                 print("instagram : l'envoi expire après 24 h ; relancer avec --reseaux instagram moins de 23 h avant l'heure")
             else:
-                cid = instagram_envoyer(ig, fichier, texte, miniature_ms(projet))
+                url = a.url or url_publique(projet)
+                print(f"instagram : {'Instagram va chercher ' + url if url else 'envoi direct du fichier'}", flush=True)
+                try:
+                    cid = instagram_envoyer(ig, fichier, texte, miniature_ms(projet), url)
+                except ErreurMeta as e:
+                    if url or "ProcessingFailedError" not in str(e): raise
+                    raise ErreurMeta(f"{e} ; envoi direct refusé par Meta : donner une adresse publique de la vidéo (--url) "
+                                     "ou publier à la main (docs/PUBLICATION.md)") from e
                 reste = (quand - datetime.datetime.now(FUSEAU)).total_seconds() if quand else 0
                 if a.essai or reste > ATTENTE_MAX:
                     expire = (datetime.datetime.now(FUSEAU) + datetime.timedelta(hours=24)).isoformat(timespec="minutes")
@@ -331,7 +400,11 @@ def main():
                     if reste > 0:
                         print(f"instagram : vidéo prête, publication à {quand:%H:%M} (dans {reste / 60:.0f} min)", flush=True)
                         time.sleep(reste)
-                    noter(projet, {**instagram_publier(ig, cid), "empreinte": emp})
+                    lien = None if a.encore else instagram_doublon(ig, texte)
+                    if lien:                                        # déjà publiée à la main : pas de doublon
+                        noter(projet, {"reseau": "instagram", "etat": "DEJA_SUR_LE_COMPTE", "lien": lien, "conteneur": cid})
+                    else:
+                        noter(projet, {**instagram_publier(ig, cid), "empreinte": emp})
     except ErreurMeta as e:
         sys.exit(f"publication arrêtée : {e}")
     except requests.RequestException as e:

@@ -118,5 +118,8 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   Meta « Geometre Topo Publication » en ligne. Programmé à sa demande : 002 lundi 14 déc. 18 h, 006 mercredi 16 déc. 18 h, 003 mercredi 23 déc. 18 h,
   004 samedi 19 déc. 7 h, 005 lundi 21 déc. 18 h, 007 samedi 26 déc. 7 h (heure du Cameroun). Facebook est programmé chez Meta. Instagram passe par
   des rappels de session (send_later) 50 min avant l'heure (`docs/PUBLICATION.md`). Suivi : `projets/<p>/publications.json`.
+  14 déc. : l'envoi direct Instagram est refusé au hasard (Meta le réserve aux applications « Facebook Login for Business »).
+  L'Instagram de la 002 a été confié au propriétaire (publication à la main). `publier.py` passe par `video_url` (adresse
+  publique) quand la vidéo est versionnée (006), ou avec `--url`. Les vidéos rendues n'ont pas encore d'adresse publique.
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.

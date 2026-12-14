@@ -53,6 +53,7 @@ python3 moteur/publier.py projets/<p> --essai           # brouillon Facebook + I
 python3 moteur/publier.py projets/<p>                   # publie sur les deux
 python3 moteur/publier.py projets/<p> --quand "2026-12-11 18:00"   # heure du Cameroun
 python3 moteur/publier.py projets/<p> --conteneur <id>  # publie sur Instagram une vidéo déjà envoyée
+python3 moteur/publier.py projets/<p> --url <adresse>   # Instagram va chercher la vidéo à cette adresse publique
 ```
 
 Options :
@@ -77,12 +78,15 @@ la copie dans `sortie/<p>/` si elle y manque. Pas besoin de `--rendre`. Exemple 
 
 ## Ce que fait le script
 - **Vidéo envoyée.** C'est une copie `publication-meta.mp4` faite pour Meta : H.264 sans images B, GOP fermé de 2 s, AAC
-  128 kbit/s 48 kHz stéréo, moov en tête, sans liste d'édition (Instagram les refuse) et sans vignette intégrée.
+  128 kbit/s 48 kHz stéréo, son et image regroupés par seconde, moov en tête, sans liste d'édition (Instagram les refuse)
+  et sans vignette intégrée. Une copie plus ancienne, entrelacée image par image, est regroupée sans réencodage.
   Le script prévient si le storyboard a changé après le rendu : la vidéo n'est peut-être pas la dernière version.
 - **Texte.** Il reprend `publication.txt` tel quel. Le script vérifie les limites d'Instagram : 2 200 caractères,
   30 hashtags, 20 mentions.
 - **Miniature.** Facebook reçoit `couverture.jpg`. Instagram prend l'image à 0,3 s : c'est la couverture quand le
   storyboard a `couverture_en_ouverture`.
+- **Doublon.** Juste avant de publier sur Instagram, le script lit les dernières publications du compte. Si l'une commence
+  par le même texte (publiée à la main, par exemple), il ne publie pas et note `DEJA_SUR_LE_COMPTE` avec son lien.
 - **Étiquette IA.** Le réglage `"etiquette_ia"` de `marque.json` coche l'option « contenu généré par IA » des Reels
   Facebook. Le propriétaire décide.
 
@@ -90,6 +94,19 @@ la copie dans `sortie/<p>/` si elle y manque. Pas besoin de `--rendre`. Exemple 
 - **Reels Facebook publiés par l'API :** 3 à 90 s, 30 par 24 h. Au-delà de 90 s, le script publie une vidéo classique de la Page.
   La programmation va de 10 min à 29 jours.
 - **Reels Instagram :** 3 s à 15 min, 300 Mo au plus, 100 publications par 24 h. Une vidéo envoyée et non publiée expire après 24 h.
+- **Envoi direct Instagram (resumable) :** Meta le réserve aux applications qui ont mis en place « Facebook Login for
+  Business » (page Resumable uploads : « This is available only for apps that have implemented Facebook Login for
+  Business »). Ce n'est pas le cas de notre application. Le 14 décembre 2026, 14 envois sans publication ont été refusés
+  ou acceptés au hasard (`ProcessingFailedError: Request processing failed`, HTTP 400, non réessayable). Aucun seuil de
+  taille, de durée, d'index ou d'entrelacement n'explique ces résultats. D'autres projets publics ont eu la même erreur
+  depuis octobre 2026. L'envoi direct vers Facebook (Reels) n'est pas concerné.
+- **Voie sûre pour Instagram : `video_url`.** Instagram va chercher la vidéo sur un serveur public (« We cURL the video
+  using the passed-in URL, so it must be on a public server »). Essai du 14 décembre : la 006 prise dans le dépôt GitHub
+  (`raw.githubusercontent.com`, adresse figée sur le commit) a été traitée en moins d'une minute. Le script prend cette
+  voie tout seul quand la vidéo est fournie et versionnée (`projets/<p>/video.mp4`, poussée telle quelle), ou avec `--url`.
+  Les vidéos rendues (`sortie/`, non versionné) partent encore par l'envoi direct : en cas de refus, publier à la main
+  avec `video.mp4`, `couverture.jpg` et `publication.txt`, ou héberger la vidéo à une adresse publique si le propriétaire
+  l'accepte.
 
 Sources :
 - [Reels Publishing API](https://developers.facebook.com/docs/video-api/guides/reels-publishing)
