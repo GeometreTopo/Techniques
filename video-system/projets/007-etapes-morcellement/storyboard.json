@@ -1,258 +1,1099 @@
 {
- "titre": "Vous avez l'argent ? Vous n'êtes qu'un acquéreur",
+ "titre": "Vous avez l'argent ? Le terrain n'est pas encore à vous",
  "graine": 7,
  "monde": {
-  "style": "iso",
-  "miniature": true,
-  "terrains_nus": [
-   [
-    2,
-    3,
-    2
-   ]
-  ]
+  "style": "plan"
  },
  "progression": {
-  "etapes": 3
+  "etapes": 5
  },
  "intentions": {
-  "signature": "À ÉCRIRE : l'effet signature (un seul), avec son numéro dans le catalogue des 10 000 effets.",
+  "signature": "Carte 3D du propriétaire = le parcours : un chemin de latérite relie la maison, le terrain, le cadastre, les bureaux et le notaire ; la caméra le suit et chaque image de précision sort de son lieu puis y rentre.",
   "soutien": [
-   "À ÉCRIRE : 2 ou 3 effets de soutien (numéros)"
+   "Additions d'étape (élément « equation ») : terme + terme = résultat, sur les mots de la voix",
+   "Morcellement tracé sur la carte : terrain du propriétaire, puis la parcelle et ses bornes",
+   "Tracés sur les détails : parcelle du plan de bornage, partie détachée du titre foncier",
+   "Tampon « PAS SÉCURISÉ », cible « ? » sur la parcelle, titre « PAS ENCORE À VOUS »"
   ],
   "idees": [
-   "À ÉCRIRE : 2 ou 3 idées de mise en scène (numéros du catalogue des 1000 idées)"
-  ]
+   "n°897 progression en 5 étapes",
+   "n°982 dézoom de fin avec épingles cochées",
+   "n°986 boutons J'aime et S'abonner",
+   "n°901 champ de commentaire qui s'écrit"
+  ],
+  "images": "Carte 3D et 12 illustrations fournies par le propriétaire (planche découpée, agrandies ×4), medias/. Détails affichés entiers (« ajuste ») sur un fond flouté de la même image."
  },
- "ecart": 0.35,
+ "ecart": 0.3,
  "couverture_en_ouverture": 0.6,
+ "degrades": 0,
+ "vignettage": 0,
  "voix": {
-  "fournisseur": "ElevenLabs",
-  "voix": "Rose",
-  "voice_id": "J98ihvzfUhntVxCl0jCF",
-  "modele": "eleven_v4",
-  "fichier": "audio/voix-complete.mp3"
+  "fournisseur": "Chatterbox Multilingual (local, gratuit)",
+  "voix": "Le propriétaire, copiée de ses notes vocales, à sa demande",
+  "reference": "marque/voix-libre/reference-proprietaire.flac",
+  "exageration": 0.7,
+  "cfg": 0.5,
+  "graine": 1,
+  "fichier": "audio/voix-complete.mp3",
+  "note": "Chaque phrase est générée puis contrôlée par transcription (faster-whisper), 3 prises au plus ; mots alignés avec moteur/voix.py aligner."
  },
  "scenes": [
   {
-   "sous_titre": "À ÉCRIRE : la phrase d'accroche, avec un *mot clé* surligné.",
-   "pause": 0.6,
-   "camera": {
-    "parcelle": [
-     2,
-     3,
-     2
-    ],
-    "zoom": 0.95,
-    "ecran": [
-     -160,
-     -190
-    ],
-    "depart": {
-     "vue": "ensemble",
-     "iso": 0,
-     "zoom": 0.33,
-     "ecran": [
-      0,
-      -154
+   "sous_titre": "Si vous avez de l'argent et que vous vous rapprochez d'un *propriétaire terrien*, vous êtes un *acquéreur*.",
+   "etape": 1,
+   "plans": [
+    {
+     "fichier": "medias/carte.jpg",
+     "cadre": {
+      "zoom": 1.0,
+      "centre": [
+       0.5,
+       0.5
+      ]
+     },
+     "derive": 0.0,
+     "mouvements": [
+      {
+       "debut": 0.35,
+       "duree": 2.3,
+       "zoom": 2.0,
+       "centre": [
+        0.47,
+        0.8
+       ]
+      }
      ]
     },
-    "voyage": 2.4
-   },
-   "elements": [
     {
-     "type": "surbrillance",
-     "parcelle": [
-      2,
-      3,
-      2
-     ],
-     "couleur": "rouge",
-     "debut": 1.6
-    },
-    {
-     "type": "panneau",
-     "parcelle": [
-      2,
-      3,
-      2
-     ],
-     "texte": "TERRAIN\nÀ VENDRE",
-     "debut": 1.8
-    },
-    {
-     "type": "titre",
-     "texte": "TITRE *COURT*",
-     "y": 420,
-     "taille": 76,
-     "surligne": true,
-     "debut": 1.2
+     "fichier": "medias/01-accord.jpg",
+     "debut": "@rapprochez",
+     "entree": "portail",
+     "fondu": 0.8,
+     "ajuste": true,
+     "ajuste_y": 1000,
+     "derive": 0.014,
+     "depuis": [
+      0.1,
+      0.78,
+      0.68,
+      0.96
+     ]
     }
-   ]
-  },
-  {
-   "sous_titre": "À ÉCRIRE : le problème, raconté simplement.",
-   "pause": 0.3,
-   "etape": 0,
-   "camera": {
-    "parcelle": [
-     2,
-     3,
-     2
-    ],
-    "zoom": 1.45
-   },
-   "flou": 7,
-   "voile": 0.15,
+   ],
    "elements": [
     {
-     "type": "titre",
-     "texte": "LE *PROBLÈME*",
-     "y": 420,
-     "taille": 66,
-     "surligne": true,
-     "debut": 0.1
-    },
-    {
-     "type": "personne",
-     "role": "vendeur",
-     "x": 290,
-     "y": 1290,
-     "taille": 600,
-     "emotion": "content",
-     "geste": "pointe",
-     "debut": 0.15,
-     "bulle": "À ÉCRIRE",
-     "bulle_debut": 0.8
-    },
-    {
-     "type": "personne",
-     "role": "acheteur",
-     "x": 800,
-     "y": 1290,
-     "taille": 600,
-     "emotion": "neutre",
-     "geste": "argent",
-     "debut": 0.35,
-     "emotion_apres": {
-      "debut": 1.6,
-      "emotion": "inquiet"
+     "type": "equation",
+     "y": 385,
+     "taille": 40,
+     "termes": [
+      {
+       "texte": "Argent",
+       "icone": "argent",
+       "debut": "@l'argent"
+      },
+      {
+       "texte": "Propriétaire terrien",
+       "icone": "maison",
+       "debut": "@propriétaire"
+      }
+     ],
+     "debut": "@l'argent",
+     "resultat": {
+      "texte": "ACQUÉREUR",
+      "icone": "personne",
+      "debut": "@acquéreur"
      }
     }
-   ]
+   ],
+   "fond": "video",
+   "transition": "coupe"
   },
   {
-   "sous_titre": "À ÉCRIRE : la vérification à faire, et qui la délivre.",
-   "pause": 0.3,
-   "etape": 1,
-   "camera": {
-    "lieu": "conservation",
-    "zoom": 1.2
-   },
-   "elements": [
+   "sous_titre": "Si vous achetez des *bornes* et faites venir un *géomètre* sur le terrain, vous obtenez un *plan de bornage*.",
+   "etape": 2,
+   "plans": [
     {
-     "type": "document",
-     "numero": 1,
-     "titre": "TITRE FONCIER",
-     "depuis": "conservation",
-     "x": 660,
-     "y": 1010,
-     "echelle": 0.6,
-     "debut": 0.3
+     "suite": true,
+     "ajuste": true,
+     "ajuste_y": 1000,
+     "derive": 0.014,
+     "mouvements": []
     },
     {
-     "type": "personne",
-     "role": "conservateur",
-     "x": 225,
-     "y": 1290,
-     "taille": 470,
-     "geste": "pointe",
-     "emotion": "content",
-     "nom": "Conservateur foncier",
-     "debut": 0.2
+     "fichier": "medias/carte.jpg",
+     "debut": 0.05,
+     "entree": "retour",
+     "vers": [
+      0.1,
+      0.78,
+      0.68,
+      0.96
+     ],
+     "fondu": 0.55,
+     "cadre": {
+      "zoom": 2.0,
+      "centre": [
+       0.47,
+       0.8
+      ]
+     },
+     "derive": 0.0,
+     "mouvements": [
+      {
+       "debut": 0.25,
+       "duree": 1.0,
+       "zoom": 1.6,
+       "centre": [
+        0.56,
+        0.66
+       ]
+      }
+     ]
+    },
+    {
+     "fichier": "medias/02-bornes.jpg",
+     "debut": "@bornes+0.1",
+     "entree": "portail",
+     "fondu": 0.65,
+     "ajuste": true,
+     "ajuste_y": 1000,
+     "derive": 0.014,
+     "depuis": [
+      0.36,
+      0.6,
+      0.72,
+      0.72
+     ]
+    },
+    {
+     "fichier": "medias/03-geometre.jpg",
+     "debut": "@géomètre-0.1",
+     "entree": "fondu",
+     "fondu": 0.35,
+     "ajuste": true,
+     "ajuste_y": 1000,
+     "derive": 0.014
+    },
+    {
+     "fichier": "medias/04-plan-bornage.jpg",
+     "debut": "@plan-0.15",
+     "entree": "fondu",
+     "fondu": 0.35,
+     "ajuste": true,
+     "ajuste_y": 1000,
+     "derive": 0.008
     }
-   ]
-  },
-  {
-   "sous_titre": "Avant de payer, contactez *Géomètre Topo* sur WhatsApp.",
-   "camera": {
-    "vue": "ensemble",
-    "zoom": 0.36,
-    "ecran": [
-     0,
-     -150
-    ]
-   },
-   "voile": 0.4,
-   "flou": 3,
-   "voyage": 1.4,
+   ],
    "elements": [
     {
-     "type": "logo",
+     "type": "equation",
+     "y": 385,
+     "taille": 40,
+     "termes": [
+      {
+       "texte": "Bornes",
+       "icone": "borne",
+       "debut": "@bornes"
+      },
+      {
+       "texte": "Géomètre",
+       "icone": "personne",
+       "debut": "@géomètre"
+      }
+     ],
+     "debut": "@bornes",
+     "resultat": {
+      "texte": "PLAN DE BORNAGE",
+      "icone": "plan",
+      "debut": "@plan"
+     }
+    },
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.136,
+       0.299
+      ],
+      [
+       0.626,
+       0.286
+      ],
+      [
+       0.762,
+       0.649
+      ],
+      [
+       0.253,
+       0.747
+      ]
+     ],
+     "ferme": true,
+     "sommets": true,
+     "remplir": 0.22,
+     "duree": 0.9,
+     "couleur": "accent",
+     "debut": "@plan+0.3"
+    }
+   ],
+   "fond": "video",
+   "transition": "coupe"
+  },
+  {
+   "sous_titre": "Si vous adressez ensuite une *demande de morcellement* au cadastre, vous obtenez un *numéro d'enregistrement*.",
+   "etape": 3,
+   "plans": [
+    {
+     "suite": true,
+     "ajuste": true,
+     "ajuste_y": 1000,
+     "derive": 0.008,
+     "mouvements": []
+    },
+    {
+     "fichier": "medias/carte.jpg",
+     "debut": 0.05,
+     "entree": "retour",
+     "vers": [
+      0.17,
+      0.61,
+      0.96,
+      0.73
+     ],
+     "fondu": 0.6,
+     "cadre": {
+      "zoom": 1.25,
+      "centre": [
+       0.565,
+       0.67
+      ]
+     },
+     "derive": 0.0,
+     "mouvements": [
+      {
+       "debut": "@cadastre-0.45",
+       "duree": 1.25,
+       "zoom": 2.2,
+       "centre": [
+        0.64,
+        0.41
+       ]
+      }
+     ]
+    },
+    {
+     "fichier": "medias/05-guichet-cadastre.jpg",
+     "debut": "@obtenez",
+     "entree": "portail",
+     "fondu": 0.7,
+     "ajuste": true,
+     "ajuste_y": 1000,
+     "derive": 0.014,
+     "depuis": [
+      0.46,
+      0.4,
+      0.7,
+      0.47
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.33,
+       0.59
+      ],
+      [
+       0.995,
+       0.612
+      ],
+      [
+       0.865,
+       0.75
+      ],
+      [
+       0.135,
+       0.694
+      ]
+     ],
+     "ferme": true,
+     "sommets": false,
+     "remplir": 0.14,
+     "duree": 0.8,
+     "couleur": "blanc",
+     "debut": "@demande",
+     "fin": "@obtenez"
+    },
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.375,
+       0.621
+      ],
+      [
+       0.957,
+       0.645
+      ],
+      [
+       0.797,
+       0.723
+      ],
+      [
+       0.172,
+       0.674
+      ]
+     ],
+     "ferme": true,
+     "sommets": true,
+     "remplir": 0.32,
+     "duree": 0.9,
+     "couleur": "accent",
+     "debut": "@morcellement",
+     "fin": "@obtenez"
+    },
+    {
+     "type": "equation",
+     "y": 385,
+     "taille": 38,
+     "termes": [
+      {
+       "texte": "Demande de morcellement",
+       "icone": "document",
+       "debut": "@demande"
+      },
+      {
+       "texte": "Cadastre",
+       "icone": "cadastre",
+       "debut": "@cadastre"
+      }
+     ],
+     "debut": "@demande",
+     "resultat": {
+      "texte": "N° D'ENREGISTREMENT",
+      "icone": "tampon",
+      "debut": "@numéro"
+     }
+    }
+   ],
+   "fond": "video",
+   "transition": "coupe"
+  },
+  {
+   "sous_titre": "Mais votre terrain n'est *pas pour autant sécurisé*.",
+   "etape": 3,
+   "plans": [
+    {
+     "suite": true,
+     "ajuste": true,
+     "ajuste_y": 1000,
+     "derive": 0.014,
+     "mouvements": []
+    },
+    {
+     "fichier": "medias/06-cadenas-ouvert.jpg",
+     "debut": "@Mais",
+     "entree": "fondu",
+     "fondu": 0.35,
+     "ajuste": true,
+     "ajuste_y": 1000,
+     "derive": 0.02,
+     "flash": true
+    }
+   ],
+   "elements": [
+    {
+     "type": "tampon",
+     "texte": "PAS SÉCURISÉ",
+     "couleur": "rouge",
+     "fond": "blanc",
+     "x": 540,
+     "y": 400,
+     "taille": 84,
+     "angle": -7,
+     "debut": "@autant+0.15"
+    }
+   ],
+   "pause": 0.5,
+   "fond": "video",
+   "transition": "coupe"
+  },
+  {
+   "sous_titre": "Vous faites alors *plusieurs démarches* pour mettre à jour le *titre foncier* du propriétaire terrien.",
+   "etape": 4,
+   "plans": [
+    {
+     "suite": true,
+     "ajuste": true,
+     "ajuste_y": 1000,
+     "derive": 0.02,
+     "mouvements": []
+    },
+    {
+     "fichier": "medias/carte.jpg",
+     "debut": 0.05,
+     "entree": "retour",
+     "vers": [
+      0.74,
+      0.68,
+      0.86,
+      0.745
+     ],
+     "fondu": 0.55,
+     "cadre": {
+      "zoom": 1.6,
+      "centre": [
+       0.7,
+       0.64
+      ]
+     },
+     "derive": 0.0,
+     "mouvements": [
+      {
+       "debut": 0.3,
+       "duree": 1.3,
+       "zoom": 2.0,
+       "centre": [
+        0.62,
+        0.26
+       ]
+      }
+     ]
+    },
+    {
+     "fichier": "medias/07-demarches.jpg",
+     "debut": "@démarches+0.15",
+     "entree": "portail",
+     "fondu": 0.65,
+     "ajuste": true,
+     "ajuste_y": 1000,
+     "derive": 0.02,
+     "depuis": [
+      0.55,
+      0.235,
+      0.72,
+      0.3
+     ]
+    },
+    {
+     "fichier": "medias/08-titre-foncier-mere.jpg",
+     "debut": "@titre-0.1",
+     "entree": "fondu",
+     "fondu": 0.35,
+     "ajuste": true,
+     "ajuste_y": 1000,
+     "derive": 0.008
+    }
+   ],
+   "elements": [
+    {
+     "type": "equation",
+     "y": 385,
+     "taille": 40,
+     "termes": [
+      {
+       "texte": "Démarches",
+       "icone": "sablier",
+       "debut": "@plusieurs"
+      },
+      {
+       "texte": "Titre foncier",
+       "icone": "certificat",
+       "debut": "@titre"
+      }
+     ],
+     "debut": "@plusieurs",
+     "reste": true
+    },
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.528,
+       0.349
+      ],
+      [
+       0.749,
+       0.362
+      ],
+      [
+       0.677,
+       0.66
+      ],
+      [
+       0.406,
+       0.605
+      ]
+     ],
+     "ferme": true,
+     "sommets": true,
+     "remplir": 0.3,
+     "duree": 0.8,
+     "couleur": "accent",
+     "debut": "@foncier+0.15",
+     "reste": true
+    }
+   ],
+   "fond": "video",
+   "transition": "coupe"
+  },
+  {
+   "sous_titre": "Vous obtenez un *dossier technique complet*.",
+   "etape": 4,
+   "plans": [
+    {
+     "suite": true,
+     "ajuste": true,
+     "ajuste_y": 1000,
+     "derive": 0.008,
+     "mouvements": []
+    },
+    {
+     "fichier": "medias/09-dossier-technique.jpg",
+     "debut": "@dossier-0.25",
+     "entree": "fondu",
+     "fondu": 0.35,
+     "ajuste": true,
+     "ajuste_y": 1000,
+     "derive": 0.016
+    }
+   ],
+   "elements": [
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.528,
+       0.349
+      ],
+      [
+       0.749,
+       0.362
+      ],
+      [
+       0.677,
+       0.66
+      ],
+      [
+       0.406,
+       0.605
+      ]
+     ],
+     "ferme": true,
+     "sommets": true,
+     "remplir": 0.3,
+     "duree": 0.8,
+     "couleur": "accent",
+     "debut": -2,
+     "fin": "@dossier-0.1"
+    },
+    {
+     "type": "equation",
+     "y": 385,
+     "taille": 38,
+     "termes": [
+      {
+       "texte": "Démarches",
+       "icone": "sablier",
+       "debut": -3
+      },
+      {
+       "texte": "Titre foncier",
+       "icone": "certificat",
+       "debut": -3
+      }
+     ],
+     "debut": 0,
+     "anim": "aucune",
+     "resultat": {
+      "texte": "DOSSIER TECHNIQUE COMPLET",
+      "icone": "document",
+      "debut": "@dossier"
+     }
+    }
+   ],
+   "pause": 0.1,
+   "fond": "video",
+   "transition": "coupe"
+  },
+  {
+   "sous_titre": "Mais tout ceci ne garantit pas que le terrain est déjà *vraiment à vous*.",
+   "etape": 5,
+   "plans": [
+    {
+     "suite": true,
+     "ajuste": true,
+     "ajuste_y": 1000,
+     "derive": 0.016,
+     "mouvements": []
+    },
+    {
+     "fichier": "medias/carte.jpg",
+     "debut": 0.05,
+     "entree": "retour",
+     "vers": [
+      0.67,
+      0.22,
+      0.86,
+      0.295
+     ],
+     "fondu": 0.55,
+     "cadre": {
+      "zoom": 2.0,
+      "centre": [
+       0.62,
+       0.26
+      ]
+     },
+     "derive": 0.0,
+     "mouvements": [
+      {
+       "debut": 0.45,
+       "duree": 1.6,
+       "zoom": 1.45,
+       "centre": [
+        0.565,
+        0.66
+       ]
+      }
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "cible",
+     "image": [
+      2127,
+      4494
+     ],
+     "rayon": [
+      330,
+      120
+     ],
+     "symbole": "?",
+     "couleur": "rouge",
+     "debut": "@terrain+0.2"
+    },
+    {
+     "type": "titre",
+     "texte": "PAS ENCORE\n*À VOUS*",
+     "style": "rouge",
      "y": 430,
-     "largeur": 520,
-     "debut": 0.1
+     "taille": 80,
+     "surligne": true,
+     "debut": "@vraiment"
+    }
+   ],
+   "fond": "video",
+   "transition": "coupe"
+  },
+  {
+   "sous_titre": "Vous vous rendez alors chez un *notaire*, avec votre *dossier de morcellement*.",
+   "etape": 5,
+   "plans": [
+    {
+     "suite": true,
+     "derive": 0.0,
+     "mouvements": [
+      {
+       "debut": 0.15,
+       "duree": 1.7,
+       "zoom": 2.4,
+       "centre": [
+        0.79,
+        0.13
+       ]
+      }
+     ]
+    },
+    {
+     "fichier": "medias/10-notaire.jpg",
+     "debut": "@notaire+0.15",
+     "entree": "portail",
+     "fondu": 0.7,
+     "ajuste": true,
+     "ajuste_y": 1000,
+     "derive": 0.014,
+     "depuis": [
+      0.7,
+      0.1,
+      0.88,
+      0.175
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "equation",
+     "y": 385,
+     "taille": 36,
+     "termes": [
+      {
+       "texte": "Notaire",
+       "icone": "balance",
+       "debut": "@notaire"
+      },
+      {
+       "texte": "Dossier de morcellement",
+       "icone": "document",
+       "debut": "@dossier"
+      }
+     ],
+     "debut": "@notaire",
+     "reste": true
+    }
+   ],
+   "fond": "video",
+   "transition": "coupe"
+  },
+  {
+   "sous_titre": "Il fait la *mise à jour juridique* de tout ce qui concerne votre parcelle.",
+   "etape": 5,
+   "plans": [
+    {
+     "suite": true,
+     "ajuste": true,
+     "ajuste_y": 1000,
+     "derive": 0.0,
+     "mouvements": [
+      {
+       "debut": 0.25,
+       "duree": 3.2,
+       "zoom": 1.3,
+       "centre": [
+        0.52,
+        0.6
+       ]
+      }
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "equation",
+     "y": 385,
+     "taille": 36,
+     "termes": [
+      {
+       "texte": "Notaire",
+       "icone": "balance",
+       "debut": -3
+      },
+      {
+       "texte": "Dossier de morcellement",
+       "icone": "document",
+       "debut": -3
+      }
+     ],
+     "debut": 0,
+     "anim": "aucune",
+     "reste": true
+    },
+    {
+     "type": "etiquette",
+     "texte": "Mise à jour juridique",
+     "style": "accent",
+     "point": [
+      0.5,
+      0.62
+     ],
+     "decalage": [
+      0,
+      -170
+     ],
+     "pointe": true,
+     "taille": 44,
+     "debut": "@mise"
+    }
+   ],
+   "fond": "video",
+   "transition": "coupe"
+  },
+  {
+   "sous_titre": "Vous obtenez ainsi un *acte de vente*.",
+   "etape": 6,
+   "plans": [
+    {
+     "suite": true,
+     "ajuste": true,
+     "ajuste_y": 1000,
+     "derive": 0.0,
+     "mouvements": []
+    },
+    {
+     "fichier": "medias/11-acte-de-vente.jpg",
+     "debut": "@obtenez",
+     "entree": "fondu",
+     "fondu": 0.35,
+     "ajuste": true,
+     "ajuste_y": 980,
+     "derive": 0.02
+    }
+   ],
+   "elements": [
+    {
+     "type": "equation",
+     "y": 385,
+     "taille": 36,
+     "termes": [
+      {
+       "texte": "Notaire",
+       "icone": "balance",
+       "debut": -3
+      },
+      {
+       "texte": "Dossier de morcellement",
+       "icone": "document",
+       "debut": -3
+      }
+     ],
+     "debut": 0,
+     "anim": "aucune",
+     "resultat": {
+      "texte": "ACTE DE VENTE",
+      "icone": "signature",
+      "debut": "@acte"
+     }
+    }
+   ],
+   "pause": 0.1,
+   "fond": "video",
+   "transition": "coupe"
+  },
+  {
+   "sous_titre": "Si ce contenu vous a intéressé, laissez un *pouce bleu* et *abonnez-vous* pour ne rien rater.",
+   "etape": 6,
+   "plans": [
+    {
+     "suite": true,
+     "ajuste": true,
+     "ajuste_y": 980,
+     "derive": 0.02,
+     "mouvements": []
+    },
+    {
+     "fichier": "medias/carte.jpg",
+     "debut": 0.05,
+     "entree": "retour",
+     "vers": [
+      0.64,
+      0.08,
+      0.94,
+      0.17
+     ],
+     "fondu": 0.6,
+     "cadre": {
+      "zoom": 2.4,
+      "centre": [
+       0.79,
+       0.13
+      ]
+     },
+     "derive": 0.0,
+     "mouvements": [
+      {
+       "debut": 0.4,
+       "duree": 2.4,
+       "zoom": 1.0,
+       "centre": [
+        0.5,
+        0.5
+       ]
+      }
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "epingle",
+     "point": [
+      0.59,
+      0.86
+     ],
+     "numero": 1,
+     "taille": 34,
+     "debut": 1.05,
+     "coche": 1.68
+    },
+    {
+     "type": "epingle",
+     "point": [
+      0.565,
+      0.655
+     ],
+     "numero": 2,
+     "taille": 34,
+     "debut": 1.2,
+     "coche": 1.8599999999999999
+    },
+    {
+     "type": "epingle",
+     "point": [
+      0.64,
+      0.43
+     ],
+     "numero": 3,
+     "taille": 34,
+     "debut": 1.35,
+     "coche": 2.04
+    },
+    {
+     "type": "epingle",
+     "point": [
+      0.62,
+      0.255
+     ],
+     "numero": 4,
+     "taille": 34,
+     "debut": 1.5,
+     "coche": 2.2199999999999998
+    },
+    {
+     "type": "epingle",
+     "point": [
+      0.79,
+      0.15
+     ],
+     "numero": 5,
+     "taille": 34,
+     "debut": 1.65,
+     "coche": 2.4
+    },
+    {
+     "type": "bouton",
+     "texte": "J'aime",
+     "icone": "pouce",
+     "style": "sombre",
+     "x": 300,
+     "y": 1120,
+     "taille": 48,
+     "debut": "@pouce",
+     "clic": "@bleu+0.1"
+    },
+    {
+     "type": "bouton",
+     "texte": "S'abonner",
+     "icone": "cloche",
+     "style": "accent",
+     "x": 755,
+     "y": 1120,
+     "taille": 48,
+     "debut": "@abonnez",
+     "clic": "@rater",
+     "apres": "Abonné"
+    }
+   ],
+   "fond": "video",
+   "transition": "coupe"
+  },
+  {
+   "sous_titre": "Besoin d'un *suivi particulier* pour votre dossier ? Laissez un commentaire : *Géomètre Topo* vous accompagne.",
+   "etape": 6,
+   "plans": [
+    {
+     "suite": true,
+     "derive": 0.0,
+     "mouvements": []
+    },
+    {
+     "fichier": "medias/12-accompagnement.jpg",
+     "debut": "@suivi",
+     "entree": "portail",
+     "fondu": 0.8,
+     "ajuste": true,
+     "ajuste_y": 900,
+     "derive": 0.012,
+     "depuis": [
+      0.3,
+      0.6,
+      0.85,
+      0.73
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "commentaire",
+     "texte": "SUIVI",
+     "y": 1250,
+     "debut": "@Laissez-0.2",
+     "frappe": "@Laissez+0.2",
+     "envoi": "@commentaire+0.3",
+     "fin": "@Géomètre-0.1"
+    },
+    {
+     "type": "logo",
+     "y": 400,
+     "largeur": 560,
+     "fond": "fond",
+     "debut": "@Géomètre"
     },
     {
      "type": "bouton",
      "texte": "WhatsApp  +237 697 813 446",
      "icone": "telephone",
      "style": "vert",
-     "y": 1200,
+     "y": 1220,
      "taille": 44,
-     "debut": "@contactez",
-     "clic": "@WhatsApp"
+     "debut": "@accompagne"
     },
     {
      "type": "etiquette",
      "texte": "geometre-topo.vercel.app",
      "style": "clair",
      "x": 540,
-     "y": 1320,
+     "y": 1345,
      "taille": 40,
-     "debut": "@Topo"
+     "debut": "@accompagne+0.4"
     }
-   ]
+   ],
+   "fond": "video",
+   "transition": "coupe"
   }
  ],
  "couverture": {
-  "camera": {
-   "parcelle": [
-    2,
-    3,
-    2
-   ],
-   "zoom": 1.1,
-   "ecran": [
-    -60,
-    60
-   ]
-  },
+  "fond": "video",
+  "plans": [
+   {
+    "fichier": "medias/carte.jpg",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  ],
   "elements": [
    {
-    "type": "surbrillance",
-    "parcelle": [
-     2,
-     3,
-     2
-    ],
-    "couleur": "rouge"
+    "type": "etiquette",
+    "texte": "ACHAT D'UNE PARCELLE",
+    "x": 540,
+    "y": 300,
+    "style": "accent",
+    "taille": 46
    },
    {
     "type": "titre",
-    "texte": "TITRE\n*COURT*",
-    "y": 520,
-    "taille": 104,
-    "surligne": true
+    "texte": "VOUS AVEZ L'ARGENT ?\n*LE TERRAIN N'EST PAS ENCORE À VOUS*",
+    "y": 610,
+    "taille": 84,
+    "surligne": true,
+    "largeur": 900
    },
    {
-    "type": "personne",
-    "role": "acheteur",
-    "x": 850,
-    "y": 1420,
-    "taille": 560,
-    "emotion": "inquiet",
-    "geste": "tete"
+    "type": "tampon",
+    "texte": "LES 5 ÉTAPES",
+    "x": 540,
+    "y": 1060,
+    "taille": 80,
+    "angle": -7,
+    "fond": "blanc",
+    "couleur": "rouge"
    },
    {
     "type": "etiquette",
