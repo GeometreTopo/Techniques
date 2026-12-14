@@ -12,6 +12,9 @@ Chaque phrase est générée puis réécoutée par une transcription locale (fas
 Produit dans projets/<p>/<vers>/ :
     voix-complete.wav        les phrases des scènes, séparées par un silence
     voix-complete.mots.json  l'horodatage mot à mot, au format lu par « voix.py aligner »
+    scenes/sceneNN.wav, .json  chaque phrase retenue, à part
+Refaire une phrase : --scenes 4 --graine 11 (par exemple) dans le même dossier. Seules ces phrases sont générées ;
+les autres sont reprises de scenes/ (si leur texte n'a pas changé) et la voix complète est réassemblée.
 Ensuite, avec le Python habituel, la découpe en scènes et le calage des sous-titres :
     python3 moteur/voix.py aligner projets/<p> <vers>/voix-complete.wav <vers>/voix-complete.mots.json
 Cette dernière commande remplace audio/sceneNN.mp3 : seulement si le propriétaire a choisi cette voix.
@@ -58,13 +61,27 @@ def ecouter(w, x, sr):
     return mots
 
 
+def _son(n):
+    """Forme sonore approchée d'un mot normalisé, pour ne pas compter comme faute une orthographe que l'oreille ne
+    distingue pas : « sécurisée » = « sécurisé », « terriens » = « terrien », « morsellement » = « morcellement »."""
+    s = re.sub(r"c(?=[eiy])", "s", n)
+    s = re.sub(r"(.)\1+", r"\1", s)
+    return re.sub(r"(?:es|s|x|e)$", "", s) if len(s) > 3 else s
+
+
 def controler(attendu, mots):
-    """(part des mots attendus retrouvés dans l'ordre, indice du dernier mot reconnu qui appartient à la phrase)."""
-    a = [n for n in (_norm(m) for m in attendu.split()) if n]
-    r = [_norm(m["text"]) for m in mots]
+    """(part des mots attendus retrouvés dans l'ordre, indice du dernier mot reconnu qui appartient à la phrase).
+    Après le dernier mot retrouvé, un mot reconnu proche du mot attendu suivant (« sécurité » pour « sécurisé »)
+    appartient encore à la phrase : la transcription l'a mal écrit, ce n'est pas un surplus à couper."""
+    a = [_son(n) for n in (_norm(m) for m in attendu.split()) if n]
+    r = [_son(_norm(m["text"])) for m in mots]
     blocs = [b for b in difflib.SequenceMatcher(None, a, r, autojunk=False).get_matching_blocks() if b.size]
-    dernier = max((b.b + b.size - 1 for b in blocs), default=None)
-    return sum(b.size for b in blocs) / max(1, len(a)), dernier
+    if not blocs: return 0.0, None
+    fin = max(blocs, key=lambda b: b.b + b.size)
+    ia, ir = fin.a + fin.size, fin.b + fin.size
+    while ia < len(a) and ir < len(r) and difflib.SequenceMatcher(None, a[ia], r[ir]).ratio() >= 0.6:
+        ia += 1; ir += 1
+    return sum(b.size for b in blocs) / max(1, len(a)), ir - 1
 
 
 def couper(x, sr, t_fin, t_parasite):
@@ -135,7 +152,9 @@ def main():
           f", expressivité {a.exageration}, cfg {a.cfg}, graine {a.graine}", flush=True)
 
     blanc = np.zeros(int(a.silence * m.sr), dtype=np.float32)
-    morceaux, tous, t_cur, attendus, retrouves = [], [], 0.0, 0, 0
+    import soundfile as sf
+    dossier = os.path.join(sortie, "scenes"); os.makedirs(dossier, exist_ok=True)
+    retenues = {}                                  # scène -> (prise coupée, mots relatifs, part des mots, mots attendus)
     for num, texte in textes:
         dit, meilleure = preparer(texte), None
         for essai in range(a.essais):
@@ -148,6 +167,7 @@ def main():
             propre = der is not None and der == len(mots) - 1
             print(f"  scène {num}, prise {essai + 1} : {len(x) / m.sr:.1f} s, {score:.0%} des mots"
                   f"{'' if propre else ', surplus après la phrase'} ({time.time() - t1:.0f} s)", flush=True)
+            if score < 1 or not propre: print("    entendu : " + " ".join(g["text"] for g in mots), flush=True)
             cle = (score, propre)                 # d'abord les mots (un surplus se coupe, un mot manquant non)
             if meilleure is None or cle > meilleure[0]: meilleure = (cle, x, mots, score, der)
             if score >= a.seuil and propre: break
@@ -158,12 +178,35 @@ def main():
         x = couper(x, m.sr, mots[der]["end"], mots[der + 1]["start"] if der + 1 < len(mots) else None)
         if avant - len(x) > 0.2 * m.sr: print(f"    {(avant - len(x)) / m.sr:.1f} s coupées après la phrase")
         n_att = len([n for n in (_norm(v) for v in dit.split()) if n])
+        fin = len(x) / m.sr
+        rel = [{"text": g["text"], "start": round(min(g["start"], fin), 3), "end": round(min(g["end"], fin), 3)}
+               for g in mots[:der + 1]]
+        sf.write(os.path.join(dossier, f"scene{num:02d}.wav"), x, m.sr, subtype="PCM_16")
+        json.dump({"texte": dit, "score": score, "attendus": n_att, "words": rel},
+                  open(os.path.join(dossier, f"scene{num:02d}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        retenues[num] = (x, rel, score, n_att)
+
+    # Assemblage dans l'ordre du storyboard : les phrases générées ici et, avec --scenes, les autres phrases déjà
+    # retenues dans scenes/ (seulement si leur texte n'a pas changé depuis).
+    morceaux, tous, t_cur, attendus, retrouves = [], [], 0.0, 0, 0
+    for i, sc in enumerate(sb["scenes"]):
+        num, texte = i + 1, texte_parle(sc)
+        if not texte: continue
+        if num not in retenues:
+            pj = os.path.join(dossier, f"scene{num:02d}.json"); pw = pj[:-5] + ".wav"
+            if not (os.path.exists(pj) and os.path.exists(pw)): continue
+            d = json.load(open(pj, encoding="utf-8"))
+            if d.get("texte") != preparer(texte):
+                print(f"  ! scène {num} : texte changé depuis sa prise, non reprise (à refaire : --scenes {num})"); continue
+            y, sr = sf.read(pw, dtype="float32")
+            if sr != m.sr: sys.exit(f"{pw} : {sr} Hz au lieu de {m.sr}")
+            retenues[num] = (y, d["words"], d["score"], d["attendus"])
+            print(f"  scène {num} : reprise de {os.path.relpath(pw, sortie)}")
+        x, rel, score, n_att = retenues[num]
         attendus += n_att; retrouves += round(score * n_att)
         if morceaux: morceaux.append(blanc); t_cur += len(blanc) / m.sr
-        fin = len(x) / m.sr
-        tous += [{"text": g["text"], "start": round(t_cur + min(g["start"], fin), 3), "end": round(t_cur + min(g["end"], fin), 3)}
-                 for g in mots[:der + 1]]
-        morceaux.append(x); t_cur += fin
+        tous += [{"text": g["text"], "start": round(t_cur + g["start"], 3), "end": round(t_cur + g["end"], 3)} for g in rel]
+        morceaux.append(x); t_cur += len(x) / m.sr
 
     tout = np.concatenate(morceaux)
     wav_out = os.path.join(sortie, "voix-complete.wav")

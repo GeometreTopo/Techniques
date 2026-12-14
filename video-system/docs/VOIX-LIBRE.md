@@ -31,18 +31,28 @@ cd video-system
 .venv-voix/bin/python moteur/voix_libre.py projets/<p> --scenes 1,2     # essai sur deux phrases
 .venv-voix/bin/python moteur/voix_libre.py projets/<p> --reference marque/voix-libre/autre-voix.wav   # autre voix
 ```
-La sortie va dans `projets/<p>/audio-libre/` (non versionné) : `voix-complete.wav` et `voix-complete.mots.json`.
+La sortie va dans `projets/<p>/audio-libre/` (non versionné) : `voix-complete.wav` et `voix-complete.mots.json`, et
+chaque phrase retenue à part dans `scenes/` (`sceneNN.wav`, `sceneNN.json`).
 
 Pour chaque phrase, le script :
 1. nettoie le texte. Il retire en particulier l'espace que la typographie française met avant `? ! : ;`, qui fait divaguer
    le modèle ;
 2. génère la phrase avec une graine fixe : même texte, même voix ;
-3. la réécoute avec une transcription locale (faster-whisper) et compte les mots retrouvés ;
-4. coupe au premier silence ce que le modèle a ajouté après la phrase ;
+3. la réécoute avec une transcription locale (faster-whisper) et compte les mots retrouvés. Les mots se comparent par
+   leur son : « sécurisée » vaut « sécurisé », « morsellement » vaut « morcellement » ;
+4. coupe au premier silence ce que le modèle a ajouté après la phrase. Un dernier mot mal écrit par la transcription
+   (« sécurité » pour « sécurisé ») reste dans la phrase : il n'est pas pris pour un surplus ;
 5. refait la phrase avec une autre graine si un mot manque ou si un surplus est entendu, dans la limite de 3 prises.
 
 À la fin, le script affiche un bilan, par exemple « 77/80 mots retrouvés ». Une phrase sous 90 % est signalée
-« à réécouter ».
+« à réécouter », avec ce que la transcription a entendu.
+
+**Contrôle indépendant** : la transcription « small » du script se trompe parfois (« Tupo » pour « Topo »). Avant de
+brancher la voix, relire la voix complète avec Whisper « large-v3 » et comparer au script, phrase par phrase.
+
+**Refaire une phrase** sans toucher aux autres : relancer dans le même dossier avec `--scenes`, par exemple
+`--scenes 4,8`, et si besoin une autre `--graine`. Seules ces phrases sont générées ; les autres sont reprises de
+`scenes/` (si leur texte n'a pas changé) et la voix complète est réassemblée.
 
 **Brancher la voix dans la vidéo, seulement si le propriétaire a choisi cette voix.** `aligner` remplace
 `audio/sceneNN.mp3`. Les MP3 ElevenLabs restent récupérables dans l'historique Git.
