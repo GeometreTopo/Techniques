@@ -107,6 +107,9 @@ la copie dans `sortie/<p>/` si elle y manque. Pas besoin de `--rendre`. Exemple 
   Les vidéos rendues (`sortie/`, non versionné) partent encore par l'envoi direct : en cas de refus, publier à la main
   avec `video.mp4`, `couverture.jpg` et `publication.txt`, ou héberger la vidéo à une adresse publique si le propriétaire
   l'accepte.
+- **Secours obligatoire :** si Instagram refuse la vidéo, le rappel envoie aussitôt au propriétaire (SendUserFile, proactif)
+  `video.mp4`, `couverture.jpg` et `publication.txt`, avec l'heure à laquelle publier à la main. Aucune date ne doit passer
+  sans publication ni fichiers envoyés (l'Instagram de la 002 a été manqué le 14 décembre).
 
 Sources :
 - [Reels Publishing API](https://developers.facebook.com/docs/video-api/guides/reels-publishing)
