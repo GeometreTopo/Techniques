@@ -120,7 +120,8 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   à publier à sa demande du 15 décembre : `008-terrain-perdu-dette-maintenue` (72 s, « Scénario illustratif »),
   `009-titre-foncier-retire` (36 s ; art. 2, al. 3 et 4, du décret 76/165 modifié en 2005 : vérifié),
   `010-clause-inalienabilite` (motion 30 s), `011-immatriculation-directe` (2 min 40 ; **déjà publiée par lui le
-  5 décembre** sans sa miniature ; la miniature tutoie). Versionnées sans réencodage (`video.mp4`), avec couverture,
+  5 décembre** sans sa miniature, republication le 4 janvier confirmée par lui ; la miniature tutoie). Versionnées sans
+  réencodage (`video.mp4`), avec couverture,
   `video.json` et texte du post. Laissées telles quelles.
 - **Publication (10 décembre 2026)** : jeton de la Page en secret réseau (environnement par défaut, choix du propriétaire), app
   Meta « Geometre Topo Publication » en ligne. Programmé à sa demande : 002 lundi 14 déc. 18 h, 006 mercredi 16 déc. 18 h, 003 mercredi 23 déc. 18 h,
