@@ -406,7 +406,10 @@ def main():
         if a.quand:
             quand = datetime.datetime.strptime(a.quand, "%Y-%m-%d %H:%M").replace(tzinfo=FUSEAU)
             ecart = (quand - datetime.datetime.now(FUSEAU)).total_seconds()
-            if not 600 < ecart < 29 * 86400: raise ErreurMeta("l'heure doit être entre 10 min et 29 jours d'ici")
+            if ecart >= 29 * 86400 or ("facebook" in reseaux and ecart <= 600):   # 10 min : contrainte de Facebook seul
+                raise ErreurMeta("l'heure doit être entre 10 min (Facebook) et 29 jours d'ici")
+            if ecart <= 0:                                  # rappel parti en retard : Instagram publie tout de suite
+                print(f"heure dépassée de {-ecart / 60:.0f} min : publication tout de suite", flush=True)
         emp = empreinte(fichier, texte)
         couverture = os.path.join(os.path.dirname(fichier), "couverture.jpg")
         if "facebook" in reseaux:
