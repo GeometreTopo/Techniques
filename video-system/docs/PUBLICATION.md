@@ -69,14 +69,19 @@ python3 moteur/publier.py projets/<p> --copie-instagram   # puis git add projets
 ```
 La copie (42 Mo au plus, sans liste d'édition) est publique dans le dépôt : Instagram va la chercher à son adresse GitHub
 (`video_url`). Le propriétaire l'a accepté le 15 décembre 2026, en sachant qu'elle reste dans l'historique du dépôt.
-Pour chaque date, un rappel (send_later) réveille la session environ 50 min avant l'heure. Claude lance alors, en
-arrière-plan avec un délai de 2 h :
+Pour chaque date, un rappel (send_later) réveille la session avant l'heure : 50 min avant pour 7 h, 1 h 45 avant pour 18 h
+(15:15Z). Les tâches qui démarrent entre 14:00Z et 17:00Z peuvent être retardées : la marge absorbe ce retard, et le
+script attend 2 h au plus. Claude lance alors, en arrière-plan avec un délai de 2 h :
 ```bash
 bash installer.sh && python3 moteur/publier.py projets/<p> --reseaux instagram --quand "2026-12-19 07:00"
 ```
 Le script prend la copie versionnée (ni rendu ni envoi direct), attend l'heure, vérifie que le Reel n'est pas déjà sur le
-compte, publie et note le lien. Claude contrôle la première image de la copie pendant l'attente, puis versionne
-`publications.json`.
+compte, publie et note le lien. Si le rappel part après l'heure, Instagram publie tout de suite. Claude contrôle la première
+image de la copie pendant l'attente, puis versionne `publications.json`.
+**Contrôle de rattrapage** : un second rappel réveille la session 15 min après chaque heure de publication. Il vérifie le
+Reel sur le compte (`instagram_doublon`) et le Facebook programmé (`published` du `video_id`). Il publie aussitôt sur
+Instagram ce qui manque, ou envoie les fichiers au propriétaire. Il ne republie jamais Facebook : il prévient seulement le
+propriétaire.
 Ne pas archiver la session tant que des rappels sont en attente.
 Ne pas reprendre pour Instagram la copie que rend Facebook (champ `source`) : elle est en 720p à 1,5 Mbit/s.
 

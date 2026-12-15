@@ -118,7 +118,8 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 - **Publication (10 décembre 2026)** : jeton de la Page en secret réseau (environnement par défaut, choix du propriétaire), app
   Meta « Geometre Topo Publication » en ligne. Programmé à sa demande : 002 lundi 14 déc. 18 h, 006 mercredi 16 déc. 18 h, 003 mercredi 23 déc. 18 h,
   004 samedi 19 déc. 7 h, 005 lundi 21 déc. 18 h, 007 samedi 26 déc. 7 h (heure du Cameroun). Facebook est programmé chez Meta. Instagram passe par
-  des rappels de session (send_later) 50 min avant l'heure (`docs/PUBLICATION.md`). Suivi : `projets/<p>/publications.json`.
+  des rappels de session (send_later) : 50 min avant 7 h, 1 h 45 avant 18 h, et un contrôle de rattrapage 15 min après chaque
+  heure (`docs/PUBLICATION.md`). Suivi : `projets/<p>/publications.json`.
   14 déc. : l'envoi direct Instagram est refusé au hasard (Meta le réserve aux applications « Facebook Login for Business »).
   L'Instagram de la 002 a été manqué le 14, puis publié le 15 à 8 h (rattrapage). Depuis, avec l'accord du propriétaire, chaque
   vidéo à publier sur Instagram a une **copie versionnée `projets/<p>/instagram.mp4`** (`publier.py --copie-instagram`, 42 Mo
