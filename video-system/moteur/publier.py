@@ -305,20 +305,27 @@ def url_publique(projet):
     return None
 
 
-def instagram_envoyer(ig, fichier, texte, offset_ms, url=None):
+def instagram_envoyer(ig, fichier, texte, offset_ms, url=None, essais=2):
     """Conteneur Reel. Avec url, Instagram va chercher la vidéo publique (video_url) : c'est la voie sûre, car l'envoi
-    direct (resumable) est réservé aux applications en « Facebook Login for Business » ; le nôtre est refusé au hasard."""
+    direct (resumable) est réservé aux applications en « Facebook Login for Business » ; le nôtre est refusé au hasard.
+    Un refus de traitement peut être passager (15 décembre 2026 : code 2207077 sur la 011, puis FINISHED avec un nouveau
+    conteneur) : avec url, un nouveau conteneur est créé une fois avant d'abandonner. Rien n'est publié ici."""
     p = {"media_type": "REELS", "caption": texte, "share_to_feed": "true", "thumb_offset": str(offset_ms)}
-    d = graph("POST", f"{ig}/media", data={**p, **({"video_url": url} if url else {"upload_type": "resumable"})})
-    cid = d["id"]
-    if not url: envoyer(d.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{VERSION}/{cid}", fichier)
-    for _ in range(60):
-        st = graph("GET", cid, params={"fields": "status_code,status"})
-        if st.get("status_code") == "FINISHED": return cid
-        if st.get("status_code") in ("ERROR", "EXPIRED"):
-            raise ErreurMeta(f"Instagram n'a pas pu traiter la vidéo : {st.get('status')}")
-        time.sleep(15)
-    raise ErreurMeta(f"Instagram : traitement trop long (conteneur {cid})")
+    for essai in range(1, essais + 1):
+        d = graph("POST", f"{ig}/media", data={**p, **({"video_url": url} if url else {"upload_type": "resumable"})})
+        cid = d["id"]
+        if not url: envoyer(d.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{VERSION}/{cid}", fichier)
+        for _ in range(60):
+            st = graph("GET", cid, params={"fields": "status_code,status"})
+            if st.get("status_code") == "FINISHED": return cid
+            if st.get("status_code") in ("ERROR", "EXPIRED"): break
+            time.sleep(15)
+        else:
+            raise ErreurMeta(f"Instagram : traitement trop long (conteneur {cid})")
+        if url and essai < essais:
+            print(f"Instagram : {st.get('status')} ; nouvel essai avec un nouveau conteneur", flush=True)
+            continue
+        raise ErreurMeta(f"Instagram n'a pas pu traiter la vidéo : {st.get('status')}")
 
 
 def instagram_doublon(ig, texte):

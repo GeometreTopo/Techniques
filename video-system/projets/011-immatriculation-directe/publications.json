@@ -1,0 +1,13 @@
+[
+ {
+  "date": "2026-12-15T17:45:14+01:00",
+  "reseau": "facebook",
+  "type": "video",
+  "etat": "SCHEDULED",
+  "video_id": "1058250210630799",
+  "lien": "https://www.facebook.com/reel/1058250210630799/",
+  "heure": "2027-01-04T18:00:00+01:00",
+  "empreinte": "b77643d6fc785e4c",
+  "fichier": "sortie/011-immatriculation-directe/publication-meta.mp4"
+ }
+]

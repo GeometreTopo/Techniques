@@ -87,7 +87,13 @@ Ne pas reprendre pour Instagram la copie que rend Facebook (champ `source`) : el
 
 **Vidéo fournie par le propriétaire** (montée hors du moteur) : la placer dans `projets/<p>/video.mp4`, sans métadonnées,
 avec `couverture.jpg` et `video.json` (`"couverture_en_ouverture"` : durée en secondes de la miniature au début). Le script
-la copie dans `sortie/<p>/` si elle y manque. Pas besoin de `--rendre`. Exemple : `projets/006-on-fera-les-papiers-apres`.
+la copie dans `sortie/<p>/` si elle y manque. Pas besoin de `--rendre`. Exemples : `projets/006-on-fera-les-papiers-apres`,
+`008` à `011`. Copie sans réencodage, qui garde l'image et le son d'origine et retire la vignette intégrée et les métadonnées :
+```bash
+ffmpeg -i fournie.mp4 -map 0:v:0 -map 0:a:0 -c copy -map_metadata -1 -movflags +faststart projets/<p>/video.mp4
+```
+Versionnée et poussée, elle sert de `video_url` à Instagram. Avant de programmer, comparer avec ce qui est déjà en ligne
+(`{page}/videos`, `{ig}/media`) : la 011 avait déjà été publiée le 5 décembre 2026, sans sa miniature.
 
 ## Ce que fait le script
 - **Vidéo envoyée.** C'est une copie `publication-meta.mp4` faite pour Meta : H.264 sans images B, GOP fermé de 2 s, AAC
@@ -121,6 +127,9 @@ la copie dans `sortie/<p>/` si elle y manque. Pas besoin de `--rendre`. Exemple 
   direct. Le 15 décembre, les copies des 002, 003, 004, 005 et 007 et la vidéo de la 006 ont toutes été traitées par
   Instagram (`FINISHED`) ; la 002 a été publiée ainsi. Les Releases GitHub ne sont pas permises dans les sessions
   Claude Code (HTTP 403) : elles ne servent pas d'hébergement.
+- **Nouvel essai automatique :** un refus de traitement peut être passager (15 décembre : code 2207077, non documenté par
+  Meta, sur la 011, puis `FINISHED` avec un nouveau conteneur). Avec `video_url`, le script crée un nouveau conteneur une
+  fois avant d'abandonner.
 - **Secours obligatoire :** si Instagram refuse la vidéo, le rappel envoie aussitôt au propriétaire (SendUserFile, proactif)
   la vidéo (`instagram.mp4` ou `video.mp4`), `couverture.jpg` s'il existe et `publication.txt`, avec l'heure à laquelle
   publier à la main. Aucune date ne doit passer

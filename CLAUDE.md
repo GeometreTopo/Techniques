@@ -50,8 +50,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   sol) ; aucun nom de client (ni à l'écran, ni dans un nom de fichier versionné) ; aucune position GPS (les photos du
   téléphone en contiennent : `medias.py` les retire) ; ne versionner que des dérivés contrôlés.
 - **Git** : pousser sur la branche de développement indiquée par la session. Ne pas créer de pull request sans demande.
-  `sortie/` n'est pas versionné : les vidéos se livrent avec SendUserFile. Exception : la copie Instagram
-  `projets/<p>/instagram.mp4` d'une vidéo programmée (accord du 15 décembre 2026, voir `docs/PUBLICATION.md`).
+  `sortie/` n'est pas versionné : les vidéos se livrent avec SendUserFile. Exceptions : la copie Instagram
+  `projets/<p>/instagram.mp4` d'une vidéo programmée (accord du 15 décembre 2026, voir `docs/PUBLICATION.md`) et la vidéo
+  fournie par le propriétaire `projets/<p>/video.mp4` (006, 008 à 011).
 
 ## Où se trouve quoi
 | Chemin | Contenu |
@@ -115,9 +116,17 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   Il a relevé que « sécurisé », « terrien » et « morcellement » n'étaient pas dits : la découpe en scènes coupait un dernier
   mot mal écrit par la transcription, et des bruitages masquaient « cadastre ». Corrigé (découpe, option `muet`) et
   contrôle ajouté : `controle_voix.py` sur la vidéo finale avant chaque livraison.
+- `008` à `011` : **vidéos fournies par le propriétaire** (ses montages hors moteur, envoyés comme exemples le 9 décembre),
+  à publier à sa demande du 15 décembre : `008-terrain-perdu-dette-maintenue` (72 s, « Scénario illustratif »),
+  `009-titre-foncier-retire` (36 s ; art. 2, al. 3 et 4, du décret 76/165 modifié en 2005 : vérifié),
+  `010-clause-inalienabilite` (motion 30 s), `011-immatriculation-directe` (2 min 40 ; **déjà publiée par lui le
+  5 décembre** sans sa miniature ; la miniature tutoie). Versionnées sans réencodage (`video.mp4`), avec couverture,
+  `video.json` et texte du post. Laissées telles quelles.
 - **Publication (10 décembre 2026)** : jeton de la Page en secret réseau (environnement par défaut, choix du propriétaire), app
   Meta « Geometre Topo Publication » en ligne. Programmé à sa demande : 002 lundi 14 déc. 18 h, 006 mercredi 16 déc. 18 h, 003 mercredi 23 déc. 18 h,
-  004 samedi 19 déc. 7 h, 005 lundi 21 déc. 18 h, 007 samedi 26 déc. 7 h (heure du Cameroun). Facebook est programmé chez Meta. Instagram passe par
+  004 samedi 19 déc. 7 h, 005 lundi 21 déc. 18 h, 007 samedi 26 déc. 7 h (heure du Cameroun). Le 15 déc., sans date donnée,
+  dans le même rythme : 008 lundi 28 déc. 18 h, 009 mercredi 30 déc. 18 h, 010 samedi 2 janv. 7 h, 011 lundi 4 janv. 18 h.
+  Facebook est programmé chez Meta. Instagram passe par
   des rappels de session (send_later) : 50 min avant 7 h, 1 h 45 avant 18 h, et un contrôle de rattrapage 15 min après chaque
   heure (`docs/PUBLICATION.md`). Suivi : `projets/<p>/publications.json`.
   14 déc. : l'envoi direct Instagram est refusé au hasard (Meta le réserve aux applications « Facebook Login for Business »).
