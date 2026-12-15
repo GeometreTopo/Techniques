@@ -54,6 +54,7 @@ python3 moteur/publier.py projets/<p>                   # publie sur les deux
 python3 moteur/publier.py projets/<p> --quand "2026-12-11 18:00"   # heure du Cameroun
 python3 moteur/publier.py projets/<p> --conteneur <id>  # publie sur Instagram une vidéo déjà envoyée
 python3 moteur/publier.py projets/<p> --url <adresse>   # Instagram va chercher la vidéo à cette adresse publique
+python3 moteur/publier.py projets/<p> --copie-instagram # projets/<p>/instagram.mp4 (≤ 42 Mo), à versionner et pousser
 ```
 
 Options :
@@ -61,14 +62,21 @@ Options :
 - `--video` : choisir une autre vidéo source. Par défaut, c'est la pleine qualité, `sortie/<p>/video.mp4`.
 - `--encore` : republier une vidéo déjà publiée. Sans cette option, le script refuse les doublons.
 
-`--quand` programme Facebook. Instagram n'a pas de programmation dans l'API. Une vidéo envoyée expire après 24 h, et
-`sortie/` disparaît d'une session à l'autre. Pour chaque date, un rappel (send_later) réveille donc la session environ
-50 min avant l'heure. Claude lance alors, en arrière-plan avec un délai de 2 h :
+`--quand` programme Facebook. Instagram n'a pas de programmation dans l'API, et l'envoi direct du fichier nous est refusé
+(voir « Limites de Meta »). **Pour chaque vidéo à programmer sur Instagram**, après le rendu final :
 ```bash
-bash installer.sh && python3 moteur/publier.py projets/<p> --reseaux instagram --quand "2026-12-14 18:00" --rendre
+python3 moteur/publier.py projets/<p> --copie-instagram   # puis git add projets/<p>/instagram.mp4, commit et push
 ```
-Le script refait le rendu final si la vidéo manque, l'envoie à Instagram, attend l'heure, publie et note le lien.
-Claude contrôle le rendu pendant l'attente (`rapport.json`, première image), puis versionne `publications.json`.
+La copie (42 Mo au plus, sans liste d'édition) est publique dans le dépôt : Instagram va la chercher à son adresse GitHub
+(`video_url`). Le propriétaire l'a accepté le 15 décembre 2026, en sachant qu'elle reste dans l'historique du dépôt.
+Pour chaque date, un rappel (send_later) réveille la session environ 50 min avant l'heure. Claude lance alors, en
+arrière-plan avec un délai de 2 h :
+```bash
+bash installer.sh && python3 moteur/publier.py projets/<p> --reseaux instagram --quand "2026-12-19 07:00"
+```
+Le script prend la copie versionnée (ni rendu ni envoi direct), attend l'heure, vérifie que le Reel n'est pas déjà sur le
+compte, publie et note le lien. Claude contrôle la première image de la copie pendant l'attente, puis versionne
+`publications.json`.
 Ne pas archiver la session tant que des rappels sont en attente.
 Ne pas reprendre pour Instagram la copie que rend Facebook (champ `source`) : elle est en 720p à 1,5 Mbit/s.
 
@@ -103,12 +111,14 @@ la copie dans `sortie/<p>/` si elle y manque. Pas besoin de `--rendre`. Exemple 
 - **Voie sûre pour Instagram : `video_url`.** Instagram va chercher la vidéo sur un serveur public (« We cURL the video
   using the passed-in URL, so it must be on a public server »). Essai du 14 décembre : la 006 prise dans le dépôt GitHub
   (`raw.githubusercontent.com`, adresse figée sur le commit) a été traitée en moins d'une minute. Le script prend cette
-  voie tout seul quand la vidéo est fournie et versionnée (`projets/<p>/video.mp4`, poussée telle quelle), ou avec `--url`.
-  Les vidéos rendues (`sortie/`, non versionné) partent encore par l'envoi direct : en cas de refus, publier à la main
-  avec `video.mp4`, `couverture.jpg` et `publication.txt`, ou héberger la vidéo à une adresse publique si le propriétaire
-  l'accepte.
+  voie tout seul avec la copie Instagram versionnée (`projets/<p>/instagram.mp4`), sinon avec la vidéo fournie et
+  versionnée (`projets/<p>/video.mp4`), poussées telles quelles, ou avec `--url`. Sans copie versionnée, il tente l'envoi
+  direct. Le 15 décembre, les copies des 002, 003, 004, 005 et 007 et la vidéo de la 006 ont toutes été traitées par
+  Instagram (`FINISHED`) ; la 002 a été publiée ainsi. Les Releases GitHub ne sont pas permises dans les sessions
+  Claude Code (HTTP 403) : elles ne servent pas d'hébergement.
 - **Secours obligatoire :** si Instagram refuse la vidéo, le rappel envoie aussitôt au propriétaire (SendUserFile, proactif)
-  `video.mp4`, `couverture.jpg` et `publication.txt`, avec l'heure à laquelle publier à la main. Aucune date ne doit passer
+  la vidéo (`instagram.mp4` ou `video.mp4`), `couverture.jpg` s'il existe et `publication.txt`, avec l'heure à laquelle
+  publier à la main. Aucune date ne doit passer
   sans publication ni fichiers envoyés (l'Instagram de la 002 a été manqué le 14 décembre).
 
 Sources :

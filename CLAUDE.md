@@ -50,7 +50,8 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   sol) ; aucun nom de client (ni à l'écran, ni dans un nom de fichier versionné) ; aucune position GPS (les photos du
   téléphone en contiennent : `medias.py` les retire) ; ne versionner que des dérivés contrôlés.
 - **Git** : pousser sur la branche de développement indiquée par la session. Ne pas créer de pull request sans demande.
-  `sortie/` n'est pas versionné : les vidéos se livrent avec SendUserFile.
+  `sortie/` n'est pas versionné : les vidéos se livrent avec SendUserFile. Exception : la copie Instagram
+  `projets/<p>/instagram.mp4` d'une vidéo programmée (accord du 15 décembre 2026, voir `docs/PUBLICATION.md`).
 
 ## Où se trouve quoi
 | Chemin | Contenu |
@@ -119,9 +120,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   004 samedi 19 déc. 7 h, 005 lundi 21 déc. 18 h, 007 samedi 26 déc. 7 h (heure du Cameroun). Facebook est programmé chez Meta. Instagram passe par
   des rappels de session (send_later) 50 min avant l'heure (`docs/PUBLICATION.md`). Suivi : `projets/<p>/publications.json`.
   14 déc. : l'envoi direct Instagram est refusé au hasard (Meta le réserve aux applications « Facebook Login for Business »).
-  L'Instagram de la 002 n'est pas parti le 14 (envoi refusé, à rattraper). `publier.py` passe par `video_url` (adresse
-  publique) quand la vidéo est versionnée (006), ou avec `--url`. Les vidéos rendues n'ont pas encore d'adresse publique :
-  hébergement temporaire sur GitHub (Releases) soumis au propriétaire. Si Instagram refuse, les rappels lui envoient aussitôt
-  la vidéo, la couverture et le texte pour publier à la main.
+  L'Instagram de la 002 a été manqué le 14, puis publié le 15 à 8 h (rattrapage). Depuis, avec l'accord du propriétaire, chaque
+  vidéo à publier sur Instagram a une **copie versionnée `projets/<p>/instagram.mp4`** (`publier.py --copie-instagram`, 42 Mo
+  au plus) : Instagram va la chercher à son adresse GitHub publique (`video_url`). Les Releases GitHub sont refusées (HTTP 403).
+  Si Instagram refuse, les rappels lui envoient aussitôt la vidéo et le texte pour publier à la main.
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.
