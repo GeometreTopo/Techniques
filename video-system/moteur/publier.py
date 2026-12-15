@@ -289,7 +289,8 @@ def url_publique(projet):
     """Adresse publique GitHub (figée sur le commit poussé) de projets/<p>/instagram.mp4 (copie Instagram versionnée), sinon de
     projets/<p>/video.mp4 (vidéo fournie, versionnée), si le fichier est poussé tel quel. None sinon."""
     def git(*a): return subprocess.run(["git", *a], cwd=os.path.dirname(RACINE), capture_output=True, text=True)
-    amont = git("rev-parse", "@{u}").stdout.strip()
+    amont = git("rev-parse", "@{u}").stdout.strip()            # branche suivie, sinon origin/<branche courante>
+    if not amont: amont = git("rev-parse", "origin/" + git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()).stdout.strip()
     depot = re.search(r"github\.com[/:]([^/\s]+/[^/.\s]+)", git("remote", "get-url", "origin").stdout.strip())
     if not (amont and depot): return None
     for nom in ("instagram.mp4", "video.mp4"):
