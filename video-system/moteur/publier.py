@@ -16,6 +16,7 @@ deux comptes, sinon rien n'est envoyé. Mise en place et limites : docs/PUBLICAT
   python3 moteur/publier.py projets/<p> --reseaux instagram --quand "…" --rendre    session neuve : refait d'abord le rendu
   python3 moteur/publier.py projets/<p> --conteneur ID publie sur Instagram une vidéo déjà envoyée
   python3 moteur/publier.py projets/<p> --url URL      Instagram va chercher la vidéo à cette adresse publique (video_url)
+  python3 moteur/publier.py projets/<p> --copie-instagram   crée projets/<p>/instagram.mp4 (≤ 42 Mo), à versionner et pousser
 Instagram : une vidéo fournie et versionnée (projets/<p>/video.mp4, poussée) part par son adresse GitHub publique ; sinon
 le fichier est envoyé directement, voie que Meta réserve aux applications « Facebook Login for Business » (refus au hasard).
 Chaque envoi est noté dans projets/<p>/publications.json (identifiants et liens publics, jamais de jeton).
@@ -169,6 +170,11 @@ def preparer(projet, source=None, rendre=False):
         subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", dest, "-map", "0", "-c", "copy", "-map_metadata", "-1",
                                "-chunk_duration", str(MORCEAU_US), "-movflags", "+faststart", "-use_editlist", "0", tmp])
         os.replace(tmp, dest)
+    return dest, controler(dest)
+
+
+def controler(dest):
+    """Spécifications Meta vérifiées sur le fichier qui part."""
     s = sonde(dest)
     defauts = []
     if not 3 <= s["duree"] <= IG_MAX: defauts.append(f"durée {s['duree']:.1f} s hors de 3 s à 15 min")
@@ -179,6 +185,26 @@ def preparer(projet, source=None, rendre=False):
     if defauts: raise ErreurMeta(f"{dest} ne respecte pas les spécifications Meta : {', '.join(defauts)}")
     print(f"vidéo : {s['largeur']}×{s['hauteur']}, {s['ips']:.0f} i/s, {s['duree']:.1f} s, {s['octets'] / 1e6:.1f} Mo"
           + ("" if s["duree"] <= REEL_FB_MAX else " (plus de 90 s : vidéo classique sur Facebook, Reel sur Instagram)"))
+    return s
+
+
+def copie_instagram(projet, source=None, max_mo=42):
+    """projets/<p>/instagram.mp4 : copie aux normes Instagram, assez légère (≤ max_mo Mo) pour être versionnée. Son adresse
+    publique GitHub sert de video_url : Instagram va la chercher, sans l'envoi direct que Meta refuse à notre application."""
+    nom = os.path.basename(projet.rstrip("/"))
+    src = source or os.path.join(RACINE, "sortie", nom, "video.mp4")
+    if not os.path.exists(src): raise ErreurMeta(f"vidéo introuvable : {src} (lancer le rendu final)")
+    duree = sonde(src)["duree"]
+    kbit = int(min(8000, max_mo * 8e3 / duree * 0.92 - 128))      # plafond de débit : la taille reste sous max_mo
+    dest = os.path.join(projet, "instagram.mp4")
+    print(f"copie Instagram {os.path.relpath(dest, RACINE)} ({kbit} kbit/s au plus)…", flush=True)
+    subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", src, "-map", "0:v:0", "-map", "0:a:0", "-map_metadata", "-1",
+                           "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-maxrate", f"{kbit}k", "-bufsize", f"{2 * kbit}k",
+                           "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30", "-g", "60", "-keyint_min", "60",
+                           "-sc_threshold", "0", "-bf", "0", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
+                           "-chunk_duration", str(MORCEAU_US), "-movflags", "+faststart", "-use_editlist", "0", dest])
+    s = controler(dest)
+    if s["octets"] > 95e6: raise ErreurMeta(f"{dest} : {s['octets'] / 1e6:.0f} Mo, trop lourd pour GitHub")
     return dest, s
 
 
@@ -260,17 +286,22 @@ def facebook(page, fichier, duree, texte, etat, quand, couverture):
 
 
 def url_publique(projet):
-    """Adresse publique de projets/<p>/video.mp4 (vidéo fournie, versionnée) si le fichier est poussé tel quel sur GitHub."""
-    chemin = os.path.relpath(os.path.join(projet, "video.mp4"), os.path.dirname(RACINE))
+    """Adresse publique GitHub (figée sur le commit poussé) de projets/<p>/instagram.mp4 (copie Instagram versionnée), sinon de
+    projets/<p>/video.mp4 (vidéo fournie, versionnée), si le fichier est poussé tel quel. None sinon."""
     def git(*a): return subprocess.run(["git", *a], cwd=os.path.dirname(RACINE), capture_output=True, text=True)
     amont = git("rev-parse", "@{u}").stdout.strip()
     depot = re.search(r"github\.com[/:]([^/\s]+/[^/.\s]+)", git("remote", "get-url", "origin").stdout.strip())
-    if not (amont and depot and os.path.exists(os.path.join(projet, "video.mp4"))): return None
-    if git("cat-file", "-e", f"{amont}:{chemin}").returncode or git("diff", "--quiet", amont, "--", chemin).returncode: return None
-    url = f"https://raw.githubusercontent.com/{depot.group(1)}/{amont}/{chemin}"
-    try: ok = requests.head(url, timeout=30, allow_redirects=True).status_code == 200
-    except requests.RequestException: ok = False
-    return url if ok else None
+    if not (amont and depot): return None
+    for nom in ("instagram.mp4", "video.mp4"):
+        if not os.path.exists(os.path.join(projet, nom)): continue
+        chemin = os.path.relpath(os.path.join(projet, nom), os.path.dirname(RACINE))
+        if git("cat-file", "-e", f"{amont}:{chemin}").returncode or git("diff", "--quiet", amont, "--", chemin).returncode:
+            continue
+        url = f"https://raw.githubusercontent.com/{depot.group(1)}/{amont}/{chemin}"
+        try: ok = requests.head(url, timeout=30, allow_redirects=True).status_code == 200
+        except requests.RequestException: ok = False
+        if ok: return url
+    return None
 
 
 def instagram_envoyer(ig, fichier, texte, offset_ms, url=None):
@@ -341,6 +372,8 @@ def main():
     ap.add_argument("--conteneur", help="publier sur Instagram une vidéo déjà envoyée (id du conteneur)")
     ap.add_argument("--reseaux", default="facebook,instagram")
     ap.add_argument("--video", help="vidéo source (défaut : sortie/<projet>/video.mp4, la pleine qualité)")
+    ap.add_argument("--copie-instagram", action="store_true",
+                    help="créer projets/<p>/instagram.mp4 (copie légère aux normes Instagram, à versionner et pousser)")
     ap.add_argument("--url", help="Instagram : adresse publique de la vidéo (video_url) au lieu de l'envoi direct")
     ap.add_argument("--encore", action="store_true", help="republier une vidéo déjà publiée")
     ap.add_argument("--rendre", action="store_true", help="refaire le rendu final s'il manque (session neuve)")
@@ -357,7 +390,13 @@ def main():
             noter(projet, {**instagram_publier(ig, a.conteneur), **({"empreinte": pret["empreinte"]} if "empreinte" in pret else {})})
             return
         texte = legende(projet)
-        fichier, s = preparer(projet, a.video and os.path.abspath(a.video), a.rendre)
+        if a.copie_instagram:
+            copie_instagram(projet, a.video and os.path.abspath(a.video)); return
+        copie_ig = os.path.join(projet, "instagram.mp4")
+        if reseaux == {"instagram"} and not a.video and os.path.exists(copie_ig):
+            fichier, s = copie_ig, controler(copie_ig)       # copie versionnée : ni rendu ni copie Meta
+        else:
+            fichier, s = preparer(projet, a.video and os.path.abspath(a.video), a.rendre)
         if a.preparer: return
         page, ig = comptes()
         if a.verifier:
