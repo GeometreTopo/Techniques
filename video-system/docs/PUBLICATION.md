@@ -17,13 +17,19 @@ Comptes visés (`marque/marque.json`, section `"reseaux"`) : la **Page Facebook 
    Pas d'examen Meta : le propriétaire administre l'app, la Page et le compte.
 3. Obtenir le jeton de Page :
    - dans l'Explorateur de l'API Graph, demander un token utilisateur avec ces autorisations : `pages_show_list`,
-     `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`, `instagram_content_publish`, `business_management` et
-     `ads_read` (exigée quand la Page est gérée dans un portefeuille Business) ;
-   - dans la fenêtre de Meta, cocher la Page Géomètre Topo et @geometre_topo_ ;
-   - dans le Débogueur de token d'accès, cliquer sur « Extend Access Token » ;
-   - revenir dans l'Explorateur et lancer `me/accounts?fields=name,access_token,instagram_business_account` ;
-   - garder l'`access_token` de la Page « Géomètre Topo » (il commence par EAA, sans guillemet ni espace).
-     Le Débogueur doit indiquer « Expire : Jamais ».
+     `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`, `instagram_content_publish`, `business_management`,
+     `ads_read` (exigée quand la Page est gérée dans un portefeuille Business), et pour les statistiques (vues, temps de
+     visionnage, abonnés) `read_insights` et `instagram_manage_insights` (ajoutées le 19 décembre 2026) ;
+   - dans la fenêtre de Meta, cocher la Page Géomètre Topo et, si Meta le propose, @geometre_topo_. Le 19 décembre, Meta
+     n'a proposé que la Page : l'accès à Instagram passe alors par elle. Contrôle dans le Débogueur, partie « Granular
+     Scopes » : les lignes `instagram_*` doivent porter le numéro du compte Instagram (17841431673531775) ;
+   - dans le Débogueur de token d'accès, cliquer sur « Extend Access Token », puis coller le jeton prolongé dans le champ
+     du jeton de l'Explorateur ;
+   - lancer `me/accounts?fields=name,access_token,instagram_business_account` ;
+   - garder l'`access_token` de la Page « Géomètre Topo » (il commence par EAA, sans guillemet ni espace). La liste
+     contient d'autres Pages, dont « Géomètre Topographe » : ne pas les confondre. Le jeton du profil personnel ne
+     convient pas : `publier.py` le refuse (« le jeton ouvre … pas la Page ») et il expire au bout de 60 jours environ.
+     Le Débogueur doit indiquer Type « Page » et « Expire : Jamais ».
 4. Passer l'app **en ligne** (Live). En mode Développement, Meta ne montre les publications qu'aux personnes qui ont un rôle
    dans l'app. Dans Paramètres de l'app → Général :
    - URL de la politique de confidentialité : `https://geometre-topo.vercel.app/confidentialite` ;
@@ -38,6 +44,8 @@ Comptes visés (`marque/marque.json`, section `"reseaux"`) : la **Page Facebook 
    - `graph-video.facebook.com` : vidéos de plus de 90 s sur Facebook.
 
    Le propriétaire a choisi son environnement par défaut. Le secret sert donc à toutes ses sessions.
+   Le 19 décembre 2026, le jeton refait (statistiques) a été enregistré sur `graph.facebook.com` seulement :
+   `rupload.facebook.com` et `graph-video.facebook.com` gardent le jeton du 10 décembre, toujours valable.
    Contrôle : `curl -s https://graph.facebook.com/v27.0/me?fields=name` doit répondre « Géomètre Topo ».
    L'erreur `190 Bad signature` signale un jeton abîmé au copier-coller : rouvrir le formulaire et le recoller.
 

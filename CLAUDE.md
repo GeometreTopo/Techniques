@@ -135,5 +135,11 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   vidéo à publier sur Instagram a une **copie versionnée `projets/<p>/instagram.mp4`** (`publier.py --copie-instagram`, 42 Mo
   au plus) : Instagram va la chercher à son adresse GitHub publique (`video_url`). Les Releases GitHub sont refusées (HTTP 403).
   Si Instagram refuse, les rappels lui envoient aussitôt la vidéo et le texte pour publier à la main.
+- **Statistiques (19 décembre 2026)** : à sa demande (« je ne reçois pas suffisamment de like »), le jeton de la Page lit aussi
+  les statistiques (`read_insights`, `instagram_manage_insights` ; `video_insights` côté Facebook, `insights` côté Instagram).
+  Constat : les J'aime suivent les lectures (environ 0,6 % des lectures sur Facebook). Ses vidéos brutes de terrain de 12 à 23 s
+  ont été montrées 5 000 à 10 000 fois ; les vidéos longues de décembre (33 s à 2 min 38) s'arrêtent vers 250 lectures,
+  car elles sont regardées 2 à 7 s en moyenne. Phrase « Commentez « VÉRIFICATION » et partagez » retirée du texte de la 008
+  (Facebook diffuse moins les publications qui réclament un mot en commentaire ou un partage).
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.
