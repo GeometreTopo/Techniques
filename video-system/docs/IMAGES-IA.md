@@ -8,6 +8,10 @@ pour chaque vidéo qui en a besoin.
 - Il a d'abord demandé Muse (muse.ai) et imagestudio.ai. Muse est l'assistant grand public de Meta : aucune API ; la
   passerelle GitHub « muse2api » contourne les conditions de Meta et mettrait en danger le compte Meta (Page, Instagram),
   donc écartée. imagestudio.ai est un domaine en vente, sans produit. Il a accepté Qwen-Image à la place.
+- Il a ensuite demandé **Open Generative AI** (`Anil-matcha/Open-Generative-AI`, MIT ; c'est l'ancien « Open Higgsfield AI »,
+  déjà écarté dans `docs/VOIX-LIBRE.md`). C'est une interface : ses 600 modèles (Flux, Midjourney, Kling, Sora, Veo…) passent
+  par l'API payante MuAPI. Sa partie locale, réservée à l'application de bureau, utilise **le même moteur que nous**
+  (stable-diffusion.cpp). Elle n'apporte donc rien de gratuit en plus : non connectée (vérifié le 20 décembre 2026).
 - **Qwen-Image** (Alibaba Qwen) : licence **Apache 2.0**, usage commercial permis. Accélérateur **Qwen-Image-Lightning**
   (lightx2v) : Apache 2.0. Moteur **stable-diffusion.cpp** : MIT. Gratuit et local, rien n'est envoyé à un service.
 

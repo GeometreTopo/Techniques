@@ -66,8 +66,8 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   finale par Whisper large-v3 (`docs/VOIX-LIBRE.md`, « Chatterbox et VoiceStudio » ; skill, section 5).
 - **Images générées** (demande du 20 décembre 2026) : pour **garnir les montages** et illustrer les détails des scènes
   (argent, bureau, documents, terrain…), générer des images avec **Qwen-Image** (`moteur/images_ia.py`, `docs/IMAGES-IA.md`),
-  en tâche de fond dès le début de chaque vidéo qui en a besoin. Ni Muse (pas d'API, passerelle hors conditions de Meta) ni
-  imagestudio.ai (domaine en vente). Aucune personne réelle ou reconnaissable, aucun texte ni logo dans l'image.
+  en tâche de fond dès le début de chaque vidéo qui en a besoin. Ni Muse (pas d'API, passerelle hors conditions de Meta), ni
+  imagestudio.ai (domaine en vente), ni Open Generative AI (modèles payants par MuAPI ; sa partie locale est notre moteur). Aucune personne réelle ou reconnaissable, aucun texte ni logo dans l'image.
   **Style imposé : très plat, très pâle, simpliste**, comme ses planches des vidéos 005 et 007 (style `plat`, par défaut ;
   la photo réaliste lui a été montrée et ne lui convient pas).
 - **Sécurité** : ne jamais versionner d'URL signée, de jeton ou de clé API.
