@@ -28,12 +28,14 @@
   },
   "ecart": 0.35,
   "voix": {
-    "fournisseur": "ElevenLabs",
-    "voix": "Alain - Seasoned and Trustworthy",
-    "voice_id": "c21jLBggoCD9R3AJ2nTU",
-    "modele": "eleven_v4",
+    "fournisseur": "Chatterbox (local)",
+    "modele_catalogue": "pere-age",
+    "reference": "marque/voix-libre/reference-pere-age.flac",
+    "exageration": 0.5,
+    "cfg": 0.4,
+    "graine": 1,
     "fichier": "audio/voix-complete.mp3",
-    "note": "Voix d'homme âgé de la bibliothèque ElevenLabs, utilisée telle quelle (sans clonage), à la demande du propriétaire (« une voix de père âgé »)."
+    "note": "Voix d'homme âgé de synthèse (Parler-TTS multilingual, Apache 2.0, voix décrite par un texte, sans locuteur nommé), reprise par Chatterbox. Le 20 décembre 2026, le propriétaire a refusé sa propre voix et l'offre payante d'ElevenLabs."
   },
   "scenes": [
     {
@@ -103,7 +105,7 @@
     },
     {
       "sous_titre": "Il vous faut de *bons conseils* pour vous accompagner à chaque étape.",
-      "pause": 0.4,
+      "pause": 0.7,
       "camera": {
         "cible": [
           1.5,
@@ -151,7 +153,7 @@
             -40,
             170
           ],
-          "debut": "@accompagner",
+          "debut": "@bons",
           "taille": 42
         },
         {
@@ -166,7 +168,7 @@
             0,
             -170
           ],
-          "debut": "@chaque",
+          "debut": "@conseils+0.3",
           "taille": 42
         },
         {
@@ -178,7 +180,7 @@
             -60,
             -190
           ],
-          "debut": "@étape",
+          "debut": "@accompagner",
           "taille": 42
         }
       ]

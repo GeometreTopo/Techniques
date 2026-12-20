@@ -1,0 +1,64 @@
+{
+ "mots": [
+  {
+   "mot": "Il",
+   "debut": 0.06,
+   "fin": 0.064
+  },
+  {
+   "mot": "vous",
+   "debut": 0.064,
+   "fin": 0.184
+  },
+  {
+   "mot": "faut",
+   "debut": 0.184,
+   "fin": 0.424
+  },
+  {
+   "mot": "de",
+   "debut": 0.424,
+   "fin": 0.544
+  },
+  {
+   "mot": "bons",
+   "debut": 0.544,
+   "fin": 0.784
+  },
+  {
+   "mot": "conseils",
+   "debut": 0.784,
+   "fin": 1.404
+  },
+  {
+   "mot": "pour",
+   "debut": 1.404,
+   "fin": 1.564
+  },
+  {
+   "mot": "vous",
+   "debut": 1.564,
+   "fin": 1.744
+  },
+  {
+   "mot": "accompagner",
+   "debut": 1.744,
+   "fin": 2.424
+  },
+  {
+   "mot": "à",
+   "debut": 2.424,
+   "fin": 2.544
+  },
+  {
+   "mot": "chaque",
+   "debut": 2.544,
+   "fin": 2.724
+  },
+  {
+   "mot": "étape.",
+   "debut": 2.724,
+   "fin": 3.264
+  }
+ ]
+}

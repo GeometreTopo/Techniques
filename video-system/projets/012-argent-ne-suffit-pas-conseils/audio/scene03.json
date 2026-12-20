@@ -1,0 +1,64 @@
+{
+ "mots": [
+  {
+   "mot": "Avec",
+   "debut": 0.06,
+   "fin": 0.131
+  },
+  {
+   "mot": "Géomètre",
+   "debut": 0.131,
+   "fin": 0.831
+  },
+  {
+   "mot": "Topo,",
+   "debut": 0.831,
+   "fin": 1.311
+  },
+  {
+   "mot": "votre",
+   "debut": 1.371,
+   "fin": 1.791
+  },
+  {
+   "mot": "terrain",
+   "debut": 1.791,
+   "fin": 2.251
+  },
+  {
+   "mot": "est",
+   "debut": 2.251,
+   "fin": 2.491
+  },
+  {
+   "mot": "vérifié",
+   "debut": 2.491,
+   "fin": 3.171
+  },
+  {
+   "mot": "et",
+   "debut": 3.171,
+   "fin": 3.391
+  },
+  {
+   "mot": "votre",
+   "debut": 3.391,
+   "fin": 3.551
+  },
+  {
+   "mot": "projet",
+   "debut": 3.551,
+   "fin": 4.051
+  },
+  {
+   "mot": "est",
+   "debut": 4.051,
+   "fin": 4.291
+  },
+  {
+   "mot": "suivi.",
+   "debut": 4.291,
+   "fin": 4.751
+  }
+ ]
+}

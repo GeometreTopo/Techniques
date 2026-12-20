@@ -1,5 +1,5 @@
 {
-  "note": "Catalogue des voix. « modeles » : voix que Chatterbox peut copier (référence de 10 à 30 s d'une personne qui a donné son accord, et réglages déjà essayés) ; s'utilise avec voix_libre.py --modele NOM. « elevenlabs » : voix déjà utilisées chez ElevenLabs. Ce sont des personnes réelles qui ont prêté leur voix à ElevenLabs : on ne les copie jamais dans Chatterbox.",
+  "note": "Catalogue des voix. « modeles » : voix que Chatterbox peut copier (référence de 10 à 30 s : une personne qui a donné son accord, ou une voix de synthèse qui n'appartient à personne ; réglages déjà essayés) ; s'utilise avec voix_libre.py --modele NOM. « elevenlabs » : voix déjà utilisées chez ElevenLabs. Ce sont des personnes réelles qui ont prêté leur voix à ElevenLabs : on ne les copie jamais dans Chatterbox.",
   "extrait": "Bonjour, nous sommes Géomètre Topo. Avant d'acheter un terrain, faites-le vérifier par un géomètre.",
   "modeles": {
     "proprietaire-vif": {
@@ -8,7 +8,9 @@
       "exageration": 0.7,
       "cfg": 0.5,
       "graine": 1,
-      "videos": ["007"],
+      "videos": [
+        "007"
+      ],
       "accord": "Sa propre voix, copiée à sa demande de ses notes vocales du 14 décembre 2026 (SOURCE.md)",
       "extrait": "extraits/proprietaire-vif.mp3"
     },
@@ -33,10 +35,16 @@
       "extrait": "extraits/feminine-fr.mp3"
     },
     "pere-age": {
-      "voix": "Homme âgé, voix de père posée",
-      "reference": null,
-      "videos": [],
-      "accord": "À enregistrer : 1 à 2 minutes de parole d'un homme âgé de l'entourage du propriétaire, avec son accord écrit (marche à suivre : docs/VOIX-LIBRE.md, « Catalogue des voix »)"
+      "voix": "Homme âgé, voix de père grave, posée et rassurante (voix de synthèse)",
+      "reference": "reference-pere-age.flac",
+      "exageration": 0.5,
+      "cfg": 0.4,
+      "graine": 1,
+      "videos": [
+        "012"
+      ],
+      "accord": "Voix de synthèse qui n'appartient à personne : Parler-TTS multilingual (Apache 2.0), voix décrite par un texte, sans locuteur nommé (SOURCE.md). Remplaçable par la voix d'un homme âgé de l'entourage du propriétaire, avec son accord écrit",
+      "extrait": "extraits/pere-age.mp3"
     }
   },
   "elevenlabs": [
@@ -45,7 +53,11 @@
       "voice_id": "J98ihvzfUhntVxCl0jCF",
       "modele": "eleven_v4",
       "voix": "Féminine, chaleureuse : voix de marque",
-      "videos": ["002", "003", "005"],
+      "videos": [
+        "002",
+        "003",
+        "005"
+      ],
       "offre": "gratuite (sans droit d'usage commercial)"
     },
     {
@@ -53,7 +65,9 @@
       "voice_id": "M4ZqLOXSFqxSkn9RDxFO",
       "modele": "eleven_v4",
       "voix": "Masculine, dynamique, léger accent africain",
-      "videos": ["004"],
+      "videos": [
+        "004"
+      ],
       "offre": "gratuite (sans droit d'usage commercial)"
     },
     {
@@ -62,7 +76,7 @@
       "modele": "eleven_v4",
       "voix": "Homme âgé, posé : « voix de père »",
       "videos": [],
-      "offre": "prévue pour la 012 avec l'offre Starter (payante, usage commercial permis)"
+      "offre": "gratuite : deux prises générées pour la 012 le 19 décembre 2026, non utilisées (pas d'usage commercial) ; offre payante refusée le 20 décembre"
     }
   ]
 }

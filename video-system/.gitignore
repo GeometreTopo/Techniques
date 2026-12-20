@@ -5,3 +5,4 @@ projets/*/audio/*.wav
 # Voix libre Chatterbox : environnement Python et essais locaux (non versionnés)
 .venv-voix/
 audio-libre/
+.venv-synthese/

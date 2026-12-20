@@ -89,7 +89,7 @@ Le propriétaire l'a demandé le 20 décembre 2026 : des modèles de voix que Ch
   - `proprietaire-vif` : vidéo 007 ;
   - `proprietaire-pose` : essayé pour la 012, puis écarté par le propriétaire pour cette vidéo ;
   - `feminine-fr` : voix féminine par défaut ;
-  - `pere-age` : attend sa voix de référence.
+  - `pere-age` : homme âgé, voix de synthèse (vidéo 012).
 - Chaque modèle a un extrait de 5 à 7 s, `extraits/<modele>.mp3`. On le fait écouter au propriétaire avant de choisir.
 - Les voix ElevenLabs (Rose, Tony, Alain) sont listées pour mémoire. On ne les copie **jamais** : ce sont des personnes
   réelles qui ont prêté leur voix à ElevenLabs, pour un usage sur ElevenLabs seulement.
@@ -105,10 +105,27 @@ Ajouter un modèle (par exemple `pere-age`, une voix d'homme âgé) :
 4. Compléter le modèle dans le catalogue (référence, réglages, accord), générer son extrait
    (`--extrait --modele <modele>`) et le faire écouter au propriétaire.
 
+## Voix de synthèse (Parler-TTS)
+Pour une voix qui n'appartient à personne (vidéo 012 : le propriétaire ne voulait ni sa voix ni l'offre payante
+d'ElevenLabs), on la **décrit** au lieu de la copier :
+1. `bash installer-voix-synthese.sh` (une fois par session : environnement `.venv-synthese/`, plus le modèle de 3,6 Go).
+2. `.venv-synthese/bin/python moteur/voix_synthese.py <scratchpad>/cand --description "An elderly man with a low-pitched…"
+   --graines 1,2` : Parler-TTS mini multilingual v1.1 (Apache 2.0, usage commercial permis) lit un texte français de 12 s
+   avec une voix conforme à la description. Environ 80 s par prise. La description est en anglais et ne nomme personne.
+3. Juger chaque prise : hauteur médiane (`librosa.pyin`), mots compris (Whisper large-v3). Garder 2 ou 3 prises, les
+   couper et les normaliser (`ffmpeg … silenceremove…, loudnorm=I=-20 -ar 24000 -ac 1 ref.flac`), puis essayer Chatterbox
+   avec chacune sur « Bonjour, nous sommes Géomètre Topo… » et « Contactez Géomètre Topo sur WhatsApp. ».
+4. Garder celle qui dit « Géomètre Topo » du premier coup, la décrire dans `SOURCE.md` (modèle, description, graine,
+   texte, empreinte) et l'ajouter au catalogue.
+
+Résultat du 20 décembre 2026 : 6 prises, toutes graves (94 à 117 Hz), 91 à 97 % des mots compris ; la référence `pere-age`
+(101 Hz) fait dire à Chatterbox « Géomètre Topo » sans faute, avec 100 % des mots.
+
 ## Changer de voix (voix maison)
 Pour une voix enregistrée pour Géomètre Topo :
-- la référence doit être **uniquement** la voix du propriétaire, ou celle d'une personne qui a donné son accord par écrit.
-  Jamais « Rose », jamais la voix d'un autre service, d'une personnalité ou d'une vidéo trouvée en ligne ;
+- la référence doit être **uniquement** la voix du propriétaire, celle d'une personne qui a donné son accord par écrit, ou
+  une voix de synthèse qui n'appartient à personne (ci-dessus). Jamais « Rose », jamais la voix d'un autre service, d'une
+  personnalité ou d'une vidéo trouvée en ligne ;
 - 10 à 30 s de parole naturelle, une seule personne, au ton des vidéos (calme, rassurant) ;
 - pièce calme, sans musique ni écho, téléphone à 20 cm de la bouche. Fichier WAV ou MP3, à téléverser sur la branche de
   travail dans `video-system/marque/voix-libre/` (GitHub : Add file › Upload files) ;

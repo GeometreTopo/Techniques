@@ -1,0 +1,29 @@
+{
+ "mots": [
+  {
+   "mot": "Contactez",
+   "debut": 0.271,
+   "fin": 0.831
+  },
+  {
+   "mot": "Géomètre",
+   "debut": 0.831,
+   "fin": 1.391
+  },
+  {
+   "mot": "Topo",
+   "debut": 1.391,
+   "fin": 1.871
+  },
+  {
+   "mot": "sur",
+   "debut": 1.871,
+   "fin": 2.151
+  },
+  {
+   "mot": "WhatsApp.",
+   "debut": 2.151,
+   "fin": 2.491
+  }
+ ]
+}

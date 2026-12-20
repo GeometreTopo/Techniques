@@ -28,3 +28,20 @@ donné son accord. Il suffit de remplacer le fichier et de mettre à jour `voix_
 
 Utilisée seulement pour les vidéos où le propriétaire veut sa propre voix (`--reference marque/voix-libre/reference-proprietaire.flac`).
 Les notes d'origine ne sont pas versionnées.
+
+# Voix libre : référence « père âgé » (voix de synthèse)
+
+| | |
+|---|---|
+| Fichier | `reference-pere-age.flac` (11,7 s, FLAC mono 24 kHz, −20 LUFS) |
+| Origine | Voix **de synthèse**, créée le 20 décembre 2026 pour la vidéo 012 : le propriétaire ne voulait ni sa voix ni l'offre payante d'ElevenLabs (« Utilisez les moyens à votre disposition… pourvu que ce ne soit pas ma voix ») |
+| Modèle | Parler-TTS mini multilingual v1.1 (`parler-tts/parler-tts-mini-multilingual-v1.1`, Hugging Face), licence Apache 2.0 : usage commercial permis |
+| Description | « An elderly man with a low-pitched, slightly husky voice speaks calmly and slowly, with a reassuring tone. The recording is of very high quality, with the speaker's voice sounding clear and very close up. » (graine 2) |
+| Texte lu | « Quand on achète un terrain, il faut prendre son temps et bien se renseigner. Je vous le dis comme un père : vérifiez les limites, les bornes et les papiers avant de payer. » |
+| Choix | 6 prises (3 descriptions × 2 graines), toutes graves (94 à 117 Hz) ; celle-ci : 101 Hz, 97 % des mots compris par Whisper large-v3 ; avec Chatterbox, « Géomètre Topo » bien dit dès la première prise |
+| SHA-256 | `37607ac4921157f8d79f77bb15dd86845c6c8da83d66dfbdfdaafe490a20d046` |
+| Réglages retenus | expressivité 0,5, cfg 0,4, graine 1 |
+
+La voix est décrite par un texte, sans nom de locuteur : elle n'est la copie d'aucune personne réelle. Pour une vraie voix
+d'homme âgé, enregistrer une personne de l'entourage du propriétaire, avec son accord écrit (`docs/VOIX-LIBRE.md`).
+Pour créer une autre voix de synthèse : `bash installer-voix-synthese.sh`, puis `moteur/voix_synthese.py`.

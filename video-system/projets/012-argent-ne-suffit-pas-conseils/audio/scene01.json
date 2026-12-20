@@ -1,0 +1,99 @@
+{
+ "mots": [
+  {
+   "mot": "Avoir",
+   "debut": 0.0,
+   "fin": 0.32
+  },
+  {
+   "mot": "de",
+   "debut": 0.32,
+   "fin": 0.44
+  },
+  {
+   "mot": "l'argent",
+   "debut": 0.44,
+   "fin": 0.78
+  },
+  {
+   "mot": "ne",
+   "debut": 0.78,
+   "fin": 0.98
+  },
+  {
+   "mot": "suffit",
+   "debut": 0.98,
+   "fin": 1.34
+  },
+  {
+   "mot": "pas",
+   "debut": 1.34,
+   "fin": 1.48
+  },
+  {
+   "mot": "pour",
+   "debut": 1.48,
+   "fin": 1.62
+  },
+  {
+   "mot": "réussir",
+   "debut": 1.62,
+   "fin": 2.1
+  },
+  {
+   "mot": "un",
+   "debut": 2.1,
+   "fin": 2.2
+  },
+  {
+   "mot": "projet",
+   "debut": 2.2,
+   "fin": 2.48
+  },
+  {
+   "mot": "de",
+   "debut": 2.48,
+   "fin": 2.64
+  },
+  {
+   "mot": "sécurité",
+   "debut": 2.64,
+   "fin": 2.94
+  },
+  {
+   "mot": "foncière,",
+   "debut": 2.94,
+   "fin": 3.82
+  },
+  {
+   "mot": "de",
+   "debut": 3.86,
+   "fin": 4.16
+  },
+  {
+   "mot": "lotissement,",
+   "debut": 4.16,
+   "fin": 4.66
+  },
+  {
+   "mot": "de",
+   "debut": 4.82,
+   "fin": 5.14
+  },
+  {
+   "mot": "construction",
+   "debut": 5.14,
+   "fin": 5.6
+  },
+  {
+   "mot": "ou",
+   "debut": 5.6,
+   "fin": 6.08
+  },
+  {
+   "mot": "autre.",
+   "debut": 6.08,
+   "fin": 6.46
+  }
+ ]
+}

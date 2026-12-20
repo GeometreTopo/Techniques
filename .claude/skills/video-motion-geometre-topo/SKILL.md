@@ -33,7 +33,9 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
 - Une phrase par scène, 8 à 18 mots (jusqu'à 22 si le texte l'impose), vouvoiement, « nous », nombres en chiffres.
 - Structure : accroche (danger ou question) → 3 à 6 phrases d'explication → conseil → appel à l'action.
   Post : « Contactez Géomètre Topo sur WhatsApp. » Histoire : « Je suis Géomètre Topo. Abonnez-vous et partagez cette vidéo. »
-- Durée : 25 à 45 s pour un post court, jusqu'à 2 min 40 pour un sujet pédagogique. Un texte dense peut dépasser : on garde tout le fond.
+- Durée : **15 à 25 s** pour un post court, jusqu'à 2 min 40 pour un sujet pédagogique. Un texte dense peut dépasser : on
+  garde tout le fond. Statistiques du 19 décembre 2026 : ses vidéos brutes de 12 à 23 s ont été montrées 5 000 à 10 000 fois,
+  les vidéos longues de décembre s'arrêtent vers 250 lectures et sont regardées 2 à 7 s en moyenne.
 - Reformuler quand on part d'un post existant. Garder les mots que le propriétaire impose.
 - Écrire aussi `publication.txt`, le texte du post : **court, un bref aperçu qui incite à regarder la vidéo**, sans en reprendre
   tout le contenu (ni la liste complète, ni les citations de loi). Dans l'ordre : titre en capitales ; accroche (1 phrase) ;
@@ -69,6 +71,8 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
      `amenagement` en plus des couches chantier, une étape nommée par scène avec `annotation` (`ancre`). Modèle :
      `projets/003-implantation-batiment/storyboard.json`. Il préfère un rendu lumineux et ensoleillé, des détails de chantier
      visibles et un chantier bien aménagé. Les versions 2,5D restent possibles (`storyboard-v1-ville.json`, `storyboard-v2-drone.json`).
+     Pour « faire voyager » (vidéo 012) : `altitude` par scène, avec un vol d'arrivée à 110 m au-dessus du quartier qui descend
+     sur le chantier pendant la première phrase (`depart`, `voyage`). Modèle : `projets/012-argent-ne-suffit-pas-conseils/`.
    - **Retour de terrain avec ses vidéos et photos** (vidéo 004) : images réelles (`"fond": "video"`, `"plans"`), voir
      `docs/STORYBOARD.md`, « Images réelles ». Modèle : `projets/004-leve-bornes-courbes-niveau/storyboard.json`.
      1. Analyser chaque clip (planches toutes les 0,2 s : `ffmpeg … fps=5,scale=180:320,tile`) : noter les passages utiles, les
@@ -105,8 +109,11 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
 - Déclencher les apparitions sur les mots de la voix : `"debut": "@titre"`, `"@foncier+0.2"`. Un élément déclenché sur le dernier mot
   reste trop peu à l'écran : choisir un mot plus tôt ou ajouter `"pause": 0.5` à la scène.
 - Couverture obligatoire (`"couverture"`) : accroche en capitales, un élément fort (tampon, document, parcelle), le logo.
-  La miniature est intégrée à la vidéo : première image pendant 0,6 s (`"couverture_en_ouverture": 0.6`, puis fondu) et
-  vignette du fichier MP4 (automatique). Les réseaux et WhatsApp la montrent ainsi sans envoi séparé.
+  Depuis la 012, **pas de couverture en ouverture** : la vidéo bouge dès la première image, et le titre y est déjà lisible
+  (`"debut": -1.2` sur le titre de la scène 1 : entrée et surlignage finis à 0 s). On décide en 1 à 2 s de regarder ou non.
+  La couverture reste la vignette du fichier MP4 (automatique), la miniature Facebook et la couverture de la grille
+  Instagram (`cover_url` : `--copie-instagram` la copie dans le projet, voir `docs/PUBLICATION.md`).
+  `"couverture_en_ouverture": 0.6` (première image fixe pendant 0,6 s, vidéos 004 à 007) reste possible s'il la demande.
 - Avant de payer la voix, vérifier le visuel sans encoder (durées estimées) :
   `python3 moteur/apercu.py projets/<p> --couverture` puis regarder `sortie/<p>-apercu/planche.jpg` ;
   `--scene N --pas 0.5` pour le déroulé d'une scène (accroche, chat, commentaire), `--temps 0,0.6` pour la toute première image.
@@ -121,7 +128,13 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
     `geste_debut: -1` (voir `docs/STORYBOARD.md`) ;
   - un exemple chiffré qui n'est pas dans le texte du propriétaire s'affiche avec le mot « Exemple » et se signale dans le rapport.
 
-## 5. Voix off avec le connecteur ElevenLabs
+## 5. Voix off
+**Licence d'abord** (`docs/VOIX.md`) : l'offre gratuite d'ElevenLabs interdit tout usage commercial, et une Page d'entreprise
+en est un. Appeler `account_get_usage` : si `tier` vaut `free`, ne rien générer chez ElevenLabs pour une vidéo à publier.
+Prendre alors une voix du catalogue Chatterbox (`docs/VOIX-LIBRE.md`, « Catalogue des voix » ; `voix_libre.py --modele NOM`) :
+jamais la voix du propriétaire s'il ne la demande pas, jamais une voix ElevenLabs copiée. Le 20 décembre 2026, il a refusé
+l'offre payante et sa propre voix pour la 012 (« Utilisez les moyens à votre disposition… pourvu que ce ne soit pas ma voix »).
+Avec une offre payante active, la méthode ElevenLabs ci-dessous s'applique :
 1. `python3 moteur/voix.py script projets/<p>` : texte complet, une balise `[pause]` entre les scènes.
 2. `creative_list_voices` (recherche « Rose », langue fr) pour confirmer `J98ihvzfUhntVxCl0jCF` ; `creative_get_model_guide eleven_v4`
    la première fois dans la session. Si le propriétaire demande une **voix masculine** : « Tony - Warm, Dynamic Podcast Narrator »
@@ -160,8 +173,8 @@ copie en 720 px de large. Si l'image tombe sous 1,5 Mbit/s, le son passe de 192 
 Compter 10 à 15 min de plus. `rapport.json` donne la taille, les débits, le réglage et la SSIM par rapport à l'image sans perte
 (0,97 ou plus : différence invisible sur téléphone). Les détails fins en mouvement (herbe, feuillage, carte entière qui défile)
 sont les plus coûteux : c'est là que la finesse baisse si la taille est très serrée.
-Le propriétaire demande « la miniature » : elle est déjà intégrée (couverture en première image 0,6 s, `couverture_en_ouverture`,
-et vignette du fichier). Le rappeler dans le rapport et joindre aussi `couverture.jpg`.
+Le propriétaire demande « la miniature » : elle est la vignette du fichier, la miniature Facebook et la couverture Instagram
+(et la première image 0,6 s si `couverture_en_ouverture`). Le rappeler dans le rapport et joindre aussi `couverture.jpg`.
 
 ## 7. Contrôle avant livraison (obligatoire)
 - Regarder `planche-controle.jpg` (une image par scène) : aucun texte coupé ou hors cadre, aucun chevauchement, pas deux scènes
@@ -173,6 +186,8 @@ et vignette du fichier). Le rappeler dans le rapport et joindre aussi `couvertur
 - **Voix de la vidéo finale** : `.venv-voix/bin/python moteur/controle_voix.py projets/<p>` (Whisper large-v3 sur la bande son
   de `video.mp4`) doit afficher « Tous les mots du script sont entendus ». Un mot manquant vient souvent de la découpe en
   scènes ou d'un bruitage posé dessus (`"muet": true` sur l'élément) : corriger, refaire le rendu, recontrôler.
+- « Géomètre Topo » doit être entendu tel quel : Chatterbox le déforme parfois (« Geometry Topo », « Tupo »). Essayer une
+  autre graine (`--scenes N --graine G`) ou une graphie dans `texte_voix` de la scène (le sous-titre ne change pas).
 - Écouter n'est pas possible : le calage repose sur la transcription mot à mot. Le dire dans le rapport si une scène est en horodatage estimé.
 
 ## 8. Livrer
@@ -186,3 +201,5 @@ et vignette du fichier). Le rappeler dans le rapport et joindre aussi `couvertur
 ## Ce que le skill ne fait pas
 Publier sans qu'on le demande. Sur Facebook (Page « Géomètre Topo ») et Instagram (@geometre_topo_), on publie seulement quand
 le propriétaire le dit (« publie la 00X »), avec `moteur/publier.py` : voir `docs/PUBLICATION.md`.
+Publier dans les groupes Facebook : impossible par l'API depuis avril 2024 (Graph API v19). Le propriétaire partage à la main
+(Partager › Groupe), avec une phrase différente par groupe ; lui en donner une prête à coller.

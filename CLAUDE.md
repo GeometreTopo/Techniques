@@ -45,6 +45,13 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   Secours gratuit et local : Chatterbox, voix féminine française par défaut (`video-system/docs/VOIX-LIBRE.md`), seulement si
   les crédits manquent ou sur décision du propriétaire après écoute. Jamais de clonage de « Rose » ni d'une voix sans l'accord
   de la personne.
+  **Licence ElevenLabs** : l'offre gratuite n'autorise aucun usage commercial, même après un abonnement (`docs/VOIX.md`).
+  Le 20 décembre 2026, le propriétaire a refusé l'offre payante : tant que `account_get_usage` donne `free`, aucune voix
+  ElevenLabs pour une vidéo à publier. On prend une voix du **catalogue** (`marque/voix-libre/catalogue.json`,
+  `voix_libre.py --modele NOM`) : `pere-age` (homme âgé, voix de synthèse qui n'appartient à personne, vidéo 012),
+  `feminine-fr`, ou sa voix s'il la demande. Il a dit pour la 012 « pourvu que ce ne soit pas ma voix ». Les voix ElevenLabs
+  du catalogue (Rose, Tony, Alain) ne se copient jamais. Voix par défaut des prochaines vidéos : à lui faire choisir après
+  écoute de la 012.
 - **Sécurité** : ne jamais versionner d'URL signée, de jeton ou de clé API.
 - **Confidentialité des images de terrain** : le visage du propriétaire ne doit pas se voir (cadrer appareil, mains, borne,
   sol) ; aucun nom de client (ni à l'écran, ni dans un nom de fichier versionné) ; aucune position GPS (les photos du
@@ -68,7 +75,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/plan_pdf.py` | Plan topographique PDF → géométrie anonymisée (`medias/plan-courbes.json`) : courbes, parcelle, bornes, bâtiment ; aucun texte ni nom ni coordonnée géoréférencée |
 | `video-system/moteur/publier.py` | Publication Facebook et Instagram (API Meta) : vérification des comptes visés, copie aux spécifications Meta, brouillon, programmation, suivi dans `projets/<p>/publications.json` |
 | `video-system/moteur/voix.py` | Voix : script, découpage, alignement mot à mot (`aligner`) |
-| `video-system/moteur/voix_libre.py`, `installer-voix-libre.sh` | Voix libre Chatterbox (gratuite, locale, contrôlée par transcription) : `docs/VOIX-LIBRE.md` |
+| `video-system/moteur/voix_libre.py`, `installer-voix-libre.sh` | Voix libre Chatterbox (gratuite, locale, contrôlée par transcription) : `docs/VOIX-LIBRE.md` ; `--modele`, `--catalogue`, `--extrait` |
+| `video-system/marque/voix-libre/catalogue.json`, `extraits/` | Catalogue des voix : modèles Chatterbox (référence et réglages) et voix ElevenLabs déjà utilisées ; un extrait d'écoute par modèle |
+| `video-system/moteur/voix_synthese.py`, `installer-voix-synthese.sh` | Voix de synthèse décrite par un texte (Parler-TTS, Apache 2.0) : référence Chatterbox qui n'appartient à personne |
 | `video-system/moteur/controle_voix.py` | Contrôle de la vidéo finie : bande son transcrite (Whisper large-v3), mots du script non entendus |
 | `video-system/moteur/nouveau.py` | Crée un nouveau dossier de projet numéroté |
 | `video-system/docs/STORYBOARD.md` | Format du storyboard et liste de tous les éléments animés |
@@ -141,5 +150,19 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   ont été montrées 5 000 à 10 000 fois ; les vidéos longues de décembre (33 s à 2 min 38) s'arrêtent vers 250 lectures,
   car elles sont regardées 2 à 7 s en moyenne. Phrase « Commentez « VÉRIFICATION » et partagez » retirée du texte de la 008
   (Facebook diffuse moins les publications qui réclament un mot en commentaire ou un partage).
+- `012-argent-ne-suffit-pas-conseils` (20 décembre 2026) : « Avoir de l'argent ne suffit pas pour réussir un projet de
+  sécurité foncière, de lotissement, de construction ou autre » (liste ajoutée par lui) ; « il vous faut de bons conseils… »
+  ; « avec Géomètre Topo… » ; WhatsApp. **Vidéo courte (22 s) qui fait « voyager »**, sur les statistiques du 19 décembre :
+  vol de drone 3D d'arrivée à 110 m au-dessus du quartier puis descente sur le chantier (`altitude` par scène), étiquettes des
+  types de projet, étapes 1-2-3 au sol, liste cochée, maison finie sous le CTA. Titre lisible dès la première image, **sans
+  couverture en ouverture** ; la couverture part dans la grille Instagram (`cover_url`, `publier.py`).
+  Voix : il voulait « une voix de père âgé » d'ElevenLabs. Deux prises d'Alain ont été générées (564 crédits), puis écartées
+  car l'offre gratuite interdit l'usage commercial. Il a refusé l'offre payante, puis sa propre voix. Voix proposée (à son
+  écoute le 20 décembre, avec deux autres voix de synthèse : choix à confirmer avant programmation) : un homme âgé **de synthèse** (Parler-TTS, voix décrite par un texte, n'appartient à personne), repris par Chatterbox (modèle
+  `pere-age`). « Géomètre Topo » et « lotissement » sont bien dits, contrôle Whisper large-v3 : 48 mots sur 48 (Whisper
+  « small » entendait à tort « Geometry » et « l'autisme »).
+  Même jour : **catalogue des voix** à sa demande ; Swiply abandonné (payant) ; pas de publication dans les groupes
+  Facebook par l'API (supprimée par Meta le 22 avril 2024), seulement en partage manuel ; 003 et 005 laissées telles quelles,
+  avec la voix Rose de l'offre gratuite (sa décision).
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.
