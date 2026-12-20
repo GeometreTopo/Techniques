@@ -50,8 +50,8 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   ElevenLabs pour une vidéo à publier. On prend une voix du **catalogue** (`marque/voix-libre/catalogue.json`,
   `voix_libre.py --modele NOM`) : `pere-age` (homme âgé, voix de synthèse qui n'appartient à personne, vidéo 012),
   `feminine-fr`, ou sa voix s'il la demande. Il a dit pour la 012 « pourvu que ce ne soit pas ma voix ». Les voix ElevenLabs
-  du catalogue (Rose, Tony, Alain) ne se copient jamais. Voix par défaut des prochaines vidéos : à lui faire choisir après
-  écoute de la 012.
+  du catalogue (Rose, Tony, Alain) ne se copient jamais. Il a choisi `pere-age` pour la 012 ; pour les vidéos suivantes,
+  reprendre `pere-age` sauf autre demande de sa part.
 - **Sécurité** : ne jamais versionner d'URL signée, de jeton ou de clé API.
 - **Confidentialité des images de terrain** : le visage du propriétaire ne doit pas se voir (cadrer appareil, mains, borne,
   sol) ; aucun nom de client (ni à l'écran, ni dans un nom de fichier versionné) ; aucune position GPS (les photos du
@@ -136,6 +136,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   Meta « Geometre Topo Publication » en ligne. Programmé à sa demande : 002 lundi 14 déc. 18 h, 006 mercredi 16 déc. 18 h, 003 mercredi 23 déc. 18 h,
   004 samedi 19 déc. 7 h, 005 lundi 21 déc. 18 h, 007 samedi 26 déc. 7 h (heure du Cameroun). Le 15 déc., sans date donnée,
   dans le même rythme : 008 lundi 28 déc. 18 h, 009 mercredi 30 déc. 18 h, 010 samedi 2 janv. 7 h, 011 lundi 4 janv. 18 h.
+  Le 20 déc., à sa demande (« programme ») : 012 mercredi 6 janv. 18 h (Facebook : Reel 4752940128326551 programmé chez
+  Meta ; Instagram : copie et couverture versionnées, couverture envoyée par `cover_url` ; rappels
+  trig_011wSJofHyyYE13ZyU1iiPvC à 15:15Z et trig_013nGpMxoxHvkkdDPFMC5YEe à 17:15Z).
   Facebook est programmé chez Meta. Instagram passe par
   des rappels de session (send_later) : 50 min avant 7 h, 1 h 45 avant 18 h, et un contrôle de rattrapage 15 min après chaque
   heure (`docs/PUBLICATION.md`). Suivi : `projets/<p>/publications.json`.
@@ -157,8 +160,8 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   types de projet, étapes 1-2-3 au sol, liste cochée, maison finie sous le CTA. Titre lisible dès la première image, **sans
   couverture en ouverture** ; la couverture part dans la grille Instagram (`cover_url`, `publier.py`).
   Voix : il voulait « une voix de père âgé » d'ElevenLabs. Deux prises d'Alain ont été générées (564 crédits), puis écartées
-  car l'offre gratuite interdit l'usage commercial. Il a refusé l'offre payante, puis sa propre voix. Voix proposée (à son
-  écoute le 20 décembre, avec deux autres voix de synthèse : choix à confirmer avant programmation) : un homme âgé **de synthèse** (Parler-TTS, voix décrite par un texte, n'appartient à personne), repris par Chatterbox (modèle
+  car l'offre gratuite interdit l'usage commercial. Il a refusé l'offre payante, puis sa propre voix. Voix choisie par lui après
+  écoute de trois voix de synthèse (« Prends la voix père âgé et programme ») : un homme âgé **de synthèse** (Parler-TTS, voix décrite par un texte, n'appartient à personne), repris par Chatterbox (modèle
   `pere-age`). « Géomètre Topo » et « lotissement » sont bien dits, contrôle Whisper large-v3 : 48 mots sur 48 (Whisper
   « small » entendait à tort « Geometry » et « l'autisme »).
   Même jour : **catalogue des voix** à sa demande ; Swiply abandonné (payant) ; pas de publication dans les groupes
