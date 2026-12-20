@@ -76,6 +76,35 @@ de Resemble AI. Son origine et ses limites sont décrites dans `marque/voix-libr
 - `--reference fichier` donne une autre voix (règles ci-dessous). Pour en changer durablement, remplacer la référence dans
   `marque.json`.
 
+## Catalogue des voix (`marque/voix-libre/catalogue.json`)
+Le propriétaire l'a demandé le 20 décembre 2026 : des modèles de voix que Chatterbox reprend tels quels.
+```bash
+.venv-voix/bin/python moteur/voix_libre.py --catalogue                            # modèles et voix déjà utilisées
+.venv-voix/bin/python moteur/voix_libre.py projets/<p> --modele proprietaire-vif   # voix d'un projet avec un modèle
+.venv-voix/bin/python moteur/voix_libre.py --extrait [--modele NOM]                # extraits d'écoute dans marque/voix-libre/extraits/
+```
+- Un modèle réunit une voix de référence et des réglages déjà essayés : expressivité, cfg et graine. Un réglage donné à la
+  main, par exemple `--cfg 0.4`, passe avant celui du modèle.
+- Modèles actuels :
+  - `proprietaire-vif` : vidéo 007 ;
+  - `proprietaire-pose` : essayé pour la 012, puis écarté par le propriétaire pour cette vidéo ;
+  - `feminine-fr` : voix féminine par défaut ;
+  - `pere-age` : attend sa voix de référence.
+- Chaque modèle a un extrait de 5 à 7 s, `extraits/<modele>.mp3`. On le fait écouter au propriétaire avant de choisir.
+- Les voix ElevenLabs (Rose, Tony, Alain) sont listées pour mémoire. On ne les copie **jamais** : ce sont des personnes
+  réelles qui ont prêté leur voix à ElevenLabs, pour un usage sur ElevenLabs seulement.
+
+Ajouter un modèle (par exemple `pere-age`, une voix d'homme âgé) :
+1. La personne enregistre 1 à 2 minutes de parole naturelle, au calme, sans musique, le téléphone à 20 cm de la bouche.
+   Les notes vocales WhatsApp passent, mais la copie est moins nette.
+2. Elle donne son accord par écrit (un message suffit), par exemple : « J'accepte que Géomètre Topo utilise une copie de ma
+   voix, faite par ordinateur, dans ses vidéos publiées sur ses réseaux. » Le propriétaire garde ce message. Il n'entre
+   pas dans le dépôt.
+3. Préparer la référence : 10 à 30 s, silences retirés, sans nom de personne dans le nom du fichier
+   (`marque/voix-libre/reference-<modele>.flac`). Décrire son origine dans `SOURCE.md`.
+4. Compléter le modèle dans le catalogue (référence, réglages, accord), générer son extrait
+   (`--extrait --modele <modele>`) et le faire écouter au propriétaire.
+
 ## Changer de voix (voix maison)
 Pour une voix enregistrée pour Géomètre Topo :
 - la référence doit être **uniquement** la voix du propriétaire, ou celle d'une personne qui a donné son accord par écrit.

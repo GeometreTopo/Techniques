@@ -2,7 +2,9 @@
 """Voix off gratuite et locale avec Chatterbox (Resemble AI, licence MIT), en secours d'ElevenLabs.
 
 À lancer avec le Python de l'environnement dédié (bash installer-voix-libre.sh) :
-    .venv-voix/bin/python moteur/voix_libre.py projets/<p> [--scenes 1,2] [--vers audio-libre] [--reference voix.wav|integree]
+    .venv-voix/bin/python moteur/voix_libre.py projets/<p> [--scenes 1,2] [--vers audio-libre] [--modele NOM | --reference voix.wav|integree]
+    .venv-voix/bin/python moteur/voix_libre.py --catalogue            # modèles de voix disponibles
+    .venv-voix/bin/python moteur/voix_libre.py --extrait [--modele NOM] # extraits d'écoute des modèles
 
 Chaque phrase est générée puis réécoutée par une transcription locale (faster-whisper) et contrôlée :
   - le surplus que le modèle ajoute parfois après la phrase (mots inventés, répétition) est coupé au premier silence ;
@@ -20,6 +22,8 @@ Ensuite, avec le Python habituel, la découpe en scènes et le calage des sous-t
 Cette dernière commande remplace audio/sceneNN.mp3 : seulement si le propriétaire a choisi cette voix.
 
 Voix : par défaut, la voix féminine française de marque/marque.json (« voix_libre » : référence, expressivité, graine).
+--modele NOM : un modèle du catalogue marque/voix-libre/catalogue.json (référence et réglages déjà essayés) ;
+--catalogue les liste ; --extrait [--modele NOM] génère l'extrait d'écoute de chaque modèle (marque/voix-libre/extraits/).
 --reference integree : la voix intégrée au modèle (accent étranger). --reference fichier : un enregistrement propre de 10 à
 30 s, uniquement d'une personne qui a donné son accord : jamais « Rose » ni une voix d'un service tiers.
 Chaque fichier produit porte le filigrane inaudible « Perth » de Resemble AI.
@@ -32,6 +36,33 @@ warnings.filterwarnings("ignore")
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
 from voix import charger, texte_parle, _norm, _son
+CATALOGUE = os.path.normpath(os.path.join(ICI, "..", "marque", "voix-libre", "catalogue.json"))
+
+
+def catalogue():
+    return json.load(open(CATALOGUE, encoding="utf-8"))
+
+
+def lister():
+    c = catalogue()
+    print(f"Modèles de voix Chatterbox ({os.path.relpath(CATALOGUE)}) :")
+    for nom, v in c["modeles"].items():
+        regl = f"expressivité {v.get('exageration')}, cfg {v.get('cfg')}, graine {v.get('graine')}" if v.get("reference") \
+            else "à enregistrer"
+        print(f"  {nom:18s} {v['voix']} ({regl}) ; vidéos : {', '.join(v.get('videos', [])) or 'aucune'}")
+    print("Voix ElevenLabs utilisées (personnes réelles prêtées à ElevenLabs : jamais copiées dans Chatterbox) :")
+    for v in c.get("elevenlabs", []):
+        print(f"  {v['nom']} ({v['voice_id']}) ; vidéos : {', '.join(v.get('videos', [])) or 'aucune'} ; offre : {v.get('offre', '?')}")
+
+
+def modele(nom):
+    """Réglages d'un modèle du catalogue, avec le chemin complet de sa référence. Refus d'un modèle sans référence."""
+    v = catalogue()["modeles"].get(nom)
+    if v is None: sys.exit(f"Modèle de voix inconnu : {nom} (liste : --catalogue)")
+    if not v.get("reference"): sys.exit(f"Le modèle « {nom} » n'a pas encore de voix de référence : {v.get('accord', '')}")
+    ref = os.path.join(os.path.dirname(CATALOGUE), v["reference"])
+    if not os.path.exists(ref): sys.exit(f"Voix de référence introuvable : {ref}")
+    return {**v, "reference": ref}
 
 
 def preparer(texte):
@@ -99,9 +130,73 @@ def couper(x, sr, t_fin, t_parasite):
     return y
 
 
+def dire(m, w, dit, a, etiquette):
+    """Une phrase : jusqu'à a.essais prises (graines a.graine, a.graine + 1…), chacune réécoutée ; la meilleure est coupée
+    après son dernier mot. Renvoie (prise, mots relatifs, part des mots retrouvés, mots attendus), ou None si rien n'est reconnu."""
+    import numpy as np, torch
+    meilleure = None
+    for essai in range(a.essais):
+        t1 = time.time()
+        torch.manual_seed(a.graine + essai)
+        x = m.generate(dit, language_id="fr", exaggeration=a.exageration, cfg_weight=a.cfg)
+        x = x.squeeze(0).cpu().numpy().astype(np.float32)
+        mots = ecouter(w, x, m.sr)
+        score, der = controler(dit, mots)
+        propre = der is not None and der == len(mots) - 1
+        print(f"  {etiquette}, prise {essai + 1} : {len(x) / m.sr:.1f} s, {score:.0%} des mots"
+              f"{'' if propre else ', surplus après la phrase'} ({time.time() - t1:.0f} s)", flush=True)
+        if score < 1 or not propre: print("    entendu : " + " ".join(g["text"] for g in mots), flush=True)
+        cle = (score, propre)                 # d'abord les mots (un surplus se coupe, un mot manquant non)
+        if meilleure is None or cle > meilleure[0]: meilleure = (cle, x, mots, score, der)
+        if score >= a.seuil and propre: break
+    _, x, mots, score, der = meilleure
+    if der is None: return None
+    if score < a.seuil: print(f"  ! {etiquette} : seulement {score:.0%} des mots, à réécouter")
+    avant = len(x)
+    x = couper(x, m.sr, mots[der]["end"], mots[der + 1]["start"] if der + 1 < len(mots) else None)
+    if avant - len(x) > 0.2 * m.sr: print(f"    {(avant - len(x)) / m.sr:.1f} s coupées après la phrase")
+    n_att = len([n for n in (_norm(v) for v in dit.split()) if n])
+    fin = len(x) / m.sr
+    rel = [{"text": g["text"], "start": round(min(g["start"], fin), 3), "end": round(min(g["end"], fin), 3)}
+           for g in mots[:der + 1]]
+    return x, rel, score, n_att
+
+
+def extraits(a):
+    """Extrait d'écoute de chaque modèle du catalogue (ou du seul --modele) : marque/voix-libre/extraits/<modele>.mp3."""
+    import subprocess, tempfile, numpy as np, torch, soundfile as sf
+    torch.set_num_threads(a.fils)
+    from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+    from faster_whisper import WhisperModel
+    c = catalogue()
+    noms = [a.modele] if a.modele else [n for n, v in c["modeles"].items() if v.get("reference")]
+    dossier = os.path.join(os.path.dirname(CATALOGUE), "extraits"); os.makedirs(dossier, exist_ok=True)
+    m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+    w = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=a.fils)
+    dit = preparer(c["extrait"])
+    for nom in noms:
+        v = modele(nom)
+        for cle, defaut in (("exageration", 0.5), ("cfg", 0.5), ("graine", 1)):
+            setattr(a, cle, getattr(a, "_" + cle) if getattr(a, "_" + cle) is not None else v.get(cle, defaut))
+        m.prepare_conditionals(v["reference"], exaggeration=a.exageration)
+        r = dire(m, w, dit, a, nom)
+        if r is None: print(f"  ! {nom} : aucun mot reconnu, extrait non écrit"); continue
+        x, _, score, _ = r
+        with tempfile.NamedTemporaryFile(suffix=".wav") as t:
+            sf.write(t.name, x, m.sr, subtype="PCM_16")
+            sortie = os.path.join(dossier, f"{nom}.mp3")
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", t.name, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+                            "-ar", "44100", "-ac", "1", "-codec:a", "libmp3lame", "-q:a", "4", sortie], check=True)
+        print(f"-> {os.path.relpath(sortie)} ({len(x) / m.sr:.1f} s, {score:.0%} des mots ; expressivité {a.exageration}, "
+              f"cfg {a.cfg}, graine {a.graine})", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description="Voix off locale (Chatterbox) pour un projet Géomètre Topo")
-    ap.add_argument("projet")
+    ap.add_argument("projet", nargs="?")
+    ap.add_argument("--modele", help="modèle du catalogue marque/voix-libre/catalogue.json (référence et réglages)")
+    ap.add_argument("--catalogue", action="store_true", help="lister les modèles de voix et les voix déjà utilisées")
+    ap.add_argument("--extrait", action="store_true", help="générer l'extrait d'écoute des modèles (ou du seul --modele)")
     ap.add_argument("--reference", help="« integree », ou un enregistrement de 10 à 30 s d'une voix autorisée "
                                         "(défaut : la référence de marque.json)")
     ap.add_argument("--scenes", help="numéros de scènes, par exemple 1,2 (défaut : toutes)")
@@ -114,6 +209,15 @@ def main():
     ap.add_argument("--graine", type=int, help="graine du tirage, même graine, même voix (défaut : marque.json, sinon 1)")
     ap.add_argument("--fils", type=int, default=max(1, (os.cpu_count() or 2) - 1), help="cœurs utilisés")
     a = ap.parse_args()
+    for cle in ("exageration", "cfg", "graine"): setattr(a, "_" + cle, getattr(a, cle))   # réglages donnés à la main
+    if a.catalogue: lister(); return
+    if a.extrait: extraits(a); return
+    if not a.projet: ap.error("indiquer le projet (ou --catalogue, --extrait)")
+    if a.modele:
+        v = modele(a.modele)
+        if a.reference is None: a.reference = v["reference"]
+        for cle in ("exageration", "cfg", "graine"):
+            if getattr(a, cle) is None and v.get(cle) is not None: setattr(a, cle, v[cle])
 
     import numpy as np, torch, torchaudio as ta
     torch.set_num_threads(a.fils)
@@ -148,31 +252,10 @@ def main():
     dossier = os.path.join(sortie, "scenes"); os.makedirs(dossier, exist_ok=True)
     retenues = {}                                  # scène -> (prise coupée, mots relatifs, part des mots, mots attendus)
     for num, texte in textes:
-        dit, meilleure = preparer(texte), None
-        for essai in range(a.essais):
-            t1 = time.time()
-            torch.manual_seed(a.graine + essai)
-            x = m.generate(dit, language_id="fr", exaggeration=a.exageration, cfg_weight=a.cfg)
-            x = x.squeeze(0).cpu().numpy().astype(np.float32)
-            mots = ecouter(w, x, m.sr)
-            score, der = controler(dit, mots)
-            propre = der is not None and der == len(mots) - 1
-            print(f"  scène {num}, prise {essai + 1} : {len(x) / m.sr:.1f} s, {score:.0%} des mots"
-                  f"{'' if propre else ', surplus après la phrase'} ({time.time() - t1:.0f} s)", flush=True)
-            if score < 1 or not propre: print("    entendu : " + " ".join(g["text"] for g in mots), flush=True)
-            cle = (score, propre)                 # d'abord les mots (un surplus se coupe, un mot manquant non)
-            if meilleure is None or cle > meilleure[0]: meilleure = (cle, x, mots, score, der)
-            if score >= a.seuil and propre: break
-        _, x, mots, score, der = meilleure
-        if der is None: sys.exit(f"Scène {num} : aucun mot reconnu, voix inutilisable.")
-        if score < a.seuil: print(f"  ! scène {num} : seulement {score:.0%} des mots, à réécouter")
-        avant = len(x)
-        x = couper(x, m.sr, mots[der]["end"], mots[der + 1]["start"] if der + 1 < len(mots) else None)
-        if avant - len(x) > 0.2 * m.sr: print(f"    {(avant - len(x)) / m.sr:.1f} s coupées après la phrase")
-        n_att = len([n for n in (_norm(v) for v in dit.split()) if n])
-        fin = len(x) / m.sr
-        rel = [{"text": g["text"], "start": round(min(g["start"], fin), 3), "end": round(min(g["end"], fin), 3)}
-               for g in mots[:der + 1]]
+        dit = preparer(texte)
+        r = dire(m, w, dit, a, f"scène {num}")
+        if r is None: sys.exit(f"Scène {num} : aucun mot reconnu, voix inutilisable.")
+        x, rel, score, n_att = r
         sf.write(os.path.join(dossier, f"scene{num:02d}.wav"), x, m.sr, subtype="PCM_16")
         json.dump({"texte": dit, "score": score, "attendus": n_att, "words": rel},
                   open(os.path.join(dossier, f"scene{num:02d}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

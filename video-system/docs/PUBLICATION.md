@@ -73,7 +73,7 @@ Options :
 `--quand` programme Facebook. Instagram n'a pas de programmation dans l'API, et l'envoi direct du fichier nous est refusé
 (voir « Limites de Meta »). **Pour chaque vidéo à programmer sur Instagram**, après le rendu final :
 ```bash
-python3 moteur/publier.py projets/<p> --copie-instagram   # puis git add projets/<p>/instagram.mp4, commit et push
+python3 moteur/publier.py projets/<p> --copie-instagram   # puis git add projets/<p>/instagram.mp4 (et couverture.jpg), commit et push
 ```
 La copie (42 Mo au plus, sans liste d'édition) est publique dans le dépôt : Instagram va la chercher à son adresse GitHub
 (`video_url`). Le propriétaire l'a accepté le 15 décembre 2026, en sachant qu'elle reste dans l'historique du dépôt.
@@ -111,7 +111,10 @@ Versionnée et poussée, elle sert de `video_url` à Instagram. Avant de program
 - **Texte.** Il reprend `publication.txt` tel quel. Le script vérifie les limites d'Instagram : 2 200 caractères,
   30 hashtags, 20 mentions.
 - **Miniature.** Facebook reçoit `couverture.jpg`. Instagram prend l'image à 0,3 s : c'est la couverture quand le
-  storyboard a `couverture_en_ouverture`.
+  storyboard a `couverture_en_ouverture`. Sans couverture en ouverture (vidéo qui commence en mouvement, comme la 012),
+  `--copie-instagram` copie aussi `couverture.jpg` dans `projets/<p>/`, à versionner avec `instagram.mp4`. Instagram reçoit
+  alors son adresse publique (`cover_url`) et la montre dans la grille du profil. Si Instagram refuse l'image, le nouvel
+  essai s'en passe et prend la première image de la vidéo.
 - **Doublon.** Juste avant de publier sur Instagram, le script lit les dernières publications du compte. Si l'une commence
   par le même texte (publiée à la main, par exemple), il ne publie pas et note `DEJA_SUR_LE_COMPTE` avec son lien.
 - **Étiquette IA.** Le réglage `"etiquette_ia"` de `marque.json` coche l'option « contenu généré par IA » des Reels

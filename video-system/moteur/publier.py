@@ -205,6 +205,10 @@ def copie_instagram(projet, source=None, max_mo=42):
                            "-chunk_duration", str(MORCEAU_US), "-movflags", "+faststart", "-use_editlist", "0", dest])
     s = controler(dest)
     if s["octets"] > 95e6: raise ErreurMeta(f"{dest} : {s['octets'] / 1e6:.0f} Mo, trop lourd pour GitHub")
+    couv = os.path.join(os.path.dirname(src), "couverture.jpg")
+    if not source and not miniature_ms(projet) and os.path.exists(couv):     # vidéo sans couverture en ouverture
+        shutil.copyfile(couv, os.path.join(projet, "couverture.jpg"))
+        print(f"couverture Instagram {os.path.relpath(os.path.join(projet, 'couverture.jpg'), RACINE)} (à versionner aussi)")
     return dest, s
 
 
@@ -285,15 +289,16 @@ def facebook(page, fichier, duree, texte, etat, quand, couverture):
             **({"heure": quand.isoformat()} if etat == "SCHEDULED" else {})}
 
 
-def url_publique(projet):
+def url_publique(projet, noms=("instagram.mp4", "video.mp4")):
     """Adresse publique GitHub (figée sur le commit poussé) de projets/<p>/instagram.mp4 (copie Instagram versionnée), sinon de
-    projets/<p>/video.mp4 (vidéo fournie, versionnée), si le fichier est poussé tel quel. None sinon."""
+    projets/<p>/video.mp4 (vidéo fournie, versionnée), si le fichier est poussé tel quel. None sinon.
+    noms : autres fichiers cherchés dans cet ordre (couverture.jpg pour cover_url)."""
     def git(*a): return subprocess.run(["git", *a], cwd=os.path.dirname(RACINE), capture_output=True, text=True)
     amont = git("rev-parse", "@{u}").stdout.strip()            # branche suivie, sinon origin/<branche courante>
     if not amont: amont = git("rev-parse", "origin/" + git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()).stdout.strip()
     depot = re.search(r"github\.com[/:]([^/\s]+/[^/.\s]+)", git("remote", "get-url", "origin").stdout.strip())
     if not (amont and depot): return None
-    for nom in ("instagram.mp4", "video.mp4"):
+    for nom in noms:
         if not os.path.exists(os.path.join(projet, nom)): continue
         chemin = os.path.relpath(os.path.join(projet, nom), os.path.dirname(RACINE))
         if git("cat-file", "-e", f"{amont}:{chemin}").returncode or git("diff", "--quiet", amont, "--", chemin).returncode:
@@ -305,14 +310,24 @@ def url_publique(projet):
     return None
 
 
-def instagram_envoyer(ig, fichier, texte, offset_ms, url=None, essais=2):
+def couverture_publique(projet):
+    """Adresse publique de projets/<p>/couverture.jpg pour une vidéo qui commence sans sa couverture (pas de
+    couverture_en_ouverture) : Instagram la montre dans la grille du profil et l'onglet Reels (cover_url). None sinon."""
+    if miniature_ms(projet): return None
+    return url_publique(projet, ("couverture.jpg",))
+
+
+def instagram_envoyer(ig, fichier, texte, offset_ms, url=None, essais=2, couverture=None):
     """Conteneur Reel. Avec url, Instagram va chercher la vidéo publique (video_url) : c'est la voie sûre, car l'envoi
     direct (resumable) est réservé aux applications en « Facebook Login for Business » ; le nôtre est refusé au hasard.
     Un refus de traitement peut être passager (15 décembre 2026 : code 2207077 sur la 011, puis FINISHED avec un nouveau
-    conteneur) : avec url, un nouveau conteneur est créé une fois avant d'abandonner. Rien n'est publié ici."""
+    conteneur) : avec url, un nouveau conteneur est créé une fois avant d'abandonner. Rien n'est publié ici.
+    couverture : adresse publique de l'image de couverture (cover_url), au premier essai seulement : le nouvel essai s'en
+    passe et garde l'image de la vidéo à offset_ms."""
     p = {"media_type": "REELS", "caption": texte, "share_to_feed": "true", "thumb_offset": str(offset_ms)}
     for essai in range(1, essais + 1):
-        d = graph("POST", f"{ig}/media", data={**p, **({"video_url": url} if url else {"upload_type": "resumable"})})
+        image = {"cover_url": couverture} if couverture and essai == 1 else {}
+        d = graph("POST", f"{ig}/media", data={**p, **image, **({"video_url": url} if url else {"upload_type": "resumable"})})
         cid = d["id"]
         if not url: envoyer(d.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{VERSION}/{cid}", fichier)
         for _ in range(60):
@@ -434,8 +449,10 @@ def main():
             else:
                 url = a.url or url_publique(projet)
                 print(f"instagram : {'Instagram va chercher ' + url if url else 'envoi direct du fichier'}", flush=True)
+                couv = couverture_publique(projet) if url else None
+                if couv: print(f"instagram : couverture {couv}", flush=True)
                 try:
-                    cid = instagram_envoyer(ig, fichier, texte, miniature_ms(projet), url)
+                    cid = instagram_envoyer(ig, fichier, texte, miniature_ms(projet), url, couverture=couv)
                 except ErreurMeta as e:
                     if url or "ProcessingFailedError" not in str(e): raise
                     raise ErreurMeta(f"{e} ; envoi direct refusé par Meta : donner une adresse publique de la vidéo (--url) "

@@ -172,26 +172,29 @@ class Video(Interfaces, ChantierElements, Reel):
         return float(np.interp(T, self._orb_t, self._orb_cap))
 
     def cadrage3d(self, spec, sc=None, t=None):
-        """(x, y, z, distance, zoom, ex, ey) : cible du regard, distance horizontale du drone, zoom, décalage écran.
-        "zoom_vers": {"zoom", "distance", "debut", "duree"} fait varier zoom et distance pendant la scène."""
+        """(x, y, z, distance, zoom, ex, ey, altitude) : cible du regard, distance horizontale du drone, zoom, décalage
+        écran, altitude du drone au-dessus de la plateforme ("altitude" de la scène, sinon celle de "drone").
+        "zoom_vers": {"zoom", "distance", "altitude", "debut", "duree"} les fait varier pendant la scène."""
         spec = spec or {}; x, y, z = self.d3.site.ancre(spec.get("cible", "centre"))
         d, zm = spec.get("distance", 40.0), spec.get("zoom", 1.0); ex, ey = spec.get("ecran", (0, -60))
+        alt = spec.get("altitude", (self.drone or {}).get("altitude", 30.0))
         zv = spec.get("zoom_vers")
         if zv and sc is not None:
             k = ease_in_out((t - self.instant(sc, zv.get("debut"), 0.0)) / zv.get("duree", 1.5))
             zm = math.exp(lerp(math.log(zm), math.log(zv.get("zoom", zm)), k)); d = lerp(d, zv.get("distance", d), k)
             ex, ey = lerp(ex, zv.get("ecran", (ex, ey))[0], k), lerp(ey, zv.get("ecran", (ex, ey))[1], k)
-        return (x, y, z, d, zm, ex, ey)
+            alt = lerp(alt, zv.get("altitude", alt), k)
+        return (x, y, z, d, zm, ex, ey, alt)
 
     def camera3d(self, idx, t):
         """Cadrage du drone à l'instant t : voyage depuis le cadrage de fin de la scène précédente (ou "depart"),
-        cap donné par l'orbite globale. Renvoie (x, y, z, distance, zoom, ex, ey, cap)."""
+        cap donné par l'orbite globale. Renvoie (x, y, z, distance, zoom, ex, ey, altitude, cap)."""
         sc = self.scenes[idx]; spec = sc.get("camera", {}); cap = self.cap_orbite(sc["_debut"] + t)
         c1 = self.cadrage3d(spec, sc, t)
         k = ease_in_out(t / sc.get("voyage", spec.get("voyage", 1.2)))
         if k >= 1: return c1 + (cap,)
         if "depart" in spec: c0 = self.cadrage3d(spec["depart"])
-        elif idx > 0: c0 = self.camera3d(idx - 1, self.scenes[idx - 1]["_duree"])[:7]
+        elif idx > 0: c0 = self.camera3d(idx - 1, self.scenes[idx - 1]["_duree"])[:8]
         else: return c1 + (cap,)
         out = [lerp(a, b, k) for a, b in zip(c0, c1)]
         out[4] = math.exp(lerp(math.log(c0[4]), math.log(c1[4]), k))
@@ -227,10 +230,10 @@ class Video(Interfaces, ChantierElements, Reel):
         """Projection d'un cadrage : le point visé (à sa hauteur h) apparaît en (540 − ex, 806 − ey) et reste le centre
         de rotation. En mode drone, légère dérive de vol stationnaire (quelques pixels, lente)."""
         if self.d3 is not None:              # drone 3D : vol stationnaire (quelques pixels, lent) et léger tangage d'altitude
-            x, y, z, dist, zm, ex, ey, cap = cam; d = (self.drone or {}).get("derive", 3)
+            x, y, z, dist, zm, ex, ey, alt, cap = cam; d = (self.drone or {}).get("derive", 3)
             br = (d * (math.sin(T * 1.37 + 0.4) + 0.5 * math.sin(T * 2.91 + 1.7)),
                   d * 0.8 * (math.sin(T * 1.11 + 2.1) + 0.5 * math.sin(T * 2.43 + 0.3)), 0.12 * math.sin(T * 0.9 + 1.1))
-            return self.d3.camera((x, y, z), cap, dist, zm, (ex, ey), br)
+            return self.d3.camera((x, y, z), cap, dist, zm, (ex, ey), br, altitude=alt)
         x, y, z, iso, lacet, h, ex, ey = cam
         d = self.drone.get("derive", 4) if self.drone is not None else 0
         if d:

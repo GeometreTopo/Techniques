@@ -5,6 +5,19 @@ Voix standard : **ElevenLabs « Rose »** (voice_id `J98ihvzfUhntVxCl0jCF`), ré
 Fournisseurs possibles : ElevenLabs (par défaut), HeyGen, Speko… Peu importe l'outil : le moteur accepte
 tout MP3/WAV. Une seule voix par vidéo, la même d'une vidéo à l'autre.
 
+## Licence ElevenLabs (vérifiée le 19 décembre 2026)
+- **Offre gratuite** : aucun usage commercial, et la Page d'une entreprise en est un. Même pour un usage non commercial,
+  il faut citer « elevenlabs.io » dans le titre. Ce qui est généré hors abonnement payant, avant ou après, garde ces
+  limites : s'abonner plus tard ne régularise pas une ancienne prise.
+- **Offre payante** (Starter et au-dessus) : licence commerciale pour tout ce qui est généré pendant l'abonnement, sans
+  limite de durée, même après résiliation.
+- Source : elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform.
+- Les voix des 002 à 005 ont été générées avec l'offre gratuite. Le 20 décembre 2026, le propriétaire a décidé de laisser
+  la 003 et la 005 telles quelles, aux dates prévues.
+- Avant toute génération destinée à une vidéo publiée, vérifier l'offre avec `account_get_usage` : le champ `tier` doit
+  valoir autre chose que `free`. Sinon, ne rien générer : signaler le problème, ou utiliser Chatterbox avec une voix
+  autorisée (`VOIX-LIBRE.md`).
+
 ## Méthode recommandée : connecteur ElevenLabs (une seule voix off complète)
 
 1. `python3 moteur/voix.py script projets/<p>` → texte ; Claude génère la voix complète avec le connecteur

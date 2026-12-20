@@ -1,0 +1,344 @@
+{
+  "titre": "Avoir de l'argent ne suffit pas",
+  "graine": 7,
+  "monde": {
+    "style": "drone3d",
+    "drone": {
+      "altitude": 30,
+      "cap_depart": -96,
+      "tours": 0.55,
+      "derive": 3
+    },
+    "soleil": {
+      "azimut": 200,
+      "hauteur": 55
+    }
+  },
+  "intentions": {
+    "signature": "Un seul vol de drone qui fait voyager : arrivée à 110 m au-dessus du quartier ensoleillé, traversée de la grande rue, descente sur le chantier, puis remontée finale sur la maison finie. Effet n°2084 (plan drone) et caméra qui voyage sans coupe.",
+    "soutien": [
+      "Types de projet en étiquettes pendant le vol d'arrivée (sécurité foncière, lotissement, construction), puis étapes numérotées posées sur le terrain (1 achat, 2 bornage, 3 implantation)",
+      "Géomètre et station totale qui apparaissent sur « conseils » ; relevé du terrain (balayage et courbes de niveau) et implantation sous la visée laser",
+      "Liste cochée : terrain vérifié, projet suivi ; bâtiment qui s'élève et aménagement final sous l'appel à l'action"
+    ],
+    "idees": [
+      "Vidéo courte (environ 22 s), mouvement dès la première image, sans écran-titre fixe en ouverture (analyse des statistiques du 19 décembre 2026)",
+      "Voix d'homme âgé, posée, comme un père qui conseille (demande du propriétaire)"
+    ]
+  },
+  "ecart": 0.35,
+  "voix": {
+    "fournisseur": "ElevenLabs",
+    "voix": "Alain - Seasoned and Trustworthy",
+    "voice_id": "c21jLBggoCD9R3AJ2nTU",
+    "modele": "eleven_v4",
+    "fichier": "audio/voix-complete.mp3",
+    "note": "Voix d'homme âgé de la bibliothèque ElevenLabs, utilisée telle quelle (sans clonage), à la demande du propriétaire (« une voix de père âgé »)."
+  },
+  "scenes": [
+    {
+      "sous_titre": "Avoir de l'argent *ne suffit pas* pour réussir un projet de *sécurité foncière*, de *lotissement*, de *construction* ou autre.",
+      "pause": 0.45,
+      "camera": {
+        "cible": "centre",
+        "distance": 66,
+        "zoom": 1.0,
+        "altitude": 38,
+        "ecran": [
+          0,
+          -60
+        ],
+        "voyage": 4.6,
+        "depart": {
+          "cible": [
+            0,
+            -150
+          ],
+          "distance": 95,
+          "zoom": 0.85,
+          "altitude": 110,
+          "ecran": [
+            0,
+            -40
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "titre",
+          "texte": "AVOIR DE L'ARGENT\n*NE SUFFIT PAS*",
+          "y": 330,
+          "taille": 84,
+          "surligne": true,
+          "debut": -1.2
+        },
+        {
+          "type": "etiquette",
+          "texte": "Sécurité foncière",
+          "style": "clair",
+          "x": 540,
+          "y": 1000,
+          "taille": 56,
+          "debut": "@sécurité"
+        },
+        {
+          "type": "etiquette",
+          "texte": "Lotissement",
+          "style": "clair",
+          "x": 540,
+          "y": 1115,
+          "taille": 56,
+          "debut": "@lotissement"
+        },
+        {
+          "type": "etiquette",
+          "texte": "Construction",
+          "style": "clair",
+          "x": 540,
+          "y": 1230,
+          "taille": 56,
+          "debut": "@construction"
+        }
+      ]
+    },
+    {
+      "sous_titre": "Il vous faut de *bons conseils* pour vous accompagner à chaque étape.",
+      "pause": 0.4,
+      "camera": {
+        "cible": [
+          1.5,
+          -7
+        ],
+        "distance": 42,
+        "zoom": 1.1,
+        "altitude": 26,
+        "ecran": [
+          0,
+          -90
+        ],
+        "voyage": 2.2
+      },
+      "chantier": {
+        "terrassement": {
+          "a": 1,
+          "debut": "@conseils",
+          "duree": 1.6
+        },
+        "station": {
+          "a": 1,
+          "debut": "@accompagner",
+          "duree": 0.6
+        }
+      },
+      "elements": [
+        {
+          "type": "titre",
+          "texte": "DE *BONS CONSEILS*",
+          "y": 330,
+          "taille": 80,
+          "surligne": true,
+          "debut": "@faut"
+        },
+        {
+          "type": "annotation",
+          "texte": "ACHAT",
+          "numero": 1,
+          "ancre": [
+            -9,
+            -17
+          ],
+          "decalage": [
+            -40,
+            170
+          ],
+          "debut": "@accompagner",
+          "taille": 42
+        },
+        {
+          "type": "annotation",
+          "texte": "BORNAGE",
+          "numero": 2,
+          "ancre": [
+            15.6,
+            -19.6
+          ],
+          "decalage": [
+            0,
+            -170
+          ],
+          "debut": "@chaque",
+          "taille": 42
+        },
+        {
+          "type": "annotation",
+          "texte": "IMPLANTATION",
+          "numero": 3,
+          "ancre": "plan",
+          "decalage": [
+            -60,
+            -190
+          ],
+          "debut": "@étape",
+          "taille": 42
+        }
+      ]
+    },
+    {
+      "sous_titre": "Avec *Géomètre Topo*, votre terrain est vérifié et votre projet est suivi.",
+      "pause": 0.6,
+      "camera": {
+        "cible": "centre",
+        "distance": 32,
+        "zoom": 1.3,
+        "altitude": 22,
+        "ecran": [
+          0,
+          -170
+        ],
+        "voyage": 1.6
+      },
+      "chantier": {
+        "scan": {
+          "a": 1,
+          "debut": "@terrain",
+          "duree": 1.8
+        },
+        "implantation": {
+          "a": 1,
+          "debut": "@projet",
+          "duree": 2.0
+        }
+      },
+      "elements": [
+        {
+          "type": "liste",
+          "y": 330,
+          "taille": 52,
+          "items": [
+            {
+              "texte": "Terrain vérifié",
+              "icone": "ok",
+              "debut": "@vérifié+0.3"
+            },
+            {
+              "texte": "Projet suivi",
+              "icone": "ok",
+              "debut": "@suivi+0.25"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sous_titre": "Contactez *Géomètre Topo* sur WhatsApp.",
+      "pause": 1.3,
+      "camera": {
+        "cible": "batiment",
+        "distance": 62,
+        "zoom": 0.95,
+        "altitude": 46,
+        "ecran": [
+          0,
+          40
+        ],
+        "voyage": 3.0
+      },
+      "chantier": {
+        "scan": {
+          "a": 0,
+          "duree": 0.6
+        },
+        "batiment": {
+          "a": 1,
+          "debut": 0.0,
+          "duree": 2.2
+        },
+        "amenagement": {
+          "a": 1,
+          "debut": 1.5,
+          "duree": 1.6
+        }
+      },
+      "elements": [
+        {
+          "type": "logo",
+          "y": 330,
+          "largeur": 560,
+          "debut": 0.2,
+          "fond": "fond"
+        },
+        {
+          "type": "bouton",
+          "texte": "WhatsApp  +237 697 813 446",
+          "icone": "telephone",
+          "style": "vert",
+          "y": 1180,
+          "taille": 44,
+          "debut": "@contactez",
+          "clic": "@WhatsApp"
+        },
+        {
+          "type": "etiquette",
+          "texte": "geometre-topo.vercel.app",
+          "style": "clair",
+          "x": 540,
+          "y": 1300,
+          "taille": 40,
+          "debut": "@Topo"
+        }
+      ]
+    }
+  ],
+  "couverture": {
+    "instant": 9.0,
+    "camera": {
+      "cible": "centre",
+      "cap": -70,
+      "distance": 40,
+      "zoom": 1.15,
+      "altitude": 30,
+      "ecran": [
+        0,
+        -210
+      ]
+    },
+    "chantier": {
+      "station": 1,
+      "implantation": 1
+    },
+    "elements": [
+      {
+        "type": "titre",
+        "texte": "AVOIR DE L'ARGENT\n*NE SUFFIT PAS*",
+        "y": 440,
+        "taille": 100,
+        "surligne": true
+      },
+      {
+        "type": "annotation",
+        "texte": "BONS CONSEILS",
+        "ancre": "station",
+        "dh": 0.3,
+        "decalage": [
+          40,
+          -200
+        ],
+        "debut": 0.6
+      },
+      {
+        "type": "etiquette",
+        "texte": "WhatsApp +237 697 813 446",
+        "x": 540,
+        "y": 1610,
+        "style": "vert",
+        "taille": 46
+      },
+      {
+        "type": "logo",
+        "y": 1760,
+        "largeur": 420,
+        "fond": "fond"
+      }
+    ]
+  }
+}

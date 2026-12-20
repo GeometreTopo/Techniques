@@ -190,15 +190,20 @@ En `drone3d`, la couverture accepte aussi `"instant"` (temps vu par les engins, 
 {"cible": "remblai", "distance": 36, "zoom": 1.2, "ecran": [0, -40], "voyage": 1.3,
  "zoom_vers": {"zoom": 2.3, "distance": 30, "debut": "@mouvements", "duree": 2.0}}
 ```
-- Le drone vole à altitude constante (`altitude` mètres au-dessus de la plateforme, affichée « H 30 m » dans le viseur avec
-  le zoom) et fait le tour du chantier pendant toute la vidéo : `tours` (1 = 360°) depuis `cap_depart` (degrés : direction
+- Le drone vole à `altitude` mètres au-dessus de la plateforme (affichée « H 30 m » dans le viseur avec le zoom ; une scène
+  peut la changer, voir plus bas) et fait le tour du chantier pendant toute la vidéo : `tours` (1 = 360°) depuis `cap_depart` (degrés : direction
   cible → drone ; −90 = côté rue). La vitesse est lissée entre les scènes ; `"orbite"` dans la caméra d'une scène impose les
   degrés parcourus pendant cette scène (le reste se répartit sur les autres).
 - `cible` : ancre du site (`centre`, `plateforme`, `remblai`, `talus`, `deblai`, `rampe`, `pente`, `pentes`, `station`,
   `batiment`, `toit`, `fondations`, `implantation`, `plan`, `rue`, `materiaux`, `base_vie`) ou `[x, y]` / `[x, y, z]` en mètres
   (x vers l'est le long de la rue, y vers le haut de la pente ; parcelle x ∈ [−16, 16], y ∈ [−20, 20]).
 - `distance` : distance horizontale du drone à la cible (m). `zoom` : 1 = champ de 58° ; 2,5 = gros plan (station lisible).
-- `zoom_vers` : zoom (et `distance`, `ecran`) qui changent pendant la scène, à partir d'un mot.
+- `zoom_vers` : zoom (et `distance`, `ecran`, `altitude`) qui changent pendant la scène, à partir d'un mot.
+- `altitude` (dans la caméra d'une scène ou dans son `depart`) : hauteur du drone au-dessus de la plateforme pour cette
+  scène, au lieu de celle de `"drone"`. Elle change en douceur pendant le `voyage` et s'affiche dans le viseur (« H 110 m »).
+  Vol d'arrivée qui fait voyager (vidéo 012) : `"depart": {"cible": [0, -150], "distance": 95, "altitude": 110, "zoom": 0.85}`
+  puis `"cible": "centre", "distance": 66, "altitude": 38, "voyage": 4.6` : le drone part de haut, au-dessus du quartier,
+  traverse la grande rue et descend sur le chantier. Le quartier s'étend sur environ 235 m autour du chantier.
 - `ecran` : comme ailleurs, la cible apparaît en (540 − dx, 806 − dy). `depart` : cadrage d'ouverture (approche du drone).
 - Repères `annotation` : `"ancre": "station"` ou `[x, y]` (+ `"dh"` en mètres) au lieu de `chantier`.
 - Rendu OpenGL logiciel (moderngl, EGL) : environ 0,5 s par image en 1080 × 1920 ; les tranches parallèles se partagent les

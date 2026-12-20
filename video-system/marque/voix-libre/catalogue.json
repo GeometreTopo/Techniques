@@ -1,0 +1,68 @@
+{
+  "note": "Catalogue des voix. « modeles » : voix que Chatterbox peut copier (référence de 10 à 30 s d'une personne qui a donné son accord, et réglages déjà essayés) ; s'utilise avec voix_libre.py --modele NOM. « elevenlabs » : voix déjà utilisées chez ElevenLabs. Ce sont des personnes réelles qui ont prêté leur voix à ElevenLabs : on ne les copie jamais dans Chatterbox.",
+  "extrait": "Bonjour, nous sommes Géomètre Topo. Avant d'acheter un terrain, faites-le vérifier par un géomètre.",
+  "modeles": {
+    "proprietaire-vif": {
+      "voix": "Le propriétaire, ton vif et entraînant",
+      "reference": "reference-proprietaire.flac",
+      "exageration": 0.7,
+      "cfg": 0.5,
+      "graine": 1,
+      "videos": ["007"],
+      "accord": "Sa propre voix, copiée à sa demande de ses notes vocales du 14 décembre 2026 (SOURCE.md)",
+      "extrait": "extraits/proprietaire-vif.mp3"
+    },
+    "proprietaire-pose": {
+      "voix": "Le propriétaire, ton posé et lent",
+      "reference": "reference-proprietaire.flac",
+      "exageration": 0.5,
+      "cfg": 0.35,
+      "graine": 1,
+      "videos": [],
+      "accord": "Sa propre voix. Essayée pour la 012 le 19 décembre 2026 ; il l'a écartée pour cette vidéo",
+      "extrait": "extraits/proprietaire-pose.mp3"
+    },
+    "feminine-fr": {
+      "voix": "Voix féminine française (voix par défaut de marque.json)",
+      "reference": "reference-fr-f1.flac",
+      "exageration": 0.5,
+      "cfg": 0.5,
+      "graine": 1,
+      "videos": [],
+      "accord": "Référence de la démo officielle de Resemble AI ; Resemble AI ne publie pas de licence propre à ce fichier (SOURCE.md)",
+      "extrait": "extraits/feminine-fr.mp3"
+    },
+    "pere-age": {
+      "voix": "Homme âgé, voix de père posée",
+      "reference": null,
+      "videos": [],
+      "accord": "À enregistrer : 1 à 2 minutes de parole d'un homme âgé de l'entourage du propriétaire, avec son accord écrit (marche à suivre : docs/VOIX-LIBRE.md, « Catalogue des voix »)"
+    }
+  },
+  "elevenlabs": [
+    {
+      "nom": "Rose",
+      "voice_id": "J98ihvzfUhntVxCl0jCF",
+      "modele": "eleven_v4",
+      "voix": "Féminine, chaleureuse : voix de marque",
+      "videos": ["002", "003", "005"],
+      "offre": "gratuite (sans droit d'usage commercial)"
+    },
+    {
+      "nom": "Tony - Warm, Dynamic Podcast Narrator",
+      "voice_id": "M4ZqLOXSFqxSkn9RDxFO",
+      "modele": "eleven_v4",
+      "voix": "Masculine, dynamique, léger accent africain",
+      "videos": ["004"],
+      "offre": "gratuite (sans droit d'usage commercial)"
+    },
+    {
+      "nom": "Alain - Seasoned and Trustworthy",
+      "voice_id": "c21jLBggoCD9R3AJ2nTU",
+      "modele": "eleven_v4",
+      "voix": "Homme âgé, posé : « voix de père »",
+      "videos": [],
+      "offre": "prévue pour la 012 avec l'offre Starter (payante, usage commercial permis)"
+    }
+  ]
+}

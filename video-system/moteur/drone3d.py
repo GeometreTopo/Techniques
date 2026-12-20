@@ -6,8 +6,9 @@ Storyboard (docs/STORYBOARD.md, section « Vue drone 3D ») :
                       "voyage": 1.2, "zoom_vers": {"zoom": 2.3, "debut": "@mot", "duree": 1.5},
                       "orbite": degrés gagnés pendant la scène (facultatif), "depart": {cadrage de départ}}
            "chantier": {"terrassement": {"a": 1, "debut": "@mouvements", "duree": 1.4}, "fil": 1, ...}
-Le drone vole à altitude constante (30 m au-dessus de la plateforme) et fait le tour du chantier pendant la vidéo
-(360° par défaut) ; chaque scène choisit ce qu'il regarde (cible), sa distance horizontale et le zoom de la caméra.
+Le drone vole à 30 m au-dessus de la plateforme (ou à l'"altitude" donnée par la caméra d'une scène, qui change en
+douceur pendant le voyage) et fait le tour du chantier pendant la vidéo (360° par défaut) ; chaque scène choisit ce
+qu'il regarde (cible), sa distance horizontale et le zoom de la caméra.
 """
 import math, os
 import numpy as np
@@ -53,9 +54,10 @@ class Drone3D:
         R.statique(fixe)
         R.texture("tex_env", loin.toarray(**ARR)); R.texture("tex_pres", pres.toarray(**ARR))
 
-    def camera(self, cible, cap, distance, zoom, ecran, bruit=(0.0, 0.0, 0.0)):
-        """Caméra du drone : altitude constante au-dessus de la plateforme (+ légère dérive de vol stationnaire)."""
-        alt = self.site.hp + self.opts.get("altitude", 30.0) + bruit[2]
+    def camera(self, cible, cap, distance, zoom, ecran, bruit=(0.0, 0.0, 0.0), altitude=None):
+        """Caméra du drone : altitude au-dessus de la plateforme (celle de la scène, sinon celle de "drone")
+        + légère dérive de vol stationnaire."""
+        alt = self.site.hp + (self.opts.get("altitude", 30.0) if altitude is None else altitude) + bruit[2]
         return CameraDrone(cible, cap, distance, alt, zoom, (ecran[0] + bruit[0], ecran[1] + bruit[1]), ref=self.site.hp)
 
     def image(self, cam, S, A, T):
