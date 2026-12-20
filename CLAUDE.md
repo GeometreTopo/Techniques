@@ -70,6 +70,12 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   imagestudio.ai (domaine en vente), ni Open Generative AI (modèles payants par MuAPI ; sa partie locale est notre moteur). Aucune personne réelle ou reconnaissable, aucun texte ni logo dans l'image.
   **Style imposé : très plat, très pâle, simpliste**, comme ses planches des vidéos 005 et 007 (style `plat`, par défaut ;
   la photo réaliste lui a été montrée et ne lui convient pas).
+- **Plugins** (20 décembre 2026, `video-system/docs/PLUGINS.md`) : **Lemo-Opuscar** est installé (`.claude/settings.json`),
+  seulement quand le propriétaire nomme un de ses styles ou le demande ; sinon notre skill. Ses films suivent nos règles
+  (9:16, voix E, marque) ; ses textes de styles (CC BY-NC) ne se copient jamais dans ce dépôt, qui est public.
+  Avant d'installer un skill ou un plugin, l'analyser avec **SkillSpector** (`skillspector scan … --no-llm`). Écartés :
+  Ponytail (crochets permanents), Agent Reach (risque pour les comptes Meta), FreeLLMAPI (remplace Claude, données dispersées).
+  Le proxy ajoute le jeton Meta à toute requête vers Facebook : aucun code tiers permanent dans cet environnement.
 - **Sécurité** : ne jamais versionner d'URL signée, de jeton ou de clé API.
 - **Confidentialité des images de terrain** : le visage du propriétaire ne doit pas se voir (cadrer appareil, mains, borne,
   sol) ; aucun nom de client (ni à l'écran, ni dans un nom de fichier versionné) ; aucune position GPS (les photos du
@@ -90,6 +96,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/reel.py` | Images réelles (fond `video`) : plans vidéo et photos de terrain, zooms lents, ralentis, arrêt sur image ; éléments `plan_courbes` (plan réel sur carte ou projeté au sol) et `cible` |
 | `video-system/moteur/illustrations.py`, `installer-agrandissement.sh` | Illustrations du propriétaire : découpe d'une planche, voile blanc retiré, agrandissement ×4 (Real-ESRGAN anime 6B, CPU, environnement à part), copies quadrillées pour relever les coordonnées |
 | `video-system/moteur/images_ia.py`, `installer-images-ia.sh` | Images générées (Qwen-Image, Apache 2.0, local, sur processeur) pour illustrer les détails des scènes : `docs/IMAGES-IA.md` |
+| `video-system/docs/PLUGINS.md`, `.claude/settings.json` | Plugins tiers : Lemo-Opuscar installé, SkillSpector, plugins écartés et pourquoi |
 | `video-system/moteur/medias.py` | Prépare les vidéos et photos du propriétaire (recette `medias/recette.json` : extraits, recadrage sans visage, stabilisation, étalonnage) et leurs planches de contrôle |
 | `video-system/moteur/plan_pdf.py` | Plan topographique PDF → géométrie anonymisée (`medias/plan-courbes.json`) : courbes, parcelle, bornes, bâtiment ; aucun texte ni nom ni coordonnée géoréférencée |
 | `video-system/moteur/publier.py` | Publication Facebook et Instagram (API Meta) : vérification des comptes visés, copie aux spécifications Meta, brouillon, programmation, suivi dans `projets/<p>/publications.json` |

@@ -42,6 +42,9 @@ pendant l'écriture du storyboard et la voix.
 - Ne versionner que les JPEG utilisés (`projets/<p>/medias/ia-*.jpg`), pas les essais écartés.
 - Regarder la planche avant le rendu (mains, billets, objets déformés : changer la graine ou le prompt).
 
-## Essais
-Trois essais le 20 décembre 2026 (terrain à bâtir avec bornes, station totale, plan cadastral illustré) :
-voir la fin de ce fichier une fois mesurés.
+## Essais (20 décembre 2026)
+- Durée mesurée sur cette machine : **8 à 9 minutes par image** (492 à 559 s, 576 × 1024, 4 étapes).
+- Premier essai en `photo` (terrain borné) : beau rendu, mais bornes trop hautes, comme des piliers. Le propriétaire a
+  demandé à la place le style **plat, très pâle, simpliste** de ses planches.
+- Trois essais en style `plat` envoyés : terrain borné (petites bornes au sol), argent (billets, pièces, maison, dossier ;
+  billets verts qui font penser au dollar : préciser « colorful CFA franc banknotes »), bureau vide (fenêtre, classeur, lampe).
