@@ -148,6 +148,49 @@ Réglages :
 
 Sources : github.com/avabbbb/Open-Higgsfield-AI, mintlify.com/Anil-matcha/Open-Higgsfield-AI, github.com/higgsfield-ai/cli.
 
+## VoiceStudio (essayé le 20 décembre 2026, à la demande du propriétaire)
+- **Ce que c'est** : `debpalash/VoiceStudio`, un logiciel libre (AGPL-3.0, usage commercial de l'application permis). C'est une
+  application de bureau, avec un serveur Python, qui regroupe une vingtaine de moteurs de voix. Chaque moteur garde la licence
+  de ses poids.
+- **Son moteur par défaut, OmniVoice, est exclu**. Sa fiche dit : « The pre-trained model is licensed under the CC-BY-NC due to
+  constraints from its training data », donc usage non commercial seulement.
+- **Moteurs retenus**, tous deux en français et sous licence Apache 2.0 :
+  - Qwen3-TTS 1.7B, en version VoiceDesign (voix créée d'après une description) ou Base (copie d'une référence) ;
+  - VoxCPM2, dont la fiche dit « free for commercial use ».
+- **Utilisation** : on les appelle directement, sans l'application de bureau.
+  - Installation : `bash installer-voix-studio.sh`. Elle crée l'environnement `.venv-studio/` (PyTorch 2.11 pour processeur,
+    car VoxCPM 2.0.3 ne marche plus avec les versions suivantes). Il faut ajouter 4,5 Go pour le modèle Qwen et 5 Go pour
+    VoxCPM2.
+  - Génération : `.venv-studio/bin/python moteur/voix_studio.py DOSSIER --moteur qwen-design|qwen-clone|voxcpm-design|voxcpm-clone`.
+- **Vitesse** sur 4 cœurs en bfloat16 : environ 5 s de calcul par seconde de voix pour Qwen3-TTS, et 4 s pour VoxCPM2.
+  C'est plus rapide que Chatterbox.
+- **Essai** : l'extrait du catalogue, contrôlé avec Whisper large-v3. « Géomètres » et « Géomètre » se prononcent de la même
+  façon.
+
+| Extrait envoyé | Moteur | Voix | Mots entendus | Hauteur |
+|---|---|---|---|---|
+| A | VoxCPM2, copie | `reference-pere-age.flac` (la voix de la 012) | 100 % | 96 Hz |
+| B | Qwen3-TTS, description, graine 1 | homme âgé, très grave | 100 % | 82 Hz |
+| C | Qwen3-TTS, description, graine 2 | homme âgé | 100 % | 110 Hz |
+| D | Qwen3-TTS, description | femme d'une trentaine d'années, narratrice | 100 % | 280 Hz |
+| E | VoxCPM2, description | même description que D | 100 % | 253 Hz |
+| (écarté) | VoxCPM2, description | homme âgé : voix trop haute pour un homme âgé | 93 à 100 % | 136 à 157 Hz |
+| repère | Chatterbox, copie | `pere-age` actuel | 100 % | 104 Hz |
+
+- **Descriptions utilisées** (en anglais, sans nom de personne) :
+  - homme : « An elderly man in his seventies with a deep, slightly husky voice speaks French calmly and slowly, with a warm,
+    reassuring, fatherly tone. Clear, close-up studio recording. »
+  - femme : « A woman in her thirties with a warm, clear voice speaks French at a natural pace, with a friendly, confident
+    and reassuring tone, like a professional narrator. Clear, close-up studio recording. »
+- **Une voix créée par description change à chaque génération.** Pour une vidéo, on procède donc comme avec Parler-TTS :
+  1. créer la voix une fois ;
+  2. garder la meilleure prise comme référence (`marque/voix-libre/reference-<nom>.flac`, avec `SOURCE.md`) ;
+  3. faire dire chaque scène par copie de cette référence (`qwen-clone` ou `voxcpm-clone`).
+- **Suite** : les extraits A à E ont été envoyés au propriétaire. Le catalogue ne change pas tant qu'il n'a pas choisi.
+
+Sources : github.com/debpalash/VoiceStudio (README, LICENSE-NOTICE.md, docs/licensing/model-inventory.md),
+huggingface.co/k2-fsa/OmniVoice, huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, huggingface.co/openbmb/VoxCPM2.
+
 ## Autres outils gratuits
 Tout nouvel outil, connecteur ou projet GitHub s'évalue de la même façon :
 - qualité en français ;

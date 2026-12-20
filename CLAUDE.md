@@ -54,7 +54,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   reprendre `pere-age` sauf autre demande de sa part.
   **MiniMax (voix) et Hailuo (vidéo)** : leur offre gratuite est elle aussi réservée à l'usage personnel (vérifié le
   20 décembre 2026, `docs/VOIX.md`). Le même jour, le propriétaire a dit « Si c'est payant laissez tomber » : MiniMax
-  et Hailuo sont abandonnés, on ne les propose plus.
+  et Hailuo sont abandonnés, on ne les propose plus. Il a proposé ensuite VoiceStudio (logiciel libre). Seuls ses moteurs
+  sous licence Apache 2.0, Qwen3-TTS et VoxCPM2, servent (`moteur/voix_studio.py`). Son moteur par défaut, OmniVoice,
+  est non commercial. Cinq extraits (A à E) lui ont été envoyés le 20 décembre ; il n'a pas encore choisi.
 - **Sécurité** : ne jamais versionner d'URL signée, de jeton ou de clé API.
 - **Confidentialité des images de terrain** : le visage du propriétaire ne doit pas se voir (cadrer appareil, mains, borne,
   sol) ; aucun nom de client (ni à l'écran, ni dans un nom de fichier versionné) ; aucune position GPS (les photos du
@@ -81,6 +83,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/voix_libre.py`, `installer-voix-libre.sh` | Voix libre Chatterbox (gratuite, locale, contrôlée par transcription) : `docs/VOIX-LIBRE.md` ; `--modele`, `--catalogue`, `--extrait` |
 | `video-system/marque/voix-libre/catalogue.json`, `extraits/` | Catalogue des voix : modèles Chatterbox (référence et réglages) et voix ElevenLabs déjà utilisées ; un extrait d'écoute par modèle |
 | `video-system/moteur/voix_synthese.py`, `installer-voix-synthese.sh` | Voix de synthèse décrite par un texte (Parler-TTS, Apache 2.0) : référence Chatterbox qui n'appartient à personne |
+| `video-system/moteur/voix_studio.py`, `installer-voix-studio.sh` | Moteurs de VoiceStudio sous licence Apache 2.0 (Qwen3-TTS, VoxCPM2) : voix décrite par un texte ou copiée d'une référence autorisée ; jamais OmniVoice (non commercial). Essai du 20 décembre 2026 dans `docs/VOIX-LIBRE.md` |
 | `video-system/moteur/controle_voix.py` | Contrôle de la vidéo finie : bande son transcrite (Whisper large-v3), mots du script non entendus |
 | `video-system/moteur/nouveau.py` | Crée un nouveau dossier de projet numéroté |
 | `video-system/docs/STORYBOARD.md` | Format du storyboard et liste de tous les éléments animés |
