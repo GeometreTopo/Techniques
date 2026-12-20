@@ -45,3 +45,33 @@ Les notes d'origine ne sont pas versionnées.
 La voix est décrite par un texte, sans nom de locuteur : elle n'est la copie d'aucune personne réelle. Pour une vraie voix
 d'homme âgé, enregistrer une personne de l'entourage du propriétaire, avec son accord écrit (`docs/VOIX-LIBRE.md`).
 Pour créer une autre voix de synthèse : `bash installer-voix-synthese.sh`, puis `moteur/voix_synthese.py`.
+
+# Voix libre : voix de VoiceStudio (voix de synthèse, 20 décembre 2026)
+
+Le propriétaire a demandé d'essayer VoiceStudio. Ses moteurs dont les poids sont sous licence Apache 2.0 (usage commercial
+permis) ont créé quatre voix **décrites par un texte**, sans nom de locuteur : elles ne copient aucune personne réelle.
+Il a écouté les extraits A à E. Sa préférée parmi les nouvelles voix est la **E** (`voxcpm-femme`), à essayer pour les
+prochaines vidéos. Les commandes sont dans `docs/VOIX-LIBRE.md`, sections « VoiceStudio » et « Chatterbox et VoiceStudio ».
+
+Descriptions :
+- homme : « An elderly man in his seventies with a deep, slightly husky voice speaks French calmly and slowly, with a
+  warm, reassuring, fatherly tone. Clear, close-up studio recording. »
+- femme : « A woman in her thirties with a warm, clear voice speaks French at a natural pace, with a friendly, confident
+  and reassuring tone, like a professional narrator. Clear, close-up studio recording. »
+
+Texte de l'extrait : « Bonjour, nous sommes Géomètre Topo. Avant d'acheter un terrain, faites-le vérifier par un géomètre. »
+
+Les quatre références sont en FLAC mono, à −20 LUFS. Le tableau suivant les décrit ; la ressemblance est mesurée par
+l'encodeur de locuteur de Chatterbox.
+
+| Fichier (modèle du catalogue) | Extrait | Origine | Durée | SHA-256 |
+|---|---|---|---|---|
+| `reference-voxcpm-femme.flac` (`voxcpm-femme`) | E | VoxCPM2 (`openbmb/VoxCPM2`), description « femme », graine 1. Suivie de 0,45 s de silence et d'une deuxième phrase dite par VoxCPM2 en copie de la première : « Nous vous accompagnons à chaque étape, du bornage de votre parcelle jusqu'à la construction de votre maison. » (graine 1, ressemblance 0,92 avec la voix E) | 12,5 s, 48 kHz | `6f9d1e0db25eb4e393a0fe19558d0d09cc60a906eb8ade21a4bad780ede3b68b` |
+| `reference-qwen-homme-age-grave.flac` (`qwen-homme-age-grave`) | B | Qwen3-TTS 1.7B VoiceDesign (`Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign`), description « homme », graine 1 ; hauteur médiane 82 Hz | 7,4 s, 24 kHz | `14ddf502aa89725c4f5637e141232d95c89a3e66165fabf01db6f379575199d5` |
+| `reference-qwen-homme-age.flac` (`qwen-homme-age`) | C | Qwen3-TTS VoiceDesign, description « homme », graine 2 ; 110 Hz | 7,8 s, 24 kHz | `58809a43e838fb05a4f9f1672d7abe77c0252a76aa3ada5d6ba8b81221ae47ec` |
+| `reference-qwen-femme.flac` (`qwen-femme`) | D | Qwen3-TTS VoiceDesign, description « femme », graine 1 ; 280 Hz | 5,4 s, 24 kHz | `746e8b2e542143d9f0229cfd83dde35949de2c2c5f7aaea98c6b139196002081` |
+
+- L'extrait A (`voxcpm-pere-age`) n'a pas de fichier à lui : c'est `reference-pere-age.flac` dite par VoxCPM2. Sa
+  ressemblance avec la référence est de 0,95, comme pour Chatterbox (0,95).
+- Une voix décrite par un texte change à chaque génération. La prise retenue devient donc la référence, et chaque vidéo
+  la copie, scène par scène.

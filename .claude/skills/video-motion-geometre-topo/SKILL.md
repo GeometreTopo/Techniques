@@ -134,6 +134,22 @@ en est un. Appeler `account_get_usage` : si `tier` vaut `free`, ne rien génére
 Prendre alors une voix du catalogue Chatterbox (`docs/VOIX-LIBRE.md`, « Catalogue des voix » ; `voix_libre.py --modele NOM`) :
 jamais la voix du propriétaire s'il ne la demande pas, jamais une voix ElevenLabs copiée. Le 20 décembre 2026, il a refusé
 l'offre payante et sa propre voix pour la 012 (« Utilisez les moyens à votre disposition… pourvu que ce ne soit pas ma voix »).
+**Voix des prochaines vidéos** : la **E** (`voxcpm-femme`, voix de synthèse créée par VoxCPM2 de VoiceStudio), sa
+préférée parmi les nouvelles, « à essayer » (20 décembre 2026). La 012 garde `pere-age`. Méthode commune à Chatterbox et à
+VoiceStudio (`docs/VOIX-LIBRE.md`, « Chatterbox et VoiceStudio ») :
+```bash
+bash installer-voix-libre.sh && bash installer-voix-studio.sh        # une fois par session (VoxCPM2 : 5 Go au premier usage)
+.venv-voix/bin/python moteur/voix_libre.py projets/<p> --modele voxcpm-femme    # phrases réécoutées, reprises, assemblées
+```
+La voix assemblée est réécoutée d'un bloc par Whisper large-v3 (`--ecoute-finale`, par défaut) : ses mots servent à
+l'alignement (« small », qui contrôle chaque prise, entend « l'autisme » pour « lotissement »). Ensuite :
+1. Copier la voix et ses mots dans le projet :
+   `ffmpeg -i projets/<p>/audio-libre/voix-complete.wav -c:a libmp3lame -q:a 2 projets/<p>/audio/voix-complete.mp3`,
+   puis `cp projets/<p>/audio-libre/voix-complete.mots.json projets/<p>/audio/`.
+2. `python3 moteur/voix.py aligner projets/<p> audio/voix-complete.mp3 audio/voix-complete.mots.json`.
+3. Noter le modèle et le moteur dans `"voix"` du storyboard.
+4. Passer `controle_voix.py` sur la vidéo finie. Si le propriétaire n'aime pas la voix E sur une vraie vidéo, revenir à
+   `pere-age`, ou proposer `voxcpm-femme-chatterbox` (la même voix dite par Chatterbox).
 Avec une offre payante active, la méthode ElevenLabs ci-dessous s'applique :
 1. `python3 moteur/voix.py script projets/<p>` : texte complet, une balise `[pause]` entre les scènes.
 2. `creative_list_voices` (recherche « Rose », langue fr) pour confirmer `J98ihvzfUhntVxCl0jCF` ; `creative_get_model_guide eleven_v4`

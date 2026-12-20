@@ -1,9 +1,10 @@
 {
-  "note": "Catalogue des voix. « modeles » : voix que Chatterbox peut copier (référence de 10 à 30 s : une personne qui a donné son accord, ou une voix de synthèse qui n'appartient à personne ; réglages déjà essayés) ; s'utilise avec voix_libre.py --modele NOM. « elevenlabs » : voix déjà utilisées chez ElevenLabs. Ce sont des personnes réelles qui ont prêté leur voix à ElevenLabs : on ne les copie jamais dans Chatterbox.",
+  "note": "Catalogue des voix. « modeles » : voix qu'un moteur local peut dire, d'après une référence de 5 à 30 s (une personne qui a donné son accord, ou une voix de synthèse qui n'appartient à personne) et des réglages déjà essayés. « moteur » : chatterbox (défaut), voxcpm (VoxCPM2) ou qwen (Qwen3-TTS), ces deux-là venant de VoiceStudio (licence Apache 2.0) ; « texte_reference » : ce que dit la référence (voxcpm, qwen). S'utilise avec voix_libre.py --modele NOM. « lettre » : nom de l'extrait dans l'écoute du 20 décembre 2026 (A à E). « elevenlabs » : voix déjà utilisées chez ElevenLabs. Ce sont des personnes réelles qui ont prêté leur voix à ElevenLabs : on ne les copie jamais.",
   "extrait": "Bonjour, nous sommes Géomètre Topo. Avant d'acheter un terrain, faites-le vérifier par un géomètre.",
   "modeles": {
     "proprietaire-vif": {
       "voix": "Le propriétaire, ton vif et entraînant",
+      "moteur": "chatterbox",
       "reference": "reference-proprietaire.flac",
       "exageration": 0.7,
       "cfg": 0.5,
@@ -16,6 +17,7 @@
     },
     "proprietaire-pose": {
       "voix": "Le propriétaire, ton posé et lent",
+      "moteur": "chatterbox",
       "reference": "reference-proprietaire.flac",
       "exageration": 0.5,
       "cfg": 0.35,
@@ -26,6 +28,7 @@
     },
     "feminine-fr": {
       "voix": "Voix féminine française (voix par défaut de marque.json)",
+      "moteur": "chatterbox",
       "reference": "reference-fr-f1.flac",
       "exageration": 0.5,
       "cfg": 0.5,
@@ -36,6 +39,7 @@
     },
     "pere-age": {
       "voix": "Homme âgé, voix de père grave, posée et rassurante (voix de synthèse)",
+      "moteur": "chatterbox",
       "reference": "reference-pere-age.flac",
       "exageration": 0.5,
       "cfg": 0.4,
@@ -45,6 +49,79 @@
       ],
       "accord": "Voix de synthèse qui n'appartient à personne : Parler-TTS multilingual (Apache 2.0), voix décrite par un texte, sans locuteur nommé (SOURCE.md). Remplaçable par la voix d'un homme âgé de l'entourage du propriétaire, avec son accord écrit",
       "extrait": "extraits/pere-age.mp3"
+    },
+    "voxcpm-femme": {
+      "lettre": "E",
+      "voix": "Femme d'une trentaine d'années, voix claire et chaleureuse de narratrice (voix de synthèse)",
+      "moteur": "voxcpm",
+      "reference": "reference-voxcpm-femme.flac",
+      "texte_reference": "Bonjour, nous sommes Géomètre Topo. Avant d'acheter un terrain, faites-le vérifier par un géomètre. Nous vous accompagnons à chaque étape, du bornage de votre parcelle jusqu'à la construction de votre maison.",
+      "cfg": 2.0,
+      "graine": 1,
+      "videos": [],
+      "choix": "Préférée du propriétaire parmi les nouvelles voix (20 décembre 2026) : la 012 garde pere-age ; à essayer pour les prochaines vidéos",
+      "description": "A woman in her thirties with a warm, clear voice speaks French at a natural pace, with a friendly, confident and reassuring tone, like a professional narrator. Clear, close-up studio recording.",
+      "accord": "Voix de synthèse qui n'appartient à personne : VoxCPM2 (Apache 2.0), voix décrite par un texte, sans locuteur nommé (SOURCE.md)",
+      "extrait": "extraits/voxcpm-femme.mp3"
+    },
+    "voxcpm-femme-chatterbox": {
+      "voix": "La voix E (voxcpm-femme) dite par Chatterbox, d'après la même référence",
+      "moteur": "chatterbox",
+      "reference": "reference-voxcpm-femme.flac",
+      "exageration": 0.5,
+      "cfg": 0.5,
+      "graine": 1,
+      "videos": [],
+      "accord": "Comme voxcpm-femme",
+      "extrait": "extraits/voxcpm-femme-chatterbox.mp3"
+    },
+    "voxcpm-pere-age": {
+      "lettre": "A",
+      "voix": "La voix « père âgé » de la 012 (pere-age) dite par VoxCPM2",
+      "moteur": "voxcpm",
+      "reference": "reference-pere-age.flac",
+      "texte_reference": "Quand on achète un terrain, il faut prendre son temps et bien se renseigner. Je vous le dis comme un père : vérifiez les limites, les bornes et les papiers avant de payer.",
+      "cfg": 2.0,
+      "graine": 1,
+      "videos": [],
+      "accord": "Comme pere-age (voix de synthèse Parler-TTS, SOURCE.md)",
+      "extrait": "extraits/voxcpm-pere-age.mp3"
+    },
+    "qwen-homme-age-grave": {
+      "lettre": "B",
+      "voix": "Homme âgé, voix très grave (voix de synthèse)",
+      "moteur": "qwen",
+      "reference": "reference-qwen-homme-age-grave.flac",
+      "texte_reference": "Bonjour, nous sommes Géomètre Topo. Avant d'acheter un terrain, faites-le vérifier par un géomètre.",
+      "graine": 1,
+      "videos": [],
+      "description": "An elderly man in his seventies with a deep, slightly husky voice speaks French calmly and slowly, with a warm, reassuring, fatherly tone. Clear, close-up studio recording. (création : graine 1)",
+      "accord": "Voix de synthèse qui n'appartient à personne : Qwen3-TTS (Apache 2.0), voix décrite par un texte, sans locuteur nommé (SOURCE.md)",
+      "extrait": "extraits/qwen-homme-age-grave.mp3"
+    },
+    "qwen-homme-age": {
+      "lettre": "C",
+      "voix": "Homme âgé, voix grave et posée (voix de synthèse)",
+      "moteur": "qwen",
+      "reference": "reference-qwen-homme-age.flac",
+      "texte_reference": "Bonjour, nous sommes Géomètre Topo. Avant d'acheter un terrain, faites-le vérifier par un géomètre.",
+      "graine": 1,
+      "videos": [],
+      "description": "An elderly man in his seventies with a deep, slightly husky voice speaks French calmly and slowly, with a warm, reassuring, fatherly tone. Clear, close-up studio recording. (création : graine 2)",
+      "accord": "Voix de synthèse qui n'appartient à personne : Qwen3-TTS (Apache 2.0), voix décrite par un texte, sans locuteur nommé (SOURCE.md)",
+      "extrait": "extraits/qwen-homme-age.mp3"
+    },
+    "qwen-femme": {
+      "lettre": "D",
+      "voix": "Femme d'une trentaine d'années, voix de narratrice (voix de synthèse)",
+      "moteur": "qwen",
+      "reference": "reference-qwen-femme.flac",
+      "texte_reference": "Bonjour, nous sommes Géomètre Topo. Avant d'acheter un terrain, faites-le vérifier par un géomètre.",
+      "graine": 1,
+      "videos": [],
+      "description": "A woman in her thirties with a warm, clear voice speaks French at a natural pace, with a friendly, confident and reassuring tone, like a professional narrator. Clear, close-up studio recording. (création : graine 1)",
+      "accord": "Voix de synthèse qui n'appartient à personne : Qwen3-TTS (Apache 2.0), voix décrite par un texte, sans locuteur nommé (SOURCE.md)",
+      "extrait": "extraits/qwen-femme.mp3"
     }
   },
   "elevenlabs": [

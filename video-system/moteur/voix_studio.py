@@ -17,8 +17,13 @@ synthèse qui n'appartient à personne (marque/voix-libre/reference-pere-age.fla
 
 Les prises (WAV) vont dans DOSSIER, hors dépôt. Le texte par défaut est l'extrait du catalogue des voix.
 On contrôle ensuite les mots avec Whisper large-v3 (environnement .venv-voix), comme pour Chatterbox.
+
+--serveur : mode utilisé par voix_libre.py (modèles du catalogue dont le « moteur » est voxcpm ou qwen). Le modèle se
+charge une fois ; chaque ligne JSON lue sur l'entrée ({"texte", "graine", "sortie", "cfg"}) donne une prise WAV, et la
+réponse ({"sortie", "sr", "duree"} ou {"erreur"}) part sur la sortie standard. Ainsi la voix d'une vidéo passe par le même
+contrôle que Chatterbox (phrase réécoutée, reprise avec une autre graine, coupe du surplus, assemblage, alignement).
 """
-import argparse, json, os, time, warnings
+import argparse, json, os, sys, time, warnings
 warnings.filterwarnings("ignore")
 os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
 
@@ -56,9 +61,34 @@ def dire(m, texte, a):
     return m.generate(text=texte, cfg_value=a.cfg, inference_timesteps=a.pas, **kw), sr
 
 
+def servir(a):
+    """Mode serveur (voir l'en-tête) : une ligne JSON par prise, sur l'entrée et sur la sortie standard. Les messages des
+    bibliothèques (chargement, avertissements) sont renvoyés sur la sortie d'erreur pour ne pas gêner l'échange."""
+    import numpy as np, soundfile as sf, torch
+    echange = os.fdopen(os.dup(1), "w", buffering=1, encoding="utf-8")
+    os.dup2(2, 1); sys.stdout = sys.stderr
+    m = charger(a)
+    torch.manual_seed(1)
+    _, sr = dire(m, "Bonjour.", a)                       # mise en route, et fréquence d'échantillonnage du moteur
+    echange.write(json.dumps({"pret": True, "sr": sr}) + "\n")
+    for ligne in sys.stdin:
+        if not ligne.strip(): continue
+        try:
+            q = json.loads(ligne)
+            g = int(q.get("graine", 1)); torch.manual_seed(g); np.random.seed(g % 2 ** 32)
+            if q.get("cfg") is not None: a.cfg = float(q["cfg"])
+            x, sr = dire(m, q["texte"], a)
+            x = np.asarray(x, dtype=np.float32).squeeze()
+            sf.write(q["sortie"], x, sr)
+            echange.write(json.dumps({"sortie": q["sortie"], "sr": sr, "duree": round(len(x) / sr, 3)}) + "\n")
+        except Exception as e:
+            echange.write(json.dumps({"erreur": f"{type(e).__name__} : {e}"}, ensure_ascii=False) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Moteurs de VoiceStudio sous licence Apache 2.0 (Qwen3-TTS, VoxCPM2)")
-    ap.add_argument("dossier", help="dossier des prises (hors dépôt, par exemple le scratchpad)")
+    ap.add_argument("dossier", nargs="?", help="dossier des prises (hors dépôt, par exemple le scratchpad)")
+    ap.add_argument("--serveur", action="store_true", help="mode serveur pour voix_libre.py (une ligne JSON par prise)")
     ap.add_argument("--moteur", choices=sorted(MODELES), required=True)
     ap.add_argument("--description", help="voix décrite par un texte, sans nom de personne (moteurs « design »)")
     ap.add_argument("--reference", help="voix de référence autorisée (moteurs « clone »)")
@@ -74,6 +104,8 @@ def main():
     if a.moteur.endswith("design") and not a.description: ap.error("--description est obligatoire avec un moteur « design »")
     if a.moteur.endswith("clone") and not a.reference: ap.error("--reference est obligatoire avec un moteur « clone »")
     if a.moteur == "qwen-clone" and not a.texte_reference: ap.error("qwen-clone demande --texte-reference")
+    if a.serveur: servir(a); return
+    if not a.dossier: ap.error("indiquer le dossier des prises (ou --serveur)")
     texte = a.texte or json.load(open(CATALOGUE, encoding="utf-8"))["extrait"]
     texte = " ".join(texte.replace("\u202f", " ").replace("\xa0", " ").replace("*", "").split())
     import numpy as np, soundfile as sf, torch

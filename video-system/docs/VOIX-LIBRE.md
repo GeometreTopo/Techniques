@@ -186,7 +186,50 @@ Sources : github.com/avabbbb/Open-Higgsfield-AI, mintlify.com/Anil-matcha/Open-H
   1. créer la voix une fois ;
   2. garder la meilleure prise comme référence (`marque/voix-libre/reference-<nom>.flac`, avec `SOURCE.md`) ;
   3. faire dire chaque scène par copie de cette référence (`qwen-clone` ou `voxcpm-clone`).
-- **Suite** : les extraits A à E ont été envoyés au propriétaire. Le catalogue ne change pas tant qu'il n'a pas choisi.
+- **Choix du propriétaire (20 décembre 2026)** : « Toutes ces voix sont intéressantes » ; sa préférée parmi les nouvelles est
+  la **E** (`voxcpm-femme`). La 012 garde `pere-age`. Pour les prochaines vidéos, on essaie la voix E. Les cinq voix sont
+  entrées au catalogue, avec leurs références (`SOURCE.md`).
+
+## Chatterbox et VoiceStudio : méthode de travail
+Le propriétaire a demandé que Chatterbox travaille avec VoiceStudio. Les deux partagent donc **un seul circuit** :
+1. **Créer une voix**, une seule fois, avec un moteur de VoiceStudio qui la décrit par un texte
+   (`voix_studio.py --moteur voxcpm-design|qwen-design`), ou avec Parler-TTS.
+2. **La ranger** : la meilleure prise devient la référence `marque/voix-libre/reference-<nom>.flac`, décrite dans
+   `SOURCE.md`. On l'ajoute au catalogue avec son **moteur** (`chatterbox`, `voxcpm` ou `qwen`), le texte qu'elle dit
+   (`texte_reference`), ses réglages et son extrait d'écoute.
+3. **Dire une vidéo** : `.venv-voix/bin/python moteur/voix_libre.py projets/<p> --modele <nom>`, la même commande pour tous
+   les moteurs.
+   - Avec `voxcpm` ou `qwen`, `voix_libre.py` lance `voix_studio.py --serveur` dans `.venv-studio`. Le modèle n'est chargé
+     qu'une fois.
+   - Chaque phrase suit ensuite le contrôle de Chatterbox. Elle est réécoutée par Whisper « small », refaite avec une autre
+     graine si un mot manque, et coupée après son dernier mot. Les phrases sont assemblées dans `voix-complete.wav`.
+   - La voix assemblée est réécoutée d'un bloc par Whisper large-v3, plus juste. Ses mots vont dans
+     `voix-complete.mots.json`.
+   - On aligne ensuite avec `voix.py aligner`, comme d'habitude (commandes dans le skill, section 5).
+4. **Changer de moteur** : `--moteur chatterbox` fait dire à Chatterbox une voix créée par VoiceStudio. Le modèle
+   `voxcpm-femme-chatterbox` correspond à la voix E dite par Chatterbox. À l'inverse, `voxcpm-pere-age` fait dire la voix
+   de Chatterbox par VoxCPM2.
+5. **Contrôler et livrer** comme pour toute voix : `controle_voix.py` sur la vidéo finie (Whisper large-v3), puis
+   l'écoute du propriétaire.
+
+Avant la première vidéo d'une session, lancer `bash installer-voix-libre.sh` et `bash installer-voix-studio.sh`. Les modèles
+se téléchargent au premier usage : environ 5 Go pour VoxCPM2 et 4,5 Go pour Qwen3-TTS Base.
+
+**Essai du 20 décembre 2026, de bout en bout** : le script de la 012 (4 phrases, 48 mots) dit par la voix E avec VoxCPM2
+en mode serveur, sur 4 cœurs, dans un dossier à part (la 012 programmée garde `pere-age`).
+- **Temps de calcul** : chargement de VoxCPM2 en 56 à 65 s. Chaque phrase passe en une prise, en 27 à 50 s pour 2,6 à
+  6,7 s de voix, contrôle compris. Cela fait environ 8 s de calcul par seconde de voix, et 3 min 20 pour les 4 phrases.
+- **Résultat** : 18,9 s de voix en 48 kHz, hauteur médiane 211 Hz, niveau brut −21,7 LUFS (le rendu ramène le mélange
+  à −16 LUFS).
+- **Contrôle des prises** : Whisper « small » entend « l'autisme » pour « lotissement ». La phrase obtient 95 % des mots ;
+  elle est gardée, car le seuil est de 90 %.
+- **Réécoute finale** : la voix assemblée est réécoutée d'un bloc par Whisper large-v3 (`--ecoute-finale`, par défaut),
+  qui entend 48 mots sur 48. Ses mots vont dans `voix-complete.mots.json`.
+- **Reprise d'une phrase** : `--scenes 4` refait la phrase 4 et reprend les trois autres de `scenes/`. Il faut 2 min 18 en
+  tout, réécoute comprise.
+- **Alignement** : `voix.py aligner` retrouve 48 mots sur 48 et découpe 4 scènes (MP3 en 48 kHz).
+- **Changement de moteur** : Chatterbox, avec la référence E (`voxcpm-femme-chatterbox`), dit l'extrait du catalogue en une
+  prise, avec 100 % des mots, en 40 s.
 
 Sources : github.com/debpalash/VoiceStudio (README, LICENSE-NOTICE.md, docs/licensing/model-inventory.md),
 huggingface.co/k2-fsa/OmniVoice, huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, huggingface.co/openbmb/VoxCPM2.

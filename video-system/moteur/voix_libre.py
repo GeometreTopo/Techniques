@@ -13,7 +13,8 @@ Chaque phrase est générée puis réécoutée par une transcription locale (fas
 
 Produit dans projets/<p>/<vers>/ :
     voix-complete.wav        les phrases des scènes, séparées par un silence
-    voix-complete.mots.json  l'horodatage mot à mot, au format lu par « voix.py aligner »
+    voix-complete.mots.json  l'horodatage mot à mot, au format lu par « voix.py aligner » (voix assemblée réécoutée
+                             par Whisper large-v3 : --ecoute-finale small|aucune pour aller plus vite)
     scenes/sceneNN.wav, .json  chaque phrase retenue, à part
 Refaire une phrase : --scenes 4 --graine 11 (par exemple) dans le même dossier. Seules ces phrases sont générées ;
 les autres sont reprises de scenes/ (si leur texte n'a pas changé) et la voix complète est réassemblée.
@@ -26,7 +27,12 @@ Voix : par défaut, la voix féminine française de marque/marque.json (« voix_
 --catalogue les liste ; --extrait [--modele NOM] génère l'extrait d'écoute de chaque modèle (marque/voix-libre/extraits/).
 --reference integree : la voix intégrée au modèle (accent étranger). --reference fichier : un enregistrement propre de 10 à
 30 s, uniquement d'une personne qui a donné son accord : jamais « Rose » ni une voix d'un service tiers.
-Chaque fichier produit porte le filigrane inaudible « Perth » de Resemble AI.
+Chaque fichier produit par Chatterbox porte le filigrane inaudible « Perth » de Resemble AI.
+
+Moteurs : un modèle du catalogue peut demander un moteur de VoiceStudio (« moteur » : « voxcpm » ou « qwen », licence
+Apache 2.0) au lieu de Chatterbox ; --moteur le force. Le moteur tourne dans son environnement (.venv-studio, bash
+installer-voix-studio.sh) par moteur/voix_studio.py --serveur, et chaque prise suit le même contrôle que Chatterbox.
+Méthode de travail : docs/VOIX-LIBRE.md, « Chatterbox et VoiceStudio ».
 """
 import sys, os, re, json, time, argparse, difflib, warnings
 
@@ -45,12 +51,14 @@ def catalogue():
 
 def lister():
     c = catalogue()
-    print(f"Modèles de voix Chatterbox ({os.path.relpath(CATALOGUE)}) :")
+    print(f"Modèles de voix ({os.path.relpath(CATALOGUE)}) :")
     for nom, v in c["modeles"].items():
-        regl = f"expressivité {v.get('exageration')}, cfg {v.get('cfg')}, graine {v.get('graine')}" if v.get("reference") \
-            else "à enregistrer"
+        mot = v.get("moteur", "chatterbox")
+        regl = (f"{mot}, expressivité {v.get('exageration')}, cfg {v.get('cfg')}, graine {v.get('graine')}" if mot == "chatterbox"
+                else f"{mot}{', cfg ' + str(v['cfg']) if v.get('cfg') is not None else ''}, graine {v.get('graine')}") \
+            if v.get("reference") else "à enregistrer"
         print(f"  {nom:18s} {v['voix']} ({regl}) ; vidéos : {', '.join(v.get('videos', [])) or 'aucune'}")
-    print("Voix ElevenLabs utilisées (personnes réelles prêtées à ElevenLabs : jamais copiées dans Chatterbox) :")
+    print("Voix ElevenLabs utilisées (personnes réelles prêtées à ElevenLabs : jamais copiées) :")
     for v in c.get("elevenlabs", []):
         print(f"  {v['nom']} ({v['voice_id']}) ; vidéos : {', '.join(v.get('videos', [])) or 'aucune'} ; offre : {v.get('offre', '?')}")
 
@@ -63,6 +71,64 @@ def modele(nom):
     ref = os.path.join(os.path.dirname(CATALOGUE), v["reference"])
     if not os.path.exists(ref): sys.exit(f"Voix de référence introuvable : {ref}")
     return {**v, "reference": ref}
+
+
+STUDIO = {"voxcpm": "voxcpm-clone", "qwen": "qwen-clone"}
+
+
+class MoteurStudio:
+    """Moteur de VoiceStudio (VoxCPM2 ou Qwen3-TTS) présenté à dire() comme Chatterbox : generate() envoie la phrase et la
+    graine du tirage en cours (torch.manual_seed) au serveur moteur/voix_studio.py, qui tourne dans .venv-studio, puis
+    relit la prise. La référence et son texte sont donnés au lancement ; prepare_conditionals() n'a donc rien à faire."""
+
+    def __init__(self, moteur, reference, texte_reference, fils):
+        import subprocess, tempfile
+        py = os.path.normpath(os.path.join(ICI, "..", ".venv-studio", "bin", "python"))
+        if not os.path.exists(py): sys.exit("Moteurs VoiceStudio absents : bash installer-voix-studio.sh")
+        if not reference: sys.exit(f"Le moteur {moteur} copie une voix de référence : indiquer --modele ou --reference")
+        cmd = [py, os.path.join(ICI, "voix_studio.py"), "--serveur", "--moteur", STUDIO[moteur],
+               "--reference", reference, "--fils", str(fils)]
+        if texte_reference: cmd += ["--texte-reference", texte_reference]
+        self.nom, self.n = moteur, 0
+        self.p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf-8", bufsize=1)
+        self.dossier = tempfile.mkdtemp(prefix="voix-studio-")
+        self.sr = self._lire()["sr"]
+
+    def _lire(self):
+        ligne = self.p.stdout.readline()
+        if not ligne: sys.exit(f"VoiceStudio ({self.nom}) s'est arrêté : voir les messages ci-dessus")
+        r = json.loads(ligne)
+        if "erreur" in r: sys.exit(f"VoiceStudio ({self.nom}) : {r['erreur']}")
+        return r
+
+    def prepare_conditionals(self, *_args, **_kw):
+        pass
+
+    def generate(self, texte, language_id="fr", exaggeration=None, cfg_weight=None):
+        import torch, soundfile as sf
+        self.n += 1
+        f = os.path.join(self.dossier, f"prise{self.n:03d}.wav")
+        q = {"texte": texte, "graine": torch.initial_seed(), "sortie": f, "cfg": cfg_weight}
+        self.p.stdin.write(json.dumps(q, ensure_ascii=False) + "\n"); self.p.stdin.flush()
+        self._lire()
+        x, sr = sf.read(f, dtype="float32"); os.remove(f)
+        if x.ndim > 1: x = x.mean(axis=1)
+        return torch.from_numpy(x).unsqueeze(0)
+
+    def fermer(self):
+        if self.p.poll() is None: self.p.stdin.close(); self.p.wait(timeout=60)
+        try: os.rmdir(self.dossier)                  # dossier des prises, vide à ce stade
+        except OSError: pass
+
+
+def ouvrir(moteur, reference, texte_reference, a):
+    """Le moteur qui dira les phrases : Chatterbox (par défaut) ou un moteur de VoiceStudio."""
+    if moteur in STUDIO: return MoteurStudio(moteur, reference, texte_reference, a.fils)
+    if moteur != "chatterbox": sys.exit(f"Moteur inconnu : {moteur} (chatterbox, {', '.join(STUDIO)})")
+    from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+    m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+    if reference: m.prepare_conditionals(reference, exaggeration=a.exageration)
+    return m
 
 
 def preparer(texte):
@@ -163,23 +229,29 @@ def dire(m, w, dit, a, etiquette):
 
 
 def extraits(a):
-    """Extrait d'écoute de chaque modèle du catalogue (ou du seul --modele) : marque/voix-libre/extraits/<modele>.mp3."""
+    """Extrait d'écoute de chaque modèle du catalogue (ou du seul --modele) : marque/voix-libre/extraits/<modele>.mp3.
+    Chaque modèle est dit par son moteur (Chatterbox, ou VoxCPM2 et Qwen3-TTS de VoiceStudio)."""
     import subprocess, tempfile, numpy as np, torch, soundfile as sf
     torch.set_num_threads(a.fils)
-    from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     from faster_whisper import WhisperModel
     c = catalogue()
     noms = [a.modele] if a.modele else [n for n, v in c["modeles"].items() if v.get("reference")]
     dossier = os.path.join(os.path.dirname(CATALOGUE), "extraits"); os.makedirs(dossier, exist_ok=True)
-    m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
     w = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=a.fils)
     dit = preparer(c["extrait"])
+    cb = None                                        # Chatterbox, chargé une seule fois s'il sert
     for nom in noms:
         v = modele(nom)
-        for cle, defaut in (("exageration", 0.5), ("cfg", 0.5), ("graine", 1)):
+        mot = a.moteur or v.get("moteur", "chatterbox")
+        for cle, defaut in (("exageration", 0.5), ("cfg", 0.5 if mot == "chatterbox" else 2.0), ("graine", 1)):
             setattr(a, cle, getattr(a, "_" + cle) if getattr(a, "_" + cle) is not None else v.get(cle, defaut))
-        m.prepare_conditionals(v["reference"], exaggeration=a.exageration)
+        if mot == "chatterbox":
+            if cb is None: cb = ouvrir("chatterbox", None, None, a)
+            m = cb; m.prepare_conditionals(v["reference"], exaggeration=a.exageration)
+        else:
+            m = ouvrir(mot, v["reference"], v.get("texte_reference"), a)
         r = dire(m, w, dit, a, nom)
+        if mot != "chatterbox": m.fermer()
         if r is None: print(f"  ! {nom} : aucun mot reconnu, extrait non écrit"); continue
         x, _, score, _ = r
         with tempfile.NamedTemporaryFile(suffix=".wav") as t:
@@ -187,8 +259,9 @@ def extraits(a):
             sortie = os.path.join(dossier, f"{nom}.mp3")
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", t.name, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
                             "-ar", "44100", "-ac", "1", "-codec:a", "libmp3lame", "-q:a", "4", sortie], check=True)
-        print(f"-> {os.path.relpath(sortie)} ({len(x) / m.sr:.1f} s, {score:.0%} des mots ; expressivité {a.exageration}, "
-              f"cfg {a.cfg}, graine {a.graine})", flush=True)
+        print(f"-> {os.path.relpath(sortie)} ({len(x) / m.sr:.1f} s, {score:.0%} des mots ; {mot}, "
+              f"{'expressivité ' + str(a.exageration) + ', ' if mot == 'chatterbox' else ''}cfg {a.cfg}, graine {a.graine})",
+              flush=True)
 
 
 def main():
@@ -197,6 +270,8 @@ def main():
     ap.add_argument("--modele", help="modèle du catalogue marque/voix-libre/catalogue.json (référence et réglages)")
     ap.add_argument("--catalogue", action="store_true", help="lister les modèles de voix et les voix déjà utilisées")
     ap.add_argument("--extrait", action="store_true", help="générer l'extrait d'écoute des modèles (ou du seul --modele)")
+    ap.add_argument("--moteur", help="chatterbox, voxcpm ou qwen (défaut : celui du modèle, sinon chatterbox)")
+    ap.add_argument("--texte-reference", help="moteurs voxcpm et qwen : texte dit dans la référence (défaut : celui du modèle)")
     ap.add_argument("--reference", help="« integree », ou un enregistrement de 10 à 30 s d'une voix autorisée "
                                         "(défaut : la référence de marque.json)")
     ap.add_argument("--scenes", help="numéros de scènes, par exemple 1,2 (défaut : toutes)")
@@ -208,20 +283,25 @@ def main():
     ap.add_argument("--seuil", type=float, default=0.9, help="part des mots à retrouver pour accepter une prise")
     ap.add_argument("--graine", type=int, help="graine du tirage, même graine, même voix (défaut : marque.json, sinon 1)")
     ap.add_argument("--fils", type=int, default=max(1, (os.cpu_count() or 2) - 1), help="cœurs utilisés")
+    ap.add_argument("--ecoute-finale", default="large-v3",
+                    help="Whisper qui réécoute la voix assemblée et donne voix-complete.mots.json (défaut large-v3, "
+                         "plus juste que « small » sur « lotissement » et « Géomètre » ; « aucune » : mots des prises)")
     a = ap.parse_args()
     for cle in ("exageration", "cfg", "graine"): setattr(a, "_" + cle, getattr(a, cle))   # réglages donnés à la main
     if a.catalogue: lister(); return
     if a.extrait: extraits(a); return
     if not a.projet: ap.error("indiquer le projet (ou --catalogue, --extrait)")
+    v = modele(a.modele) if a.modele else {}
     if a.modele:
-        v = modele(a.modele)
         if a.reference is None: a.reference = v["reference"]
         for cle in ("exageration", "cfg", "graine"):
             if getattr(a, cle) is None and v.get(cle) is not None: setattr(a, cle, v[cle])
+    moteur = a.moteur or v.get("moteur", "chatterbox")
+    if a.texte_reference is None and a.reference == v.get("reference"): a.texte_reference = v.get("texte_reference")
+    if moteur != "chatterbox" and a.cfg is None: a.cfg = 2.0     # cfg de VoxCPM2 (1,5 à 3), sans rapport avec Chatterbox
 
     import numpy as np, torch, torchaudio as ta
     torch.set_num_threads(a.fils)
-    from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     from faster_whisper import WhisperModel
 
     sb, mq = charger(a.projet)
@@ -241,11 +321,12 @@ def main():
     os.makedirs(sortie, exist_ok=True)
 
     t0 = time.time()
-    m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
-    if a.reference: m.prepare_conditionals(a.reference, exaggeration=a.exageration)
+    m = ouvrir(moteur, a.reference, a.texte_reference, a)
     w = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=a.fils)
-    print(f"Modèles chargés en {time.time() - t0:.0f} s. Voix : {os.path.normpath(a.reference) if a.reference else 'intégrée'}"
-          f", expressivité {a.exageration}, cfg {a.cfg}, graine {a.graine}", flush=True)
+    print(f"Modèles chargés en {time.time() - t0:.0f} s. Moteur : {moteur}. Voix : "
+          f"{os.path.normpath(a.reference) if a.reference else 'intégrée'}"
+          f"{', expressivité ' + str(a.exageration) if moteur == 'chatterbox' else ''}, cfg {a.cfg}, graine {a.graine}",
+          flush=True)
 
     blanc = np.zeros(int(a.silence * m.sr), dtype=np.float32)
     import soundfile as sf
@@ -263,7 +344,7 @@ def main():
 
     # Assemblage dans l'ordre du storyboard : les phrases générées ici et, avec --scenes, les autres phrases déjà
     # retenues dans scenes/ (seulement si leur texte n'a pas changé depuis).
-    morceaux, tous, t_cur, attendus, retrouves = [], [], 0.0, 0, 0
+    morceaux, tous, t_cur, attendus, retrouves, dits = [], [], 0.0, 0, 0, []
     for i, sc in enumerate(sb["scenes"]):
         num, texte = i + 1, texte_parle(sc)
         if not texte: continue
@@ -278,7 +359,7 @@ def main():
             retenues[num] = (y, d["words"], d["score"], d["attendus"])
             print(f"  scène {num} : reprise de {os.path.relpath(pw, sortie)}")
         x, rel, score, n_att = retenues[num]
-        attendus += n_att; retrouves += round(score * n_att)
+        attendus += n_att; retrouves += round(score * n_att); dits.append(preparer(texte))
         if morceaux: morceaux.append(blanc); t_cur += len(blanc) / m.sr
         tous += [{"text": g["text"], "start": round(t_cur + g["start"], 3), "end": round(t_cur + g["end"], 3)} for g in rel]
         morceaux.append(x); t_cur += len(x) / m.sr
@@ -286,6 +367,18 @@ def main():
     tout = np.concatenate(morceaux)
     wav_out = os.path.join(sortie, "voix-complete.wav")
     ta.save(wav_out, torch.from_numpy(tout).unsqueeze(0), m.sr)
+    if moteur != "chatterbox": m.fermer()                # libère la mémoire avant la réécoute finale
+    if a.ecoute_finale and a.ecoute_finale != "aucune":
+        # La voix assemblée est réécoutée d'un bloc par un Whisper plus juste : ses mots servent à l'alignement.
+        if a.ecoute_finale != "small":
+            del w
+            w = WhisperModel(a.ecoute_finale, device="cpu", compute_type="int8", cpu_threads=a.fils)
+        tous = [{"text": g["text"], "start": round(g["start"], 3), "end": round(g["end"], 3)}
+                for g in ecouter(w, tout, m.sr)]
+        part, _ = controler(" ".join(dits), tous)
+        retrouves = round(part * attendus)
+        print(f"  réécoute finale ({a.ecoute_finale}) : {retrouves}/{attendus} mots ; entendu : "
+              f"{' '.join(g['text'] for g in tous)}", flush=True)
     mots_out = os.path.join(sortie, "voix-complete.mots.json")
     json.dump({"words": tous}, open(mots_out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"-> {wav_out} ({len(tout) / m.sr:.1f} s), {retrouves}/{attendus} mots retrouvés, en {time.time() - t0:.0f} s")
