@@ -18,6 +18,29 @@ tout MP3/WAV. Une seule voix par vidéo, la même d'une vidéo à l'autre.
   valoir autre chose que `free`. Sinon, ne rien générer : signaler le problème, ou utiliser Chatterbox avec une voix
   autorisée (`VOIX-LIBRE.md`).
 
+## MiniMax (voix) et Hailuo (vidéo) : licences vérifiées le 20 décembre 2026
+Le propriétaire avait entendu dire que ces services étaient gratuits. Leur offre gratuite est réservée à l'usage personnel :
+- **MiniMax Audio** (minimax.io/audio) : 10 000 crédits offerts par mois, soit environ 12 min de voix HD. La FAQ des
+  offres dit : « Commercial rights are only available for paid users. Free plans are personal use only. » et « For
+  commercial use (such as monetized content or business purposes), please subscribe to our starter plan and above. »
+  Les conditions générales disent « personal, non-commercial use only ». Offre Starter : 5 $ par mois, 100 000 crédits,
+  licence commerciale (minimax.io/audio/doc/paid-service-terms.html).
+- **Hailuo** (hailuoai.video) : des crédits de bienvenue valables 3 jours. Les vidéos téléchargées portent un filigrane,
+  et les conditions disent « personal, non-commercial use only ». Il est interdit de retirer, masquer ou modifier le
+  filigrane. Pour des vidéos sans filigrane, avec usage commercial : offre Standard, 14,99 $ par mois
+  (hailuoai.video/doc/payment-policy.html et terms-of-service.html). Il faut signaler un contenu généré par IA quand
+  c'est nécessaire pour ne tromper personne.
+- **API MiniMax** (platform.minimax.io) : payée à l'usage, sans crédit d'essai. Ses conditions, en vigueur depuis le
+  20 décembre 2026, disent « you retain your ownership rights in Client input and generated content » et ne limitent pas
+  l'usage au cadre personnel.
+  - Voix : 100 $ (HD) ou 60 $ (Turbo) le million de caractères, soit environ 0,03 $ pour une vidéo de 25 s. Le français est
+    pris en charge (`language_boost`).
+  - Vidéo : MiniMax-Hailuo-2.3 coûte 0,28 $ le plan de 6 s en 768p et 0,49 $ en 1080p. MiniMax-H3 coûte 0,08 $ la seconde
+    en 768p et accepte le format 9:16.
+  - Une seule clé sert pour les deux, envoyée dans l'en-tête `Authorization: Bearer` (hôte `api.minimax.io`).
+- **Règle** : aucune voix MiniMax ni aucun plan Hailuo de l'offre gratuite dans une vidéo à publier. On ne s'en sert
+  qu'avec l'API payée à l'usage ou une offre payante, et seulement si le propriétaire le décide.
+
 ## Méthode recommandée : connecteur ElevenLabs (une seule voix off complète)
 
 1. `python3 moteur/voix.py script projets/<p>` → texte ; Claude génère la voix complète avec le connecteur

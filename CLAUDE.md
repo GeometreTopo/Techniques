@@ -52,6 +52,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   `feminine-fr`, ou sa voix s'il la demande. Il a dit pour la 012 « pourvu que ce ne soit pas ma voix ». Les voix ElevenLabs
   du catalogue (Rose, Tony, Alain) ne se copient jamais. Il a choisi `pere-age` pour la 012 ; pour les vidéos suivantes,
   reprendre `pere-age` sauf autre demande de sa part.
+  **MiniMax (voix) et Hailuo (vidéo)** : leur offre gratuite est elle aussi réservée à l'usage personnel (vérifié le
+  20 décembre 2026, `docs/VOIX.md`). On ne s'en sert qu'avec l'API MiniMax payée à l'usage ou une offre payante, et
+  seulement si le propriétaire le décide.
 - **Sécurité** : ne jamais versionner d'URL signée, de jeton ou de clé API.
 - **Confidentialité des images de terrain** : le visage du propriétaire ne doit pas se voir (cadrer appareil, mains, borne,
   sol) ; aucun nom de client (ni à l'écran, ni dans un nom de fichier versionné) ; aucune position GPS (les photos du
