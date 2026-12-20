@@ -102,6 +102,12 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
         sur la même image : `suite` + `"transition": "coupe"`. Entre deux détails d'une même idée, un simple fondu.
         Fin : dézoom sur la carte entière avec les épingles cochées. Décor clair : `"degrades": 0`, `"vignettage": 0`,
         titres `"style": "clair"`. Le propriétaire a trouvé la version ville isométrique « trop sombre » : rester lumineux.
+   - **Images générées pour les détails** (demande du propriétaire, 20 décembre 2026) : dès qu'une scène parle d'un
+     détail concret (argent, bureau, documents, terrain, chantier) qui gagnerait à être montré, écrire
+     `projets/<p>/images-ia.json` puis lancer `bash moteur/installer-images-ia.sh` et `python3 -I moteur/images_ia.py lot
+     projets/<p>` **en tâche de fond au début du travail** (plusieurs minutes par image). Contrôler `images_ia.py planche`.
+     Utiliser ces images en plans de détail (zoom lent, entrée en portail, fond flouté) ; textes et montants posés par le
+     moteur, jamais dans l'image. Règles : `docs/IMAGES-IA.md`.
 5. Format complet : `docs/STORYBOARD.md`. Partir du storyboard du projet 002 (foncier) ou 003 (chantier).
 
 ## 4. Écrire `storyboard.json`

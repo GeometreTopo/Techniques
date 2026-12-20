@@ -1,0 +1,41 @@
+# Images générées (Qwen-Image)
+
+Demande du propriétaire (20 décembre 2026) : générer des images pour **garnir les montages** et mieux illustrer les
+**détails des scènes** (quand la voix parle d'argent, de bureau, de documents, de terrain…). À utiliser dans l'avenir,
+pour chaque vidéo qui en a besoin.
+
+## Pourquoi Qwen-Image
+- Il a d'abord demandé Muse (muse.ai) et imagestudio.ai. Muse est l'assistant grand public de Meta : aucune API ; la
+  passerelle GitHub « muse2api » contourne les conditions de Meta et mettrait en danger le compte Meta (Page, Instagram),
+  donc écartée. imagestudio.ai est un domaine en vente, sans produit. Il a accepté Qwen-Image à la place.
+- **Qwen-Image** (Alibaba Qwen) : licence **Apache 2.0**, usage commercial permis. Accélérateur **Qwen-Image-Lightning**
+  (lightx2v) : Apache 2.0. Moteur **stable-diffusion.cpp** : MIT. Gratuit et local, rien n'est envoyé à un service.
+
+## Installation et usage
+```bash
+bash video-system/moteur/installer-images-ia.sh          # une fois par session : compile le moteur, ~13,5 Go de modèles
+cd video-system
+python3 -I moteur/images_ia.py generer "Stack of CFA franc banknotes on a wooden office desk" essai.jpg --graine 3
+python3 -I moteur/images_ia.py lot projets/<p>           # lit projets/<p>/images-ia.json → medias/ia-<nom>.jpg
+python3 -I moteur/images_ia.py planche projets/<p>       # planche de contrôle à regarder avant le rendu
+```
+`images-ia.json` : `{"style": "photo", "images": [{"nom": "argent", "prompt": "…", "graine": 1}]}`. Styles : `photo`
+(réaliste, lumineux) ou `illustration` (aplats clairs, accord avec le motion). Le style commun (clair, Cameroun, sans texte)
+s'ajoute tout seul. Écrire les prompts en anglais (mieux compris).
+
+## Limites de la machine
+4 processeurs, 15 Go de mémoire, pas de carte graphique : le modèle complet (40 Go) n'y tient pas. On prend la version
+allégée Q3_K_S (9 Go) et le lecteur de texte Q3_K_S (3,5 Go), 4 étapes, petit format 576 × 1024 agrandi en 1080 × 1920.
+Durée mesurée : voir « Essais » ci-dessous. Prévoir les images **au début** du travail sur une vidéo, en tâche de fond,
+pendant l'écriture du storyboard et la voix.
+
+## Règles
+- Aucune personne réelle ni reconnaissable ; jamais le visage du propriétaire ; aucun nom de client ; aucun logo ni marque.
+- Aucun texte dans l'image : les textes, montants (FCFA) et titres se posent avec le moteur, pour rester exacts.
+- Ne rien faire passer pour une vraie photo de chantier ou de client : ce sont des illustrations.
+- Ne versionner que les JPEG utilisés (`projets/<p>/medias/ia-*.jpg`), pas les essais écartés.
+- Regarder la planche avant le rendu (mains, billets, objets déformés : changer la graine ou le prompt).
+
+## Essais
+Trois essais le 20 décembre 2026 (terrain à bâtir avec bornes, station totale, plan cadastral illustré) :
+voir la fin de ce fichier une fois mesurés.
