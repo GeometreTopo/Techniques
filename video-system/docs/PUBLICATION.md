@@ -91,6 +91,21 @@ Reel sur le compte (`instagram_doublon`) et le Facebook programmé (`published` 
 Instagram ce qui manque, ou envoie les fichiers au propriétaire. Il ne republie jamais Facebook : il prévient seulement le
 propriétaire.
 Ne pas archiver la session tant que des rappels sont en attente.
+
+**Rappels en attente au 20 décembre 2026** : ils sont tous liés à la session du 20 décembre
+(`session_01D2zg5WF6mzrd6qgjo3PRVp`), qui reste ouverte. Le propriétaire continue ailleurs dans un nouveau chat, qui ne
+les recrée pas. On peut les voir avec `list_triggers`. Les heures sont celles du Cameroun.
+
+| Vidéo | Publication | Rappel Instagram | Contrôle | Facebook (programmé chez Meta) |
+|---|---|---|---|---|
+| 005 | lundi 21 déc. 2026, 18 h | trig_01AYwmLFfPZgGFwVVaQd98F4 | trig_01VTeQFRoSJcGhKxQKDRZjd7 | vidéo 1465659029062087 |
+| 003 | mercredi 23 déc., 18 h | trig_01GPu35NN1rRD9YTZ8AzPMyu | trig_01HEyxYixUhrSWjB7UgsqY6A | vidéo 2373729996720879 |
+| 007 | samedi 26 déc., 7 h | trig_01DohEsVRb8TDNjN9HahP3qx | trig_014ZoZJWwDdD4uG4DgdQGXE6 | vidéo 1012976784753882 |
+| 008 | lundi 28 déc., 18 h | trig_011Ew9qCr3pWRFBttg9TAy79 | trig_01C2SstV5xntBL3A1U5JhWwF | vidéo 1633621814726569 |
+| 009 | mercredi 30 déc., 18 h | trig_01DKnzEe7VoUuG4A2jSK47jw | trig_01JWaRAAfAkR6zZ5887H8SAR | vidéo 1183099494298617 |
+| 010 | samedi 2 janv. 2027, 7 h | trig_012xYnoCdXAdLt5KC9664BtP | trig_01Haoa9M7mFMN1ec3v4MgPwH | vidéo 1928381197998287 |
+| 011 | lundi 4 janv., 18 h | trig_01MWDzZ388ixDK9ZtP5zxcP4 | trig_01VWboyNHXkQ3yQQq8KTQd9T | vidéo 1058250210630799 |
+| 012 | mercredi 6 janv., 18 h | trig_011wSJofHyyYE13ZyU1iiPvC | trig_013nGpMxoxHvkkdDPFMC5YEe | Reel 4752940128326551 |
 Ne pas reprendre pour Instagram la copie que rend Facebook (champ `source`) : elle est en 720p à 1,5 Mbit/s.
 
 **Vidéo fournie par le propriétaire** (montée hors du moteur) : la placer dans `projets/<p>/video.mp4`, sans métadonnées,

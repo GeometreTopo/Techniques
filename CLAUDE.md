@@ -16,6 +16,8 @@ Claude lit ce fichier au début de chaque session. Il contient le protocole de t
 ## Démarrer une session
 ```bash
 bash video-system/installer.sh      # dépendances (skia-python, numpy, pillow, ffmpeg, libEGL) ; idempotent
+# Pour une vidéo avec voix (Chatterbox, puis VoxCPM2 et Qwen3-TTS) ; modèles téléchargés au premier usage (5 Go pour VoxCPM2)
+bash video-system/installer-voix-libre.sh && bash video-system/installer-voix-studio.sh
 ```
 Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs** sert à produire la voix (voir le skill).
 
@@ -50,13 +52,18 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   ElevenLabs pour une vidéo à publier. On prend une voix du **catalogue** (`marque/voix-libre/catalogue.json`,
   `voix_libre.py --modele NOM`) : `pere-age` (homme âgé, voix de synthèse qui n'appartient à personne, vidéo 012),
   `feminine-fr`, ou sa voix s'il la demande. Il a dit pour la 012 « pourvu que ce ne soit pas ma voix ». Les voix ElevenLabs
-  du catalogue (Rose, Tony, Alain) ne se copient jamais. Il a choisi `pere-age` pour la 012 ; pour les vidéos suivantes,
-  reprendre `pere-age` sauf autre demande de sa part.
+  du catalogue (Rose, Tony, Alain) ne se copient jamais. Il a choisi `pere-age` pour la 012, qui le garde.
   **MiniMax (voix) et Hailuo (vidéo)** : leur offre gratuite est elle aussi réservée à l'usage personnel (vérifié le
   20 décembre 2026, `docs/VOIX.md`). Le même jour, le propriétaire a dit « Si c'est payant laissez tomber » : MiniMax
   et Hailuo sont abandonnés, on ne les propose plus. Il a proposé ensuite VoiceStudio (logiciel libre). Seuls ses moteurs
   sous licence Apache 2.0, Qwen3-TTS et VoxCPM2, servent (`moteur/voix_studio.py`). Son moteur par défaut, OmniVoice,
-  est non commercial. Cinq extraits (A à E) lui ont été envoyés le 20 décembre ; il n'a pas encore choisi.
+  est non commercial. Cinq voix de synthèse (A à E) lui ont été envoyées le 20 décembre. Elles sont toutes au catalogue,
+  avec leur moteur (`voxcpm`, `qwen`).
+  **Voix des prochaines vidéos** : sa préférée est la **E** (`voxcpm-femme`, VoxCPM2). Il a dit « les prochaines on
+  essaiera la voix E ». On la prend donc, sauf autre demande de sa part, avec `voix_libre.py projets/<p> --modele
+  voxcpm-femme`. S'il ne l'aime pas sur une vraie vidéo, on revient à `pere-age`.
+  Chatterbox et VoiceStudio partagent **un seul circuit** : même commande `--modele`, même contrôle par phrase, réécoute
+  finale par Whisper large-v3 (`docs/VOIX-LIBRE.md`, « Chatterbox et VoiceStudio » ; skill, section 5).
 - **Sécurité** : ne jamais versionner d'URL signée, de jeton ou de clé API.
 - **Confidentialité des images de terrain** : le visage du propriétaire ne doit pas se voir (cadrer appareil, mains, borne,
   sol) ; aucun nom de client (ni à l'écran, ni dans un nom de fichier versionné) ; aucune position GPS (les photos du
@@ -81,7 +88,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/publier.py` | Publication Facebook et Instagram (API Meta) : vérification des comptes visés, copie aux spécifications Meta, brouillon, programmation, suivi dans `projets/<p>/publications.json` |
 | `video-system/moteur/voix.py` | Voix : script, découpage, alignement mot à mot (`aligner`) |
 | `video-system/moteur/voix_libre.py`, `installer-voix-libre.sh` | Voix libre Chatterbox (gratuite, locale, contrôlée par transcription) : `docs/VOIX-LIBRE.md` ; `--modele`, `--catalogue`, `--extrait` |
-| `video-system/marque/voix-libre/catalogue.json`, `extraits/` | Catalogue des voix : modèles Chatterbox (référence et réglages) et voix ElevenLabs déjà utilisées ; un extrait d'écoute par modèle |
+| `video-system/marque/voix-libre/catalogue.json`, `extraits/` | Catalogue des voix : modèles (référence, moteur `chatterbox`, `voxcpm` ou `qwen`, réglages) et voix ElevenLabs déjà utilisées ; un extrait d'écoute par modèle |
 | `video-system/moteur/voix_synthese.py`, `installer-voix-synthese.sh` | Voix de synthèse décrite par un texte (Parler-TTS, Apache 2.0) : référence Chatterbox qui n'appartient à personne |
 | `video-system/moteur/voix_studio.py`, `installer-voix-studio.sh` | Moteurs de VoiceStudio sous licence Apache 2.0 (Qwen3-TTS, VoxCPM2) : voix décrite par un texte ou copiée d'une référence autorisée ; jamais OmniVoice (non commercial). Essai du 20 décembre 2026 dans `docs/VOIX-LIBRE.md` |
 | `video-system/moteur/controle_voix.py` | Contrôle de la vidéo finie : bande son transcrite (Whisper large-v3), mots du script non entendus |
@@ -173,5 +180,19 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   Même jour : **catalogue des voix** à sa demande ; Swiply abandonné (payant) ; pas de publication dans les groupes
   Facebook par l'API (supprimée par Meta le 22 avril 2024), seulement en partage manuel ; 003 et 005 laissées telles quelles,
   avec la voix Rose de l'offre gratuite (sa décision).
+- **Voix (20 décembre 2026, suite)** :
+  - MiniMax et Hailuo sont écartés : leur offre gratuite est réservée à l'usage personnel, et il a dit « Si c'est payant
+    laissez tomber ».
+  - VoiceStudio a été essayé à sa demande. Seuls Qwen3-TTS et VoxCPM2 (Apache 2.0) servent.
+  - Cinq voix de synthèse (A à E) sont entrées au catalogue. Sa préférée, la E (`voxcpm-femme`), sera essayée sur les
+    prochaines vidéos.
+  - Il a demandé que Chatterbox travaille avec VoiceStudio. La méthode commune a été testée sur le script de la 012 :
+    48 mots sur 48 avec Whisper large-v3, ressemblance de 0,964 avec la référence. La 012 programmée n'a pas changé.
+  - Il a demandé de **continuer dans un nouveau chat**, sur la même branche. Les rappels Instagram de la 005 à la 012
+    (jusqu'au 6 janvier 2027, `docs/PUBLICATION.md`) arrivent dans la session du 20 décembre
+    (`session_01D2zg5WF6mzrd6qgjo3PRVp`), qui doit rester ouverte. Ne pas les recréer ailleurs.
+  - Avant de publier ou de reprogrammer une de ces vidéos, lire son `publications.json` : la session du 20 décembre le
+    met à jour.
+  - Restent sans réponse de sa part : des versions de 15 à 20 s des vidéos déjà programmées, et « UltraCut ».
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.

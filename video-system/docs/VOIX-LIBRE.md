@@ -230,6 +230,10 @@ en mode serveur, sur 4 cœurs, dans un dossier à part (la 012 programmée garde
 - **Alignement** : `voix.py aligner` retrouve 48 mots sur 48 et découpe 4 scènes (MP3 en 48 kHz).
 - **Changement de moteur** : Chatterbox, avec la référence E (`voxcpm-femme-chatterbox`), dit l'extrait du catalogue en une
   prise, avec 100 % des mots, en 40 s.
+- **Qwen3-TTS** (`--modele qwen-femme`, phrase 4) : chargement en 34 s, une prise avec 100 % des mots en 20 s.
+- **Ressemblance avec la référence** (encodeur de locuteur de Chatterbox, cosinus) : 0,964 pour la voix E sur le script de
+  la 012, et 0,876 pour la copie Qwen de la voix D (phrase de 2 s). Pour comparaison, les voix D et E, deux femmes
+  différentes, ne se ressemblent qu'à 0,76.
 
 Sources : github.com/debpalash/VoiceStudio (README, LICENSE-NOTICE.md, docs/licensing/model-inventory.md),
 huggingface.co/k2-fsa/OmniVoice, huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, huggingface.co/openbmb/VoxCPM2.
