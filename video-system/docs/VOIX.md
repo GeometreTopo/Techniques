@@ -38,8 +38,8 @@ Le propriétaire avait entendu dire que ces services étaient gratuits. Leur off
   - Vidéo : MiniMax-Hailuo-2.3 coûte 0,28 $ le plan de 6 s en 768p et 0,49 $ en 1080p. MiniMax-H3 coûte 0,08 $ la seconde
     en 768p et accepte le format 9:16.
   - Une seule clé sert pour les deux, envoyée dans l'en-tête `Authorization: Bearer` (hôte `api.minimax.io`).
-- **Règle** : aucune voix MiniMax ni aucun plan Hailuo de l'offre gratuite dans une vidéo à publier. On ne s'en sert
-  qu'avec l'API payée à l'usage ou une offre payante, et seulement si le propriétaire le décide.
+- **Règle** : aucune voix MiniMax ni aucun plan Hailuo de l'offre gratuite dans une vidéo à publier.
+- **Décision du propriétaire (20 décembre 2026)** : « Si c'est payant laissez tomber ». MiniMax et Hailuo sont abandonnés.
 
 ## Méthode recommandée : connecteur ElevenLabs (une seule voix off complète)
 

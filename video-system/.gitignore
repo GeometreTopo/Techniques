@@ -6,3 +6,4 @@ projets/*/audio/*.wav
 .venv-voix/
 audio-libre/
 .venv-synthese/
+.venv-studio/
