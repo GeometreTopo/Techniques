@@ -74,8 +74,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 - **Plugins** (20 décembre 2026, `video-system/docs/PLUGINS.md`) : installés à la demande du propriétaire (« j'ai déjà
   vérifié, aucun souci ») : **Lemo-Opuscar**, **Ponytail**, **Earshot** et **Blender Skills** (plugins déclarés dans
   `.claude/settings.json`) ; **Agent Reach**, **FreeLLMAPI**, **SkillSpector** et Blender 4.0 (programmes :
-  `bash video-system/installer-plugins.sh` à chaque session). Lemo-Opuscar sert quand il nomme un de ses styles ou le
-  demande ; sinon notre skill. Ses films suivent nos règles (9:16, voix E, marque) ; ses textes de styles (CC BY-NC) ne se
+  `bash video-system/installer-plugins.sh` à chaque session). **Décision du 20 décembre (après la 013) : « on va continuer à
+  produire nos vidéos comme avant », Lemo n'est « pas encore ça » ; on garde un œil sur ses progrès.** Notre moteur et
+  notre skill restent la règle ; Lemo-Opuscar seulement s'il le redemande. Ses films suivent nos règles (9:16, voix E, marque) ; ses textes de styles (CC BY-NC) ne se
   copient jamais dans ce dépôt, qui est public. Earshot fournit les bruitages (`earshot make "…" -o x.wav`).
   Précautions : Agent Reach ne se connecte à aucun compte (jamais Facebook ni Instagram) ; FreeLLMAPI reste arrêté et
   n'est jamais branché sur Claude Code ; ses clés seulement par le formulaire sécurisé. Le proxy ajoute le jeton Meta à
@@ -219,5 +220,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   Des pièces s'empilent seules ; les quatre projets restent gris ; une ligne de conseil les relie (étapes 1-2-3) ; bornes
   posées, lots tracés, maison qui monte ; légende finale avec logo et WhatsApp. Musique originale (marimba, kalimba, shaker,
   échantillons CC0). Source dans `film/` (moteur MIT repris de la démo, `build.sh` refait tout) ; non programmée.
+  Son avis : « pour le moment ce n'est pas encore ça » ; il a redemandé la 012 (première version, même texte) en plus
+  léger : réencodée à 6,6 Mo (CRF 25, 2 Mb/s au plus) au lieu de 22,8 Mo, envoyée sans toucher `instagram.mp4` programmée.
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.
