@@ -32,6 +32,7 @@ avec `claude plugin list`). Les programmes hors plugin s'installent à chaque se
 - **Ponytail** tourne à chaque message (crochets) : il ne concerne que le code ; nos protocoles vidéo restent prioritaires.
 - **Blender** : `blender -b -P script.py` (sans écran) fonctionne ici. La connexion en direct (BlenderMCP) demande Blender
   ouvert avec son écran : seulement sur l'ordinateur du propriétaire.
+  Le serveur MCP du plugin est écrit pour Windows (`cmd /c uvx blender-mcp`) : ici il échoue (« cmd » introuvable), sans conséquence.
 - Avant tout **nouveau** skill ou plugin : `skillspector scan DOSSIER --no-llm`, lire les alertes graves une par une.
 
 ## Lemo-Opuscar
