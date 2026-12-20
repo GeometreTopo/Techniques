@@ -166,3 +166,23 @@ Sources :
 - [Instagram Content Publishing](https://developers.facebook.com/docs/instagram-platform/content-publishing)
 - [IG User Media](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media)
 - [Resumable uploads](https://developers.facebook.com/docs/instagram-platform/content-publishing/resumable-uploads)
+
+## TikTok (@Geometre_Topo_, depuis le 20 décembre 2026)
+Demande du propriétaire : publier aussi sur TikTok **toutes les vidéos**, même s'il faut publier chaque jour, et en plus
+**toutes les vidéos de la Page Facebook depuis juillet 2026** (25 vidéos, août à décembre).
+- **Pas de publication automatique** : l'API de TikTok (Content Posting API, documentation lue le 20 décembre 2026) ne
+  publie en public que pour les applications **auditées** par TikTok ; sans audit, les vidéos restent privées (SELF_ONLY) et
+  le compte doit être privé. L'audit vise les applications « destinées à un large public », pas l'outil d'un seul compte.
+  L'API n'a pas non plus d'heure programmée, et son jeton expire toutes les 2 h (clé de renouvellement qui change à chaque
+  fois, que cet environnement ne peut pas garder en sécurité).
+- **Fonctionnement retenu** : chaque jour à 13 h 47 (heure du Cameroun), un rappel de cette session
+  (`trig_01MBBGvkB1MH89m1abQ3YcUw`, session `session_01D2zg5UGqPdSNusNJgF97au`) prépare la vidéo du jour et son texte
+  (`python3 moteur/tiktok.py jour`) et les envoie au propriétaire, qui publie à 18 h (ou programme dans TikTok).
+- **Calendrier** : `tiktok/calendrier.json`, une vidéo par jour à 18 h. Les vidéos déjà programmées sur Facebook et
+  Instagram passent sur TikTok **le même jour** ; les autres jours reprennent les vidéos de la Page depuis juillet, d'abord
+  les vidéos brutes de terrain de 12 à 25 s (les plus vues sur Facebook), puis les autres par durée. Du 21 décembre 2026 au
+  20 janvier 2027 (31 jours). Laissée de côté : « Le rattachement en images » (1,7 s, sans doute une image fixe).
+  Une nouvelle vidéo s'ajoute au calendrier au jour de sa publication Facebook (source `projet`).
+- **Fichiers** : `sortie/tiktok/` (non versionné) : vidéo allégée (H.264, CRF 25, 2 Mb/s au plus) et texte (2 200
+  caractères au plus). Les vidéos de la Page sont reprises en qualité d'origine (1080 × 1920) avec yt-dlp, pas par le
+  champ `source` de l'API (360p ou 720p seulement). Texte : `publication.txt` du projet, ou le texte Facebook d'origine.
