@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Outils tiers installés à la demande du propriétaire (20 décembre 2026, docs/PLUGINS.md), à relancer dans chaque nouvelle
+# session (le conteneur est neuf). Les plugins Claude Code (Lemo-Opuscar, Ponytail, Earshot, Blender Skills) sont déclarés
+# dans .claude/settings.json ; ce script installe les programmes qu'ils appellent et les outils hors plugin. Idempotent.
+set -euo pipefail
+command -v uv >/dev/null || { echo "uv manque : curl -LsSf https://astral.sh/uv/install.sh | sh" >&2; exit 1; }
+
+# SkillSpector (NVIDIA, Apache 2.0) : analyse de sécurité d'un skill ou d'un plugin avant de l'installer
+command -v skillspector >/dev/null || uv tool install -q --python 3.13 skillspector
+
+# Earshot (Leonxlnx/earshot, MIT) : bruitages calculés sur processeur ; le plugin Claude Code appelle « earshot mcp »
+command -v earshot >/dev/null || uv tool install -q "earshot[mcp] @ git+https://github.com/Leonxlnx/earshot"
+
+# Agent Reach (Panniantong/Agent-Reach, MIT) : lecture seule de pages et de plateformes, canaux par défaut, sans connexion
+# à un compte. Jamais le paquet PyPI du même nom (un autre projet).
+if ! command -v agent-reach >/dev/null; then
+  uv tool install -q https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
+  agent-reach setup >/dev/null
+fi
+
+# FreeLLMAPI (tashfeenahmed/freellmapi, MIT) : installé dans ~/freellmapi, non démarré et jamais branché sur Claude Code.
+# Il ne sert qu'avec des clés de fournisseurs que le propriétaire crée lui-même (formulaire sécurisé, jamais dans le chat).
+if [ ! -d "$HOME/freellmapi/node_modules" ]; then
+  [ -d "$HOME/freellmapi" ] || git clone -q --depth 1 https://github.com/tashfeenahmed/freellmapi.git "$HOME/freellmapi"
+  (cd "$HOME/freellmapi" && npm install --no-audit --no-fund --loglevel=error)
+fi
+if [ ! -f "$HOME/freellmapi/.env" ]; then
+  (umask 077; printf "ENCRYPTION_KEY=%s\nPORT=3001\n" "$(node -e 'console.log(require("crypto").randomBytes(32).toString("hex"))')" > "$HOME/freellmapi/.env")
+fi
+
+# Blender (pour Blender Skills, en mode script sans écran : blender -b -P script.py)
+command -v blender >/dev/null || { apt-get install -y -q blender >/dev/null 2>&1 || echo "! Blender non installé (apt)"; }
+
+echo "Prêt : skillspector, earshot, agent-reach, FreeLLMAPI (~/freellmapi, arrêté), blender $(blender --version 2>/dev/null | head -1 | cut -d' ' -f2)"

@@ -1,0 +1,67 @@
+{
+ "texte": "Avec Géomètre Topo, votre terrain est vérifié et votre projet est suivi.",
+ "score": 1.0,
+ "attendus": 12,
+ "words": [
+  {
+   "text": "Avec",
+   "start": 0.0,
+   "end": 0.54
+  },
+  {
+   "text": "géomètre",
+   "start": 0.54,
+   "end": 1.12
+  },
+  {
+   "text": "topo,",
+   "start": 1.12,
+   "end": 1.6
+  },
+  {
+   "text": "votre",
+   "start": 1.86,
+   "end": 2.0
+  },
+  {
+   "text": "terrain",
+   "start": 2.0,
+   "end": 2.36
+  },
+  {
+   "text": "est",
+   "start": 2.36,
+   "end": 2.56
+  },
+  {
+   "text": "vérifié",
+   "start": 2.56,
+   "end": 3.14
+  },
+  {
+   "text": "et",
+   "start": 3.14,
+   "end": 3.32
+  },
+  {
+   "text": "votre",
+   "start": 3.32,
+   "end": 3.52
+  },
+  {
+   "text": "projet",
+   "start": 3.52,
+   "end": 4.02
+  },
+  {
+   "text": "est",
+   "start": 4.02,
+   "end": 4.2
+  },
+  {
+   "text": "suivi.",
+   "start": 4.2,
+   "end": 4.58
+  }
+ ]
+}

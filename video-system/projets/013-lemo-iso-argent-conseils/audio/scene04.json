@@ -1,0 +1,32 @@
+{
+ "texte": "Contactez Géomètre Topo sur WhatsApp.",
+ "score": 1.0,
+ "attendus": 5,
+ "words": [
+  {
+   "text": "Contactez",
+   "start": 0.0,
+   "end": 0.8
+  },
+  {
+   "text": "Géomètre",
+   "start": 0.8,
+   "end": 1.26
+  },
+  {
+   "text": "Topo",
+   "start": 1.26,
+   "end": 1.66
+  },
+  {
+   "text": "sur",
+   "start": 1.66,
+   "end": 1.84
+  },
+  {
+   "text": "WhatsApp.",
+   "start": 1.84,
+   "end": 2.08
+  }
+ ]
+}

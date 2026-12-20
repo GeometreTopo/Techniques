@@ -18,6 +18,7 @@ Claude lit ce fichier au début de chaque session. Il contient le protocole de t
 bash video-system/installer.sh      # dépendances (skia-python, numpy, pillow, ffmpeg, libEGL) ; idempotent
 # Pour une vidéo avec voix (Chatterbox, puis VoxCPM2 et Qwen3-TTS) ; modèles téléchargés au premier usage (5 Go pour VoxCPM2)
 bash video-system/installer-voix-libre.sh && bash video-system/installer-voix-studio.sh
+bash video-system/installer-plugins.sh   # Earshot, Agent Reach, FreeLLMAPI (arrêté), SkillSpector, Blender
 ```
 Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs** sert à produire la voix (voir le skill).
 
@@ -70,12 +71,16 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   imagestudio.ai (domaine en vente), ni Open Generative AI (modèles payants par MuAPI ; sa partie locale est notre moteur). Aucune personne réelle ou reconnaissable, aucun texte ni logo dans l'image.
   **Style imposé : très plat, très pâle, simpliste**, comme ses planches des vidéos 005 et 007 (style `plat`, par défaut ;
   la photo réaliste lui a été montrée et ne lui convient pas).
-- **Plugins** (20 décembre 2026, `video-system/docs/PLUGINS.md`) : **Lemo-Opuscar** est installé (`.claude/settings.json`),
-  seulement quand le propriétaire nomme un de ses styles ou le demande ; sinon notre skill. Ses films suivent nos règles
-  (9:16, voix E, marque) ; ses textes de styles (CC BY-NC) ne se copient jamais dans ce dépôt, qui est public.
-  Avant d'installer un skill ou un plugin, l'analyser avec **SkillSpector** (`skillspector scan … --no-llm`). Écartés :
-  Ponytail (crochets permanents), Agent Reach (risque pour les comptes Meta), FreeLLMAPI (remplace Claude, données dispersées).
-  Le proxy ajoute le jeton Meta à toute requête vers Facebook : aucun code tiers permanent dans cet environnement.
+- **Plugins** (20 décembre 2026, `video-system/docs/PLUGINS.md`) : installés à la demande du propriétaire (« j'ai déjà
+  vérifié, aucun souci ») : **Lemo-Opuscar**, **Ponytail**, **Earshot** et **Blender Skills** (plugins déclarés dans
+  `.claude/settings.json`) ; **Agent Reach**, **FreeLLMAPI**, **SkillSpector** et Blender 4.0 (programmes :
+  `bash video-system/installer-plugins.sh` à chaque session). Lemo-Opuscar sert quand il nomme un de ses styles ou le
+  demande ; sinon notre skill. Ses films suivent nos règles (9:16, voix E, marque) ; ses textes de styles (CC BY-NC) ne se
+  copient jamais dans ce dépôt, qui est public. Earshot fournit les bruitages (`earshot make "…" -o x.wav`).
+  Précautions : Agent Reach ne se connecte à aucun compte (jamais Facebook ni Instagram) ; FreeLLMAPI reste arrêté et
+  n'est jamais branché sur Claude Code ; ses clés seulement par le formulaire sécurisé. Le proxy ajoute le jeton Meta à
+  toute requête vers Facebook : aucun outil tiers ne publie. Avant un **nouveau** skill ou plugin : **SkillSpector**
+  (`skillspector scan … --no-llm`), puis lire les alertes graves une par une.
 - **Sécurité** : ne jamais versionner d'URL signée, de jeton ou de clé API.
 - **Confidentialité des images de terrain** : le visage du propriétaire ne doit pas se voir (cadrer appareil, mains, borne,
   sol) ; aucun nom de client (ni à l'écran, ni dans un nom de fichier versionné) ; aucune position GPS (les photos du
@@ -96,7 +101,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/reel.py` | Images réelles (fond `video`) : plans vidéo et photos de terrain, zooms lents, ralentis, arrêt sur image ; éléments `plan_courbes` (plan réel sur carte ou projeté au sol) et `cible` |
 | `video-system/moteur/illustrations.py`, `installer-agrandissement.sh` | Illustrations du propriétaire : découpe d'une planche, voile blanc retiré, agrandissement ×4 (Real-ESRGAN anime 6B, CPU, environnement à part), copies quadrillées pour relever les coordonnées |
 | `video-system/moteur/images_ia.py`, `installer-images-ia.sh` | Images générées (Qwen-Image, Apache 2.0, local, sur processeur) pour illustrer les détails des scènes : `docs/IMAGES-IA.md` |
-| `video-system/docs/PLUGINS.md`, `.claude/settings.json` | Plugins tiers : Lemo-Opuscar installé, SkillSpector, plugins écartés et pourquoi |
+| `video-system/docs/PLUGINS.md`, `.claude/settings.json`, `installer-plugins.sh` | Plugins et outils tiers : ce qui est installé, l'analyse SkillSpector, les précautions |
 | `video-system/moteur/medias.py` | Prépare les vidéos et photos du propriétaire (recette `medias/recette.json` : extraits, recadrage sans visage, stabilisation, étalonnage) et leurs planches de contrôle |
 | `video-system/moteur/plan_pdf.py` | Plan topographique PDF → géométrie anonymisée (`medias/plan-courbes.json`) : courbes, parcelle, bornes, bâtiment ; aucun texte ni nom ni coordonnée géoréférencée |
 | `video-system/moteur/publier.py` | Publication Facebook et Instagram (API Meta) : vérification des comptes visés, copie aux spécifications Meta, brouillon, programmation, suivi dans `projets/<p>/publications.json` |
@@ -208,5 +213,11 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   - Avant de publier ou de reprogrammer une de ces vidéos, lire son `publications.json` : la session du 20 décembre le
     met à jour.
   - Restent sans réponse de sa part : des versions de 15 à 20 s des vidéos déjà programmées, et « UltraCut ».
+- `013-lemo-iso-argent-conseils` (20 décembre 2026) : **démonstration de Lemo-Opuscar** à sa demande (« montrez-moi sa
+  puissance ») : style **Isometric Infographic** (plateau isométrique pâle, aplats), texte validé de la 012, **première vidéo
+  avec la voix E** (`voxcpm-femme`, 48 mots sur 48 avec Whisper large-v3 sur la vidéo finie). 23,5 s, 1080 × 1920, −14 LUFS.
+  Des pièces s'empilent seules ; les quatre projets restent gris ; une ligne de conseil les relie (étapes 1-2-3) ; bornes
+  posées, lots tracés, maison qui monte ; légende finale avec logo et WhatsApp. Musique originale (marimba, kalimba, shaker,
+  échantillons CC0). Source dans `film/` (moteur MIT repris de la démo, `build.sh` refait tout) ; non programmée.
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.

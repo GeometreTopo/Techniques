@@ -1,0 +1,17 @@
+013 · « L'argent ne suffit pas » (démonstration Lemo-Opuscar, style Isometric Infographic) — Géomètre Topo
+
+Style et outils : Lemo-Opuscar (github.com/lemomo-ai/lemo-opuscar). Le moteur film/engine.js est copié de la démo
+« Isometric Infographic » (code sous licence MIT, (c) LemoLab), avec une retouche (gris par élément). Les outils de rendu,
+d'événements, d'échantillonneur et de bruitages (core/) sont utilisés depuis la bibliothèque, sans être copiés ici.
+Le texte des styles (STYLE.md, guides) reste dans la bibliothèque (CC BY-NC 4.0) : rien n'en est copié dans ce dépôt.
+
+Voix : voix E de Géomètre Topo (« voxcpm-femme ») : VoxCPM2 (OpenBMB, Apache 2.0), voix de synthèse décrite par un texte,
+qui n'appartient à personne (video-system/marque/voix-libre/). Contrôle : faster-whisper, Whisper large-v3 (MIT).
+Texte : script de la vidéo 012, validé par le propriétaire.
+
+Musique (originale, écrite pour ce film) : échantillons CC0 1.0 : FreePats project (freepats.zenvoid.org), Karoryfer Samples /
+sfzinstruments, Versilian Community Sample Library (Versilian Studios). Bruitages et ambiance synthétisés dans le code.
+
+Police : Jost (Owen Earl, SIL Open Font License 1.1, film/fonts/Jost-OFL.txt).
+Logo : Géomètre Topo (video-system/marque/logo-badge.png), propriété de Géomètre Topo.
+Images : aucune photo ni image générée ; tout est dessiné dans le code. Mention « Illustration » dans la légende finale.

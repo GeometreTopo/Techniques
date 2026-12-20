@@ -5,9 +5,30 @@
         "source": "github",
         "repo": "lemomo-ai/lemo-opuscar"
       }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "earshot": {
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/earshot"
+      }
+    },
+    "blender-skills": {
+      "source": {
+        "source": "github",
+        "repo": "arjun988/blender-skills"
+      }
     }
   },
   "enabledPlugins": {
-    "lemo-opuscar@lemolab": true
+    "lemo-opuscar@lemolab": true,
+    "ponytail@ponytail": true,
+    "earshot@earshot": true,
+    "blender-skills@blender-skills": true
   }
 }

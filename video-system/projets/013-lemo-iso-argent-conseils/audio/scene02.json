@@ -1,0 +1,67 @@
+{
+ "texte": "Il vous faut de bons conseils pour vous accompagner à chaque étape.",
+ "score": 1.0,
+ "attendus": 12,
+ "words": [
+  {
+   "text": "Il",
+   "start": 0.0,
+   "end": 0.46
+  },
+  {
+   "text": "vous",
+   "start": 0.46,
+   "end": 0.6
+  },
+  {
+   "text": "faut",
+   "start": 0.6,
+   "end": 0.78
+  },
+  {
+   "text": "de",
+   "start": 0.78,
+   "end": 0.9
+  },
+  {
+   "text": "bons",
+   "start": 0.9,
+   "end": 1.1
+  },
+  {
+   "text": "conseils",
+   "start": 1.1,
+   "end": 1.56
+  },
+  {
+   "text": "pour",
+   "start": 1.56,
+   "end": 1.7
+  },
+  {
+   "text": "vous",
+   "start": 1.7,
+   "end": 1.84
+  },
+  {
+   "text": "accompagner",
+   "start": 1.84,
+   "end": 2.44
+  },
+  {
+   "text": "à",
+   "start": 2.44,
+   "end": 2.56
+  },
+  {
+   "text": "chaque",
+   "start": 2.56,
+   "end": 2.72
+  },
+  {
+   "text": "étape.",
+   "start": 2.72,
+   "end": 3.16
+  }
+ ]
+}

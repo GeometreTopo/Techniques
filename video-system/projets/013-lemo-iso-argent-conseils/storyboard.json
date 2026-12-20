@@ -1,0 +1,18 @@
+{
+ "titre": "Démonstration Lemo-Opuscar : l'argent ne suffit pas (style Isometric Infographic)",
+ "note": "Fichier minimal pour la voix (voix_libre.py) : l'image est faite par Lemo-Opuscar (index.html), pas par rendu.py.",
+ "scenes": [
+  {
+   "sous_titre": "Avoir de l'argent *ne suffit pas* pour réussir un projet de *sécurité foncière*, de *lotissement*, de *construction* ou autre."
+  },
+  {
+   "sous_titre": "Il vous faut de *bons conseils* pour vous accompagner à chaque étape."
+  },
+  {
+   "sous_titre": "Avec *Géomètre Topo*, votre terrain est vérifié et votre projet est suivi."
+  },
+  {
+   "sous_titre": "Contactez *Géomètre Topo* sur WhatsApp."
+  }
+ ]
+}

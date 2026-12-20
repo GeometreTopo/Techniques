@@ -1,0 +1,102 @@
+{
+ "texte": "Avoir de l'argent ne suffit pas pour réussir un projet de sécurité foncière, de lotissement, de construction ou autre.",
+ "score": 0.9473684210526315,
+ "attendus": 19,
+ "words": [
+  {
+   "text": "Avoir",
+   "start": 0.82,
+   "end": 1.16
+  },
+  {
+   "text": "de",
+   "start": 1.16,
+   "end": 1.28
+  },
+  {
+   "text": "l'argent",
+   "start": 1.28,
+   "end": 1.62
+  },
+  {
+   "text": "ne",
+   "start": 1.62,
+   "end": 1.76
+  },
+  {
+   "text": "suffit",
+   "start": 1.76,
+   "end": 2.04
+  },
+  {
+   "text": "pas",
+   "start": 2.04,
+   "end": 2.2
+  },
+  {
+   "text": "pour",
+   "start": 2.2,
+   "end": 2.38
+  },
+  {
+   "text": "réussir",
+   "start": 2.38,
+   "end": 2.86
+  },
+  {
+   "text": "un",
+   "start": 2.86,
+   "end": 2.94
+  },
+  {
+   "text": "projet",
+   "start": 2.94,
+   "end": 3.24
+  },
+  {
+   "text": "de",
+   "start": 3.24,
+   "end": 3.4
+  },
+  {
+   "text": "sécurité",
+   "start": 3.4,
+   "end": 3.86
+  },
+  {
+   "text": "foncière,",
+   "start": 3.86,
+   "end": 4.5
+  },
+  {
+   "text": "de",
+   "start": 4.62,
+   "end": 4.66
+  },
+  {
+   "text": "l'autisme,",
+   "start": 4.66,
+   "end": 5.14
+  },
+  {
+   "text": "de",
+   "start": 5.3,
+   "end": 5.42
+  },
+  {
+   "text": "construction",
+   "start": 5.42,
+   "end": 5.9
+  },
+  {
+   "text": "ou",
+   "start": 5.9,
+   "end": 6.34
+  },
+  {
+   "text": "autre.",
+   "start": 6.34,
+   "end": 6.6
+  }
+ ]
+}

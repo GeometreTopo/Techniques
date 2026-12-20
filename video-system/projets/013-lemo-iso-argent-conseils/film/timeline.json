@@ -1,0 +1,223 @@
+{
+ "END": 23.5,
+ "K": {
+  "TITLE0": 1.0,
+  "HOOK1": 1.9,
+  "SEC": 3.58,
+  "LOT": 4.84,
+  "CON": 5.6,
+  "AUT": 6.52,
+  "L1END": 6.78,
+  "L2START": 7.93,
+  "CONSEILS": 9.03,
+  "ROUTE0": 9.49,
+  "STEP1": 9.77,
+  "STEP2": 10.49,
+  "STEP3": 11.14,
+  "L2END": 11.09,
+  "GT": 12.18,
+  "VERIF0": 13.64,
+  "VERIF": 14.2,
+  "VERIF1": 14.78,
+  "BORNES": [
+   13.64,
+   13.858,
+   14.076,
+   14.3
+  ],
+  "SUIVI0": 15.16,
+  "SUIVI": 15.84,
+  "FLOORS": [
+   15.21,
+   15.55,
+   15.99
+  ],
+  "LOTCUT0": 15.16,
+  "LOTCUT1": 16.42,
+  "SUIVI1": 16.52,
+  "CONTACT0": 16.72,
+  "LEGEND": 17.47
+ },
+ "V": [
+  {
+   "file": "audio/scene01.wav",
+   "at": 0.18,
+   "len": 6.72,
+   "start": 1.0,
+   "end": 6.78
+  },
+  {
+   "file": "audio/scene02.wav",
+   "at": 7.93,
+   "len": 3.25,
+   "start": 7.93,
+   "end": 11.09
+  },
+  {
+   "file": "audio/scene03.wav",
+   "at": 11.64,
+   "len": 4.69,
+   "start": 11.64,
+   "end": 16.22
+  },
+  {
+   "file": "audio/scene04.wav",
+   "at": 16.82,
+   "len": 2.45,
+   "start": 16.82,
+   "end": 18.9
+  }
+ ],
+ "SUBS": [
+  {
+   "t0": 0.95,
+   "t1": 2.33,
+   "text": "Avoir de l'argent ne suffit pas",
+   "parts": [
+    {
+     "s": "Avoir de l'argent",
+     "em": false
+    },
+    {
+     "s": " ne suffit pas",
+     "em": true
+    }
+   ]
+  },
+  {
+   "t0": 2.33,
+   "t1": 3.37,
+   "text": "pour réussir un projet",
+   "parts": [
+    {
+     "s": "pour réussir un projet",
+     "em": false
+    }
+   ]
+  },
+  {
+   "t0": 3.37,
+   "t1": 5.43,
+   "text": "de sécurité foncière, de lotissement,",
+   "parts": [
+    {
+     "s": "de",
+     "em": false
+    },
+    {
+     "s": " sécurité foncière,",
+     "em": true
+    },
+    {
+     "s": " de",
+     "em": false
+    },
+    {
+     "s": " lotissement,",
+     "em": true
+    }
+   ]
+  },
+  {
+   "t0": 5.43,
+   "t1": 7.38,
+   "text": "de construction ou autre.",
+   "parts": [
+    {
+     "s": "de",
+     "em": false
+    },
+    {
+     "s": " construction",
+     "em": true
+    },
+    {
+     "s": " ou autre.",
+     "em": false
+    }
+   ]
+  },
+  {
+   "t0": 7.88,
+   "t1": 9.44,
+   "text": "Il vous faut de bons conseils",
+   "parts": [
+    {
+     "s": "Il vous faut de",
+     "em": false
+    },
+    {
+     "s": " bons conseils",
+     "em": true
+    }
+   ]
+  },
+  {
+   "t0": 9.44,
+   "t1": 11.59,
+   "text": "pour vous accompagner à chaque étape.",
+   "parts": [
+    {
+     "s": "pour vous accompagner à chaque étape.",
+     "em": false
+    }
+   ]
+  },
+  {
+   "t0": 11.59,
+   "t1": 13.45,
+   "text": "Avec Géomètre Topo,",
+   "parts": [
+    {
+     "s": "Avec",
+     "em": false
+    },
+    {
+     "s": " Géomètre Topo,",
+     "em": true
+    }
+   ]
+  },
+  {
+   "t0": 13.45,
+   "t1": 14.73,
+   "text": "votre terrain est vérifié",
+   "parts": [
+    {
+     "s": "votre terrain est vérifié",
+     "em": false
+    }
+   ]
+  },
+  {
+   "t0": 14.73,
+   "t1": 16.77,
+   "text": "et votre projet est suivi.",
+   "parts": [
+    {
+     "s": "et votre projet est suivi.",
+     "em": false
+    }
+   ]
+  },
+  {
+   "t0": 16.77,
+   "t1": 20.5,
+   "text": "Contactez Géomètre Topo sur WhatsApp.",
+   "parts": [
+    {
+     "s": "Contactez",
+     "em": false
+    },
+    {
+     "s": " Géomètre Topo",
+     "em": true
+    },
+    {
+     "s": " sur WhatsApp.",
+     "em": false
+    }
+   ]
+  }
+ ]
+}

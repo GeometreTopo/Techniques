@@ -1,41 +1,63 @@
 # Plugins et outils tiers pour Claude
 
-Le 20 décembre 2026, le propriétaire a demandé d'installer les « 5 plugins pour bien régler Claude » d'une publication
-Facebook. Chacun a été lu (README, licence) et analysé avec SkillSpector (NVIDIA) avant toute installation.
+Le 20 décembre 2026, le propriétaire a demandé d'installer les outils de deux publications Facebook (« 5 plugins pour bien
+régler Claude », puis « Lemo-Opuscar, Blender Skills et Earshot »). Chacun a été lu (README, licence) et analysé avec
+SkillSpector (NVIDIA). Trois avaient d'abord été écartés (Ponytail, Agent Reach, FreeLLMAPI) ; le propriétaire a répondu
+« j'ai déjà vérifié, aucun souci » et demandé de les installer : c'est fait, avec les précautions ci-dessous.
 
 **Point propre à cet environnement** : le jeton de la Page Facebook et du compte Instagram est ajouté par le proxy à toute
-requête vers graph.facebook.com, quel que soit le programme qui l'envoie. Un code tiers qui tourne ici peut donc publier au nom
-de Géomètre Topo. On n'installe rien qui tourne en permanence (crochets, barre d'état) et rien qui ne serve pas aux vidéos.
+requête vers graph.facebook.com, quel que soit le programme qui l'envoie. Aucun de ces outils ne doit publier, se connecter
+à un compte Meta ni remplacer Claude.
 
-| Outil | Décision | Pourquoi |
-|---|---|---|
-| **Lemo-Opuscar** (`lemomo-ai/lemo-opuscar`) | **Installé** (plugin Claude Code) | 99 styles de films faits en code (canvas, WebGL), utiles pour varier nos vidéos. SkillSpector : 2 alertes, sans danger réel (un `rm` dans un script d'installation). Ne s'exécute que sur demande. |
-| **SkillSpector** (`NVIDIA/SkillSpector`, Apache 2.0) | **Installé** (outil, par session) | Scanner de sécurité des skills et plugins : à passer sur tout nouveau skill ou plugin avant de l'installer. |
-| **Ponytail** (`DietrichGebert/ponytail`, MIT) | Non installé | Règles « écrire le moins de code possible » pour les projets de programmation : peu utile ici. Il pose des crochets qui tournent à chaque message et remplace la barre d'état. SkillSpector : « DO_NOT_INSTALL » (alertes surtout dans ses tests et ses bancs d'essai). |
-| **Agent Reach** (`Panniantong/Agent-Reach`, MIT) | Non installé | Lit X, Reddit, YouTube, Facebook, Instagram… avec un navigateur anti-détection et les sessions connectées du navigateur de l'utilisateur : risque pour les comptes Meta (Page, Instagram). Ce qui marche sans connexion (pages web, GitHub) est déjà disponible. SkillSpector : « DO_NOT_INSTALL ». |
-| **FreeLLMAPI** (`tashfeenahmed/freellmapi`, MIT) | Non installé | Ce n'est pas un plugin : un serveur (Docker) qui remplace Claude par des modèles gratuits de 87 fournisseurs, avec des dizaines de clés à créer. Les textes de nos clients partiraient chez ces fournisseurs, qui s'en servent souvent pour entraîner leurs modèles. |
+## Ce qui est installé
+| Outil | Forme | Ce qu'il apporte | SkillSpector (statique) |
+|---|---|---|---|
+| **Lemo-Opuscar** (`lemomo-ai/lemo-opuscar`) | plugin Claude Code | 99 styles de films faits en code (canvas, WebGL), musique d'échantillons libres | 2 alertes, sans danger réel |
+| **Ponytail** (`DietrichGebert/ponytail`, MIT) | plugin Claude Code (crochets, barre d'état) | règles « écrire le moins de code utile » pour la programmation | « DO_NOT_INSTALL » : alertes dans ses tests et ses bancs d'essai |
+| **Earshot** (`Leonxlnx/earshot`, MIT) | outil `earshot` + plugin (2 skills, serveur MCP, `/earshot:make`) | 922 bruitages calculés sur processeur, sans modèle | « DO_NOT_INSTALL » : faux positifs (tests qui exécutent du code généré, le mot « keyring » d'un bruit de clés, données binaires) |
+| **Blender Skills** (`arjun988/blender-skills`, MIT) | plugin (95 skills en texte) + Blender 4.0 (apt) | pilotage de Blender, modélisation, rendu 3D | « DO_NOT_INSTALL » : dépendances vulnérables de son site de documentation, qui n'est pas installé |
+| **Agent Reach** (`Panniantong/Agent-Reach`, MIT) | outil `agent-reach` + skill | lecture seule de pages web, GitHub, YouTube, Reddit… | « DO_NOT_INSTALL » : navigateur anti-détection et réutilisation des sessions connectées |
+| **FreeLLMAPI** (`tashfeenahmed/freellmapi`, MIT) | serveur Node dans `~/freellmapi`, arrêté | un point d'accès unique vers des modèles gratuits d'autres fournisseurs | non analysé (pas un skill) |
+| **SkillSpector** (`NVIDIA/SkillSpector`, Apache 2.0) | outil `skillspector` | analyse de sécurité d'un skill ou d'un plugin | — |
 
-Le propriétaire peut demander malgré tout Ponytail ou Agent Reach : les installer alors à part, jamais dans l'environnement
-qui porte le jeton Meta.
+Les plugins sont déclarés dans `.claude/settings.json` : les sessions suivantes devraient les installer d'elles-mêmes (à vérifier
+avec `claude plugin list`). Les programmes hors plugin s'installent à chaque session avec `bash video-system/installer-plugins.sh`.
+
+## Précautions qui restent
+- **Agent Reach** : canaux par défaut seulement, **jamais de connexion** à Facebook, Instagram ou un autre compte du
+  propriétaire (risque pour la Page). Lecture seule ; il ne publie rien.
+- **FreeLLMAPI** : installé mais **ni démarré, ni branché sur Claude Code** (`npx freellmapi setup-claude` ou `launch` sont
+  exclus : ils remplaceraient Claude). Il ne sert qu'avec des clés que le propriétaire crée chez les fournisseurs ; elles se
+  saisissent dans le formulaire sécurisé de l'environnement, jamais dans le chat. Les textes des clients n'y passent pas.
+- **Ponytail** tourne à chaque message (crochets) : il ne concerne que le code ; nos protocoles vidéo restent prioritaires.
+- **Blender** : `blender -b -P script.py` (sans écran) fonctionne ici. La connexion en direct (BlenderMCP) demande Blender
+  ouvert avec son écran : seulement sur l'ordinateur du propriétaire.
+- Avant tout **nouveau** skill ou plugin : `skillspector scan DOSSIER --no-llm`, lire les alertes graves une par une.
 
 ## Lemo-Opuscar
-- **Installation** : déclarée dans `.claude/settings.json` (place de marché `lemolab`, plugin `lemo-opuscar@lemolab`). Les
-  sessions suivantes devraient l'installer d'elles-mêmes (à vérifier au prochain chat avec `claude plugin list`). À la main : `claude plugin marketplace add lemomo-ai/lemo-opuscar` puis
-  `claude plugin install lemo-opuscar@lemolab`. Au premier usage, il copie sa bibliothèque dans `~/lemo-opuscar` (hors du
-  dépôt). Il demande Node 20+, Python 3.11+ et **ffmpeg 7+** (la machine a ffmpeg 6.1 : prendre une version statique).
-- **Quand s'en servir** : seulement quand le propriétaire nomme un style Lemo-Opuscar ou le demande. Pour un texte sans autre
-  consigne, on suit notre skill `video-motion-geometre-topo`.
-- **Nos règles restent valables** : format 9:16 (1080 × 1920, à demander : le défaut est 1920 × 1080), voix de la vidéo selon
-  `CLAUDE.md` (voix E, pas Kokoro), marque, vouvoiement, rien d'inventé, sous-titres, contrôle Whisper avant livraison.
-  Un film prend 30 à 60 minutes.
+- Au premier usage, il copie sa bibliothèque dans `~/lemo-opuscar` (hors du dépôt) : `sh <plugin>/scripts/setup.sh` puis
+  `… setup.sh deps`. Il réclame ffmpeg 7 pour son mixage final ; nous n'en avons pas besoin : le mastering se fait avec
+  notre ffmpeg (voir `projets/013-lemo-iso-argent-conseils/film/tools/master.sh`).
+- **Quand s'en servir** : quand le propriétaire nomme un style Lemo-Opuscar ou le demande. Pour un texte sans autre consigne,
+  on suit notre skill `video-motion-geometre-topo`.
+- **Nos règles restent valables** : format 9:16 (`--size 1080x1920`), voix selon `CLAUDE.md` (voix E), marque, vouvoiement,
+  rien d'inventé, sous-titres, contrôle `controle_voix.py` avant livraison.
 - **Licence** : les films que nous faisons sont à nous, usage commercial compris. Ses textes de styles (`STYLE.md`, guides)
-  sont sous CC BY-NC 4.0, avec une permission en plus pour faire nos propres films. **Ne jamais les copier dans ce dépôt**
-  (il est public) ni les diffuser. Les six voix de ses démonstrations ne se réutilisent pas.
+  sont sous CC BY-NC 4.0 : **ne jamais les copier dans ce dépôt** (il est public). Le code des démos est MIT : on peut le
+  reprendre avec sa mention (013 : `film/engine.js`).
+- Exemple complet : la vidéo 013 (style Isometric Infographic), avec `build.sh` qui refait tout en une commande.
+
+## Earshot
+- `earshot make "a coin dropping on a wooden table" -o coin.wav` : un bruitage en quelques secondes (sortie à −14 LUFS).
+- Dans Claude Code : `/earshot:make MOTS`, `/earshot:make-set film`. L'écoute (décrire, comparer) demande le module `listen`
+  (torch, environ 1 Go) : pas installé.
+- Ses sons sont calculés par du code (les réalistes appris sur des enregistrements du domaine public) : utilisables dans nos
+  vidéos ; les citer dans les crédits.
 
 ## SkillSpector
 ```bash
-uv tool install --python 3.13 skillspector          # une fois par session
+uv tool install --python 3.13 skillspector          # fait par installer-plugins.sh
 skillspector scan DOSSIER_DU_SKILL --no-llm          # analyse statique, sans envoyer le code à un modèle
 ```
-Lire les alertes graves une par une : beaucoup viennent des tests et des exemples (faux positifs), mais un crochet, un
-téléchargement de script ou un accès aux identifiants dans le code installé est un vrai signal.
+Beaucoup d'alertes viennent des tests, des exemples et des sites de documentation (faux positifs). Un crochet, un
+téléchargement de script ou un accès aux identifiants dans le code **installé** est un vrai signal.
