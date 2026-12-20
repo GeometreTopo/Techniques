@@ -2,11 +2,11 @@
 
 Installation (une fois par session, environ 13,5 Go, hors du dépôt) : bash moteur/installer-images-ia.sh
 
-    python3 -I moteur/images_ia.py generer "PROMPT" sortie.jpg [--graine 1] [--style photo|illustration] [--carre]
+    python3 -I moteur/images_ia.py generer "PROMPT" sortie.jpg [--graine 1] [--style plat|illustration|photo] [--carre]
     python3 -I moteur/images_ia.py lot projets/<p>          # toutes les images de projets/<p>/images-ia.json
     python3 -I moteur/images_ia.py planche projets/<p>      # planche de contrôle des images du projet
 
-`images-ia.json` : {"style": "photo", "images": [{"nom": "argent", "prompt": "…", "graine": 1}, …]}.
+`images-ia.json` : {"style": "plat", "images": [{"nom": "argent", "prompt": "…", "graine": 1}, …]}.
 Chaque image sort en JPEG 1080 × 1920 (9:16) sans métadonnées dans `projets/<p>/medias/ia-<nom>.jpg`, prête pour un plan
 (`fond: video`, élément image) ou un détail de scène. Une image déjà faite n'est pas refaite (`--refaire` pour forcer).
 
@@ -22,6 +22,11 @@ SD = os.path.join(CACHE, "sdcpp", "build", "bin", "sd-cli")
 M = os.path.join(CACHE, "modeles")
 LORA = "Qwen-Image-Lightning-4steps-V2.0-bf16"
 STYLES = {
+    # Style par défaut, demandé par le propriétaire le 20 décembre 2026 : très plat, très pâle, simpliste, comme ses planches.
+    "plat": ("Very simple minimalist flat vector illustration, very flat 2D shapes with no gradients, no texture, no shading, "
+             "very faded washed-out pastel colors, low saturation, soft beige, pale orange, pale blue and pale green palette, "
+             "plain light background with lots of empty space, few details, clean editorial style, set in Cameroon, "
+             "no text, no letters, no logo, no watermark."),
     "photo": ("Bright, clean, realistic photograph, natural daylight, set in Cameroon, Central Africa, sharp focus, "
               "soft colors, uncluttered composition, no text, no letters, no logo, no watermark."),
     "illustration": ("Clean modern flat illustration for motion design, bright and airy palette with white, green and "
@@ -36,7 +41,7 @@ def verifier():
         sys.exit("Qwen-Image n'est pas installé : bash moteur/installer-images-ia.sh\n  manque : " + ", ".join(manque))
 
 
-def generer(prompt, sortie, graine=1, style="photo", carre=False, largeur=576, hauteur=1024, etapes=4):
+def generer(prompt, sortie, graine=1, style="plat", carre=False, largeur=576, hauteur=1024, etapes=4):
     verifier()
     from PIL import Image, ImageFilter
     if carre:
@@ -68,7 +73,7 @@ def lot(projet, refaire=False):
         out = os.path.join(projet, "medias", f"ia-{it['nom']}.jpg")
         if os.path.exists(out) and not refaire:
             print("déjà fait :", out); continue
-        generer(it["prompt"], out, it.get("graine", 1), it.get("style", conf.get("style", "photo")), it.get("carre", False))
+        generer(it["prompt"], out, it.get("graine", 1), it.get("style", conf.get("style", "plat")), it.get("carre", False))
 
 
 def planche(projet):
@@ -89,7 +94,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
     g = sp.add_parser("generer"); g.add_argument("prompt"); g.add_argument("sortie")
-    g.add_argument("--graine", type=int, default=1); g.add_argument("--style", choices=STYLES, default="photo")
+    g.add_argument("--graine", type=int, default=1); g.add_argument("--style", choices=STYLES, default="plat")
     g.add_argument("--carre", action="store_true"); g.add_argument("--largeur", type=int, default=576)
     g.add_argument("--hauteur", type=int, default=1024); g.add_argument("--etapes", type=int, default=4)
     l = sp.add_parser("lot"); l.add_argument("projet"); l.add_argument("--refaire", action="store_true")

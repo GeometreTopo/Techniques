@@ -68,6 +68,8 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   (argent, bureau, documents, terrain…), générer des images avec **Qwen-Image** (`moteur/images_ia.py`, `docs/IMAGES-IA.md`),
   en tâche de fond dès le début de chaque vidéo qui en a besoin. Ni Muse (pas d'API, passerelle hors conditions de Meta) ni
   imagestudio.ai (domaine en vente). Aucune personne réelle ou reconnaissable, aucun texte ni logo dans l'image.
+  **Style imposé : très plat, très pâle, simpliste**, comme ses planches des vidéos 005 et 007 (style `plat`, par défaut ;
+  la photo réaliste lui a été montrée et ne lui convient pas).
 - **Sécurité** : ne jamais versionner d'URL signée, de jeton ou de clé API.
 - **Confidentialité des images de terrain** : le visage du propriétaire ne doit pas se voir (cadrer appareil, mains, borne,
   sol) ; aucun nom de client (ni à l'écran, ni dans un nom de fichier versionné) ; aucune position GPS (les photos du
