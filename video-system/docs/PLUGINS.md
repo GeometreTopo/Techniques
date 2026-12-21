@@ -62,3 +62,16 @@ skillspector scan DOSSIER_DU_SKILL --no-llm          # analyse statique, sans en
 ```
 Beaucoup d'alertes viennent des tests, des exemples et des sites de documentation (faux positifs). Un crochet, un
 téléchargement de script ou un accès aux identifiants dans le code **installé** est un vrai signal.
+
+## Composio (21 décembre 2026, pour TikTok)
+- **Clé de projet** dans l'environnement par défaut (secret réseau de `backend.composio.dev`, en-tête `x-api-key`), saisie par
+  le propriétaire dans le formulaire sécurisé. Une première clé en `ck_` a été refusée par Composio (« Invalid API key ») :
+  il faut la clé de **projet** (https://dashboard.composio.dev/~/project/settings/api-keys).
+- **TikTok relié** par la connexion gérée par Composio : compte `ca_Cx3f401yfGgK`, utilisateur `geometre-topo`
+  (`marque/marque.json`, « reseaux » → « tiktok »). Envoi : `python3 moteur/tiktok.py envoyer [date] [--publier]`.
+- **CLI Composio** (`~/.local/bin/composio`, installé et connecté à la demande du propriétaire) : il ne fonctionne pas ici,
+  car il envoie sa clé utilisateur (`x-user-api-key`) et le proxy ajoute la clé de projet ; Composio refuse les deux à la fois
+  (« Multiple authentication modes »). Sans connexion, il refuse de démarrer. On passe donc par l'API (`tiktok.py`).
+- Son installeur a ajouté seul le **plugin** `composio@composio` (SkillSpector : « DO_NOT_INSTALL », crochet de démarrage
+  qui met le plugin à jour en silence) : **désactivé**. Le **skill** `composio-cli` a été remis à la demande du propriétaire ;
+  il dépend du CLI, donc du même conflit. Les deux sont propres à ce conteneur (pas dans `.claude/settings.json`).
