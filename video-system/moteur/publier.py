@@ -16,12 +16,13 @@ deux comptes, sinon rien n'est envoyé. Mise en place et limites : docs/PUBLICAT
   python3 moteur/publier.py projets/<p> --reseaux instagram --quand "…" --rendre    session neuve : refait d'abord le rendu
   python3 moteur/publier.py projets/<p> --conteneur ID publie sur Instagram une vidéo déjà envoyée
   python3 moteur/publier.py projets/<p> --url URL      Instagram va chercher la vidéo à cette adresse publique (video_url)
+  python3 moteur/publier.py --rattrapage               publie sur Instagram les vidéos parues sur Facebook et manquées ici
   python3 moteur/publier.py projets/<p> --copie-instagram   crée projets/<p>/instagram.mp4 (≤ 42 Mo), à versionner et pousser
 Instagram : une vidéo fournie et versionnée (projets/<p>/video.mp4, poussée) part par son adresse GitHub publique ; sinon
 le fichier est envoyé directement, voie que Meta réserve aux applications « Facebook Login for Business » (refus au hasard).
 Chaque envoi est noté dans projets/<p>/publications.json (identifiants et liens publics, jamais de jeton).
 """
-import argparse, datetime, hashlib, json, os, re, shutil, struct, subprocess, sys, time, unicodedata
+import argparse, datetime, glob, hashlib, json, os, re, shutil, struct, subprocess, sys, time, unicodedata
 from zoneinfo import ZoneInfo
 
 import requests
@@ -384,10 +385,25 @@ def deja_publie(projet, reseau, emp):
                for e in journal(projet)[1])
 
 
+def en_retard():
+    """Projets en ligne sur Facebook depuis plus de 10 min et absents d'Instagram (rappel manqué : limite d'usage, session
+    arrêtée). Une publication annulée ou supprimée sur Facebook n'est pas rattrapée."""
+    limite = datetime.datetime.now(FUSEAU) - datetime.timedelta(minutes=10)
+    for f in sorted(glob.glob(os.path.join(RACINE, "projets", "*", "publications.json"))):
+        projet = os.path.dirname(f); j = journal(projet)[1]
+        if any(e["reseau"] == "instagram" and e["etat"] in ("PUBLISHED", "DEJA_SUR_LE_COMPTE") for e in j): continue
+        echues = [e for e in j if e["reseau"] == "facebook" and e.get("heure") and datetime.datetime.fromisoformat(e["heure"]) < limite]
+        if not echues: continue
+        try:
+            if graph("GET", echues[-1]["video_id"], params={"fields": "published"}).get("published"): yield projet
+        except ErreurMeta as e: print(f"{os.path.basename(projet)} : pas de rattrapage, {e}")
+
+
 # ------------------------------------------------------------------ commande
 def main():
     ap = argparse.ArgumentParser(description="Publication Facebook et Instagram (API Graph de Meta)")
-    ap.add_argument("projet")
+    ap.add_argument("projet", nargs="?")
+    ap.add_argument("--rattrapage", action="store_true", help="publier sur Instagram les vidéos parues sur Facebook et manquées ici")
     ap.add_argument("--verifier", action="store_true", help="vérifier jeton, comptes, vidéo et texte, sans rien envoyer")
     ap.add_argument("--preparer", action="store_true", help="préparer la vidéo aux spécifications Meta, hors ligne")
     ap.add_argument("--essai", action="store_true", help="Facebook en brouillon, Instagram envoyé sans publication")
@@ -401,6 +417,11 @@ def main():
     ap.add_argument("--encore", action="store_true", help="republier une vidéo déjà publiée")
     ap.add_argument("--rendre", action="store_true", help="refaire le rendu final s'il manque (session neuve)")
     a = ap.parse_args()
+    if a.rattrapage:
+        retard = list(en_retard())
+        if not retard: print("instagram : rien en retard")
+        sys.exit(any([subprocess.run([sys.executable, __file__, p, "--reseaux", "instagram"]).returncode for p in retard]))
+    if not a.projet: ap.error("indiquer un projet, ou --rattrapage")
     projet = os.path.abspath(a.projet); reseaux = {r.strip() for r in a.reseaux.split(",") if r.strip()}
     nom = os.path.basename(projet.rstrip("/"))
     try:
