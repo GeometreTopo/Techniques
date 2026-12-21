@@ -38,12 +38,15 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   (modèle et ordre des parties : voir le skill).
 - **Réseaux** : les vidéos se publient sur la **Page Facebook « Géomètre Topo »** et le compte Instagram **@geometre_topo_**,
   seulement à la demande du propriétaire, avec `video-system/moteur/publier.py` (`video-system/docs/PUBLICATION.md`).
-  **TikTok** (compte « Geometre_ Topo_ », @geometre_.topo_) : publication **automatique et publique par Composio** (21 décembre
-  2026 : clé de projet en secret réseau de `backend.composio.dev`, compte relié `ca_Cx3f401yfGgK` ; le CLI Composio est
-  abandonné). `moteur/tiktok.py envoyer [date] [HH:MM] --publier`, rappel `trig_01MBBGvkB1MH89m1abQ3YcUw` (cette session) à
-  11 h 52 et 17 h 52. Calendrier `tiktok/calendrier.json` : nos vidéos le même jour que Facebook et Instagram, plus les
-  vidéos de la Page depuis juillet 2026, deux par jour, pour que **les trois plateformes finissent ensemble le 6 janvier
-  2027**. Ensuite, chaque nouvelle création se programme **le même jour sur les trois** (`docs/PUBLICATION.md`).
+  **TikTok** (compte « Geometre_ Topo_ », @geometre_.topo_), par **Composio** (clé de projet en secret réseau de
+  `backend.composio.dev`, compte relié `ca_Cx3f401yfGgK` ; le CLI Composio est abandonné). **La publication publique est
+  refusée** (21 décembre, « unaudited_client_can_only_post_to_private_accounts » : l'application TikTok de Composio n'est
+  pas auditée). À chaque créneau, la vidéo part donc **en brouillon** dans sa boîte de réception TikTok
+  (`moteur/tiktok.py envoyer [date] [HH:MM]`) et il reçoit le texte à coller ; il publie d'un geste. Rappel
+  `trig_01MBBGvkB1MH89m1abQ3YcUw` (cette session) à 11 h 52 et 17 h 52. Calendrier `tiktok/calendrier.json` : nos vidéos le
+  même jour que Facebook et Instagram, plus les vidéos de la Page depuis juillet 2026, deux par jour, pour que **les trois
+  plateformes finissent ensemble le 6 janvier 2027**. Ensuite, chaque nouvelle création se programme **le même jour sur les
+  trois** (`docs/PUBLICATION.md`).
   Le jeton Meta ne passe jamais dans la conversation ni dans le dépôt.
 - **Voix** : ElevenLabs, voix « Rose » (`J98ihvzfUhntVxCl0jCF`), modèle `eleven_v4`. Une seule voix par vidéo, toujours la même.
   Les crédits sont limités : toujours estimer le coût avant de générer, **ne jamais relancer une génération** (chaque appel est facturé),

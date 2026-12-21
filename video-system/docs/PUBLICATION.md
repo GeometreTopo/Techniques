@@ -171,8 +171,11 @@ Sources :
 Demande du propriétaire (20 décembre 2026) : publier aussi sur TikTok **toutes les vidéos**, et **toutes les vidéos de la Page
 Facebook depuis juillet 2026**. Le 21 décembre : « programme les publications de sorte que toutes nos créations soient épuisées
 au même moment », pour que les nouvelles créations partent **le même jour sur les trois plateformes**.
-- **Publication automatique par Composio** (21 décembre 2026) : l'API de TikTok ne publie en public que pour les applications
-  auditées ; celle de Composio l'est pour ce compte (`creator_info` propose PUBLIC_TO_EVERYONE, vidéos jusqu'à 1 h).
+- **Par Composio, en brouillon** (21 décembre 2026) : l'API de TikTok ne publie en public que pour les applications auditées.
+  `creator_info` proposait bien PUBLIC_TO_EVERYONE, mais la première publication publique (21 décembre, 11 h 53) a été refusée :
+  « unaudited_client_can_only_post_to_private_accounts ». L'application TikTok de Composio n'est donc pas auditée. Le
+  **brouillon** (boîte de réception TikTok, `/v2/post/publish/inbox/video/init/`) fonctionne : le propriétaire ouvre la
+  notification, colle le texte reçu et publie. TikTok limite à 5 brouillons en attente par 24 h.
   Clé de projet Composio en secret réseau (`backend.composio.dev`, en-tête `x-api-key`), compte TikTok relié
   `ca_Cx3f401yfGgK` (`marque/marque.json`). On passe par le **relais** de Composio (`/api/v3/tools/execute/proxy`), qui ajoute
   le jeton TikTok : init (`/v2/post/publish/video/init/`, FILE_UPLOAD en un morceau ≤ 64 Mo), envoi du fichier par PUT avec
@@ -182,7 +185,7 @@ au même moment », pour que les nouvelles créations partent **le même jour su
 - **Commandes** : `python3 moteur/tiktok.py envoyer [AAAA-MM-JJ] [HH:MM] --publier` (sans `--publier` : brouillon dans la
   boîte de réception TikTok, essai du 21 décembre réussi). Suivi : `tiktok/publications.json`.
 - **Rappel** `trig_01MBBGvkB1MH89m1abQ3YcUw` (session `session_01D2zg5UGqPdSNusNJgF97au`) à 11 h 52 et 17 h 52, heure du
-  Cameroun : publie le créneau de 12 h ou de 18 h ; en cas d'échec, envoie la vidéo et le texte au propriétaire.
+  Cameroun : envoie le brouillon du créneau de 12 h ou de 18 h et le texte à coller ; en cas d'échec, la vidéo et le texte.
 - **Calendrier** `tiktok/calendrier.json` : 31 publications du 21 décembre 2026 au 6 janvier 2027 18 h. Nos vidéos déjà
   programmées sur Facebook et Instagram passent sur TikTok **le même jour à 18 h** ; les vidéos de la Page depuis juillet
   remplissent les autres créneaux (12 h et 18 h), d'abord les vidéos brutes de terrain de 12 à 25 s (les plus vues).
