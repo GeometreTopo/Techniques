@@ -95,8 +95,9 @@ propriétaire.
 Ne pas archiver la session tant que des rappels sont en attente.
 **Second filet (21 décembre 2026)** : l'Instagram de la 005 a été manqué, car le rappel **et** son contrôle de 18 h 15 sont
 tombés dans la même limite d'usage de 5 heures de Claude. `--rattrapage` publie toute vidéo en ligne sur Facebook depuis plus
-de 10 min et absente d'Instagram (rien si elle a été annulée sur Facebook, anti-doublon intégré). Le rappel TikTok le lance à
-11 h 52, 17 h 52 et 23 h 52 : à 23 h 52, une limite de 5 heures atteinte à 18 h est levée.
+de 10 min et absente d'Instagram (rien si elle a été annulée sur Facebook, anti-doublon intégré). Le rappel
+`trig_01MBBGvkB1MH89m1abQ3YcUw` (session `session_01D2zg5UGqPdSNusNJgF97au`) le lance les jours de publication à 11 h 52 et
+23 h 52 : à 23 h 52, une limite de 5 heures atteinte à 18 h est levée.
 
 **Rappels en attente au 20 décembre 2026** : ils sont tous liés à la session du 20 décembre
 (`session_01D2zg5WF6mzrd6qgjo3PRVp`), qui reste ouverte. Le propriétaire continue ailleurs dans un nouveau chat, qui ne
@@ -177,7 +178,10 @@ Sources :
 Demande du propriétaire (20 décembre 2026) : publier aussi sur TikTok **toutes les vidéos**, et **toutes les vidéos de la Page
 Facebook depuis juillet 2026**. Le 21 décembre : « programme les publications de sorte que toutes nos créations soient épuisées
 au même moment », pour que les nouvelles créations partent **le même jour sur les trois plateformes**.
-- **Par Composio, en brouillon** (21 décembre 2026) : l'API de TikTok ne publie en public que pour les applications auditées.
+- **Sans rien lui redemander** (21 décembre 2026, au vu des notifications « Ton contenu est prêt » de TikTok : « arrange-toi
+  pour que les vidéos soient postées sans me redemander ça à l'avenir ») : plus de brouillon ni de texte à coller. Tant qu'une
+  application agréée n'est pas reliée, aucune publication TikTok ne part.
+- **Par Composio, seulement en brouillon** (21 décembre 2026, abandonné pour la raison ci-dessus) : l'API de TikTok ne publie en public que pour les applications auditées.
   `creator_info` proposait bien PUBLIC_TO_EVERYONE, mais la première publication publique (21 décembre, 11 h 53) a été refusée :
   « unaudited_client_can_only_post_to_private_accounts ». L'application TikTok de Composio n'est donc pas auditée. Le soir,
   le propriétaire a ajouté le connecteur Composio de claude.ai : même application (même `open_id`), même refus. Le
@@ -189,17 +193,18 @@ au même moment », pour que les nouvelles créations partent **le même jour su
   `Content-Range`, puis suivi (`/v2/post/publish/status/fetch/`). L'action d'envoi toute faite de Composio
   (`TIKTOK_UPLOAD_VIDEO`) échoue (taille de morceau, puis erreur 416) : ne pas s'en servir. Le CLI Composio est abandonné
   (sa clé utilisateur entre en conflit avec la clé de projet du proxy).
-- **Solution proposée (21 décembre 2026, en attente du propriétaire) : Buffer**, service agréé qui publie seul sur TikTok.
+- **Buffer (proposé le 21 décembre 2026, attend que le propriétaire relie ses comptes, une seule fois)** : publie seul sur TikTok.
   Offre gratuite sans limite de durée (buffer.com/pricing, lu le 21 décembre) : 3 comptes reliés, 10 publications programmées
   par compte, à recharger quand on veut, API et connecteur compris. Il ouvre un compte Buffer, y relie TikTok (et Instagram,
   qui ne dépendrait plus des rappels), puis ajoute le connecteur **Buffer** de claude.ai. Ensuite, pour chaque créneau :
   `upload_asset` (`file` : nom et taille ; le conteneur envoie le fichier, 100 Mo au plus, à l'adresse rendue), puis
   `create_post` (`automatic`, `customScheduled`, `dueAt`, `metadata.thumbnailOffset`). Contrôler que la première est publique
   avant de programmer la suite. Si Instagram passe par Buffer, désactiver d'abord les rappels Instagram (doublons).
+  Ordre : 1) lire les vidéos déjà en ligne sur TikTok ; publier tout de suite (`shareNow`) les deux du 21 décembre si elles
+  n'y sont pas ; 2) programmer les 10 suivantes du calendrier (créneaux passés décalés, fin le 6 janvier à 18 h) ; 3) les 7
+  Reels restants sur Instagram ; 4) un rappel tous les 4 jours pour recharger TikTok. Textes : `tiktok.texte()` (5 hashtags).
 - **Commandes** : `python3 moteur/tiktok.py envoyer` envoie en brouillon tout ce qui est échu et pas encore parti (`--publier` :
   publication publique, refusée pour l'instant). Suivi : `tiktok/publications.json`.
-- **Rappel** `trig_01MBBGvkB1MH89m1abQ3YcUw` (session `session_01D2zg5UGqPdSNusNJgF97au`) à 11 h 52, 17 h 52 et 23 h 52, heure
-  du Cameroun : rattrapage Instagram, brouillon TikTok et texte à coller ; en cas d'échec, la vidéo et le texte.
 - **Calendrier** `tiktok/calendrier.json` : 27 publications du 21 décembre 2026 au 6 janvier 2027 18 h, au moins une par jour.
   Nos vidéos déjà programmées sur Facebook et Instagram passent sur TikTok **le même jour à 18 h** ; les vidéos de la Page
   depuis juillet remplissent les autres créneaux (12 h jusqu'au 30 décembre, et 18 h), d'abord les vidéos brutes de terrain de

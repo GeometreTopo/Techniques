@@ -38,19 +38,19 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   (modèle et ordre des parties : voir le skill).
 - **Réseaux** : les vidéos se publient sur la **Page Facebook « Géomètre Topo »** et le compte Instagram **@geometre_topo_**,
   seulement à la demande du propriétaire, avec `video-system/moteur/publier.py` (`video-system/docs/PUBLICATION.md`).
-  **TikTok** (compte « Geometre_ Topo_ », @geometre_.topo_), par **Composio** (clé de projet en secret réseau de
-  `backend.composio.dev`, compte relié `ca_Cx3f401yfGgK` ; le CLI Composio est abandonné). **La publication publique est
-  refusée** (« unaudited_client_can_only_post_to_private_accounts » : l'application TikTok de Composio n'est pas auditée ;
-  son connecteur claude.ai, ajouté par le propriétaire le 21 décembre, utilise la même application). À chaque créneau, la
-  vidéo part donc **en brouillon** dans sa boîte de réception TikTok (`moteur/tiktok.py envoyer`) et il reçoit le texte à
-  coller (5 hashtags au plus). Solution proposée le 21 décembre, en attente de sa réponse : **Buffer** (offre gratuite,
-  connecteur officiel de claude.ai), qui publie seul en public et peut aussi prendre Instagram.
-  Rappel `trig_01MBBGvkB1MH89m1abQ3YcUw` (session `session_01D2zg5UGqPdSNusNJgF97au`) à 11 h 52, 17 h 52 et 23 h 52 : TikTok,
-  puis **rattrapage Instagram** (`moteur/publier.py --rattrapage`), car la 005 a été manquée le 21 décembre (limite d'usage de
-  5 heures atteinte dans la session du 20 décembre). Calendrier `tiktok/calendrier.json` : nos vidéos le même jour que Facebook
-  et Instagram, plus les vidéos publiques de la Page depuis juillet 2026, sans doublon, pour que **les trois plateformes
-  finissent ensemble le 6 janvier 2027**. Ensuite, chaque nouvelle création se programme **le même jour sur les trois**
-  (`docs/PUBLICATION.md`).
+  **TikTok** (compte « Geometre_ Topo_ », @geometre_.topo_). Sa décision du 21 décembre : « arrange-toi pour que les vidéos
+  soient postées **sans me redemander ça à l'avenir** ». Donc ne plus lui envoyer de brouillon ni de texte à coller, et ne pas
+  demander d'accord vidéo par vidéo. Par **Composio** (clé de projet en secret réseau de `backend.composio.dev`, compte relié
+  `ca_Cx3f401yfGgK` ; CLI abandonné), TikTok **refuse la publication publique** (« unaudited_client_can_only_post_to_private_
+  accounts » : application non auditée ; le connecteur Composio de claude.ai utilise la même). Voie proposée : **Buffer**
+  (offre gratuite, connecteur officiel de claude.ai), qui publie seul en public. Il doit y relier TikTok et Instagram **une
+  seule fois**. Dès que les outils Buffer sont là, appliquer `docs/PUBLICATION.md` (« Buffer ») sans rien redemander.
+  Calendrier `tiktok/calendrier.json` : nos vidéos le même jour que Facebook et Instagram, plus les vidéos publiques de la
+  Page depuis juillet 2026, sans doublon, pour que **les trois plateformes finissent ensemble le 6 janvier 2027**. Ensuite,
+  chaque nouvelle création se programme **le même jour sur les trois**.
+  **Rattrapage Instagram** : la 005 a été manquée le 21 décembre (limite d'usage de 5 heures atteinte dans la session du
+  20 décembre), puis publiée le soir même. Les jours de publication, à 11 h 52 et 23 h 52, `trig_01MBBGvkB1MH89m1abQ3YcUw`
+  (session `session_01D2zg5UGqPdSNusNJgF97au`) lance `moteur/publier.py --rattrapage`.
   Le jeton Meta ne passe jamais dans la conversation ni dans le dépôt.
 - **Voix** : ElevenLabs, voix « Rose » (`J98ihvzfUhntVxCl0jCF`), modèle `eleven_v4`. Une seule voix par vidéo, toujours la même.
   Les crédits sont limités : toujours estimer le coût avant de générer, **ne jamais relancer une génération** (chaque appel est facturé),
