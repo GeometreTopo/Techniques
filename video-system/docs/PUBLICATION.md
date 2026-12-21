@@ -167,22 +167,29 @@ Sources :
 - [IG User Media](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media)
 - [Resumable uploads](https://developers.facebook.com/docs/instagram-platform/content-publishing/resumable-uploads)
 
-## TikTok (@Geometre_Topo_, depuis le 20 décembre 2026)
-Demande du propriétaire : publier aussi sur TikTok **toutes les vidéos**, même s'il faut publier chaque jour, et en plus
-**toutes les vidéos de la Page Facebook depuis juillet 2026** (25 vidéos, août à décembre).
-- **Pas de publication automatique** : l'API de TikTok (Content Posting API, documentation lue le 20 décembre 2026) ne
-  publie en public que pour les applications **auditées** par TikTok ; sans audit, les vidéos restent privées (SELF_ONLY) et
-  le compte doit être privé. L'audit vise les applications « destinées à un large public », pas l'outil d'un seul compte.
-  L'API n'a pas non plus d'heure programmée, et son jeton expire toutes les 2 h (clé de renouvellement qui change à chaque
-  fois, que cet environnement ne peut pas garder en sécurité).
-- **Fonctionnement retenu** : chaque jour à 13 h 47 (heure du Cameroun), un rappel de cette session
-  (`trig_01MBBGvkB1MH89m1abQ3YcUw`, session `session_01D2zg5UGqPdSNusNJgF97au`) prépare la vidéo du jour et son texte
-  (`python3 moteur/tiktok.py jour`) et les envoie au propriétaire, qui publie à 18 h (ou programme dans TikTok).
-- **Calendrier** : `tiktok/calendrier.json`, une vidéo par jour à 18 h. Les vidéos déjà programmées sur Facebook et
-  Instagram passent sur TikTok **le même jour** ; les autres jours reprennent les vidéos de la Page depuis juillet, d'abord
-  les vidéos brutes de terrain de 12 à 25 s (les plus vues sur Facebook), puis les autres par durée. Du 21 décembre 2026 au
-  20 janvier 2027 (31 jours). Laissée de côté : « Le rattachement en images » (1,7 s, sans doute une image fixe).
-  Une nouvelle vidéo s'ajoute au calendrier au jour de sa publication Facebook (source `projet`).
-- **Fichiers** : `sortie/tiktok/` (non versionné) : vidéo allégée (H.264, CRF 25, 2 Mb/s au plus) et texte (2 200
-  caractères au plus). Les vidéos de la Page sont reprises en qualité d'origine (1080 × 1920) avec yt-dlp, pas par le
-  champ `source` de l'API (360p ou 720p seulement). Texte : `publication.txt` du projet, ou le texte Facebook d'origine.
+## TikTok (compte « Geometre_ Topo_ », @geometre_.topo_)
+Demande du propriétaire (20 décembre 2026) : publier aussi sur TikTok **toutes les vidéos**, et **toutes les vidéos de la Page
+Facebook depuis juillet 2026**. Le 21 décembre : « programme les publications de sorte que toutes nos créations soient épuisées
+au même moment », pour que les nouvelles créations partent **le même jour sur les trois plateformes**.
+- **Publication automatique par Composio** (21 décembre 2026) : l'API de TikTok ne publie en public que pour les applications
+  auditées ; celle de Composio l'est pour ce compte (`creator_info` propose PUBLIC_TO_EVERYONE, vidéos jusqu'à 1 h).
+  Clé de projet Composio en secret réseau (`backend.composio.dev`, en-tête `x-api-key`), compte TikTok relié
+  `ca_Cx3f401yfGgK` (`marque/marque.json`). On passe par le **relais** de Composio (`/api/v3/tools/execute/proxy`), qui ajoute
+  le jeton TikTok : init (`/v2/post/publish/video/init/`, FILE_UPLOAD en un morceau ≤ 64 Mo), envoi du fichier par PUT avec
+  `Content-Range`, puis suivi (`/v2/post/publish/status/fetch/`). L'action d'envoi toute faite de Composio
+  (`TIKTOK_UPLOAD_VIDEO`) échoue (taille de morceau, puis erreur 416) : ne pas s'en servir. Le CLI Composio est abandonné
+  (sa clé utilisateur entre en conflit avec la clé de projet du proxy).
+- **Commandes** : `python3 moteur/tiktok.py envoyer [AAAA-MM-JJ] [HH:MM] --publier` (sans `--publier` : brouillon dans la
+  boîte de réception TikTok, essai du 21 décembre réussi). Suivi : `tiktok/publications.json`.
+- **Rappel** `trig_01MBBGvkB1MH89m1abQ3YcUw` (session `session_01D2zg5UGqPdSNusNJgF97au`) à 11 h 52 et 17 h 52, heure du
+  Cameroun : publie le créneau de 12 h ou de 18 h ; en cas d'échec, envoie la vidéo et le texte au propriétaire.
+- **Calendrier** `tiktok/calendrier.json` : 31 publications du 21 décembre 2026 au 6 janvier 2027 18 h. Nos vidéos déjà
+  programmées sur Facebook et Instagram passent sur TikTok **le même jour à 18 h** ; les vidéos de la Page depuis juillet
+  remplissent les autres créneaux (12 h et 18 h), d'abord les vidéos brutes de terrain de 12 à 25 s (les plus vues).
+  Laissée de côté : « Le rattachement en images » (1,7 s, sans doute une image fixe). **Après le 6 janvier**, chaque nouvelle
+  vidéo s'ajoute au calendrier à la date et à l'heure de sa publication Facebook et Instagram.
+- **Fichiers** : `sortie/tiktok/` (non versionné) : vidéo allégée (H.264, CRF 25, 2 Mb/s au plus) et texte (2 200 caractères
+  au plus). Les vidéos de la Page sont reprises en qualité d'origine (1080 × 1920) avec yt-dlp, pas par le champ `source` de
+  l'API (360p ou 720p seulement). Texte : `publication.txt` du projet, ou le texte Facebook d'origine.
+- **Bio du profil** : l'API ne permet pas de la modifier ; le propriétaire la colle lui-même (80 caractères au plus) :
+  « Géomètre-topographe à Yaoundé / Bornage · Cadastre · BTP / WhatsApp +237 697 813 446 ».

@@ -2,8 +2,9 @@
 """TikTok (@Geometre_Topo_) : la vidéo du jour et son texte, d'après tiktok/calendrier.json (une vidéo par jour, 18 h).
 Envoi par Composio (compte relié le 21 décembre 2026, clé de projet ajoutée par le proxy à backend.composio.dev) :
 brouillon dans la boîte de réception TikTok, ou publication si TikTok l'accepte (docs/PUBLICATION.md, « TikTok »).
-    python3 moteur/tiktok.py jour [AAAA-MM-JJ]     prépare sortie/tiktok/<date>-<nom>.mp4 et .txt (défaut : aujourd'hui, Cameroun)
-    python3 moteur/tiktok.py envoyer [AAAA-MM-JJ] [--publier]   envoie la vidéo du jour sur TikTok (brouillon par défaut)
+    python3 moteur/tiktok.py jour [AAAA-MM-JJ] [HH:MM]      prépare sortie/tiktok/<date>-<HH>h-<nom>.mp4 et .txt
+    python3 moteur/tiktok.py envoyer [AAAA-MM-JJ] [HH:MM] [--publier]   l'envoie sur TikTok (brouillon par défaut)
+Défaut : aujourd'hui (heure du Cameroun), créneau de 12 h avant 15 h, sinon celui de 18 h.
     python3 moteur/tiktok.py liste                 le calendrier
 Sources : « projet » = projets/<p>/instagram.mp4 ou video.mp4 ; « facebook » = vidéo de la Page, téléchargée en qualité
 d'origine (yt-dlp). Fichier allégé comme la 012 (H.264, CRF 25, 2 Mb/s au plus) : TikTok réencode de toute façon.
@@ -30,12 +31,12 @@ def facebook(video_id, dst):
         leger(next(os.path.join(tmp, f) for f in os.listdir(tmp) if f.startswith('v.')), dst)
 
 
-def jour(date):
+def jour(date, heure):
     cal = json.load(open(CAL, encoding='utf-8'))
-    e = next((x for x in cal if x['date'] == date), None)
-    if not e: print(f'rien au calendrier le {date}'); return None, None
+    e = next((x for x in cal if x['date'] == date and x['heure'] == heure), None)
+    if not e: print(f'rien au calendrier le {date} à {heure}'); return None, None
     os.makedirs(SORTIE, exist_ok=True)
-    base = os.path.join(SORTIE, f"{date}-{e['nom']}")
+    base = os.path.join(SORTIE, f"{date}-{heure[:2]}h-{e['nom']}")
     if not os.path.exists(base + '.mp4'):
         if e['source'] == 'projet':
             p = os.path.join(RACINE, 'projets', e['projet'])
@@ -48,24 +49,45 @@ def jour(date):
     return e, base
 
 
-def envoyer(date, publier=False):
-    import hashlib, requests
-    e, base = jour(date)
+def envoyer(date, heure, publier=False):
+    import time, requests
+    e, base = jour(date, heure)
     if not e: return
-    B = 'https://backend.composio.dev/api/v3'                     # la clé de projet est ajoutée par le proxy, jamais ici
     T = json.load(open(os.path.join(RACINE, 'marque', 'marque.json'), encoding='utf-8'))['reseaux']['tiktok']
-    data = open(base + '.mp4', 'rb').read()
-    r = requests.post(f'{B}/files/upload/request', json={'toolkit_slug': 'tiktok', 'tool_slug': 'TIKTOK_UPLOAD_VIDEO',
-                      'filename': os.path.basename(base) + '.mp4', 'mimetype': 'video/mp4', 'md5': hashlib.md5(data).hexdigest()}, timeout=60)
-    r.raise_for_status(); f = r.json()
-    requests.put(f['new_presigned_url'], data=data, headers={'Content-Type': 'video/mp4'}, timeout=600).raise_for_status()
-    r = requests.post(f"{B}/tools/execute/TIKTOK_UPLOAD_VIDEO", timeout=600, json={
-        'connected_account_id': T['composio_compte'], 'user_id': T['composio_utilisateur'],
-        'arguments': {'file_to_upload': {'name': os.path.basename(base) + '.mp4', 'mimetype': 'video/mp4', 's3key': f['key']},
-                      'caption': e['texte'][:2200], 'publish': publier}})
-    out = r.json()
-    if not out.get('successful'): sys.exit(f"TikTok refuse : {out.get('error')}")
-    print('TikTok :', json.dumps(out.get('data'), ensure_ascii=False)[:800])
+
+    def tiktok(chemin, corps):   # API TikTok par le relais Composio, qui ajoute le jeton du compte relié (clé de projet : proxy)
+        r = requests.post('https://backend.composio.dev/api/v3/tools/execute/proxy', timeout=120, json={
+            'connected_account_id': T['composio_compte'], 'user_id': T['composio_utilisateur'],
+            'endpoint': 'https://open.tiktokapis.com' + chemin, 'method': 'POST', 'body': corps})
+        d = r.json() or {}; x = d.get('data') or {}
+        if r.status_code != 200 or (x.get('error') or {}).get('code', 'ok') != 'ok':
+            sys.exit(f'TikTok refuse ({chemin}) : {json.dumps(d, ensure_ascii=False)[:600]}')
+        return x.get('data') or {}
+
+    data = open(base + '.mp4', 'rb').read(); n = len(data)
+    assert n <= 64e6, 'plus de 64 Mo : il faudrait envoyer en plusieurs morceaux'
+    src = {'source': 'FILE_UPLOAD', 'video_size': n, 'chunk_size': n, 'total_chunk_count': 1}
+    if publier:
+        info = tiktok('/v2/post/publish/creator_info/query/', {})
+        assert 'PUBLIC_TO_EVERYONE' in info.get('privacy_level_options', []), f'publication publique refusée : {info}'
+        init = tiktok('/v2/post/publish/video/init/', {'source_info': src, 'post_info': {
+            'title': e['texte'][:2200], 'privacy_level': 'PUBLIC_TO_EVERYONE', 'video_cover_timestamp_ms': 1000}})
+    else:
+        init = tiktok('/v2/post/publish/inbox/video/init/', {'source_info': src})
+    requests.put(init['upload_url'], data=data, timeout=600,
+                 headers={'Content-Type': 'video/mp4', 'Content-Range': f'bytes 0-{n - 1}/{n}'}).raise_for_status()
+    for _ in range(40):          # TikTok traite la vidéo en quelques dizaines de secondes
+        st = tiktok('/v2/post/publish/status/fetch/', {'publish_id': init['publish_id']})
+        if st.get('status') in ('PUBLISH_COMPLETE', 'SEND_TO_USER_INBOX', 'FAILED'): break
+        time.sleep(15)
+    suivi = os.path.join(RACINE, 'tiktok', 'publications.json')
+    journal = json.load(open(suivi, encoding='utf-8')) if os.path.exists(suivi) else []
+    journal.append({'date': date, 'heure': heure, 'nom': e['nom'], 'mode': 'publication' if publier else 'brouillon',
+                    'publish_id': init['publish_id'], 'etat': st.get('status'), 'raison': st.get('fail_reason'),
+                    'post': (st.get('publicaly_available_post_id') or [None])[0]})
+    json.dump(journal, open(suivi, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('TikTok :', journal[-1])
+    if st.get('status') == 'FAILED': sys.exit(1)
 
 
 if __name__ == '__main__':
@@ -73,7 +95,9 @@ if __name__ == '__main__':
         for x in json.load(open(CAL, encoding='utf-8')): print(x['date'], x['heure'], x['source'], '·', x['titre'])
     elif len(sys.argv) > 1 and sys.argv[1] in ('jour', 'envoyer'):
         args = [a for a in sys.argv[2:] if not a.startswith('--')]
-        date = args[0] if args else datetime.datetime.now(ZoneInfo('Africa/Douala')).date().isoformat()
-        jour(date) if sys.argv[1] == 'jour' else envoyer(date, '--publier' in sys.argv)
+        now = datetime.datetime.now(ZoneInfo('Africa/Douala'))
+        date = args[0] if args else now.date().isoformat()
+        heure = args[1] if len(args) > 1 else ('12:00' if now.hour < 15 else '18:00')
+        jour(date, heure) if sys.argv[1] == 'jour' else envoyer(date, heure, '--publier' in sys.argv)
     else:
         print(__doc__)
