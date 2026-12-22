@@ -50,7 +50,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   vidéo qu'il commande. `delete_post` seulement à sa demande (`docs/PUBLICATION.md`, « Autorisations »).
   **En cours** : Facebook et Instagram jusqu'au **6 janvier 2027 à 18 h** ; TikTok, **une vidéo par jour à 18 h** (sa demande du
   22 décembre : « 01 parte chaque jour »), jusqu'au **15 janvier** (`tiktok/calendrier.json`). Une nouvelle création sort le même
-  jour partout : sur TikTok, elle prend la place de l'ancienne vidéo du jour, qui passe à la fin. Un seul rappel, `trig_01MBBGvkB1MH89m1abQ3YcUw` (session
+  jour partout : sur TikTok, elle prend la place de l'ancienne vidéo du jour, qui passe à la fin. Les nouvelles vidéos suivent
+  le rythme habituel (lundi 18 h, mercredi 18 h, samedi 7 h ; TikTok le même jour à 18 h) : la prochaine place est le **samedi
+  9 janvier**. Un seul rappel, `trig_01MBBGvkB1MH89m1abQ3YcUw` (session
   `session_01D2zg5UGqPdSNusNJgF97au`, à ne pas archiver avant le 15 janvier), bascule les derniers brouillons TikTok de Buffer et
   contrôle Instagram (`publier.py --rattrapage`).
   Le jeton Meta ne passe jamais dans la conversation ni dans le dépôt.
@@ -234,7 +236,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   Des pièces s'empilent seules ; les quatre projets restent gris ; une ligne de conseil les relie (étapes 1-2-3) ; bornes
   posées, lots tracés, maison qui monte ; légende finale avec logo et WhatsApp. Musique originale (marimba, kalimba, shaker,
   échantillons CC0). Source dans `film/` (moteur MIT repris de la démo, `build.sh` refait tout) ; non programmée.
-  Son avis : « pour le moment ce n'est pas encore ça » ; il a redemandé la 012 (première version, même texte) en plus
+  Son avis : « pour le moment ce n'est pas encore ça ». **Non validée** (22 décembre : « J'ai validé la première version […]
+  avec la voix […] du grand-papa ») : la « nouvelle vidéo » valide est la **012**, voix `pere-age`. Ne pas finir ni programmer
+  la 013 sans une demande claire. Il a redemandé la 012 (première version, même texte) en plus
   léger : réencodée à 6,6 Mo (CRF 25, 2 Mb/s au plus) au lieu de 22,8 Mo, envoyée sans toucher `instagram.mp4` programmée.
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.
