@@ -95,6 +95,13 @@ session, ni de la limite d'usage de Claude qui a fait manquer l'Instagram de la 
 - **Offre gratuite de Buffer** (lue le 21 décembre 2026) : 3 comptes reliés et **10 publications programmées par compte**, sans
   limite de durée. Au-delà, `saveToDraft: true` garde tout (vidéo, texte, date) ; on bascule quand une place se libère :
   `edit_post` avec `saveToDraft: false`, `mode: customScheduled` et la même date.
+- **Autorisations** (vérifié le 22 décembre 2026 dans le journal de la session) : les 45 demandes reçues par le propriétaire
+  venaient de `create_post` (34) et `edit_post` (11), réglés sur « Always ask » dans son connecteur. Envois et lectures passent
+  sans demande. Une règle `permissions.allow` dans `.claude/settings.json` n'y change rien (documentation de Claude Code,
+  « Organization controls on connector tools »). Le réglage se fait une fois, par lui : https://claude.ai/customize/connectors/yours,
+  Buffer, onglet **Permissions**, `create_post` et `edit_post` sur **Always allow**. Laisser `delete_post` tel quel (irréversible).
+  Tant qu'il ne l'a pas confirmé, un appel attend son clic et bloque la session : la première publication a attendu 14 h, du
+  21 décembre à 21 h 39 au 22 à 11 h 49.
 - **Contrôle** : `list_posts` (statuts `scheduled`, `draft`, `error`). Pour TikTok, `TIKTOK_LIST_VIDEOS` (connecteur Composio)
   ne montre que les vidéos publiques.
 - **Secours Instagram** : `publier.py --rattrapage` note le lien des Reels publiés par Buffer et publie par l'API Meta ceux qui
