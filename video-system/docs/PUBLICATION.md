@@ -113,6 +113,7 @@ session, ni de la limite d'usage de Claude qui a fait manquer l'Instagram de la 
   Si un compte se déconnecte : https://publish.buffer.com/settings/channels.
 
 **En cours jusqu'au 6 janvier 2027** (heures du Cameroun) : Facebook chez Meta, Instagram dans Buffer à la même heure.
+TikTok continue jusqu'au 15 janvier, une vidéo par jour à 18 h (« Calendrier », plus bas).
 
 | Vidéo | Publication | Facebook |
 |---|---|---|
@@ -125,7 +126,7 @@ session, ni de la limite d'usage de Claude qui a fait manquer l'Instagram de la 
 | 012 | mercredi 6 janv., 18 h | Reel 4752940128326551 |
 
 **Un seul rappel** : `trig_01MBBGvkB1MH89m1abQ3YcUw` (session `session_01D2zg5UGqPdSNusNJgF97au`, à ne pas archiver avant le
-6 janvier), à 23 h 52 les 22, 23, 26, 28 et 30 décembre, 2, 4 et 6 janvier : il bascule les brouillons TikTok, traite les
+15 janvier), à 23 h 52 les 23, 26, 28 et 30 décembre, 2, 4, 6 et 15 janvier : il bascule les brouillons TikTok, traite les
 erreurs de Buffer et lance `--rattrapage`. Les 14 anciens rappels Instagram de la session du 20 décembre
 (`session_01D2zg5WF6mzrd6qgjo3PRVp`) sont **désactivés** : ne pas les réactiver, ils feraient des doublons.
 Ne pas reprendre pour Instagram la copie que rend Facebook (champ `source`) : elle est en 720p à 1,5 Mbit/s.
@@ -200,8 +201,11 @@ plateformes** ; et que les vidéos soient postées « **sans me redemander ça �
   (« unaudited_client_can_only_post_to_private_accounts »), alors même que `creator_info` propose PUBLIC_TO_EVERYONE. Le
   connecteur Composio de claude.ai utilise la même application (même `open_id`). L'outil `moteur/tiktok.py`, qui envoyait des
   brouillons, a été retiré le 22 décembre (historique git).
-- **Calendrier** `tiktok/calendrier.json` : 26 publications du 22 décembre 2026 au 6 janvier 2027 à 18 h, au moins une par jour
-  (12 h et 18 h jusqu'au 1er janvier, puis 18 h). Nos vidéos passent **le même jour** que sur Facebook et Instagram, à 18 h.
+- **Calendrier** `tiktok/calendrier.json` : 26 publications du 22 décembre 2026 au 15 janvier 2027. Depuis le 23 décembre, **une seule
+  par jour, à 18 h**, à sa demande du 22 (« programmer de sorte que 01 parte chaque jour »). Nos vidéos passent **le même jour**
+  que sur Facebook et Instagram, jusqu'au 6 janvier ; neuf anciennes vidéos de la Page suivent, du 7 au 15.
+  **Nouvelle création** : elle prend son jour sur les trois plateformes. L'ancienne vidéo prévue ce jour-là sur TikTok passe au
+  premier jour libre après la dernière (`edit_post`, `saveToDraft: true`, nouvelle date), et le calendrier est mis à jour.
   Champs : `video_buffer` (vidéo chez Buffer), `couverture_ms`, `buffer` (identifiant de la publication).
 - **Vidéos de la Page** : reprises avec yt-dlp en 1080 × 1920 (AV1 ou VP9), converties en H.264 (CRF 18), au moins 720 px de
   large. Trois n'existent qu'en 360p sans connexion : « Précision aux millimètres », « Découvrez

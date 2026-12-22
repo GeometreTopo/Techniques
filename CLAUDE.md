@@ -48,9 +48,10 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   **Autorisation unique, donnée le 22 décembre 2026** (« je veux donner une seule autorisation ultime », puis « Réglage Buffer
   fait, always allow ») : programmer et basculer dans Buffer sans rien lui demander, pour ce qui est au calendrier et pour chaque
   vidéo qu'il commande. `delete_post` seulement à sa demande (`docs/PUBLICATION.md`, « Autorisations »).
-  **En cours** : tout est programmé jusqu'au **6 janvier 2027 à 18 h**, fin commune des trois plateformes
-  (`tiktok/calendrier.json`). Un seul rappel, `trig_01MBBGvkB1MH89m1abQ3YcUw` (session
-  `session_01D2zg5UGqPdSNusNJgF97au`, à ne pas archiver avant le 6 janvier), bascule les derniers brouillons TikTok de Buffer et
+  **En cours** : Facebook et Instagram jusqu'au **6 janvier 2027 à 18 h** ; TikTok, **une vidéo par jour à 18 h** (sa demande du
+  22 décembre : « 01 parte chaque jour »), jusqu'au **15 janvier** (`tiktok/calendrier.json`). Une nouvelle création sort le même
+  jour partout : sur TikTok, elle prend la place de l'ancienne vidéo du jour, qui passe à la fin. Un seul rappel, `trig_01MBBGvkB1MH89m1abQ3YcUw` (session
+  `session_01D2zg5UGqPdSNusNJgF97au`, à ne pas archiver avant le 15 janvier), bascule les derniers brouillons TikTok de Buffer et
   contrôle Instagram (`publier.py --rattrapage`).
   Le jeton Meta ne passe jamais dans la conversation ni dans le dépôt.
 - **Voix** : ElevenLabs, voix « Rose » (`J98ihvzfUhntVxCl0jCF`), modèle `eleven_v4`. Une seule voix par vidéo, toujours la même.
@@ -120,7 +121,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/medias.py` | Prépare les vidéos et photos du propriétaire (recette `medias/recette.json` : extraits, recadrage sans visage, stabilisation, étalonnage) et leurs planches de contrôle |
 | `video-system/moteur/plan_pdf.py` | Plan topographique PDF → géométrie anonymisée (`medias/plan-courbes.json`) : courbes, parcelle, bornes, bâtiment ; aucun texte ni nom ni coordonnée géoréférencée |
 | `video-system/moteur/publier.py`, `test_publications.py` | Publication Facebook (API Meta) et secours Instagram (`--rattrapage`) : vérification des comptes visés, copie aux spécifications Meta, brouillon, programmation, suivi dans `projets/<p>/publications.json` |
-| `video-system/tiktok/calendrier.json` | Calendrier TikTok jusqu'au 6 janvier 2027 : date, texte d'origine, vidéo et publication Buffer |
+| `video-system/tiktok/calendrier.json` | Calendrier TikTok jusqu'au 15 janvier 2027, une vidéo par jour : date, texte d'origine, vidéo et publication Buffer |
 | `video-system/moteur/voix.py` | Voix : script, découpage, alignement mot à mot (`aligner`) |
 | `video-system/moteur/voix_libre.py`, `installer-voix-libre.sh` | Voix libre Chatterbox (gratuite, locale, contrôlée par transcription) : `docs/VOIX-LIBRE.md` ; `--modele`, `--catalogue`, `--extrait` |
 | `video-system/marque/voix-libre/catalogue.json`, `extraits/` | Catalogue des voix : modèles (référence, moteur `chatterbox`, `voxcpm` ou `qwen`, réglages) et voix ElevenLabs déjà utilisées ; un extrait d'écoute par modèle |
