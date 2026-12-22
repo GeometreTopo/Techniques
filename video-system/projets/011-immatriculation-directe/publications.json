@@ -9,5 +9,12 @@
   "heure": "2027-01-04T18:00:00+01:00",
   "empreinte": "b77643d6fc785e4c",
   "fichier": "sortie/011-immatriculation-directe/publication-meta.mp4"
+ },
+ {
+  "date": "2026-12-22T12:02:00+01:00",
+  "reseau": "instagram",
+  "etat": "PROGRAMME_BUFFER",
+  "buffer": "6b2a58984922e6db93800575",
+  "heure": "2027-01-04T18:00:00+01:00"
  }
 ]

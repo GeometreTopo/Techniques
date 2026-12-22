@@ -9,5 +9,12 @@
   "heure": "2027-01-02T07:00:00+01:00",
   "empreinte": "b8c0fdb9eee1cc16",
   "fichier": "sortie/010-clause-inalienabilite/publication-meta.mp4"
+ },
+ {
+  "date": "2026-12-22T12:02:00+01:00",
+  "reseau": "instagram",
+  "etat": "PROGRAMME_BUFFER",
+  "buffer": "6b2a5884450091ed15005508",
+  "heure": "2027-01-02T07:00:00+01:00"
  }
 ]

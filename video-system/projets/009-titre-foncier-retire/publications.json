@@ -9,5 +9,12 @@
   "heure": "2026-12-30T18:00:00+01:00",
   "empreinte": "285ef672bceec6a2",
   "fichier": "sortie/009-titre-foncier-retire/publication-meta.mp4"
+ },
+ {
+  "date": "2026-12-22T12:02:00+01:00",
+  "reseau": "instagram",
+  "etat": "PROGRAMME_BUFFER",
+  "buffer": "6b2a58760a319e7d2289afff",
+  "heure": "2026-12-30T18:00:00+01:00"
  }
 ]

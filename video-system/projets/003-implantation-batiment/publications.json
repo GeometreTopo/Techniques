@@ -28,5 +28,12 @@
   "empreinte": "73eae24fee5c89eb",
   "fichier": "sortie/003-implantation-batiment/publication-meta.mp4",
   "note": "reprogrammée du 16 au 23 décembre à la demande du propriétaire"
+ },
+ {
+  "date": "2026-12-22T12:02:00+01:00",
+  "reseau": "instagram",
+  "etat": "PROGRAMME_BUFFER",
+  "buffer": "6b2a582f0ae31c9840a2134a",
+  "heure": "2026-12-23T18:00:00+01:00"
  }
 ]
