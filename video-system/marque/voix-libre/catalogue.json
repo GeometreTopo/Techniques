@@ -122,6 +122,17 @@
       "description": "A woman in her thirties with a warm, clear voice speaks French at a natural pace, with a friendly, confident and reassuring tone, like a professional narrator. Clear, close-up studio recording. (création : graine 1)",
       "accord": "Voix de synthèse qui n'appartient à personne : Qwen3-TTS (Apache 2.0), voix décrite par un texte, sans locuteur nommé (SOURCE.md)",
       "extrait": "extraits/qwen-femme.mp3"
+    },
+    "voix-du-nord": {
+      "voix": "Voix du Nord : homme, voix claire (nom donné par le propriétaire)",
+      "moteur": "qwen",
+      "reference": "prive/reference-voix-du-nord.flac",
+      "texte_reference": "Cela est un travail soutenu par des ingénieurs, spécialement les ingénieurs de structures et les ingénieurs de géotechnique.",
+      "cfg": 2.0,
+      "graine": 1,
+      "videos": [],
+      "accord": "Personne réelle, d'accord : « Il est au courant, il a enregistré l'audio exprès pour qu'on puisse en faire une synthèse vocale » (le propriétaire, 22 décembre 2026). Son enregistrement et ses extraits restent dans prive/, jamais dans ce dépôt public",
+      "extrait": "prive/voix-du-nord.mp3"
     }
   },
   "elevenlabs": [

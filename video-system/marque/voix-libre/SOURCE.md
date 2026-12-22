@@ -75,3 +75,15 @@ l'encodeur de locuteur de Chatterbox.
   ressemblance avec la référence est de 0,95, comme pour Chatterbox (0,95).
 - Une voix décrite par un texte change à chaque génération. La prise retenue devient donc la référence, et chaque vidéo
   la copie, scène par scène.
+
+# Voix libre : « Voix du Nord » (personne réelle, référence privée)
+
+| | |
+|---|---|
+| Fichier | `prive/reference-voix-du-nord.flac` (8,6 s, FLAC mono 24 kHz, −20 LUFS). **Hors du dépôt**, qui est public : `prive/` est dans `.gitignore`, avec son extrait d'écoute |
+| Origine | Note vocale WhatsApp de 2 min 07, reçue du propriétaire le 22 décembre 2026 |
+| Accord | « Il est au courant, il a enregistré l'audio exprès pour qu'on puisse en faire une synthèse vocale » (le propriétaire, 22 décembre 2026). Vaut pour les vidéos de Géomètre Topo, pas pour diffuser son enregistrement |
+| Passage | 32,86 à 41,46 s : une phrase complète, presque sans saturation |
+| Voix | Masculine, hauteur médiane 117 Hz |
+| Réglages retenus | Qwen3-TTS (`qwen`), graine 1 : « Géomètre Topo » bien dit dès la première prise, ressemblance 0,92 (deux passages de sa note se ressemblent entre eux à 0,89 à 0,93) |
+| Écarté | VoxCPM2, avec un passage coupé au milieu d'une phrase : plus ressemblant (0,955), mais « Géomètre Topo » et « Contactez » mal dits après trois prises |

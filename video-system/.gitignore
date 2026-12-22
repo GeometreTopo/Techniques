@@ -7,3 +7,6 @@ projets/*/audio/*.wav
 audio-libre/
 .venv-synthese/
 .venv-studio/
+
+# Voix de personnes réelles (hors du propriétaire) : jamais dans ce dépôt public
+marque/voix-libre/prive/

@@ -235,8 +235,9 @@ def extraits(a):
     torch.set_num_threads(a.fils)
     from faster_whisper import WhisperModel
     c = catalogue()
-    noms = [a.modele] if a.modele else [n for n, v in c["modeles"].items() if v.get("reference")]
-    dossier = os.path.join(os.path.dirname(CATALOGUE), "extraits"); os.makedirs(dossier, exist_ok=True)
+    base = os.path.dirname(CATALOGUE)                # une voix privée (prive/) n'est pas dans tous les conteneurs : on la passe
+    noms = [a.modele] if a.modele else [n for n, v in c["modeles"].items()
+                                        if v.get("reference") and os.path.exists(os.path.join(base, v["reference"]))]
     w = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=a.fils)
     dit = preparer(c["extrait"])
     cb = None                                        # Chatterbox, chargé une seule fois s'il sert
@@ -256,7 +257,8 @@ def extraits(a):
         x, _, score, _ = r
         with tempfile.NamedTemporaryFile(suffix=".wav") as t:
             sf.write(t.name, x, m.sr, subtype="PCM_16")
-            sortie = os.path.join(dossier, f"{nom}.mp3")
+            sortie = os.path.join(base, v.get("extrait") or f"extraits/{nom}.mp3")
+            os.makedirs(os.path.dirname(sortie), exist_ok=True)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", t.name, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
                             "-ar", "44100", "-ac", "1", "-codec:a", "libmp3lame", "-q:a", "4", sortie], check=True)
         print(f"-> {os.path.relpath(sortie)} ({len(x) / m.sr:.1f} s, {score:.0%} des mots ; {mot}, "
