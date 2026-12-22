@@ -192,16 +192,16 @@ plateformes** ; et que les vidéos soient postées « **sans me redemander ça �
   (« unaudited_client_can_only_post_to_private_accounts »), alors même que `creator_info` propose PUBLIC_TO_EVERYONE. Le
   connecteur Composio de claude.ai utilise la même application (même `open_id`). L'outil `moteur/tiktok.py`, qui envoyait des
   brouillons, a été retiré le 22 décembre (historique git).
-- **Calendrier** `tiktok/calendrier.json` : 27 publications du 22 décembre 2026 au 6 janvier 2027 à 18 h, au moins une par jour
+- **Calendrier** `tiktok/calendrier.json` : 26 publications du 22 décembre 2026 au 6 janvier 2027 à 18 h, au moins une par jour
   (12 h et 18 h jusqu'au 1er janvier, puis 18 h). Nos vidéos passent **le même jour** que sur Facebook et Instagram, à 18 h.
   Champs : `video_buffer` (vidéo chez Buffer), `couverture_ms`, `buffer` (identifiant de la publication).
 - **Vidéos de la Page** : reprises avec yt-dlp en 1080 × 1920 (AV1 ou VP9), converties en H.264 (CRF 18), au moins 720 px de
-  large. Quatre n'existent qu'en 352 ou 360p sans connexion : « Le métier est risqué », « Précision aux millimètres », « Découvrez
+  large. Trois n'existent qu'en 360p sans connexion : « Précision aux millimètres », « Découvrez
   le bornage en action », « Mon Frère, on m'a frappé ». S'il envoie les originaux, remplacer la vidéo du brouillon.
 - **Laissées de côté** : « Le rattachement en images » (1,7 s) ; trois extraits de **stories** (visibilité `SELF`, tirés de vidéos
   déjà au calendrier) ; « Les fondamentaux de la topographie », même vidéo que « Précision aux millimètres = zéro reprise ». L'API
   liste aussi les stories parmi les vidéos de la Page : ne prendre que `privacy` = `EVERYONE`.
-- **À surveiller** : « Le métier est risqué » montre une altercation (un homme armé d'une machette). Elle est placée le
-  31 décembre à 12 h, pas en tête d'un compte neuf ; le propriétaire en a été prévenu et peut la retirer.
+- **Retirée à sa demande (22 décembre 2026)** : « Le métier est risqué » (altercation, homme armé d'une machette). Ne pas la
+  remettre sur TikTok. Elle reste sur la Page Facebook.
 - **Bio du profil** : aucune API ne permet de la modifier ; le propriétaire la colle lui-même (80 caractères au plus) :
   « Géomètre-topographe à Yaoundé / Bornage · Cadastre · BTP / WhatsApp +237 697 813 446 ».

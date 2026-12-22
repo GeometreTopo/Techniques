@@ -185,8 +185,8 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   Meta). Facebook est programmé chez Meta. Suivi : `projets/<p>/publications.json`. Instagram passait par des rappels de
   session ; la 005 a été manquée le 21 décembre à 18 h (limite d'usage de 5 heures de Claude), puis publiée le soir même. **Depuis
   le 22 décembre, Instagram et TikTok sont dans Buffer** : les sept Reels restants (003, 007 à 012) sont programmés, et la première
-  vidéo TikTok publique est en ligne. Calendrier TikTok : 27 vidéos (les nôtres et celles de la Page depuis juillet 2026, sans les
-  stories ni les doublons). Les 14 anciens rappels Instagram sont désactivés : ne pas les réactiver.
+  vidéo TikTok publique est en ligne. Calendrier TikTok : 26 vidéos (les nôtres et celles de la Page depuis juillet 2026, sans les
+  stories ni les doublons ; « Le métier est risqué » retirée de TikTok à sa demande). Les 14 anciens rappels Instagram sont désactivés : ne pas les réactiver.
   14 déc. : l'envoi direct Instagram est refusé au hasard (Meta le réserve aux applications « Facebook Login for Business »).
   L'Instagram de la 002 a été manqué le 14, puis publié le 15 à 8 h (rattrapage). Depuis, avec l'accord du propriétaire, chaque
   vidéo à publier sur Instagram a une **copie versionnée `projets/<p>/instagram.mp4`** (`publier.py --copie-instagram`, 42 Mo
