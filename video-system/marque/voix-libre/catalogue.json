@@ -62,7 +62,8 @@
       "choix": "Préférée du propriétaire parmi les nouvelles voix (20 décembre 2026) : la 012 garde pere-age ; à essayer pour les prochaines vidéos",
       "description": "A woman in her thirties with a warm, clear voice speaks French at a natural pace, with a friendly, confident and reassuring tone, like a professional narrator. Clear, close-up studio recording.",
       "accord": "Voix de synthèse qui n'appartient à personne : VoxCPM2 (Apache 2.0), voix décrite par un texte, sans locuteur nommé (SOURCE.md)",
-      "extrait": "extraits/voxcpm-femme.mp3"
+      "extrait": "extraits/voxcpm-femme.mp3",
+      "texte_complet": "extraits/texte-complet/voix-E.mp3"
     },
     "voxcpm-femme-chatterbox": {
       "voix": "La voix E (voxcpm-femme) dite par Chatterbox, d'après la même référence",
@@ -85,7 +86,8 @@
       "graine": 1,
       "videos": [],
       "accord": "Comme pere-age (voix de synthèse Parler-TTS, SOURCE.md)",
-      "extrait": "extraits/voxcpm-pere-age.mp3"
+      "extrait": "extraits/voxcpm-pere-age.mp3",
+      "texte_complet": "extraits/texte-complet/voix-A.mp3"
     },
     "qwen-homme-age-grave": {
       "lettre": "B",
@@ -97,7 +99,8 @@
       "videos": [],
       "description": "An elderly man in his seventies with a deep, slightly husky voice speaks French calmly and slowly, with a warm, reassuring, fatherly tone. Clear, close-up studio recording. (création : graine 1)",
       "accord": "Voix de synthèse qui n'appartient à personne : Qwen3-TTS (Apache 2.0), voix décrite par un texte, sans locuteur nommé (SOURCE.md)",
-      "extrait": "extraits/qwen-homme-age-grave.mp3"
+      "extrait": "extraits/qwen-homme-age-grave.mp3",
+      "texte_complet": "extraits/texte-complet/voix-B.mp3"
     },
     "qwen-homme-age": {
       "lettre": "C",
@@ -109,7 +112,8 @@
       "videos": [],
       "description": "An elderly man in his seventies with a deep, slightly husky voice speaks French calmly and slowly, with a warm, reassuring, fatherly tone. Clear, close-up studio recording. (création : graine 2)",
       "accord": "Voix de synthèse qui n'appartient à personne : Qwen3-TTS (Apache 2.0), voix décrite par un texte, sans locuteur nommé (SOURCE.md)",
-      "extrait": "extraits/qwen-homme-age.mp3"
+      "extrait": "extraits/qwen-homme-age.mp3",
+      "texte_complet": "extraits/texte-complet/voix-C.mp3"
     },
     "qwen-femme": {
       "lettre": "D",
@@ -121,18 +125,20 @@
       "videos": [],
       "description": "A woman in her thirties with a warm, clear voice speaks French at a natural pace, with a friendly, confident and reassuring tone, like a professional narrator. Clear, close-up studio recording. (création : graine 1)",
       "accord": "Voix de synthèse qui n'appartient à personne : Qwen3-TTS (Apache 2.0), voix décrite par un texte, sans locuteur nommé (SOURCE.md)",
-      "extrait": "extraits/qwen-femme.mp3"
+      "extrait": "extraits/qwen-femme.mp3",
+      "texte_complet": "extraits/texte-complet/voix-D.mp3"
     },
     "voix-du-nord": {
       "voix": "Voix du Nord : homme, voix claire (nom donné par le propriétaire)",
       "moteur": "qwen",
-      "reference": "prive/reference-voix-du-nord.flac",
+      "reference": "reference-voix-du-nord.flac",
       "texte_reference": "Cela est un travail soutenu par des ingénieurs, spécialement les ingénieurs de structures et les ingénieurs de géotechnique.",
       "cfg": 2.0,
       "graine": 1,
       "videos": [],
-      "accord": "Personne réelle, d'accord : « Il est au courant, il a enregistré l'audio exprès pour qu'on puisse en faire une synthèse vocale » (le propriétaire, 22 décembre 2026). Son enregistrement et ses extraits restent dans prive/, jamais dans ce dépôt public",
-      "extrait": "prive/voix-du-nord.mp3"
+      "accord": "Personne réelle, d'accord : « Il est au courant, il a enregistré l'audio exprès pour qu'on puisse en faire une synthèse vocale » (le propriétaire, 22 décembre 2026). Dans ce dépôt public à la demande du propriétaire, prévenu que l'enregistrement y est téléchargeable (SOURCE.md)",
+      "extrait": "extraits/voix-du-nord.mp3",
+      "texte_complet": "extraits/texte-complet/voix-du-nord.mp3"
     }
   },
   "elevenlabs": [

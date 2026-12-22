@@ -76,13 +76,13 @@ l'encodeur de locuteur de Chatterbox.
 - Une voix décrite par un texte change à chaque génération. La prise retenue devient donc la référence, et chaque vidéo
   la copie, scène par scène.
 
-# Voix libre : « Voix du Nord » (personne réelle, référence privée)
+# Voix libre : « Voix du Nord » (personne réelle)
 
 | | |
 |---|---|
-| Fichier | `prive/reference-voix-du-nord.flac` (8,6 s, FLAC mono 24 kHz, −20 LUFS). **Hors du dépôt**, qui est public : `prive/` est dans `.gitignore`, avec son extrait d'écoute |
+| Fichier | `reference-voix-du-nord.flac` (8,6 s, FLAC mono 24 kHz, −20 LUFS). Dans ce dépôt public à la demande du propriétaire (« Enregistre ces voix dans le repo actuel », 23 décembre 2026), prévenu que n'importe qui peut l'y télécharger. Si la personne change d'avis : retirer le fichier, ses extraits et l'entrée du catalogue |
 | Origine | Note vocale WhatsApp de 2 min 07, reçue du propriétaire le 22 décembre 2026 |
-| Accord | « Il est au courant, il a enregistré l'audio exprès pour qu'on puisse en faire une synthèse vocale » (le propriétaire, 22 décembre 2026). Vaut pour les vidéos de Géomètre Topo, pas pour diffuser son enregistrement |
+| Accord | « Il est au courant, il a enregistré l'audio exprès pour qu'on puisse en faire une synthèse vocale » (le propriétaire, 22 décembre 2026). Vaut pour les vidéos de Géomètre Topo. Ne jamais écrire son nom ici |
 | Passage | 32,86 à 41,46 s : une phrase complète, presque sans saturation |
 | Voix | Masculine, hauteur médiane 117 Hz |
 | Réglages retenus | Qwen3-TTS (`qwen`), graine 1 : « Géomètre Topo » bien dit dès la première prise, ressemblance 0,92 (deux passages de sa note se ressemblent entre eux à 0,89 à 0,93) |

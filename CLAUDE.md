@@ -81,8 +81,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   essaiera la voix E ». On la prend donc, sauf autre demande de sa part, avec `voix_libre.py projets/<p> --modele
   voxcpm-femme`. S'il ne l'aime pas sur une vraie vidéo, on revient à `pere-age`.
   **Voix du Nord** (`voix-du-nord`, moteur `qwen`), ajoutée au catalogue à sa demande le 22 décembre 2026 : une personne réelle
-  qui a donné son accord et enregistré exprès. Son enregistrement reste dans `marque/voix-libre/prive/`, **jamais dans ce dépôt
-  public** (`SOURCE.md`). S'il manque dans le conteneur, demander la note vocale au propriétaire.
+  qui a donné son accord et enregistré exprès. Gardée dans ce dépôt à la demande du propriétaire (« Enregistre ces voix dans le
+  repo actuel »), sans le nom de la personne (`SOURCE.md`). Les essais A à E et Nord sur le texte de la 012 sont dans
+  `marque/voix-libre/extraits/texte-complet/`.
   Chatterbox et VoiceStudio partagent **un seul circuit** : même commande `--modele`, même contrôle par phrase, réécoute
   finale par Whisper large-v3 (`docs/VOIX-LIBRE.md`, « Chatterbox et VoiceStudio » ; skill, section 5).
 - **Images générées** (demande du 20 décembre 2026) : pour **garnir les montages** et illustrer les détails des scènes
