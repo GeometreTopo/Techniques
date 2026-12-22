@@ -221,7 +221,8 @@ Le propriétaire demande « la miniature » : elle est la vignette du fichier, l
 3. Versionner le projet : `git add video-system/projets/<p>` (storyboard, script, publication, audio MP3 et JSON), commit, push.
 
 ## Ce que le skill ne fait pas
-Publier sans qu'on le demande. Sur Facebook (Page « Géomètre Topo ») et Instagram (@geometre_topo_), on publie seulement quand
-le propriétaire le dit (« publie la 00X »), avec `moteur/publier.py` : voir `docs/PUBLICATION.md`.
+Publier sans qu'on le demande. On publie seulement quand le propriétaire le dit (« publie la 00X », « programme »), et alors **le
+même jour sur les trois plateformes** : Facebook avec `moteur/publier.py`, Instagram et TikTok avec Buffer. Suivre
+`docs/PUBLICATION.md`, « Programmer une nouvelle vidéo », sans rien lui faire publier à la main.
 Publier dans les groupes Facebook : impossible par l'API depuis avril 2024 (Graph API v19). Le propriétaire partage à la main
 (Partager › Groupe), avec une phrase différente par groupe ; lui en donner une prête à coller.

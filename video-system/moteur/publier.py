@@ -16,7 +16,7 @@ deux comptes, sinon rien n'est envoyé. Mise en place et limites : docs/PUBLICAT
   python3 moteur/publier.py projets/<p> --reseaux instagram --quand "…" --rendre    session neuve : refait d'abord le rendu
   python3 moteur/publier.py projets/<p> --conteneur ID publie sur Instagram une vidéo déjà envoyée
   python3 moteur/publier.py projets/<p> --url URL      Instagram va chercher la vidéo à cette adresse publique (video_url)
-  python3 moteur/publier.py --rattrapage               publie sur Instagram les vidéos parues sur Facebook et manquées ici
+  python3 moteur/publier.py --rattrapage               Instagram : note le lien des Reels publiés par Buffer, publie les manquants
   python3 moteur/publier.py projets/<p> --copie-instagram   crée projets/<p>/instagram.mp4 (≤ 42 Mo), à versionner et pousser
 Instagram : une vidéo fournie et versionnée (projets/<p>/video.mp4, poussée) part par son adresse GitHub publique ; sinon
 le fichier est envoyé directement, voie que Meta réserve aux applications « Facebook Login for Business » (refus au hasard).
@@ -403,7 +403,7 @@ def en_retard():
 def main():
     ap = argparse.ArgumentParser(description="Publication Facebook et Instagram (API Graph de Meta)")
     ap.add_argument("projet", nargs="?")
-    ap.add_argument("--rattrapage", action="store_true", help="publier sur Instagram les vidéos parues sur Facebook et manquées ici")
+    ap.add_argument("--rattrapage", action="store_true", help="Instagram : noter les Reels publiés par Buffer, publier ceux qui manquent")
     ap.add_argument("--verifier", action="store_true", help="vérifier jeton, comptes, vidéo et texte, sans rien envoyer")
     ap.add_argument("--preparer", action="store_true", help="préparer la vidéo aux spécifications Meta, hors ligne")
     ap.add_argument("--essai", action="store_true", help="Facebook en brouillon, Instagram envoyé sans publication")
@@ -418,9 +418,14 @@ def main():
     ap.add_argument("--rendre", action="store_true", help="refaire le rendu final s'il manque (session neuve)")
     a = ap.parse_args()
     if a.rattrapage:
-        retard = list(en_retard())
+        retard, echec = list(en_retard()), False
         if not retard: print("instagram : rien en retard")
-        sys.exit(any([subprocess.run([sys.executable, __file__, p, "--reseaux", "instagram"]).returncode for p in retard]))
+        for p in retard:
+            try: lien = instagram_doublon(comptes()[1], legende(p))        # publié par Buffer : on note le lien, rien à envoyer
+            except ErreurMeta as e: sys.exit(f"publication arrêtée : {e}")
+            if lien: noter(p, {"reseau": "instagram", "etat": "DEJA_SUR_LE_COMPTE", "lien": lien})
+            else: echec |= bool(subprocess.run([sys.executable, __file__, p, "--reseaux", "instagram"]).returncode)
+        sys.exit(echec)
     if not a.projet: ap.error("indiquer un projet, ou --rattrapage")
     projet = os.path.abspath(a.projet); reseaux = {r.strip() for r in a.reseaux.split(",") if r.strip()}
     nom = os.path.basename(projet.rstrip("/"))

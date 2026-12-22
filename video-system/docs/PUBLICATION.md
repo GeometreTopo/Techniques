@@ -1,4 +1,4 @@
-# Publication sur Facebook et Instagram
+# Publication sur Facebook, Instagram et TikTok
 
 Comptes visés (`marque/marque.json`, section `"reseaux"`) : la **Page Facebook « Géomètre Topo »** et le compte Instagram
 **@geometre_topo_**. Avant chaque envoi, `moteur/publier.py` vérifie que le jeton ouvre bien ces deux comptes. Sinon, il n'envoie rien.
@@ -72,47 +72,54 @@ Options :
 - `--video` : choisir une autre vidéo source. Par défaut, c'est la pleine qualité, `sortie/<p>/video.mp4`.
 - `--encore` : republier une vidéo déjà publiée. Sans cette option, le script refuse les doublons.
 
-`--quand` programme Facebook. Instagram n'a pas de programmation dans l'API, et l'envoi direct du fichier nous est refusé
-(voir « Limites de Meta »). **Pour chaque vidéo à programmer sur Instagram**, après le rendu final :
-```bash
-python3 moteur/publier.py projets/<p> --copie-instagram   # puis git add projets/<p>/instagram.mp4 (et couverture.jpg), commit et push
-```
-La copie (42 Mo au plus, sans liste d'édition) est publique dans le dépôt : Instagram va la chercher à son adresse GitHub
-(`video_url`). Le propriétaire l'a accepté le 15 décembre 2026, en sachant qu'elle reste dans l'historique du dépôt.
-Pour chaque date, un rappel (send_later) réveille la session avant l'heure : 50 min avant pour 7 h, 1 h 45 avant pour 18 h
-(15:15Z). Les tâches qui démarrent entre 14:00Z et 17:00Z peuvent être retardées : la marge absorbe ce retard, et le
-script attend 2 h au plus. Claude lance alors, en arrière-plan avec un délai de 2 h :
-```bash
-bash installer.sh && python3 moteur/publier.py projets/<p> --reseaux instagram --quand "2026-12-19 07:00"
-```
-Le script prend la copie versionnée (ni rendu ni envoi direct), attend l'heure, vérifie que le Reel n'est pas déjà sur le
-compte, publie et note le lien. Si le rappel part après l'heure, Instagram publie tout de suite. Claude contrôle la première
-image de la copie pendant l'attente, puis versionne `publications.json`.
-**Contrôle de rattrapage** : un second rappel réveille la session 15 min après chaque heure de publication. Il vérifie le
-Reel sur le compte (`instagram_doublon`) et le Facebook programmé (`published` du `video_id`). Il publie aussitôt sur
-Instagram ce qui manque, ou envoie les fichiers au propriétaire. Il ne republie jamais Facebook : il prévient seulement le
-propriétaire.
-Ne pas archiver la session tant que des rappels sont en attente.
-**Second filet (21 décembre 2026)** : l'Instagram de la 005 a été manqué, car le rappel **et** son contrôle de 18 h 15 sont
-tombés dans la même limite d'usage de 5 heures de Claude. `--rattrapage` publie toute vidéo en ligne sur Facebook depuis plus
-de 10 min et absente d'Instagram (rien si elle a été annulée sur Facebook, anti-doublon intégré). Le rappel
-`trig_01MBBGvkB1MH89m1abQ3YcUw` (session `session_01D2zg5UGqPdSNusNJgF97au`) le lance les jours de publication à 11 h 52 et
-23 h 52 : à 23 h 52, une limite de 5 heures atteinte à 18 h est levée.
+`--quand` programme Facebook chez Meta. **Instagram et TikTok se programment dans Buffer** : ils ne dépendent plus d'une
+session, ni de la limite d'usage de Claude qui a fait manquer l'Instagram de la 005 le 21 décembre 2026.
 
-**Rappels en attente au 20 décembre 2026** : ils sont tous liés à la session du 20 décembre
-(`session_01D2zg5WF6mzrd6qgjo3PRVp`), qui reste ouverte. Le propriétaire continue ailleurs dans un nouveau chat, qui ne
-les recrée pas. On peut les voir avec `list_triggers`. Les heures sont celles du Cameroun.
+## Programmer une nouvelle vidéo (même jour sur les trois plateformes)
+1. **Facebook** : `python3 moteur/publier.py projets/<p> --reseaux facebook --quand "AAAA-MM-JJ HH:MM"`. La commande prépare
+   aussi `sortie/<p>/publication-meta.mp4`, qui sert pour Buffer.
+2. **Vidéo vers Buffer** (outils `mcp__Buffer__…`, connecteur de claude.ai) : `get_account` (organisation), `list_channels`
+   (identifiants des comptes), puis `upload_asset` avec `file` (nom et taille exacte). Le conteneur envoie le fichier :
+   `curl --fail-with-body -X PUT --data-binary @fichier "<adresse rendue>"` (100 Mo au plus, dans les 30 min). H.264
+   seulement : TikTok ne prend pas l'AV1. Le même identifiant de vidéo sert aux deux réseaux.
+3. **Instagram** : `create_post`, `schedulingType: automatic`, `mode: customScheduled`, `dueAt` en `+01:00`, texte de
+   `publication.txt` tel quel, `metadata.instagram` : `type: reel`, `shouldShareToFeed: true`.
+4. **TikTok** : même appel, avec **5 hashtags au plus** (« Maximum 5 hashtags ») et `metadata.tiktok` :
+   `isBrandOrganic: true` (mention « Contenu promotionnel »). TikTok l'exige pour toute vidéo qui fait la promotion de sa
+   propre entreprise ; sans elle, il peut retirer ou restreindre la vidéo. Elle ne réduit pas la diffusion (support.tiktok.com,
+   « Promoting a brand, product, or service », lu le 22 décembre 2026).
+5. **Couverture** : `thumbnailOffset` de la vidéo, en ms. Choisir sur une planche l'image où le titre se lit : Buffer
+   n'accepte pas d'image à part (`cover_url` n'existe que par l'API Meta).
+6. Noter dans `projets/<p>/publications.json` (`"etat": "PROGRAMME_BUFFER"`, identifiant, heure), commit, push.
 
-| Vidéo | Publication | Rappel Instagram | Contrôle | Facebook (programmé chez Meta) |
-|---|---|---|---|---|
-| 005 | lundi 21 déc. 2026, 18 h : en ligne | manqué, rattrapé à 20 h 58 | manqué | vidéo 1465659029062087 |
-| 003 | mercredi 23 déc., 18 h | trig_01GPu35NN1rRD9YTZ8AzPMyu | trig_01HEyxYixUhrSWjB7UgsqY6A | vidéo 2373729996720879 |
-| 007 | samedi 26 déc., 7 h | trig_01DohEsVRb8TDNjN9HahP3qx | trig_014ZoZJWwDdD4uG4DgdQGXE6 | vidéo 1012976784753882 |
-| 008 | lundi 28 déc., 18 h | trig_011Ew9qCr3pWRFBttg9TAy79 | trig_01C2SstV5xntBL3A1U5JhWwF | vidéo 1633621814726569 |
-| 009 | mercredi 30 déc., 18 h | trig_01DKnzEe7VoUuG4A2jSK47jw | trig_01JWaRAAfAkR6zZ5887H8SAR | vidéo 1183099494298617 |
-| 010 | samedi 2 janv. 2027, 7 h | trig_012xYnoCdXAdLt5KC9664BtP | trig_01Haoa9M7mFMN1ec3v4MgPwH | vidéo 1928381197998287 |
-| 011 | lundi 4 janv., 18 h | trig_01MWDzZ388ixDK9ZtP5zxcP4 | trig_01VWboyNHXkQ3yQQq8KTQd9T | vidéo 1058250210630799 |
-| 012 | mercredi 6 janv., 18 h | trig_011wSJofHyyYE13ZyU1iiPvC | trig_013nGpMxoxHvkkdDPFMC5YEe | Reel 4752940128326551 |
+- **Offre gratuite de Buffer** (lue le 21 décembre 2026) : 3 comptes reliés et **10 publications programmées par compte**, sans
+  limite de durée. Au-delà, `saveToDraft: true` garde tout (vidéo, texte, date) ; on bascule quand une place se libère :
+  `edit_post` avec `saveToDraft: false`, `mode: customScheduled` et la même date.
+- **Contrôle** : `list_posts` (statuts `scheduled`, `draft`, `error`). Pour TikTok, `TIKTOK_LIST_VIDEOS` (connecteur Composio)
+  ne montre que les vidéos publiques.
+- **Secours Instagram** : `publier.py --rattrapage` note le lien des Reels publiés par Buffer et publie par l'API Meta ceux qui
+  sont en ligne sur Facebook et absents d'Instagram (rien si la vidéo a été annulée sur Facebook, anti-doublon intégré). Il lui
+  faut la copie versionnée `projets/<p>/instagram.mp4` ou `video.mp4` : Instagram va la chercher à son adresse GitHub publique
+  (accord du 15 décembre 2026). Pour une vidéo programmée par Buffer, cette copie n'est plus obligatoire.
+- Le compte Buffer a été ouvert par le propriétaire le 21 décembre 2026. Ne pas noter son adresse e-mail dans ce dépôt public.
+  Si un compte se déconnecte : https://publish.buffer.com/settings/channels.
+
+**En cours jusqu'au 6 janvier 2027** (heures du Cameroun) : Facebook chez Meta, Instagram dans Buffer à la même heure.
+
+| Vidéo | Publication | Facebook |
+|---|---|---|
+| 003 | mercredi 23 déc. 2026, 18 h | vidéo 2373729996720879 |
+| 007 | samedi 26 déc., 7 h | vidéo 1012976784753882 |
+| 008 | lundi 28 déc., 18 h | vidéo 1633621814726569 |
+| 009 | mercredi 30 déc., 18 h | vidéo 1183099494298617 |
+| 010 | samedi 2 janv. 2027, 7 h | vidéo 1928381197998287 |
+| 011 | lundi 4 janv., 18 h | vidéo 1058250210630799 |
+| 012 | mercredi 6 janv., 18 h | Reel 4752940128326551 |
+
+**Un seul rappel** : `trig_01MBBGvkB1MH89m1abQ3YcUw` (session `session_01D2zg5UGqPdSNusNJgF97au`, à ne pas archiver avant le
+6 janvier), à 23 h 52 les 22, 23, 26, 28 et 30 décembre, 2, 4 et 6 janvier : il bascule les brouillons TikTok, traite les
+erreurs de Buffer et lance `--rattrapage`. Les 14 anciens rappels Instagram de la session du 20 décembre
+(`session_01D2zg5WF6mzrd6qgjo3PRVp`) sont **désactivés** : ne pas les réactiver, ils feraient des doublons.
 Ne pas reprendre pour Instagram la copie que rend Facebook (champ `source`) : elle est en 720p à 1,5 Mbit/s.
 
 **Vidéo fournie par le propriétaire** (montée hors du moteur) : la placer dans `projets/<p>/video.mp4`, sans métadonnées,
@@ -175,46 +182,26 @@ Sources :
 - [Resumable uploads](https://developers.facebook.com/docs/instagram-platform/content-publishing/resumable-uploads)
 
 ## TikTok (compte « Geometre_ Topo_ », @geometre_.topo_)
-Demande du propriétaire (20 décembre 2026) : publier aussi sur TikTok **toutes les vidéos**, et **toutes les vidéos de la Page
-Facebook depuis juillet 2026**. Le 21 décembre : « programme les publications de sorte que toutes nos créations soient épuisées
-au même moment », pour que les nouvelles créations partent **le même jour sur les trois plateformes**.
-- **Sans rien lui redemander** (21 décembre 2026, au vu des notifications « Ton contenu est prêt » de TikTok : « arrange-toi
-  pour que les vidéos soient postées sans me redemander ça à l'avenir ») : plus de brouillon ni de texte à coller. Tant qu'une
-  application agréée n'est pas reliée, aucune publication TikTok ne part.
-- **Par Composio, seulement en brouillon** (21 décembre 2026, abandonné pour la raison ci-dessus) : l'API de TikTok ne publie en public que pour les applications auditées.
-  `creator_info` proposait bien PUBLIC_TO_EVERYONE, mais la première publication publique (21 décembre, 11 h 53) a été refusée :
-  « unaudited_client_can_only_post_to_private_accounts ». L'application TikTok de Composio n'est donc pas auditée. Le soir,
-  le propriétaire a ajouté le connecteur Composio de claude.ai : même application (même `open_id`), même refus. Le
-  **brouillon** (boîte de réception TikTok, `/v2/post/publish/inbox/video/init/`) fonctionne : le propriétaire ouvre la
-  notification, colle le texte reçu et publie. TikTok limite à 5 brouillons en attente par 24 h.
-  Clé de projet Composio en secret réseau (`backend.composio.dev`, en-tête `x-api-key`), compte TikTok relié
-  `ca_Cx3f401yfGgK` (`marque/marque.json`). On passe par le **relais** de Composio (`/api/v3/tools/execute/proxy`), qui ajoute
-  le jeton TikTok : init (`/v2/post/publish/video/init/`, FILE_UPLOAD en un morceau ≤ 64 Mo), envoi du fichier par PUT avec
-  `Content-Range`, puis suivi (`/v2/post/publish/status/fetch/`). L'action d'envoi toute faite de Composio
-  (`TIKTOK_UPLOAD_VIDEO`) échoue (taille de morceau, puis erreur 416) : ne pas s'en servir. Le CLI Composio est abandonné
-  (sa clé utilisateur entre en conflit avec la clé de projet du proxy).
-- **Buffer (proposé le 21 décembre 2026, attend que le propriétaire relie ses comptes, une seule fois)** : publie seul sur TikTok.
-  Offre gratuite sans limite de durée (buffer.com/pricing, lu le 21 décembre) : 3 comptes reliés, 10 publications programmées
-  par compte, à recharger quand on veut, API et connecteur compris. Il ouvre un compte Buffer, y relie TikTok (et Instagram,
-  qui ne dépendrait plus des rappels), puis ajoute le connecteur **Buffer** de claude.ai. Ensuite, pour chaque créneau :
-  `upload_asset` (`file` : nom et taille ; le conteneur envoie le fichier, 100 Mo au plus, à l'adresse rendue), puis
-  `create_post` (`automatic`, `customScheduled`, `dueAt`, `metadata.thumbnailOffset`). Contrôler que la première est publique
-  avant de programmer la suite. Si Instagram passe par Buffer, désactiver d'abord les rappels Instagram (doublons).
-  Ordre : 1) lire les vidéos déjà en ligne sur TikTok ; publier tout de suite (`shareNow`) les deux du 21 décembre si elles
-  n'y sont pas ; 2) programmer les 10 suivantes du calendrier (créneaux passés décalés, fin le 6 janvier à 18 h) ; 3) les 7
-  Reels restants sur Instagram ; 4) un rappel tous les 4 jours pour recharger TikTok. Textes : `tiktok.texte()` (5 hashtags).
-- **Commandes** : `python3 moteur/tiktok.py envoyer` envoie en brouillon tout ce qui est échu et pas encore parti (`--publier` :
-  publication publique, refusée pour l'instant). Suivi : `tiktok/publications.json`.
-- **Calendrier** `tiktok/calendrier.json` : 27 publications du 21 décembre 2026 au 6 janvier 2027 18 h, au moins une par jour.
-  Nos vidéos déjà programmées sur Facebook et Instagram passent sur TikTok **le même jour à 18 h** ; les vidéos de la Page
-  depuis juillet remplissent les autres créneaux (12 h jusqu'au 30 décembre, et 18 h), d'abord les vidéos brutes de terrain de
-  12 à 25 s (les plus vues). Laissées de côté : « Le rattachement en images » (1,7 s, sans doute une image fixe) ; trois
-  extraits de **stories** (visibilité `SELF`, 360p, tirés de vidéos déjà au calendrier) ; « Les fondamentaux de la
-  topographie », même vidéo que « Précision aux millimètres = zéro reprise ». L'API liste aussi les stories parmi les vidéos de
-  la Page : ne prendre que `privacy` = `EVERYONE`. **Après le 6 janvier**, chaque nouvelle vidéo s'ajoute au calendrier à la
-  date et à l'heure de sa publication Facebook et Instagram.
-- **Fichiers** : `sortie/tiktok/` (non versionné) : vidéo allégée (H.264, CRF 25, 2 Mb/s au plus) et texte (2 200 caractères
-  et **5 hashtags** au plus : TikTok refuse le sixième). Les vidéos de la Page sont reprises en qualité d'origine (1080 × 1920) avec yt-dlp, pas par le champ `source` de
-  l'API (360p ou 720p seulement). Texte : `publication.txt` du projet, ou le texte Facebook d'origine.
-- **Bio du profil** : l'API ne permet pas de la modifier ; le propriétaire la colle lui-même (80 caractères au plus) :
+Demandes du propriétaire : publier aussi sur TikTok **toutes les vidéos**, et **toutes celles de la Page Facebook depuis juillet
+2026** (20 décembre) ; que tout soit épuisé au même moment, pour que les nouvelles créations partent **le même jour sur les trois
+plateformes** ; et que les vidéos soient postées « **sans me redemander ça à l'avenir** » (21 décembre) : ni brouillon à publier
+à la main, ni texte à coller, ni accord vidéo par vidéo.
+- **Buffer publie seul, en public** : première vidéo en ligne le 22 décembre 2026 à 11 h 50
+  (https://www.tiktok.com/@geometre_.topo_/video/7722078639638072584).
+- **Composio, abandonné pour publier** : son application TikTok n'est pas auditée, donc TikTok refuse la publication publique
+  (« unaudited_client_can_only_post_to_private_accounts »), alors même que `creator_info` propose PUBLIC_TO_EVERYONE. Le
+  connecteur Composio de claude.ai utilise la même application (même `open_id`). L'outil `moteur/tiktok.py`, qui envoyait des
+  brouillons, a été retiré le 22 décembre (historique git).
+- **Calendrier** `tiktok/calendrier.json` : 27 publications du 22 décembre 2026 au 6 janvier 2027 à 18 h, au moins une par jour
+  (12 h et 18 h jusqu'au 1er janvier, puis 18 h). Nos vidéos passent **le même jour** que sur Facebook et Instagram, à 18 h.
+  Champs : `video_buffer` (vidéo chez Buffer), `couverture_ms`, `buffer` (identifiant de la publication).
+- **Vidéos de la Page** : reprises avec yt-dlp en 1080 × 1920 (AV1 ou VP9), converties en H.264 (CRF 18), au moins 720 px de
+  large. Quatre n'existent qu'en 352 ou 360p sans connexion : « Le métier est risqué », « Précision aux millimètres », « Découvrez
+  le bornage en action », « Mon Frère, on m'a frappé ». S'il envoie les originaux, remplacer la vidéo du brouillon.
+- **Laissées de côté** : « Le rattachement en images » (1,7 s) ; trois extraits de **stories** (visibilité `SELF`, tirés de vidéos
+  déjà au calendrier) ; « Les fondamentaux de la topographie », même vidéo que « Précision aux millimètres = zéro reprise ». L'API
+  liste aussi les stories parmi les vidéos de la Page : ne prendre que `privacy` = `EVERYONE`.
+- **À surveiller** : « Le métier est risqué » montre une altercation (un homme armé d'une machette). Elle est placée le
+  31 décembre à 12 h, pas en tête d'un compte neuf ; le propriétaire en a été prévenu et peut la retirer.
+- **Bio du profil** : aucune API ne permet de la modifier ; le propriétaire la colle lui-même (80 caractères au plus) :
   « Géomètre-topographe à Yaoundé / Bornage · Cadastre · BTP / WhatsApp +237 697 813 446 ».

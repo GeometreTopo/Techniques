@@ -36,21 +36,19 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 - **Texte du post** (`publication.txt`) : court, il donne **un bref aperçu** de la vidéo pour inciter à la regarder, sans en reprendre
   tout le contenu. Il demande un encouragement par **dépôt Orange Money au +237 697 813 446 en une courte phrase**
   (modèle et ordre des parties : voir le skill).
-- **Réseaux** : les vidéos se publient sur la **Page Facebook « Géomètre Topo »** et le compte Instagram **@geometre_topo_**,
-  seulement à la demande du propriétaire, avec `video-system/moteur/publier.py` (`video-system/docs/PUBLICATION.md`).
-  **TikTok** (compte « Geometre_ Topo_ », @geometre_.topo_). Sa décision du 21 décembre : « arrange-toi pour que les vidéos
-  soient postées **sans me redemander ça à l'avenir** ». Donc ne plus lui envoyer de brouillon ni de texte à coller, et ne pas
-  demander d'accord vidéo par vidéo. Par **Composio** (clé de projet en secret réseau de `backend.composio.dev`, compte relié
-  `ca_Cx3f401yfGgK` ; CLI abandonné), TikTok **refuse la publication publique** (« unaudited_client_can_only_post_to_private_
-  accounts » : application non auditée ; le connecteur Composio de claude.ai utilise la même). Voie proposée : **Buffer**
-  (offre gratuite, connecteur officiel de claude.ai), qui publie seul en public. Il doit y relier TikTok et Instagram **une
-  seule fois**. Dès que les outils Buffer sont là, appliquer `docs/PUBLICATION.md` (« Buffer ») sans rien redemander.
-  Calendrier `tiktok/calendrier.json` : nos vidéos le même jour que Facebook et Instagram, plus les vidéos publiques de la
-  Page depuis juillet 2026, sans doublon, pour que **les trois plateformes finissent ensemble le 6 janvier 2027**. Ensuite,
-  chaque nouvelle création se programme **le même jour sur les trois**.
-  **Rattrapage Instagram** : la 005 a été manquée le 21 décembre (limite d'usage de 5 heures atteinte dans la session du
-  20 décembre), puis publiée le soir même. Les jours de publication, à 11 h 52 et 23 h 52, `trig_01MBBGvkB1MH89m1abQ3YcUw`
-  (session `session_01D2zg5UGqPdSNusNJgF97au`) lance `moteur/publier.py --rattrapage`.
+- **Réseaux** : les vidéos se publient sur la **Page Facebook « Géomètre Topo »**, le compte Instagram **@geometre_topo_** et le
+  compte TikTok **@geometre_.topo_** (« Geometre_ Topo_ »), **le même jour sur les trois**, à la demande du propriétaire
+  (`video-system/docs/PUBLICATION.md`, « Programmer une nouvelle vidéo »). **Facebook** : `video-system/moteur/publier.py`
+  (programmé chez Meta). **Instagram et TikTok** : **Buffer** (connecteur de claude.ai, relié par lui le 21 décembre 2026 ;
+  offre gratuite, 10 publications programmées par compte). Pour TikTok : 5 hashtags au plus et mention « Contenu promotionnel »
+  (`isBrandOrganic`), que TikTok exige.
+  Sa consigne du 21 décembre : « arrange-toi pour que les vidéos soient postées **sans me redemander ça à l'avenir** » : ni
+  brouillon à publier à la main, ni texte à coller, ni accord vidéo par vidéo pour ce qui est au calendrier. Composio ne publie pas
+  en public sur TikTok (application non auditée) : ne plus s'en servir que pour lire (`TIKTOK_LIST_VIDEOS`).
+  **En cours** : tout est programmé jusqu'au **6 janvier 2027 à 18 h**, fin commune des trois plateformes
+  (`tiktok/calendrier.json`). Un seul rappel, `trig_01MBBGvkB1MH89m1abQ3YcUw` (session
+  `session_01D2zg5UGqPdSNusNJgF97au`, à ne pas archiver avant le 6 janvier), bascule les derniers brouillons TikTok de Buffer et
+  contrôle Instagram (`publier.py --rattrapage`).
   Le jeton Meta ne passe jamais dans la conversation ni dans le dépôt.
 - **Voix** : ElevenLabs, voix « Rose » (`J98ihvzfUhntVxCl0jCF`), modèle `eleven_v4`. Une seule voix par vidéo, toujours la même.
   Les crédits sont limités : toujours estimer le coût avant de générer, **ne jamais relancer une génération** (chaque appel est facturé),
@@ -118,7 +116,8 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/docs/PLUGINS.md`, `.claude/settings.json`, `installer-plugins.sh` | Plugins et outils tiers : ce qui est installé, l'analyse SkillSpector, les précautions |
 | `video-system/moteur/medias.py` | Prépare les vidéos et photos du propriétaire (recette `medias/recette.json` : extraits, recadrage sans visage, stabilisation, étalonnage) et leurs planches de contrôle |
 | `video-system/moteur/plan_pdf.py` | Plan topographique PDF → géométrie anonymisée (`medias/plan-courbes.json`) : courbes, parcelle, bornes, bâtiment ; aucun texte ni nom ni coordonnée géoréférencée |
-| `video-system/moteur/publier.py` | Publication Facebook et Instagram (API Meta) : vérification des comptes visés, copie aux spécifications Meta, brouillon, programmation, suivi dans `projets/<p>/publications.json` |
+| `video-system/moteur/publier.py`, `test_publications.py` | Publication Facebook (API Meta) et secours Instagram (`--rattrapage`) : vérification des comptes visés, copie aux spécifications Meta, brouillon, programmation, suivi dans `projets/<p>/publications.json` |
+| `video-system/tiktok/calendrier.json` | Calendrier TikTok jusqu'au 6 janvier 2027 : date, texte d'origine, vidéo et publication Buffer |
 | `video-system/moteur/voix.py` | Voix : script, découpage, alignement mot à mot (`aligner`) |
 | `video-system/moteur/voix_libre.py`, `installer-voix-libre.sh` | Voix libre Chatterbox (gratuite, locale, contrôlée par transcription) : `docs/VOIX-LIBRE.md` ; `--modele`, `--catalogue`, `--extrait` |
 | `video-system/marque/voix-libre/catalogue.json`, `extraits/` | Catalogue des voix : modèles (référence, moteur `chatterbox`, `voxcpm` ou `qwen`, réglages) et voix ElevenLabs déjà utilisées ; un extrait d'écoute par modèle |
@@ -183,16 +182,16 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   004 samedi 19 déc. 7 h, 005 lundi 21 déc. 18 h, 007 samedi 26 déc. 7 h (heure du Cameroun). Le 15 déc., sans date donnée,
   dans le même rythme : 008 lundi 28 déc. 18 h, 009 mercredi 30 déc. 18 h, 010 samedi 2 janv. 7 h, 011 lundi 4 janv. 18 h.
   Le 20 déc., à sa demande (« programme ») : 012 mercredi 6 janv. 18 h (Facebook : Reel 4752940128326551 programmé chez
-  Meta ; Instagram : copie et couverture versionnées, couverture envoyée par `cover_url` ; rappels
-  trig_011wSJofHyyYE13ZyU1iiPvC à 15:15Z et trig_013nGpMxoxHvkkdDPFMC5YEe à 17:15Z).
-  Facebook est programmé chez Meta. Instagram passe par
-  des rappels de session (send_later) : 50 min avant 7 h, 1 h 45 avant 18 h, et un contrôle de rattrapage 15 min après chaque
-  heure (`docs/PUBLICATION.md`). Suivi : `projets/<p>/publications.json`.
+  Meta). Facebook est programmé chez Meta. Suivi : `projets/<p>/publications.json`. Instagram passait par des rappels de
+  session ; la 005 a été manquée le 21 décembre à 18 h (limite d'usage de 5 heures de Claude), puis publiée le soir même. **Depuis
+  le 22 décembre, Instagram et TikTok sont dans Buffer** : les sept Reels restants (003, 007 à 012) sont programmés, et la première
+  vidéo TikTok publique est en ligne. Calendrier TikTok : 27 vidéos (les nôtres et celles de la Page depuis juillet 2026, sans les
+  stories ni les doublons). Les 14 anciens rappels Instagram sont désactivés : ne pas les réactiver.
   14 déc. : l'envoi direct Instagram est refusé au hasard (Meta le réserve aux applications « Facebook Login for Business »).
   L'Instagram de la 002 a été manqué le 14, puis publié le 15 à 8 h (rattrapage). Depuis, avec l'accord du propriétaire, chaque
   vidéo à publier sur Instagram a une **copie versionnée `projets/<p>/instagram.mp4`** (`publier.py --copie-instagram`, 42 Mo
   au plus) : Instagram va la chercher à son adresse GitHub publique (`video_url`). Les Releases GitHub sont refusées (HTTP 403).
-  Si Instagram refuse, les rappels lui envoient aussitôt la vidéo et le texte pour publier à la main.
+  Cette copie ne sert plus que de secours (`publier.py --rattrapage`).
 - **Statistiques (19 décembre 2026)** : à sa demande (« je ne reçois pas suffisamment de like »), le jeton de la Page lit aussi
   les statistiques (`read_insights`, `instagram_manage_insights` ; `video_insights` côté Facebook, `insights` côté Instagram).
   Constat : les J'aime suivent les lectures (environ 0,6 % des lectures sur Facebook). Ses vidéos brutes de terrain de 12 à 23 s
@@ -221,11 +220,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
     prochaines vidéos.
   - Il a demandé que Chatterbox travaille avec VoiceStudio. La méthode commune a été testée sur le script de la 012 :
     48 mots sur 48 avec Whisper large-v3, ressemblance de 0,964 avec la référence. La 012 programmée n'a pas changé.
-  - Il a demandé de **continuer dans un nouveau chat**, sur la même branche. Les rappels Instagram de la 005 à la 012
-    (jusqu'au 6 janvier 2027, `docs/PUBLICATION.md`) arrivent dans la session du 20 décembre
-    (`session_01D2zg5WF6mzrd6qgjo3PRVp`), qui doit rester ouverte. Ne pas les recréer ailleurs.
-  - Avant de publier ou de reprogrammer une de ces vidéos, lire son `publications.json` : la session du 20 décembre le
-    met à jour.
+  - Il a demandé de **continuer dans un nouveau chat**, sur la même branche (`session_01D2zg5UGqPdSNusNJgF97au`). La session du
+    20 décembre (`session_01D2zg5WF6mzrd6qgjo3PRVp`) n'a plus aucun rappel depuis le 22 décembre : il peut l'archiver.
+  - Avant de publier ou de reprogrammer une vidéo, lire son `publications.json` et la file de Buffer (`list_posts`).
   - Restent sans réponse de sa part : des versions de 15 à 20 s des vidéos déjà programmées, et « UltraCut ».
 - `013-lemo-iso-argent-conseils` (20 décembre 2026) : **démonstration de Lemo-Opuscar** à sa demande (« montrez-moi sa
   puissance ») : style **Isometric Infographic** (plateau isométrique pâle, aplats), texte validé de la 012, **première vidéo
