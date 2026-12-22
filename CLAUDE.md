@@ -45,9 +45,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   Sa consigne du 21 décembre : « arrange-toi pour que les vidéos soient postées **sans me redemander ça à l'avenir** » : ni
   brouillon à publier à la main, ni texte à coller, ni accord vidéo par vidéo pour ce qui est au calendrier. Composio ne publie pas
   en public sur TikTok (application non auditée) : ne plus s'en servir que pour lire (`TIKTOK_LIST_VIDEOS`).
-  **Autorisation unique** (22 décembre : « je veux donner une seule autorisation ultime ») : les demandes viennent du réglage de
-  `create_post` et `edit_post` dans son connecteur Buffer ; lui seul peut le changer. **En attente de sa confirmation** : d'ici là,
-  ne pas appeler ces deux outils sans qu'il soit présent, la session resterait bloquée (`docs/PUBLICATION.md`, « Autorisations »).
+  **Autorisation unique, donnée le 22 décembre 2026** (« je veux donner une seule autorisation ultime », puis « Réglage Buffer
+  fait, always allow ») : programmer et basculer dans Buffer sans rien lui demander, pour ce qui est au calendrier et pour chaque
+  vidéo qu'il commande. `delete_post` seulement à sa demande (`docs/PUBLICATION.md`, « Autorisations »).
   **En cours** : tout est programmé jusqu'au **6 janvier 2027 à 18 h**, fin commune des trois plateformes
   (`tiktok/calendrier.json`). Un seul rappel, `trig_01MBBGvkB1MH89m1abQ3YcUw` (session
   `session_01D2zg5UGqPdSNusNJgF97au`, à ne pas archiver avant le 6 janvier), bascule les derniers brouillons TikTok de Buffer et
