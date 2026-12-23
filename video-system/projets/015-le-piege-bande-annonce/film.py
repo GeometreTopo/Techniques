@@ -159,7 +159,7 @@ def scene3(t):
 
 # ---------------------------------------------------------------- 4. « On fera les papiers après ? » : la main tendue du vendeur
 def scene4(t):
-    img, ms = plan(f"{M4}/pointe.mp4", f"{M}/pointe.masque.mp4")[6 + t * FPS * 0.6]; k = k_(t, w("apres", 4), 0.22); o = cadrer(profondeur(img, ms, 12, 0.80), 1.0 + 0.05 * t + 0.03 * ease_in_out(k), 0.4, 0.4)
+    img, ms = plan(f"{M4}/pointe.mp4", f"{M}/pointe.masque.mp4")[6 + t * FPS * 0.6]; k = k_(t, w("apres", 4), 0.22); o = cadrer(profondeur(img, ms, 12, 0.80), 1.07 + 0.04 * t + 0.03 * ease_in_out(k), 0.52, 0.4)
     o = poser(o, calque(lambda c: mots(c, t, [[("«\u00a0On", w("on", 4)), ("fera", w("fera", 4))], [("les", w("les", 4)), ("papiers", w("papiers", 4))]], 200, "blanc", 540, 900, 215, 0.6, "centre")))
     return poser(o, calque(lambda c: mots(c, t, [[("après\u00a0?\u00a0»", w("apres", 4))]], 238, "jaune", 540, 1360, 0, 0.6, "centre")))
 
@@ -202,7 +202,7 @@ def borne():
 
 def scene6(t):
     g, trou, bi, bm, ct, jm = borne(); d0 = w("deplace", 6); u = t - d0; k = 0.0 if u < 0 else 0.42 * vif(clamp(u / 0.20)) + 0.58 * fluide(clamp((u - 0.24) / 0.42), 3); px, py = VUE[:, :2] @ (438, 1868) + VUE[:, 2]
-    sol_ = (g * (1 - 0.74 * (trou * min(1, k * 4))[..., None])).astype(np.uint8); o = poser(sol_.copy(), calque(lambda c: mot_choc(c, "BORNE,", 40, 610, 1000, "blanc", k_(t, w("borne", 6) - 0.04, 0.22), 1.18))); o = devant(o, sol_, jm).astype(np.float32)
+    sol_ = (g * (1 - 0.74 * (trou * min(1, k * 4))[..., None])).astype(np.uint8); o = poser(sol_.copy(), calque(lambda c: mot_choc(c, "BORNE,", 40, 610, 1000, "blanc", k_(t, w("borne", 6) - 0.04, 0.22), 1.18))); o = devant(o, sol_, np.where(np.arange(W) < 340, 0, jm)).astype(np.float32)      # devant le jean, derrière la canne
     Mb = cv2.getRotationMatrix2D((float(px), float(py)), -5.0 * k, 1.0); Mb[:, 2] += (385 * k, -28 * k); a = cv2.warpAffine(bm, Mb, (W, H)).astype(np.float32) / 255; b = cv2.warpAffine(bi, Mb, (W, H), borderMode=cv2.BORDER_REFLECT)
     om = np.roll(cv2.GaussianBlur(a, (0, 0), 18), (12, 30), (0, 1)); o *= (1 - 0.5 * om * min(1, k * 5))[..., None]; o = np.clip(o * (1 - a[..., None]) + b * a[..., None], 0, 255).astype(np.uint8)
     def trace(c):                                                               # la vraie place de la borne reste marquée

@@ -102,6 +102,10 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
         sur la même image : `suite` + `"transition": "coupe"`. Entre deux détails d'une même idée, un simple fondu.
         Fin : dézoom sur la carte entière avec les épingles cochées. Décor clair : `"degrades": 0`, `"vignettage": 0`,
         titres `"style": "clair"`. Le propriétaire a trouvé la version ville isométrique « trop sombre » : rester lumineux.
+   - **Cinéma, images réelles** (vidéo 015) : quand il demande du cinéma avec ses images de terrain, une bande-annonce, ou des mots
+     qui passent derrière les gens. Lire `docs/CINEMA.md` (règles, boîte à outils, pièges), partir de
+     `projets/015-le-piege-bande-annonce/` (`film.py`, `bande_son.py`, `audio/calage.json`). Lancer les détourages et les rendus
+     Blender en tâche de fond dès le début, la voix d'abord (ces calculs se gênent). 25 à 30 s, 24 i/s.
    - **Lettres géantes, style américain** (vidéo 014) : quand il demande un film « cinématographique », des lettres géantes ou une
      synthèse. Une phrase = un mot géant qui joue son sens ; fonds unis, italique jaune ou rouge, coupes franches sur la musique, pas de
      sous-titres (les textes portent toute la phrase). Éléments : `docs/STORYBOARD.md`, « Lettres géantes ». Modèle :

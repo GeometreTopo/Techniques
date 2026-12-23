@@ -14,12 +14,13 @@ avec deux références : *The Triangle of Editing* (John Bucog, 30 s) et *How do
 | **Lumière chaude, faible profondeur de champ, grain** | étalonnage cinéma | filtre `SOLEIL`, `profondeur()`, `finition()` ; toujours lumineux |
 
 ## La boîte à outils
+Une fois par session : `bash video-system/installer-cinema.sh` (OpenCV, torchvision, Blender 5.2 officiel).
 - `moteur/detourage.py` (SAM 2.1, Apache 2.0, local) : masque d'une personne, d'une canne, d'un trépied à partir de quelques
   points. Compter 6 à 15 s par image sur 4 cœurs : ne détourer que les images utiles, en tâche de fond.
 - `moteur/cinema.py` : `Plan` (ralenti fluide par flux optique), `suivi`, `devant`, `peindre`, `cadrer`, `finition`.
 - `moteur/orchestre.py` : instruments, bruitages et mélange final, communs aux bandes-son 014 et 015.
-- **Blender 5.2 officiel** (téléchargé de download.blender.org dans `~/blender`, il n'est pas gardé d'une session à l'autre) :
-  sols et mots en relief, Cycles sur processeur, 30 s à 2 min par image. Modèle : `projets/015-…/blender/`.
+- **Blender 5.2 officiel** (dans `~/blender`, il n'est pas gardé d'une session à l'autre) : sols et mots en relief,
+  Cycles sur processeur, 30 s à 2 min par image. Modèle : `projets/015-…/blender/`.
 - Monter le film dans un script (`film.py voir 3.8 7.4` pour des images fixes, `film.py rendre` pour le film).
 
 ## Pièges déjà rencontrés
