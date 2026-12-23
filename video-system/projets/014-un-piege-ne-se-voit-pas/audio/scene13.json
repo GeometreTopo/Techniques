@@ -1,0 +1,49 @@
+{
+ "mots": [
+  {
+   "mot": "Géomètre",
+   "debut": 0.06,
+   "fin": 0.622
+  },
+  {
+   "mot": "Topo",
+   "debut": 0.622,
+   "fin": 1.082
+  },
+  {
+   "mot": "vérifie",
+   "debut": 1.082,
+   "fin": 1.562
+  },
+  {
+   "mot": "votre",
+   "debut": 1.562,
+   "fin": 1.782
+  },
+  {
+   "mot": "terrain,",
+   "debut": 1.782,
+   "fin": 2.162
+  },
+  {
+   "mot": "et",
+   "debut": 2.162,
+   "fin": 2.622
+  },
+  {
+   "mot": "suit",
+   "debut": 2.622,
+   "fin": 2.862
+  },
+  {
+   "mot": "votre",
+   "debut": 2.862,
+   "fin": 3.122
+  },
+  {
+   "mot": "projet.",
+   "debut": 3.122,
+   "fin": 3.602
+  }
+ ]
+}

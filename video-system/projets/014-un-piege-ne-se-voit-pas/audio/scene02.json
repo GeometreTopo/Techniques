@@ -1,0 +1,84 @@
+{
+ "mots": [
+  {
+   "mot": "L'argent",
+   "debut": 0.06,
+   "fin": 0.329
+  },
+  {
+   "mot": "ne",
+   "debut": 0.329,
+   "fin": 0.509
+  },
+  {
+   "mot": "suffit",
+   "debut": 0.509,
+   "fin": 0.869
+  },
+  {
+   "mot": "pas.",
+   "debut": 0.869,
+   "fin": 1.029
+  },
+  {
+   "mot": "La",
+   "debut": 1.209,
+   "fin": 1.689
+  },
+  {
+   "mot": "confiance,",
+   "debut": 1.689,
+   "fin": 2.069
+  },
+  {
+   "mot": "encore",
+   "debut": 2.409,
+   "fin": 2.689
+  },
+  {
+   "mot": "moins.",
+   "debut": 2.689,
+   "fin": 3.009
+  },
+  {
+   "mot": "Et",
+   "debut": 3.129,
+   "fin": 3.389
+  },
+  {
+   "mot": "quatre",
+   "debut": 3.389,
+   "fin": 3.669
+  },
+  {
+   "mot": "bornes",
+   "debut": 3.669,
+   "fin": 4.209
+  },
+  {
+   "mot": "ne",
+   "debut": 4.209,
+   "fin": 4.309
+  },
+  {
+   "mot": "font",
+   "debut": 4.309,
+   "fin": 4.449
+  },
+  {
+   "mot": "pas",
+   "debut": 4.449,
+   "fin": 4.649
+  },
+  {
+   "mot": "un",
+   "debut": 4.649,
+   "fin": 4.809
+  },
+  {
+   "mot": "propriétaire.",
+   "debut": 4.809,
+   "fin": 5.689
+  }
+ ]
+}

@@ -222,17 +222,21 @@ def aligner(projet, fichier, mots_json, marge_av=0.06, marge_ap=0.10):
         i, j = scenes[n], scenes[n + 1]
         f, d = fin_parole[i], debut_parole[j]
         fen = [(s0, s1) for s0, s1 in sil if s1 > f - 1.0 and s0 < d + 0.5]
+        fen = [v for v in fen if v[1] > f and v[0] < d] or fen      # d'abord un silence situé entre les deux phrases, pas une pause plus
+                                                                    # longue à l'intérieur de l'une d'elles (« … se voit. Un piège, non. »)
         if fen:
             s0, s1 = max(fen, key=lambda x: x[1] - x[0])
             entre = [(t0, t1) for t0, t1 in orphelins if t0 >= f - 0.01 and t1 <= d + 0.01]
             f = max([f] + [t1 for t0, t1 in entre if t1 <= s0 + 0.05])           # mot entendu avant le silence
             d = min([d] + [t0 for t0, t1 in entre if t0 >= s1 - 0.05])           # mot entendu après le silence
-            fin_parole[i] = min(f, s0); debut_parole[j] = max(min(d, s1), s1 - 0.02)
+            fin_parole[i] = s0; debut_parole[j] = max(min(d, s1), s1 - 0.02)      # la phrase finit où commence le silence : la
+                                                                                  # transcription arrête souvent le dernier mot trop tôt
             coupes[n] = (s0 + s1) / 2
         else:
             coupes[n] = (f + d) / 2
     der = scenes[-1]                    # dernière scène : les mots entendus après son dernier mot retrouvé lui restent
-    fin_parole[der] = max([fin_parole[der]] + [t1 for t0, t1 in orphelins if t0 >= fin_parole[der] - 0.01])
+    f = max([fin_parole[der]] + [t1 for t0, t1 in orphelins if t0 >= fin_parole[der] - 0.01])
+    fin_parole[der] = next((s0 for s0, s1 in sil if s1 > f and s0 > debut_parole[der]), duree)          # jusqu'au silence final
     os.makedirs(os.path.join(projet, "audio"), exist_ok=True)
     print(f"mots du script retrouvés dans la transcription : {trouves}/{len(idx_l)} ({trouves / max(1, len(idx_l)):.0%})")
     for n, i in enumerate(scenes):

@@ -27,7 +27,7 @@ def lumiere(opts=None):
     return dict(sun_dir=(math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el)),
                 sun_col=tuple(o.get("couleur", (2.6, 2.45, 2.2))), sky_up=(0.55, 0.68, 0.95), sky_down=(0.35, 0.28, 0.22),
                 haze_col=(1.6, 1.9, 2.3), haze_k=o.get("brume", 0.0035), haze_d0=70.0, expo=o.get("expo", 0.40),
-                ciel_haut=(0.25, 0.88, 2.07), ciel_bas=(1.6, 1.93, 2.28), rayon_ombre=95.0)
+                ciel_haut=(0.25, 0.88, 2.07), ciel_bas=(1.6, 1.93, 2.28), rayon_ombre=o.get("rayon_ombre", 95.0))
 
 
 class Drone3D:
@@ -35,7 +35,11 @@ class Drone3D:
 
     def __init__(self, opts, graine, W, H):
         self.opts = opts or {}
-        self.site = Site3D(self.opts.get("site"), graine)
+        cfg = self.opts.get("site") or {}
+        if cfg.get("lettres"):                                     # lettres géantes sur un terrain nu (moteur/lettres3d.py)
+            from lettres3d import SiteLettres
+            self.site = SiteLettres(cfg, graine)
+        else: self.site = Site3D(cfg, graine)
         self.W, self.H = int(W), int(H)
         self.lum = lumiere(self.opts.get("soleil"))
         self.R = None
@@ -67,7 +71,8 @@ class Drone3D:
         if cle != self._cle_site:
             R.texture("tex_site", s.decal_site(S, self.fond_site)); self._cle_site = cle
         cle = tuple(round(float(S[k]), 3) for k in ("plan_sol", "pente", "rampe", "implantation", "batiment")) + \
-            tuple(round(float(A[k]), 3) for k in ("plan_sol", "pente", "rampe", "implantation"))
+            tuple(round(float(A[k]), 3) for k in ("plan_sol", "pente", "rampe", "implantation")) + \
+            (round(getattr(s, "etat", {}).get("releve", {}).get("k") or 0.0, 3),)
         if cle != self._cle_ar:
             R.texture("tex_ar", s.decal_ar(S, T, A)); self._cle_ar = cle
         dyn = s.dynamiques(S, T); holo = s.hologramme(S, T)
@@ -81,7 +86,9 @@ class Drone3D:
         lum = dict(self.lum)
         f = np.asarray(cam.cible[:2]) - np.asarray(cam.pos[:2]); n = np.linalg.norm(f) or 1.0
         lum["centre_ombre"] = (cam.cible[0] + f[0] / n * 22, cam.cible[1] + f[1] / n * 22, 0.0)
-        return R.image(cam, lum, u, [dyn], holo, float(S["fil"]) * float(A["fil"]))
+        vus, ombres = s.lettres_instant() if hasattr(s, "lettres_instant") else ([], [])
+        if hasattr(s, "lumiere_instant"): lum.update(s.lumiere_instant())
+        return R.image(cam, lum, u, [dyn], holo, float(S["fil"]) * float(A["fil"]), vus, ombres)
 
     def skia_image(self, img):
         return skia.Image.fromarray(np.ascontiguousarray(img), colorType=skia.kRGBA_8888_ColorType)

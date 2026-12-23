@@ -102,6 +102,10 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
         sur la même image : `suite` + `"transition": "coupe"`. Entre deux détails d'une même idée, un simple fondu.
         Fin : dézoom sur la carte entière avec les épingles cochées. Décor clair : `"degrades": 0`, `"vignettage": 0`,
         titres `"style": "clair"`. Le propriétaire a trouvé la version ville isométrique « trop sombre » : rester lumineux.
+   - **Lettres géantes, style américain** (vidéo 014) : quand il demande un film « cinématographique », des lettres géantes ou une
+     synthèse. Une phrase = un mot géant qui joue son sens ; fonds unis, italique jaune ou rouge, coupes franches sur la musique, pas de
+     sous-titres (les textes portent toute la phrase). Éléments : `docs/STORYBOARD.md`, « Lettres géantes ». Modèle :
+     `projets/014-un-piege-ne-se-voit-pas/` (storyboard, `bande_son.py` : musique et bruitages calés sur les mots).
    - **Images générées pour les détails** (demande du propriétaire, 20 décembre 2026) : dès qu'une scène parle d'un
      détail concret (argent, bureau, documents, terrain, chantier) qui gagnerait à être montré, écrire
      `projets/<p>/images-ia.json` puis lancer `bash moteur/installer-images-ia.sh` et `python3 -I moteur/images_ia.py lot

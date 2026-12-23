@@ -90,6 +90,28 @@ est la plus naturelle ; avec `fondu`, la scène suivante joue déjà pendant le 
 (mode `sol`) se posent en pixels de l'image du plan en cours (`"image": [x, y]`, `"quad"`) et suivent son zoom : les poser sur
 une photo ou un arrêt sur image (`gel`), pas sur une vidéo qui bouge.
 
+### Lettres géantes (style « titres américains », vidéo 014, `moteur/geant.py`, `lettres.py`, `lettres3d.py`)
+Chaque mot fait ce qu'il dit : l'argent est barré, le titre est arraché, la dette s'allonge, la borne quitte son mot. Les textes
+portent toute la phrase (`"sous_titres": false` à la racine) ; coupes franches (`"transition": "coupe"`, `"degrades": 0`).
+Police : Mona Sans, largeur variable, lettres serrées ; italique : Playfair Display (licence OFL, `polices/`).
+- **Fonds unis** : `"fond"` = `papier`, `jaune`, `rouge`, `nuit`, `ciel`, `vert` ; `"fonds": [{"debut": "@mot", "fond": "nuit"}]`
+  change de couleur sur un mot. `"poussee"` : zoom lent ; `"choc": 16` sur un élément : la page tremble à l'impact.
+- `mot` : mot géant ajusté à `largeur` (980), ligne de base `y`, `hauteur` de capitale facultative (la police s'élargit). `entree` :
+  `chute` (défaut, l'impact arrive 0,24 s après `debut` : écrire `"@mot-0.24"`), `frappe`, `droite`, `gauche`, `leve`, `flou`.
+  `sortie` : `{"debut", "type": "haut|bas|droite|gauche"}`. Jeux : `barre` (rayé), `fantome` (contour laissé), `presse` (écrasé
+  entre deux mâchoires), `etire` (fûts allongés), `remplit` (rempli marche par marche, liste d'instants), `pente` (fondations),
+  `borne: 1` (le O devient une borne) + `deplace`, `oeil: 0` + `regard`, `suite` (le O d'abord, le reste du mot à cet
+  instant), `lettre_a_lettre`.
+- `ligne` : italique (ou `"style": "sans"`) dont les mots sortent du flou avec la voix ; `cascade: 0.06` : un mot toutes les 0,06 s sans attendre la voix (`0` : tous d'un coup) ;
+  `sortie`, `ombre` (sur la 3D), `aligne`, `largeur`.
+- `bandeau` (rectangle qui devient un mot ; `tampon`, `angle`), `fenetre` (le mot s'ouvre sur nos images), `portes` (trois
+  panneaux en accordéon, chaque porte s'ouvre sur une image), `prix`, `bulle`, `guides`, `sol`.
+- **Lettres debout dans le quartier 3D** (`"site": {"lettres": true}`) : dans la scène, `"lettres": [{"mot", "ombre", "pos", "hauteur",
+  "etire", "couleur", "leve", "pli"}]` (`ombre` : l'ombre portée dit un autre mot), `soleil`, `releve` (l'ombre cernée de jaune),
+  `livre` (le livre foncier s'ouvre), `maison`. Caméra par cadrages : `"camera": {"lance": true, "cles": [{"t": "@mot", "cible",
+  "distance", "altitude", "cap", "zoom", "ecran"}]}`.
+- Mona Sans : écrire en capitales (ses minuscules accentuées ne sortent pas de skia).
+
 ### Carte illustrée et détails (vidéo 005 v2 : « plan général, puis détails »)
 Une grande illustration (la carte 3D du propriétaire, `medias/carte.jpg`) sert de monde continu : la caméra y **vole** d'un
 lieu à l'autre, le **détail** (une illustration de la scène) **sort de sa zone** de la carte comme une carte photo à bord blanc
@@ -211,6 +233,7 @@ En `drone3d`, la couverture accepte aussi `"instant"` (temps vu par les engins, 
 
 ## Éléments : champs communs
 - `debut` : secondes depuis le début de la scène, ou `"@mot"` / `"@mot+0.3"` (au moment où le mot est dit). `fin` : idem.
+  `"@mot#2"` : la deuxième fois que le mot est dit dans la scène.
 - `anim` : `pop`, `monte`, `gauche`, `fondu` (et `droite` pour un personnage).
 - Position : `x`, `y` (écran 1080 × 1920), ou `lieu` / `parcelle` + `decalage: [dx, dy]` (l'élément suit la caméra).
 - `reste: true` : l'élément ne s'efface pas à la fin de la scène. Pour garder un personnage d'une scène à l'autre sans clignement :
@@ -275,6 +298,8 @@ Les bruitages sont posés automatiquement d'après les éléments : pop (titres,
 ding (coche), erreur (croix), message (chat), alerte, frappe et clic (commentaire, bouton), tracé, glissé (barres),
 grave (emprise), whoosh à chaque changement de scène. La musique est générée (nappe, arpège, basse, percussions légères)
 et s'efface sous la voix (ducking). Mixage final : −16 LUFS, crête −1,5 dBTP.
+`"mixage": "audio/mixage.mp3"` à la racine : bande-son complète déjà mixée sur l'image (voix comprise), reportée telle quelle ;
+modèle : `projets/014-un-piege-ne-se-voit-pas/bande_son.py`.
 `"muet": true` sur un élément, ou sur un mouvement de caméra d'un plan, coupe ses bruitages : à mettre quand des pops
 tombent sur un mot important de la voix (vidéo 007 : les bornes du tracé et le vol de caméra masquaient « au cadastre »).
 Contrôle : transcrire la bande son de la vidéo finale (Whisper large-v3) et la comparer au script.

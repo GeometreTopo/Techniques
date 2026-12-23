@@ -23,6 +23,14 @@ requête vers graph.facebook.com, quel que soit le programme qui l'envoie. Aucun
 Les plugins sont déclarés dans `.claude/settings.json` : les sessions suivantes devraient les installer d'elles-mêmes (à vérifier
 avec `claude plugin list`). Les programmes hors plugin s'installent à chaque session avec `bash video-system/installer-plugins.sh`.
 
+## Commandes « / » pour une vidéo cinématographique (recensement du 23 décembre 2026)
+| Commande | Ce qu'elle apporte | Emploi chez nous |
+|---|---|---|
+| `/video-motion-geometre-topo` | notre studio : texte, voix, mise en scène, lettres géantes, livraison | **toutes nos vidéos** |
+| `/earshot:make`, `/earshot:make-set`, `/earshot:real-sound` | impacts, souffles, montées de tension, ambiances | bande-son (014) |
+| `/lemo-opuscar:lemo-opuscar` | 99 styles, dont ceux fondés sur la lettre : Swiss Motion Graphics, 60s Spy Title Sequence, Dark Tech Keynote | en observation : seulement s'il le redemande |
+| `/blender-skills:camera-cinematography`, `lighting`, `lookdev`, `rendering`, `compositing`, `animation`, `vfx-fx`, `geometry-nodes`, `scene-assembly` | règles de cadrage, de lumière et de rendu pour Blender | conseils de mise en scène ; un film entier serait trop lent sans carte graphique |
+
 ## Précautions qui restent
 - **Agent Reach** : canaux par défaut seulement, **jamais de connexion** à Facebook, Instagram ou un autre compte du
   propriétaire (risque pour la Page). Lecture seule ; il ne publie rien.

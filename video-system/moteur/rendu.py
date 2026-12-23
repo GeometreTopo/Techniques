@@ -18,6 +18,7 @@ from ville import Projection, dessine_ville, enseigne
 from interfaces import Interfaces
 from chantier import ChantierElements
 from reel import Reel
+from geant import Geant
 from sons import synth_musique, piste_bruitages
 
 W, H = 1080, 1920
@@ -30,7 +31,7 @@ from outils import _img
 MONDE_TYPES = ("trace", "cloture", "surbrillance", "emprise", "fil", "panneau")
 
 # ------------------------------------------------------------------ moteur
-class Video(Interfaces, ChantierElements, Reel):
+class Video(Interfaces, ChantierElements, Reel, Geant):
     def __init__(self, dossier, brouillon=False):
         self.dossier = os.path.abspath(dossier); self.brouillon = brouillon
         self.sb = json.load(open(os.path.join(self.dossier, "storyboard.json"), encoding="utf-8"))
@@ -106,14 +107,16 @@ class Video(Interfaces, ChantierElements, Reel):
         return res
 
     def instant(self, sc, spec, defaut):
-        """Résout un instant : nombre (s depuis début de scène) ou '@mot', '@mot+0.3'."""
+        """Résout un instant : nombre (s depuis début de scène) ou '@mot', '@mot+0.3', '@mot#2' (deuxième fois que le mot est dit)."""
         if spec is None: return defaut
         if isinstance(spec, (int, float)): return float(spec)
-        m = re.match(r"@([^+\-]+)([+\-][\d.]+)?$", str(spec).strip())
+        m = re.match(r"@([^+\-#]+)(?:#(\d+))?([+\-][\d.]+)?$", str(spec).strip())
         if not m: return defaut
-        cible, dec = normalise(m.group(1)), float(m.group(2) or 0)
+        cible, rang, dec = normalise(m.group(1)), int(m.group(2) or 1), float(m.group(3) or 0)
         for mot, d, _ in sc["_mots"]:              # le mot exact d'abord : « @ça » ne doit pas tomber sur « cadastre »
-            if normalise(mot) == cible: return d + dec
+            if normalise(mot) == cible:
+                rang -= 1
+                if rang == 0: return d + dec
         for mot, d, _ in sc["_mots"]:
             if normalise(mot).startswith(cible): return d + dec
         print(f"  ! déclencheur introuvable : {spec}", file=sys.stderr); return defaut
@@ -125,6 +128,7 @@ class Video(Interfaces, ChantierElements, Reel):
         + "zoom", "iso" (0 plan, 1 isométrique), "lacet" (rotation en degrés), "dx"/"dy" (décalage monde),
         "ecran": [dx, dy] (décalage en pixels : la cible apparaît en (540 − dx, 806 − dy)).
         "chantier": [u, v] vise le point du terrain à sa hauteur réelle ; la caméra tourne autour de lui (orbite)."""
+        if self.d3 is not None and "cles" in (cam or {}): return self.camera_cles({"camera": cam, "_mots": []}, 0.0)
         if self.d3 is not None: return self.cadrage3d(cam) + ((cam or {}).get("cap", -120.0),)
         cam = cam or {"vue": "ensemble"}
         iso = cam.get("iso", self.iso_defaut); lacet = cam.get("lacet", 0.0)
@@ -189,7 +193,9 @@ class Video(Interfaces, ChantierElements, Reel):
     def camera3d(self, idx, t):
         """Cadrage du drone à l'instant t : voyage depuis le cadrage de fin de la scène précédente (ou "depart"),
         cap donné par l'orbite globale. Renvoie (x, y, z, distance, zoom, ex, ey, altitude, cap)."""
-        sc = self.scenes[idx]; spec = sc.get("camera", {}); cap = self.cap_orbite(sc["_debut"] + t)
+        sc = self.scenes[idx]; spec = sc.get("camera", {})
+        if "cles" in spec: return self.camera_cles(sc, t)
+        cap = self.cap_orbite(sc["_debut"] + t)
         c1 = self.cadrage3d(spec, sc, t)
         k = ease_in_out(t / sc.get("voyage", spec.get("voyage", 1.2)))
         if k >= 1: return c1 + (cap,)
@@ -252,7 +258,8 @@ class Video(Interfaces, ChantierElements, Reel):
         cam = self.camera(idx, t) if idx is not None else self.cam_cible(sc.get("camera"))
         T = (sc["_debut"] + t) if idx is not None else sc.get("instant", 5.0); P = self.projection(cam, T)
         self._P, self._T, self._t, self._idx = P, T, t, idx
-        f = self.fond(sc)
+        f = self.fond(sc); geant = self.est_geant(sc); c.save()
+        if geant: self.cadre_geant(c, sc, t)
         if f == "monde":
             self.dessine_monde(c, sc, t, P, T)
             flou = self.rampe(idx, sc, t, "flou")
@@ -267,6 +274,7 @@ class Video(Interfaces, ChantierElements, Reel):
             c.drawColor(self.C["fond"])
             dessine_image(c, self.chemin_projet(sc["image"]), (0, 0, W, H), k=t / sc["_duree"],
                           kb=sc.get("kenburns", "in"), amp=sc.get("ampleur", 0.08))
+        elif geant: self.fond_geant(c, sc, t)
         else:
             self.fond_abstrait(c, f, t)
         voile = self.rampe(idx, sc, t, "voile")
@@ -284,16 +292,17 @@ class Video(Interfaces, ChantierElements, Reel):
         if self.drone is not None and f == "monde" and self.drone.get("viseur", True) and not sc.get("sans_viseur"):
             self.viseur(c, T, idx)
         # éléments d'interface
-        sortie = 1 - ease_in_out((t - (sc["_duree"] - 0.3)) / 0.3) if idx is not None and idx + 1 < len(self.scenes) else 1.0
+        sortie = 1 - ease_in_out((t - (sc["_duree"] - 0.3)) / 0.3) if idx is not None and idx + 1 < len(self.scenes) and not geant else 1.0
         for i, el in enumerate(sc.get("elements", [])):
             if el.get("type") in MONDE_TYPES: continue
             t0 = self.instant(sc, el.get("debut"), 0.2 + 0.25 * i)
             t1 = self.instant(sc, el.get("fin"), 1e9)
-            if t < t0 or t > t1 + 0.25: continue
+            if t < t0 or t > t1 + (0 if geant or el["type"] in ("mot", "ligne", "bandeau") else 0.25): continue
             k = t - t0; a = (1.0 if el.get("reste") else sortie) * (1 - ease_in_out((t - t1) / 0.25) if t > t1 else 1)
             c.save(); getattr(self, "el_" + el["type"])(c, sc, el, k, a, P); c.restore()
+        c.restore()
         if not sc.get("sans_habillage"): self.habillage(c, P, f == "monde", sc, t, idx)
-        if not sans_sous_titres: self.sous_titres(c, sc, t)
+        if not sans_sous_titres and self.sb.get("sous_titres", True): self.sous_titres(c, sc, t)
         return surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
 
     def viseur(self, c, T, idx):
@@ -734,6 +743,7 @@ class Video(Interfaces, ChantierElements, Reel):
     def dessine_monde(self, c, sc, t, P, T):
         if self.d3 is not None:
             S, A = self.chantier_etat(self._idx, sc, t)
+            if hasattr(self.d3.site, "etat"): self.d3.site.etat = self.etat_lettres(sc, t)
             img = self.d3.image(P, S, A, T)
             c.save(); c.resetMatrix(); c.drawImage(self.d3.skia_image(img), 0, 0); c.restore()
             self.laser3d(c, S, P, T); return
@@ -864,7 +874,9 @@ class Video(Interfaces, ChantierElements, Reel):
         if travailleurs == 1:
             self.encoder(0, n, tmp)
         else:
-            bornes = [round(n * k / travailleurs) for k in range(travailleurs + 1)]
+            quoi = lambda f: self.fond(next(sc for sc in reversed(self.scenes) if sc["_debut"] <= f / self.fps + 1e-9))
+            cout = np.cumsum([8.0 if self.d3 is not None and quoi(f) == "monde" else 1.0 for f in range(n)])      # une image 3D coûte 8 images à plat
+            bornes = [int(np.searchsorted(cout, cout[-1] * k / travailleurs)) for k in range(travailleurs)] + [n]
             parts = [os.path.join(sortie, f"_tranche{k}.mp4") for k in range(travailleurs)]
             env = dict(os.environ)
             if self.d3 is not None:
@@ -950,6 +962,12 @@ class Video(Interfaces, ChantierElements, Reel):
     def mixer(self, sortie, muet):
         """Voix (une piste par scène) + musique avec ducking + bruitages synchronisés, normalisés à -16 LUFS / -1,5 dBTP."""
         A = self.marque.get("audio", {}); total = self.total
+        if self.sb.get("mixage"):            # bande-son complète déjà mixée sur l'image (voix, musique, bruitages) : simple report
+            vig = self.vignette(sortie)
+            subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", muet, "-i", self.chemin_projet(self.sb["mixage"])]
+                                  + (["-i", vig, "-map", "0:v", "-map", "1:a", "-map", "2:v", "-disposition:v:1", "attached_pic"] if vig else [])
+                                  + ["-c:v", "copy", "-c:a", "aac", "-b:a", f"{self.son_kbps}k", "-ar", "48000", "-t", f"{total:.3f}",
+                                     "-movflags", "+faststart", os.path.join(sortie, "video.mp4")]); return
         musique = self.sb.get("musique")
         mus = self.chemin_projet(musique) if musique else os.path.join(sortie, "_musique.wav")
         if not musique: synth_musique(mus, total, tempo=self.sb.get("tempo", 96))

@@ -1,0 +1,49 @@
+{
+ "mots": [
+  {
+   "mot": "Inscrit",
+   "debut": 0.06,
+   "fin": 0.517
+  },
+  {
+   "mot": "au",
+   "debut": 0.517,
+   "fin": 0.657
+  },
+  {
+   "mot": "livre",
+   "debut": 0.657,
+   "fin": 0.937
+  },
+  {
+   "mot": "foncier,",
+   "debut": 0.937,
+   "fin": 1.437
+  },
+  {
+   "mot": "votre",
+   "debut": 1.677,
+   "fin": 2.237
+  },
+  {
+   "mot": "droit",
+   "debut": 2.237,
+   "fin": 2.637
+  },
+  {
+   "mot": "s'impose",
+   "debut": 2.637,
+   "fin": 3.317
+  },
+  {
+   "mot": "à",
+   "debut": 3.317,
+   "fin": 3.417
+  },
+  {
+   "mot": "tous.",
+   "debut": 3.417,
+   "fin": 3.597
+  }
+ ]
+}

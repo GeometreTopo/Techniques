@@ -1,0 +1,39 @@
+{
+ "mots": [
+  {
+   "mot": "Un",
+   "debut": 0.0,
+   "fin": 0.08
+  },
+  {
+   "mot": "terrain",
+   "debut": 0.08,
+   "fin": 0.38
+  },
+  {
+   "mot": "se",
+   "debut": 0.38,
+   "fin": 0.56
+  },
+  {
+   "mot": "voit.",
+   "debut": 0.56,
+   "fin": 0.82
+  },
+  {
+   "mot": "Un",
+   "debut": 1.26,
+   "fin": 1.74
+  },
+  {
+   "mot": "piège,",
+   "debut": 1.74,
+   "fin": 2.32
+  },
+  {
+   "mot": "non.",
+   "debut": 2.36,
+   "fin": 2.6
+  }
+ ]
+}

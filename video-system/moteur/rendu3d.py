@@ -412,8 +412,9 @@ class Rendu3D:
         return t
 
     # ---------- image
-    def image(self, cam, lum, u, dynamiques=(), holo=None, holo_a=0.0):
-        """cam : CameraDrone ; lum : dict lumière ; u : uniformes du terrain ; dynamiques : maillages de l'instant."""
+    def image(self, cam, lum, u, dynamiques=(), holo=None, holo_a=0.0, sans_ombre=(), ombre_seule=()):
+        """cam : CameraDrone ; lum : dict lumière ; u : uniformes du terrain ; dynamiques : maillages de l'instant.
+        sans_ombre : maillages visibles qui ne portent pas d'ombre ; ombre_seule : maillages invisibles qui en portent une."""
         ctx = self.ctx
         sd = np.asarray(lum["sun_dir"], np.float64); sd /= np.linalg.norm(sd)
         c0 = np.asarray(lum.get("centre_ombre", (0, 0, 0)), np.float64); R = lum.get("rayon_ombre", 70.0)
@@ -422,6 +423,8 @@ class Rendu3D:
         dyn = []
         for i, V in enumerate(dynamiques):
             dyn.append(self._dyn("d%d" % i, V, self.p_obj))
+        so = [self._dyn("s%d" % i, V, self.p_obj) for i, V in enumerate(sans_ombre)]
+        os_ = [self._dyn("o%d" % i, V, self.p_obj) for i, V in enumerate(ombre_seule)]
         hv = self._dyn("holo", holo, self.p_holo) if holo is not None and len(holo) and holo_a > 0.01 else None
 
         # 1) ombres
@@ -432,7 +435,7 @@ class Rendu3D:
         self.p_ombre_ter["k_terr"].value = float(u.get("k_terr", 0.0))
         if self.vao_ter: self.vao_ter_ombre.render(moderngl.TRIANGLES)
         for _, _, vao_o, n in self.statiques: vao_o.render(moderngl.TRIANGLES, vertices=n)
-        for _, vao_o, n in dyn:
+        for _, vao_o, n in dyn + os_:
             if n: vao_o.render(moderngl.TRIANGLES, vertices=n)
         ctx.polygon_offset = (0.0, 0.0)
 
@@ -466,7 +469,7 @@ class Rendu3D:
                 if k in pt: pt[k].value = float(u.get(k, 0.0))
             self.vao_ter.render(moderngl.TRIANGLES)
         for _, vao, _, n in self.statiques: vao.render(moderngl.TRIANGLES, vertices=n)
-        for vao, _, n in dyn:
+        for vao, _, n in dyn + so:
             if n: vao.render(moderngl.TRIANGLES, vertices=n)
         if hv is not None and hv[2]:
             ctx.enable(moderngl.BLEND); ctx.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA

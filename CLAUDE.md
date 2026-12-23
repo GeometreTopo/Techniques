@@ -120,6 +120,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/monde.py` | Le monde continu : ville isométrique des administrations ou plan cadastral |
 | `video-system/moteur/chantier.py` | Décor chantier dans la ville : terrain en pente, plan au sol, implantation, station totale, bâtiment, cartes plan et profil, relevé `scan` et repères `annotation` de la vue drone |
 | `video-system/moteur/drone3d.py`, `site3d.py`, `rendu3d.py`, `maillage.py` | Vue drone 3D (style `drone3d`) : branchement dans le moteur, décor du quartier et du chantier, rendu OpenGL ensoleillé (moderngl, ombres, brume), maillages low-poly |
+| `video-system/moteur/geant.py`, `lettres.py`, `lettres3d.py` | **Lettres géantes** (« titres américains », vidéo 014) : fonds unis, mots géants qui jouent leur sens, italiques, portes, fenêtres ; lettres debout dans le quartier 3D (l'ombre dit un autre mot, livre géant). Format : `docs/STORYBOARD.md` |
 | `video-system/moteur/reel.py` | Images réelles (fond `video`) : plans vidéo et photos de terrain, zooms lents, ralentis, arrêt sur image ; éléments `plan_courbes` (plan réel sur carte ou projeté au sol) et `cible` |
 | `video-system/moteur/illustrations.py`, `installer-agrandissement.sh` | Illustrations du propriétaire : découpe d'une planche, voile blanc retiré, agrandissement ×4 (Real-ESRGAN anime 6B, CPU, environnement à part), copies quadrillées pour relever les coordonnées |
 | `video-system/moteur/images_ia.py`, `installer-images-ia.sh` | Images générées (Qwen-Image, Apache 2.0, local, sur processeur) pour illustrer les détails des scènes : `docs/IMAGES-IA.md` |
@@ -244,5 +245,13 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   avec la voix […] du grand-papa ») : la « nouvelle vidéo » valide est la **012**, voix `pere-age`. Ne pas finir ni programmer
   la 013 sans une demande claire. Il a redemandé la 012 (première version, même texte) en plus
   léger : réencodée à 6,6 Mo (CRF 25, 2 Mb/s au plus) au lieu de 22,8 Mo, envoyée sans toucher `instagram.mp4` programmée.
+- `014-un-piege-ne-se-voit-pas` (23 décembre 2026) : « Un terrain se voit. Un piège, non. », **synthèse de tous ses messages** (002 à
+  012 et vidéos de la Page), à sa demande : « récapitulatifs puissants […] synthèse grandiose sans tautologie », cinéma, lettres géantes,
+  « propre style américain », textes qui apparaissent comme dans ses deux Reels de référence (Allsop : bloc qui tombe et rebondit,
+  blanc gras + italique jaune ; Fad Edits : mots un à un, mot qui s'ouvre sur des images, rectangle qui devient un mot).
+  66 s. Effet signature : le mot TERRAIN debout au soleil, dont l'ombre dit PIÈGE. Chaque phrase porte un seul message, aucun
+  n'est répété. Voix `pere-age` (celle de la 012, validée), musique et bruitages originaux (`bande_son.py`, `sons.sh`).
+  Il a aussi demandé le recensement des commandes « / » utiles : `docs/PLUGINS.md`. **En attente de son avis** : ne pas la
+  programmer avant qu'il le dise (prochaine place : samedi 9 janvier).
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.

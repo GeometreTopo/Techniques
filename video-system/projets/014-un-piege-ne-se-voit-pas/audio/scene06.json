@@ -1,0 +1,34 @@
+{
+ "mots": [
+  {
+   "mot": "Sans",
+   "debut": 0.06,
+   "fin": 0.182
+  },
+  {
+   "mot": "lui,",
+   "debut": 0.182,
+   "fin": 0.482
+  },
+  {
+   "mot": "la",
+   "debut": 0.642,
+   "fin": 0.862
+  },
+  {
+   "mot": "vente",
+   "debut": 0.862,
+   "fin": 1.202
+  },
+  {
+   "mot": "est",
+   "debut": 1.202,
+   "fin": 1.302
+  },
+  {
+   "mot": "nulle.",
+   "debut": 1.302,
+   "fin": 1.782
+  }
+ ]
+}
