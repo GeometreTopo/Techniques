@@ -295,13 +295,14 @@ class Geant:
     # ------------------------------------------------------------------ rectangle qui devient un mot
     def el_bandeau(self, c, sc, el, k, a, P):
         """Un rectangle file de gauche à droite, puis le mot apparaît dedans (référence Fad Edits)."""
-        lg = el.get("largeur", 980); x0 = el.get("x", (W - lg) / 2); y = el.get("y", 960); m, h = L.ajuste(el["texte"], lg - 56); pad = 30; cx = x0 + lg / 2
-        u, v = fluide(k / 0.2, 4), fluide((k - 0.13) / 0.2, 4); r = skia.Rect.MakeLTRB(x0, y - h - pad, x0 + lg * u, y + pad)
+        lg = el.get("largeur", 980); x0 = el.get("x", (W - lg) / 2); y = el.get("y", 960); m, h = L.ajuste(el["texte"], lg - 56); cx = x0 + lg / 2; B = [q.getBounds() for _, q, _, _ in m.lettres]
+        ht, bs = max(30, (-1 - min(b.top() for b in B)) * h + 16), max(30, max(b.bottom() for b in B) * h + 16)      # place des accents et des virgules
+        u, v = fluide(k / 0.2, 4), fluide((k - 0.13) / 0.2, 4); r = skia.Rect.MakeLTRB(x0, y - h - ht, x0 + lg * u, y + bs)
         c.save(); c.translate(cx, y - h / 2); c.rotate(el.get("angle", 0)); c.translate(-cx, -(y - h / 2))
         if el.get("tampon"):
-            s = lerp(1.7, 1, clamp(k / 0.1) ** 2); c.translate(cx, y - h / 2); c.scale(s, s); c.translate(-cx, -(y - h / 2)); u = v = 1; r = skia.Rect.MakeLTRB(x0, y - h - pad, x0 + lg, y + pad)
+            s = lerp(1.7, 1, clamp(k / 0.1) ** 2); c.translate(cx, y - h / 2); c.scale(s, s); c.translate(-cx, -(y - h / 2)); u = v = 1; r = skia.Rect.MakeLTRB(x0, y - h - ht, x0 + lg, y + bs)
         c.drawRect(r, skia.Paint(AntiAlias=True, Color=self.col(el.get("fond", "rouge"))))
-        c.clipRect(skia.Rect.MakeLTRB(x0, y - h - pad, x0 + lg * v, y + pad), skia.ClipOp.kIntersect, True)
+        c.clipRect(skia.Rect.MakeLTRB(x0, y - h - ht, x0 + lg * v, y + bs), skia.ClipOp.kIntersect, True)
         dessine_mot(c, m, x0 + 28, y, h, self.col(el.get("couleur", "blanc"))); c.restore()
 
     # ------------------------------------------------------------------ fenêtre qui s'ouvre au milieu d'un mot
@@ -310,15 +311,18 @@ class Geant:
         t = self._t; u = vif((t - self.instant(sc, el["ouvre"], 1e9)) / 0.34); dx, dy, s, sv, fx, fy, al = self.entree_mot(el, k)
         m, h0 = L.ajuste(el["texte"], 980); h = h0 * lerp(1, el.get("largeur", 570) / 980, u)      # plein cadre, puis il se serre
         y = el.get("y", 960) - (h0 - h) / 2; x0 = (W - m.larg * h) / 2
-        R = el.get("rayon", 220) * u; rh = el.get("haut", 1.9); n = len(m.lettres); cp = el.get("coupe", n // 2); ec = R * el.get("ecart", 1.0)
+        R = el.get("rayon", 180) * u; rh = el.get("haut", 1.9); n = len(m.lettres); cp = el.get("coupe", n // 2)
+        g = (m.lettres[cp - 1][2] + m.lettres[cp - 1][1].getBounds().right()) * h; d = (m.lettres[cp][2] + m.lettres[cp][1].getBounds().left()) * h
+        cx = W / 2 + u * (g - (m.larg * h - d)) / 2; j = R + 26 + 14      # la fenêtre se place pour laisser entières les deux moitiés du mot
+        eg, ed = u * (cx - j - g - x0), u * (cx + j - d - x0)
         c.save(); c.translate(dx, dy); (calque(c, fx, fy, al) if fx + fy > 0.5 else None)
         for i in range(n):
-            e = -ec if i < cp else ec
+            e = eg if i < cp else ed
             dessine_mot(c, m, x0 + e, y, h, self.col(el.get("couleur", "nuit")), sauf=[j for j in range(n) if j != i])
         if fx + fy > 0.5: c.restore()
         c.restore()
         if u <= 0.01: return
-        cx, cy = W / 2, y - h / 2; forme = lambda r: self._marches(cx, cy, r, r * rh, 46)
+        cy = y - h / 2; forme = lambda r: self._marches(cx, cy, r, r * rh, 46)
         c.drawPath(forme(R + 26), skia.Paint(AntiAlias=False, Color=self.col("nuit"))); c.save(); c.clipPath(forme(R), skia.ClipOp.kIntersect, False)
         im = el["images"]; kk = t - self.instant(sc, el["ouvre"], 0); j = int(kk / el.get("rythme", 0.16)) % len(im); g = image(self.chemin_projet(im[j]))
         z = max(2 * R / g.width(), 2 * R * rh / g.height()) * (1.06 + 0.05 * (kk / el.get("rythme", 0.16) % 1)); iw, ih = g.width() * z, g.height() * z

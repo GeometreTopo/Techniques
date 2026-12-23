@@ -50,7 +50,7 @@
     "type": "bandeau",
     "texte": "UN PIÈGE, NON.",
     "largeur": 900,
-    "y": 590,
+    "y": 612,
     "fond": "rouge",
     "debut": -1,
     "reste": true
@@ -336,7 +336,7 @@
     {
      "type": "bandeau",
      "texte": "PROPRIÉTAIRE",
-     "y": 1559,
+     "y": 1584,
      "debut": "@propriétaire.-0.08",
      "fond": "rouge"
     }
@@ -586,8 +586,8 @@
      "type": "ligne",
      "texte": "beau ?",
      "y": 1390,
-     "taille": 345,
-     "largeur": 1060,
+     "taille": 312,
+     "largeur": 1000,
      "couleur": "rouge",
      "debut": "@beau",
      "fin": "@fera-0.30"
@@ -1326,7 +1326,7 @@
      "x": 50,
      "aligne": "gauche",
      "taille": 170,
-     "debut": "@c'est",
+     "debut": 0.0,
      "couleur": "rouge"
     },
     {
@@ -1347,9 +1347,7 @@
      ],
      "rythme": 0.15,
      "coupe": 3,
-     "largeur": 570,
-     "rayon": 205,
-     "ecart": 1.12
+     "largeur": 540
     }
    ],
    "transition": "coupe",
