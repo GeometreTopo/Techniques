@@ -147,7 +147,7 @@ def cadrer(im, z=1.0, cx=0.5, cy=0.5, dx=0.0, dy=0.0, rot=0.0):
     """Recadre l'image (zoom z autour de (cx, cy) en fractions, décalage en pixels, rotation en degrés)."""
     if z == 1 and not dx and not dy and not rot: return im
     M = cv2.getRotationMatrix2D((cx * W, cy * H), rot, z); M[:, 2] += (W / 2 - cx * W + dx, H / 2 - cy * H + dy)
-    if not rot: M[0, 2] = min(0, max(W - z * W, M[0, 2])); M[1, 2] = min(0, max(H - z * H, M[1, 2]))       # jamais de bord vide
+    M[0, 2] = min(0, max(W - z * W, M[0, 2])); M[1, 2] = min(0, max(H - z * H, M[1, 2]))       # jamais de bord vide (la rotation reste minime)
     return cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_CUBIC if z > 1 else cv2.INTER_AREA, borderMode=cv2.BORDER_REFLECT)
 
 

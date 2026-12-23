@@ -1,0 +1,34 @@
+{
+ "titre": "Le piège : bande-annonce",
+ "graine": 15,
+ "note": "Film monté par film.py (images réelles et sols Blender) ; ce fichier ne sert qu'à la voix et à son contrôle.",
+ "voix": {
+  "fournisseur": "Qwen3-TTS (local, Apache 2.0)",
+  "modele": "voix-du-nord",
+  "demande": "« Utilise la nouvelle voix pour cette vidéo » (le propriétaire, 23 décembre 2026)"
+ },
+ "scenes": [
+  {
+   "sous_titre": "Un *terrain* se voit. Un *piège*, non."
+  },
+  {
+   "sous_titre": "Un même terrain peut être *vendu trois fois*."
+  },
+  {
+   "sous_titre": "On fera les papiers après ? *Arrêtez tout.*"
+  },
+  {
+   "sous_titre": "Une *borne*, ça se déplace."
+  },
+  {
+   "sous_titre": "Vous ne voyez pas le piège ? Le voir, c'est notre *métier*."
+  },
+  {
+   "sous_titre": "*Géomètre Topo* vérifie votre terrain, et suit votre projet.",
+   "note": "Prise de « Chez Géomètre Topo : Géomètre Topo vérifie… », coupée à 1,25 s."
+  },
+  {
+   "sous_titre": "Contactez-nous sur *WhatsApp*."
+  }
+ ]
+}

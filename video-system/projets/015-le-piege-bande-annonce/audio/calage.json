@@ -1,0 +1,131 @@
+{
+"note": "Calage commun à film.py et bande_son.py. scenes : première image (24 i/s) ; mots : instants mesurés sur la voix (s) ; voix : [fichier, instant, début, fin].",
+"scenes": [
+0,
+60,
+135,
+210,
+262,
+300,
+360,
+420,
+480,
+585
+],
+"total": 675,
+"mots": {
+"un2": 3.62,
+"piege": 3.75,
+"non": 4.44,
+"un3": 5.755,
+"meme": 5.855,
+"terrain3": 5.975,
+"peut": 6.375,
+"etre": 6.655,
+"vendu": 6.995,
+"trois": 7.535,
+"fois": 7.815,
+"on": 9.05,
+"fera": 9.27,
+"les": 9.53,
+"papiers": 9.71,
+"apres": 10.07,
+"arretez": 10.917,
+"tout": 11.397,
+"une": 12.7,
+"borne": 12.82,
+"ca": 13.3,
+"se6": 13.48,
+"deplace": 13.6,
+"vous": 15.15,
+"ne": 15.25,
+"voyez": 15.35,
+"pas": 15.65,
+"le6": 15.85,
+"piege7": 15.97,
+"le7": 16.83,
+"voir": 16.97,
+"cest": 17.54,
+"notre": 17.7,
+"metier": 17.9,
+"geometre": 20.05,
+"topo": 20.61,
+"verifie": 21.02,
+"votre9": 21.4,
+"terrain9": 21.62,
+"et": 22.61,
+"suit": 22.72,
+"votre9b": 22.86,
+"projet": 23.04,
+"contactez": 24.62,
+"whatsapp": 25.5
+},
+"voix": [
+[
+"scene01.mp3",
+0.3,
+0.4,
+1.72
+],
+[
+"scene01.mp3",
+3.5,
+2.0,
+3.44
+],
+[
+"scene02.mp3",
+5.645,
+0.25,
+2.64
+],
+[
+"scene03.mp3",
+8.95,
+0.04,
+1.7
+],
+[
+"scene03.mp3",
+10.817,
+1.8,
+2.64
+],
+[
+"scene04.mp3",
+12.6,
+0.66,
+2.4
+],
+[
+"scene05.mp3",
+15.03,
+0.0,
+2.4
+],
+[
+"scene05.mp3",
+17.5,
+2.4,
+3.44
+],
+[
+"scene06.mp3",
+20.0,
+1.25,
+3.34
+],
+[
+"scene06.mp3",
+22.49,
+3.34,
+4.48
+],
+[
+"scene07.mp3",
+24.51,
+0.15,
+1.76
+]
+]
+}
