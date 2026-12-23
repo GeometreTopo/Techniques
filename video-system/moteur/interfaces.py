@@ -160,7 +160,7 @@ class Interfaces:
         if el.get("emotion_apres"):
             te = self.instant(sc, el["emotion_apres"].get("debut"), None)
             if te is not None and t_sc >= te: emo = el["emotion_apres"]["emotion"]
-        graine = (hash(el.get("role", "")) % 7) * 0.37 + el.get("graine", 0)
+        graine = (sum(map(ord, el.get("role", ""))) % 7) * 0.37 + el.get("graine", 0)
         dessine_personne(c, x, y, taille, el.get("role", "acheteur"), emo, geste, t=self._T + graine, kg=kg,
                          miroir=el.get("miroir", False), alpha=a * clamp(k / 0.18), graine=graine)
         if el.get("nom"):

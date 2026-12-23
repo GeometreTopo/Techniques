@@ -249,7 +249,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   012 et vidéos de la Page), à sa demande : « récapitulatifs puissants […] synthèse grandiose sans tautologie », cinéma, lettres géantes,
   « propre style américain », textes qui apparaissent comme dans ses deux Reels de référence (Allsop : bloc qui tombe et rebondit,
   blanc gras + italique jaune ; Fad Edits : mots un à un, mot qui s'ouvre sur des images, rectangle qui devient un mot).
-  66 s. Effet signature : le mot TERRAIN debout au soleil, dont l'ombre dit PIÈGE. Chaque phrase porte un seul message, aucun
+  68 s. Effet signature : le mot TERRAIN debout au soleil, dont l'ombre dit PIÈGE. Chaque phrase porte un seul message, aucun
   n'est répété. Voix `pere-age` (celle de la 012, validée), musique et bruitages originaux (`bande_son.py`, `sons.sh`).
   Il a aussi demandé le recensement des commandes « / » utiles : `docs/PLUGINS.md`. **En attente de son avis** : ne pas la
   programmer avant qu'il le dise (prochaine place : samedi 9 janvier).

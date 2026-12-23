@@ -1499,7 +1499,8 @@
     }
    ],
    "transition": "coupe",
-   "degrades": 0
+   "degrades": 0,
+   "pause": 0.192
   },
   {
    "sous_titre": "Contactez-nous sur *WhatsApp*.",
