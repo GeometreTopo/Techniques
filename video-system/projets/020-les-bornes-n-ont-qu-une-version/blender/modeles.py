@@ -183,11 +183,47 @@ def montre(arm):
     return L
 
 
+def ourlet(corps):
+    """Jean droit : l'ourlet s'arrête sur la bottine (11 cm du sol) au lieu de couvrir la chaussure, et se resserre d'un cinquième."""
+    for v in corps.data.vertices:
+        if v.co.z < 0.42: g = 1 if v.co.x > 0 else -1; k = (v.co.z - 0.102) / 0.395; ax, ay = g * (0.117 - 0.008 * k), 0.015 - 0.031 * k; u = (0.42 - v.co.z) / 0.396; e = 1 - 0.20 * u ** 0.8; v.co = Vector((ax + (v.co.x - ax) * e, ay + (v.co.y - ay) * e, 0.42 - u * 0.310))
+
+
+def bottines(arm):
+    """Bottines de travail de sa planche : cuir gris sombre, semelle épaisse crantée, lacets, couture du bout."""
+    cuir, sem, lac = matiere("cuir", (0.050, 0.047, 0.044), 0.68), matiere("semelle", (0.085, 0.080, 0.074), 0.88), matiere("lacet", (0.020, 0.019, 0.018), 0.85); N, L = cuir.node_tree.nodes, cuir.node_tree.links; c = N.new("ShaderNodeTexCoord"); n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 38; n.inputs["Detail"].default_value = 9; n.inputs["Roughness"].default_value = 0.72; L.new(c.outputs["Object"], n.inputs[0])
+    b = N.new("ShaderNodeBump"); b.inputs["Strength"].default_value = 0.55; b.inputs["Distance"].default_value = 0.0035; L.new(n.outputs[0], b.inputs["Height"]); L.new(b.outputs[0], N["Principled BSDF"].inputs["Normal"]); q = N.new("ShaderNodeValToRGB"); q.color_ramp.elements[0].color = (0.032, 0.030, 0.029, 1); q.color_ramp.elements[1].color = (0.120, 0.098, 0.080, 1); q.color_ramp.elements[0].position, q.color_ramp.elements[1].position = 0.40, 0.85; L.new(n.outputs[0], q.inputs[0]); L.new(q.outputs[0], N["Principled BSDF"].inputs["Base Color"])          # cuir patiné, un peu de poussière
+    S = [-0.085, -0.080, -0.068, -0.045, -0.015, 0.015, 0.035, 0.055, 0.080, 0.110, 0.140, 0.165, 0.185, 0.198, 0.205]; LA = [0.012, 0.024, 0.032, 0.0375, 0.0385, 0.039, 0.040, 0.042, 0.0455, 0.050, 0.0515, 0.048, 0.039, 0.026, 0.012]; HA = [0.062, 0.092, 0.112, 0.134, 0.150, 0.156, 0.145, 0.126, 0.106, 0.089, 0.079, 0.072, 0.063, 0.052, 0.040]
+    T = np.linspace(-0.085, 0.205, 46); T = np.concatenate([[T[0]], T[1:-1], [T[-1]]]); w, h = np.interp(T, S, LA), np.interp(T, S, HA); f_ = np.float64([0.246, -0.969]); lat = np.float64([0.969, 0.246]); out = []
+    for g, cote in ((1, "L"), (-1, "R")):
+        pt = lambda s_, x, z: (g * (0.117 + f_[0] * s_ + lat[0] * x), 0.015 + f_[1] * s_ + lat[1] * x, z)
+        def surf(i, a): e = 2 / 2.7; ca, sa = math.cos(a), math.sin(a); return w[i] * math.copysign(abs(ca) ** e, ca), 0.026 + (h[i] - 0.026) * max(0.0, sa) ** e
+        m = 20; V = [pt(T[i], *surf(i, math.pi * j / m)) for i in range(len(T)) for j in range(m + 1)]; F = [(i * (m + 1) + j, i * (m + 1) + j + 1, (i + 1) * (m + 1) + j + 1, (i + 1) * (m + 1) + j)[::g] for i in range(len(T) - 1) for j in range(m)] + [tuple(range(m + 1))[::-g], tuple((len(T) - 1) * (m + 1) + j for j in range(m + 1))[::g]]; o1 = objet("tige-" + cote, V, F, cuir)
+        cont = [(T[i], w[i] + 0.0045) for i in range(len(T))] + [(T[i], -w[i] - 0.0045) for i in range(len(T) - 1, -1, -1)]; k = len(cont); V, F = [], []; Zs = (0.0, 0.004, 0.012, 0.0145, 0.024, 0.031)          # semelle : crans en bas, liseré en haut
+        for z in Zs:
+            for i, (s_, x) in enumerate(cont): cr = 0.0028 * (1 if (i // 1) % 2 else 0) if z < 0.013 else 0.0; b_ = z + (0.007 if z < 0.003 and -0.030 < s_ < 0.045 else 0); ds = 0.0045 * (int(s_ > 0.19) - int(s_ < -0.08)); V.append(pt(s_ + ds, x - math.copysign(cr + (0.002 if z > 0.03 else 0), x), b_))
+        for a_ in range(len(Zs) - 1): F += [(a_ * k + i, a_ * k + (i + 1) % k, (a_ + 1) * k + (i + 1) % k, (a_ + 1) * k + i)[::g] for i in range(k)]
+        F += [tuple(range(k))[::-g], tuple((len(Zs) - 1) * k + i for i in range(k))[::g]]; o2 = objet("semelle-" + cote, V, F, sem, lisse=False)
+        def tube(P, r_, mat, nom, n_=6):
+            P = [Vector(p) for p in P]; V, F = [], []
+            for i, p in enumerate(P):
+                d = (P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]).normalized(); u = d.orthogonal().normalized() if i == 0 else (u - d * u.dot(d)).normalized(); v = d.cross(u); V += [tuple(p + (u * math.cos(2 * math.pi * a / n_) + v * math.sin(2 * math.pi * a / n_)) * r_) for a in range(n_)]
+            F = [(i * n_ + a, i * n_ + (a + 1) % n_, (i + 1) * n_ + (a + 1) % n_, (i + 1) * n_ + a) for i in range(len(P) - 1) for a in range(n_)]; return objet(nom, V, F, mat)
+        ligne = lambda s0, s1, a0, a1, dz=0.0012: [(lambda i, a: (lambda x, z: pt(T[i], x * 1.02, z + dz))(*surf(i, a)))(int(np.argmin(abs(T - (s0 + (s1 - s0) * q)))), a0 + (a1 - a0) * q) for q in np.linspace(0, 1, 9)]; L_ = [o1, o2]
+        for i in range(5): s0 = 0.040 + 0.014 * i; L_ += [tube(ligne(s0, s0 + 0.014, 1.05, 2.09), 0.0021, lac, f"lacet{i}{cote}"), tube(ligne(s0 + 0.014, s0, 1.05, 2.09, 0.0020), 0.0021, lac, f"lacet{i}{cote}b")]
+        L_ += [tube(ligne(0.142, 0.142, 0.12, 3.02, 0.0004), 0.0011, cuir, "bout" + cote), tube(ligne(-0.030, -0.030, 0.12, 3.02, 0.0004), 0.0010, cuir, "talon" + cote)]
+        for o in L_:                                                    # le bout suit l'os des orteils
+            G = {b: o.vertex_groups.new(name=f"Bip01 {cote} {b}") for b in ("Foot", "Toe0")}
+            for v in o.data.vertices: s_ = (g * v.co.x - 0.117) * f_[0] + (v.co.y - 0.015) * f_[1]; t = min(1.0, max(0.0, (s_ - 0.105) / 0.045)); G["Foot"].add([v.index], 1 - t, "REPLACE"); G["Toe0"].add([v.index], t, "REPLACE")
+            md = o.modifiers.new("squelette", "ARMATURE"); md.object = arm; o.parent = arm; o.matrix_parent_inverse = arm.matrix_world.inverted(); out.append(o)
+    return out
+
+
 def homme():
-    a, corps = fbx(RB + "Avatars/Adults/Male_Adult_11/Export/Male_Adult_11.fbx"); b, tete = fbx(RB + "Avatars/Adults/Male_Adult_12/Export/Male_Adult_12.fbx"); a.name = "Homme"; garder(corps, lambda m, c, uv: m == 0); garder(tete, lambda m, c, uv: m == 1)
+    a, corps = fbx(RB + "Avatars/Adults/Male_Adult_11/Export/Male_Adult_11.fbx"); b, tete = fbx(RB + "Avatars/Adults/Male_Adult_12/Export/Male_Adult_12.fbx"); a.name = "Homme"; chaussure = lambda c, uv: c.z < 0.25 and (lambda q, v: (156 < q < 226 and v > 486) or (156 < q < 272 and v > 598))(min(uv.x, 1 - uv.x) * 700, (1 - uv.y) * 700); garder(corps, lambda m, c, uv: m == 0 and not chaussure(c, uv)); ourlet(corps); garder(tete, lambda m, c, uv: m == 1)
     for o, t, n, s in ((corps, "corps.jpg", "corps-n.png", 0.02), (tete, "tete.jpg", "tete-n.png", 0.06)):
         o.data.materials.clear(); o.data.materials.append(matiere(o.name, tex=t, normale=n, rug=0.62, sss=s)); o.data.polygons.foreach_set("material_index", [0] * len(o.data.polygons))
         for m in o.modifiers:
             if m.type == "ARMATURE": m.object = a
         o.parent = a; o.matrix_parent_inverse = a.matrix_world.inverted()
-    bpy.data.objects.remove(b); corps.name, tete.name = "corps", "tete"; a.animation_data_clear(); return a, [corps, tete, gilet(corps, a), *casquette(a), *montre(a)]
+    bpy.data.objects.remove(b); corps.name, tete.name = "corps", "tete"; a.animation_data_clear(); return a, [corps, tete, gilet(corps, a), *casquette(a), *montre(a), *bottines(a)]

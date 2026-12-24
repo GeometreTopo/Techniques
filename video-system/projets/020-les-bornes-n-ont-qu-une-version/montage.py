@@ -34,9 +34,12 @@ def flou_mouvement(av, im, ap, obturateur=0.5, n=4):
 
 
 def etalonner(im):
-    """Verts un peu plus jaunes et moins vifs (ceux de ses photos), courbe douce, lumières chaudes, ombres neutres."""
-    h = cv2.cvtColor(im, cv2.COLOR_RGB2HSV).astype(np.float32); v = np.clip(1 - np.abs(h[..., 0] - 52) / 24, 0, 1); h[..., 0] -= 4.5 * v; h[..., 1] *= 1 - 0.14 * v; f = cv2.cvtColor(np.clip(h, 0, [179, 255, 255]).astype(np.uint8), cv2.COLOR_HSV2RGB).astype(np.float32) / 255
-    f = f + 0.10 * (f - 0.5) * (1 - np.abs(2 * f - 1)) * 2; l = f.mean(2, keepdims=True); f *= 1 + (np.float32([1.035, 1.0, 0.955]) - 1) * np.clip(l * 1.5 - 0.25, 0, 1); return np.clip(f * 255 + 0.5, 0, 255).astype(np.uint8)
+    """Verts un peu plus jaunes et moins vifs (ceux de ses photos), gilet fluorescent, courbe douce, lumières chaudes, ombres débouchées."""
+    f = im.astype(np.float32); g, vert = f[..., 0] / (f[..., 1] + 1), f[..., 2] / (f[..., 1] + 1)
+    gilet = np.clip((g - 0.80) / 0.06, 0, 1) * np.clip((1.04 - g) / 0.04, 0, 1) * np.clip((0.74 - vert) / 0.10, 0, 1) * np.clip((f[..., 1] - 70) / 40, 0, 1); gilet = cv2.GaussianBlur(gilet, (0, 0), 0.8)          # rouge ≈ vert, peu de bleu : le gilet, pas les feuilles
+    h = cv2.cvtColor(im, cv2.COLOR_RGB2HSV).astype(np.float32); v = np.clip(1 - np.abs(h[..., 0] - 52) / 24, 0, 1) * (1 - gilet); h[..., 0] -= 4.5 * v; h[..., 1] *= 1 - 0.14 * v; f = cv2.cvtColor(np.clip(h, 0, [179, 255, 255]).astype(np.uint8), cv2.COLOR_HSV2RGB).astype(np.float32) / 255
+    f = f ** 0.94; f = f + 0.10 * (f - 0.5) * (1 - np.abs(2 * f - 1)) * 2; l = f.mean(2, keepdims=True); f *= 1 + (np.float32([1.03, 1.0, 0.965]) - 1) * np.clip(l * 1.5 - 0.25, 0, 1)
+    k = gilet[..., None]; f = f * (1 - k) + f * np.float32([0.965, 1.045, 0.40]) * k; return np.clip(f * 255 + 0.5, 0, 255).astype(np.uint8)
 
 
 def lire(d, p, f, pas=1):
