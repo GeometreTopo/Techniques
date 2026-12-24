@@ -6,22 +6,25 @@
   "etat": "SCHEDULED",
   "video_id": "1155288013794641",
   "lien": "https://www.facebook.com/reel/1155288013794641/",
-  "heure": "2026-12-29T18:00:00+01:00",
+  "heure": "2027-01-20T18:00:00+01:00",
   "empreinte": "d026476e937aa12b",
-  "fichier": "sortie/019-le-tour-du-terrain-en-foret/publication-meta.mp4"
+  "fichier": "sortie/019-le-tour-du-terrain-en-foret/publication-meta.mp4",
+  "attente": "repoussée le 24 décembre : le propriétaire valide d'abord"
  },
  {
   "date": "2026-12-24T19:07:08+01:00",
   "reseau": "instagram",
-  "etat": "PROGRAMME_BUFFER",
+  "etat": "BROUILLON_BUFFER",
   "buffer": "6b2d5f3d780f48bf2a758269",
-  "heure": "2026-12-29T18:00:00+01:00"
+  "heure": "2026-12-29T18:00:00+01:00",
+  "attente": "mise en brouillon le 24 décembre : le propriétaire valide d'abord"
  },
  {
   "date": "2026-12-24T19:07:08+01:00",
   "reseau": "tiktok",
-  "etat": "PROGRAMME_BUFFER",
+  "etat": "BROUILLON_BUFFER",
   "buffer": "6b2d5f3e61e424a9f8ac5386",
-  "heure": "2026-12-29T18:00:00+01:00"
+  "heure": "2026-12-29T18:00:00+01:00",
+  "attente": "mise en brouillon le 24 décembre : le propriétaire valide d'abord"
  }
 ]

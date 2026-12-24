@@ -12,6 +12,8 @@ Claude lit ce fichier au début de chaque session. Il contient le protocole de t
 - **Cycle quotidien autonome (son mandat du 24 décembre 2026)** : chaque nuit à 3 h, heure du Cameroun, chercher, choisir, produire, contrôler et **programmer
   une vidéo originale par jour**, sans rien lui faire valider : « Ne me demande pas mon avis avant de programmer une vidéo. » Protocole à suivre à la lettre :
   `video-system/docs/CYCLE-QUOTIDIEN.md`. Mémoire du cycle : `video-system/journal/` (`historique.md`, `sujets.md`, un compte rendu par jour).
+  **Exception du 24 décembre 2026** : la vidéo du **29 décembre** ne part qu'avec son accord (« je dois d'abord la valider, sinon la faire plutôt avec le style « figé » »). La 019 est en attente partout ; la 020 lui est
+  envoyée pour validation ; s'il la refuse, la refaire en style **Figé**. Un brouillon marqué « attente » dans `tiktok/calendrier.json` ne se bascule jamais.
 - **« Le catalogue de styles »** : quand il le demande, `python3 video-system/moteur/styles.py`, puis lui envoyer la planche, le film (`sortie/styles/`) et la liste
   avec le « pourquoi » de chacun (`marque/styles/CATALOGUE.md`). Il a nommé **Figé**, **Carte**, **Classique** et **Illustrepolice** (lettres géantes, vidéo 014) ; nous avons
   nommé Drone, Terrain, Bande-annonce, Maquette, Épuré, Dossier, Dessin animé, Guide et Pas à pas. S'il cite un style avec son texte, la vidéo se fait dans ce style.
@@ -323,6 +325,10 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   marche pendant que le plan se dessine). 20 s, **sans voix**, style « Pas à pas » : son avatar au casque jaune (`marque/personnages/homme-gnss/`), plans animés par Cosmos 3 et Wan 2.2, nouvel élément `carnet`
   (le plan se trace, 936 m² à la fin, « Exemple »). Ses corrections : « Il tient un GNSS » (jamais de canne rouge et blanche dans ses mains), « Le modèle de borne » (gros plan : la pointe se pose sur le
   fer, puis la caméra recule ; `borne.py`). Ses vues de dos d'un homme à la casquette noire (`marque/personnages/homme-casquette/`) sont gardées pour un film à part. Programmée le 29 décembre.
+- `020-les-bornes-n-ont-qu-une-version` (24 décembre 2026) : « Nous allons tout recommencer cette vidéo […] toute la scène grâce à Blender […] le personnage doit être le même durant toute la vidéo, le géomètre lève les
+  bornes l'une après l'autre […] éviter les textes inutiles, ça étouffe […] pas besoin de dire ce que fait le géomètre […] je compte sur toi pour la fidélité, c'est la consigne pour noter les différents résultats ». Scène
+  entière dans Blender 5.2 d'après ses planches (homme à la casquette noire, GNSS Hi-Target, borne, forêt et maïs) : neuf plans, 27 s, aucun texte sauf le logo et le numéro, voix E qui parle d'autre chose. Tout se refait
+  avec `blender/` et `montage.py` (`NOTES.md` : méthode, pièges, prix de Happy Wan). Comparatif avec les outils d'IA gratuits à noter sur la **fidélité** ; second avis possible par `juge.py` (Gemini, clé Google).
 - **014 programmée le 25 décembre** par le cycle, voix de grand-père : c'est la version qu'il a aimée (« 014 est mieux ») ; la voix a été réalignée avant.
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.

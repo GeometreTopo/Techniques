@@ -17,7 +17,8 @@ Une seule tâche planifiée lance le cycle, chaque nuit à 2 h 58 (`CRON_TZ=Afri
 1. `git fetch` puis fusion simple ; `bash installer.sh`, `installer-voix-libre.sh`, `installer-voix-studio.sh`, `installer-plugins.sh` (rien à faire si le conteneur est le même).
 2. Buffer, `list_posts` (`scheduled`, `draft`, `error`) : traiter toute erreur ; `python3 moteur/publier.py --rattrapage` (Reels Instagram manqués) ; noter les liens des vidéos
    parues dans `projets/<p>/publications.json`.
-3. TikTok : dès qu'une place se libère (10 publications programmées au plus), basculer le brouillon le plus proche : `edit_post`, `saveToDraft: false`,
+3. **Ne jamais basculer un brouillon marqué « attente » dans `tiktok/calendrier.json`** (il attend l'accord du propriétaire ; au 24 décembre : celui du 29).
+   TikTok : dès qu'une place se libère (10 publications programmées au plus), basculer le brouillon le plus proche : `edit_post`, `saveToDraft: false`,
    `mode: customScheduled`, même date, `metadata.tiktok.isBrandOrganic: true`.
 4. `python3 moteur/statistiques.py --jours 14`, et `TIKTOK_LIST_VIDEOS` (Composio) : vues, durée regardée, part des gens encore là à 3 s et à 10 s, partages, commentaires.
    Écrire **une leçon** dans le compte rendu : pourquoi cela a marché, ou non, et ce qu'on change. Ne pas recopier une vidéo qui a marché.

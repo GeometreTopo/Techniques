@@ -14,7 +14,8 @@
 | 007 | 26 déc. | Avoir l'argent ne suffit pas : les étapes du morcellement | Carte | la sienne, copiée | programmée |
 | 018 | 27 déc. | Au vendeur trop pressé, une phrase : « Rendez-vous chez le notaire » ; le faux disparaît, le vrai vient | Figé | E | programmée |
 | 008 | 28 déc. | Terrain perdu, dette maintenue : vérifier avant d'emprunter | Dossier | la sienne | programmée |
-| 019 | 29 déc. | Un tour de votre terrain, et le plan se dessine : quatre bornes, une surface | Pas à pas | aucune (musique et forêt) | programmée |
+| 019 | (29 déc.) | Un tour de votre terrain, et le plan se dessine : quatre bornes, une surface | Pas à pas | aucune (musique et forêt) | **en attente** : à refaire, voir 020 |
+| 020 | 29 déc., **s'il la valide** | Le vendeur a sa version, les bornes n'en ont qu'une : « Avant de payer, faites-les parler » | Blender réaliste (sinon Figé) | E | **à valider par lui** |
 | 009 | 30 déc. | Un titre foncier peut être retiré | Dossier | la sienne | programmée |
 | 010 | 2 janv. 2027 | La clause d'inaliénabilité : lire le certificat avant de payer | Dessin animé | la sienne | programmée |
 | 011 | 4 janv. | L'immatriculation directe, étape par étape | Guide | la sienne | programmée |
