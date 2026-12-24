@@ -1,0 +1,54 @@
+{
+ "mots": [
+  {
+   "mot": "«",
+   "debut": 0.06,
+   "fin": 0.06
+  },
+  {
+   "mot": "Payez",
+   "debut": 0.06,
+   "fin": 0.22
+  },
+  {
+   "mot": "en",
+   "debut": 0.22,
+   "fin": 0.32
+  },
+  {
+   "mot": "liquide,",
+   "debut": 0.32,
+   "fin": 0.76
+  },
+  {
+   "mot": "je",
+   "debut": 0.8,
+   "fin": 1.0
+  },
+  {
+   "mot": "repars",
+   "debut": 1.0,
+   "fin": 1.38
+  },
+  {
+   "mot": "ce",
+   "debut": 1.38,
+   "fin": 1.48
+  },
+  {
+   "mot": "soir",
+   "debut": 1.48,
+   "fin": 1.963
+  },
+  {
+   "mot": "!",
+   "debut": 1.963,
+   "fin": 1.963
+  },
+  {
+   "mot": "»",
+   "debut": 1.963,
+   "fin": 1.963
+  }
+ ]
+}

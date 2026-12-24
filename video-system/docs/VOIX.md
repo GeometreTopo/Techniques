@@ -67,3 +67,15 @@ le déclencher sur un mot plus tôt, ou ajouter `"pause": 0.5` à la scène.
 
 Sans voix, le moteur produit une maquette animée (musique seule, durées estimées) : utile pour valider
 le visuel avant de dépenser des crédits.
+
+## Google AI Studio (Gemini 3.8 TTS) : voix gratuites à essayer
+Demandé par le propriétaire le 24 décembre 2026 ; pages officielles lues le même jour (aistudio.google.com/docs : pricing, terms, speech-generation).
+- **Offre gratuite** : `gemini-3.8-flash-tts` et `gemini-3.8-flash-lite-tts` sont « Free of charge ». Usage « for professional or business purposes », Google « won't claim ownership over that content » ;
+  aucune interdiction de publier trouvée, contrairement à ElevenLabs et à Fish en gratuit. Nombre d'appels par jour non publié : le lire dans AI Studio.
+- **Contrepartie** : Google garde et fait relire ce qu'on envoie en gratuit. N'envoyer que le texte d'une vidéo destinée au public : jamais de client, de plan ni de document.
+- **Clé** : créée par le propriétaire sur aistudio.google.com/apikey, donnée seulement par le formulaire sécurisé (`request_credential`, hôte `generativelanguage.googleapis.com`, en-tête `x-goog-api-key`).
+- **Voix** : 30 voix de studio, et des centaines d'autres à filtrer : `GET /v1beta/voices` (langue `fr-FR`, genre, hauteur, contexte). Une voix peut aussi se décrire par un texte (« voice design »).
+- **Appel** : `POST /v1beta/interactions`, `{"model": "gemini-3.8-flash-tts", "input": [{"type": "user_input", "content": [{"type": "text", "text": "…", "annotations": [{"type": "speech_metadata",
+  "style": "…"}]}]}], "response_format": {"type": "audio"}, "generation_config": {"speech_config": [{"voice": "…"}]}}` ; le WAV est en base64 dans `steps[].content[].data`.
+- **Premier essai à faire** : le texte de la 018 avec quatre voix de femme en français, envoyées au propriétaire à côté de la voix E. Le contrôle reste le même (`controle_voix.py`), et l'alignement mot à mot
+  passe par Whisper (`voix_libre.py` : une phrase par fichier).

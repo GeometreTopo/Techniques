@@ -1,0 +1,339 @@
+{
+ "words": [
+  {
+   "text": "Le",
+   "start": 0.0,
+   "end": 0.1
+  },
+  {
+   "text": "vendeur",
+   "start": 0.1,
+   "end": 0.48
+  },
+  {
+   "text": "est",
+   "start": 0.48,
+   "end": 0.54
+  },
+  {
+   "text": "trop",
+   "start": 0.54,
+   "end": 0.74
+  },
+  {
+   "text": "pressé",
+   "start": 0.74,
+   "end": 1.16
+  },
+  {
+   "text": "Dites-lui",
+   "start": 1.26,
+   "end": 2.16
+  },
+  {
+   "text": "cette",
+   "start": 2.16,
+   "end": 2.36
+  },
+  {
+   "text": "phrase.",
+   "start": 2.36,
+   "end": 2.66
+  },
+  {
+   "text": "Payé",
+   "start": 3.3,
+   "end": 3.78
+  },
+  {
+   "text": "en",
+   "start": 3.78,
+   "end": 3.88
+  },
+  {
+   "text": "liquide,",
+   "start": 3.88,
+   "end": 4.32
+  },
+  {
+   "text": "je",
+   "start": 4.36,
+   "end": 4.56
+  },
+  {
+   "text": "repars",
+   "start": 4.56,
+   "end": 4.94
+  },
+  {
+   "text": "ce",
+   "start": 4.94,
+   "end": 5.04
+  },
+  {
+   "text": "soir.",
+   "start": 5.04,
+   "end": 5.34
+  },
+  {
+   "text": "Répondez.",
+   "start": 6.2,
+   "end": 6.68
+  },
+  {
+   "text": "D'accord,",
+   "start": 6.7,
+   "end": 7.18
+  },
+  {
+   "text": "rendez-vous",
+   "start": 7.42,
+   "end": 8.06
+  },
+  {
+   "text": "chez",
+   "start": 8.06,
+   "end": 8.2
+  },
+  {
+   "text": "le",
+   "start": 8.2,
+   "end": 8.34
+  },
+  {
+   "text": "notaire.",
+   "start": 8.34,
+   "end": 8.66
+  },
+  {
+   "text": "Le",
+   "start": 9.02,
+   "end": 9.5
+  },
+  {
+   "text": "faux",
+   "start": 9.5,
+   "end": 9.74
+  },
+  {
+   "text": "vendeur,",
+   "start": 9.74,
+   "end": 10.24
+  },
+  {
+   "text": "lui,",
+   "start": 10.24,
+   "end": 10.38
+  },
+  {
+   "text": "disparaît.",
+   "start": 10.48,
+   "end": 11.06
+  },
+  {
+   "text": "Le",
+   "start": 11.4,
+   "end": 11.88
+  },
+  {
+   "text": "vrai",
+   "start": 11.88,
+   "end": 12.14
+  },
+  {
+   "text": "vendeur",
+   "start": 12.14,
+   "end": 12.6
+  },
+  {
+   "text": "vous",
+   "start": 12.6,
+   "end": 12.7
+  },
+  {
+   "text": "suit,",
+   "start": 12.7,
+   "end": 12.98
+  },
+  {
+   "text": "même",
+   "start": 13.06,
+   "end": 13.42
+  },
+  {
+   "text": "pressé.",
+   "start": 13.42,
+   "end": 13.88
+  },
+  {
+   "text": "Car",
+   "start": 14.26,
+   "end": 14.74
+  },
+  {
+   "text": "sans",
+   "start": 14.74,
+   "end": 14.94
+  },
+  {
+   "text": "notaire,",
+   "start": 14.94,
+   "end": 15.42
+  },
+  {
+   "text": "la",
+   "start": 15.54,
+   "end": 15.94
+  },
+  {
+   "text": "vente",
+   "start": 15.94,
+   "end": 16.22
+  },
+  {
+   "text": "d'un",
+   "start": 16.22,
+   "end": 16.4
+  },
+  {
+   "text": "terrain",
+   "start": 16.4,
+   "end": 16.62
+  },
+  {
+   "text": "est",
+   "start": 16.62,
+   "end": 16.84
+  },
+  {
+   "text": "nulle,",
+   "start": 16.84,
+   "end": 17.28
+  },
+  {
+   "text": "c'est",
+   "start": 17.28,
+   "end": 17.72
+  },
+  {
+   "text": "la",
+   "start": 17.72,
+   "end": 17.78
+  },
+  {
+   "text": "loi.",
+   "start": 17.78,
+   "end": 18.0
+  },
+  {
+   "text": "Et",
+   "start": 18.4,
+   "end": 18.88
+  },
+  {
+   "text": "payé",
+   "start": 18.88,
+   "end": 19.2
+  },
+  {
+   "text": "par",
+   "start": 19.2,
+   "end": 19.3
+  },
+  {
+   "text": "virement,",
+   "start": 19.3,
+   "end": 19.66
+  },
+  {
+   "text": "en",
+   "start": 19.76,
+   "end": 20.06
+  },
+  {
+   "text": "liquide,",
+   "start": 20.06,
+   "end": 20.54
+  },
+  {
+   "text": "l'impôt",
+   "start": 20.56,
+   "end": 21.1
+  },
+  {
+   "text": "du",
+   "start": 21.1,
+   "end": 21.22
+  },
+  {
+   "text": "vendeur",
+   "start": 21.22,
+   "end": 21.56
+  },
+  {
+   "text": "double.",
+   "start": 21.56,
+   "end": 21.72
+  },
+  {
+   "text": "Avant",
+   "start": 22.18,
+   "end": 22.66
+  },
+  {
+   "text": "de",
+   "start": 22.66,
+   "end": 22.8
+  },
+  {
+   "text": "payer,",
+   "start": 22.8,
+   "end": 23.02
+  },
+  {
+   "text": "faites",
+   "start": 23.24,
+   "end": 23.72
+  },
+  {
+   "text": "vérifier",
+   "start": 23.72,
+   "end": 24.18
+  },
+  {
+   "text": "le",
+   "start": 24.18,
+   "end": 24.3
+  },
+  {
+   "text": "terrain.",
+   "start": 24.3,
+   "end": 24.54
+  },
+  {
+   "text": "Géomètre",
+   "start": 25.38,
+   "end": 25.86
+  },
+  {
+   "text": "Topo,",
+   "start": 25.86,
+   "end": 26.32
+  },
+  {
+   "text": "écrivez-nous",
+   "start": 26.38,
+   "end": 27.02
+  },
+  {
+   "text": "sur",
+   "start": 27.02,
+   "end": 27.22
+  },
+  {
+   "text": "WhatsApp.",
+   "start": 27.22,
+   "end": 27.5
+  }
+ ]
+}

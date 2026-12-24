@@ -12,6 +12,7 @@
 | 017 | 24 déc. | Les anciens connaissent les limites du terrain : faites-en un plan pendant qu'ils peuvent les montrer | Figé | E | programmée |
 | 014 | 25 déc. | Un terrain se voit, un piège non : synthèse de nos conseils | Illustrepolice | grand-père | programmée |
 | 007 | 26 déc. | Avoir l'argent ne suffit pas : les étapes du morcellement | Carte | la sienne, copiée | programmée |
+| 018 | 27 déc. | Au vendeur trop pressé, une phrase : « Rendez-vous chez le notaire » ; le faux disparaît, le vrai vient | Figé | E | programmée |
 | 008 | 28 déc. | Terrain perdu, dette maintenue : vérifier avant d'emprunter | Dossier | la sienne | programmée |
 | 009 | 30 déc. | Un titre foncier peut être retiré | Dossier | la sienne | programmée |
 | 010 | 2 janv. 2027 | La clause d'inaliénabilité : lire le certificat avant de payer | Dessin animé | la sienne | programmée |

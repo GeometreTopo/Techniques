@@ -1,0 +1,29 @@
+{
+ "mots": [
+  {
+   "mot": "Le",
+   "debut": 0.06,
+   "fin": 0.134
+  },
+  {
+   "mot": "faux",
+   "debut": 0.17,
+   "fin": 0.374
+  },
+  {
+   "mot": "vendeur,",
+   "debut": 0.374,
+   "fin": 0.874
+  },
+  {
+   "mot": "lui,",
+   "debut": 0.874,
+   "fin": 1.014
+  },
+  {
+   "mot": "disparaît.",
+   "debut": 1.114,
+   "fin": 1.768
+  }
+ ]
+}

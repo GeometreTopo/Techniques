@@ -112,6 +112,14 @@ Police : Mona Sans, largeur variable, lettres serrées ; italique : Playfair Dis
   "distance", "altitude", "cap", "zoom", "ecran"}]}`.
 - Mona Sans : écrire en capitales (ses minuscules accentuées ne sortent pas de skia).
 
+### Carnet de terrain (`carnet`, vidéo 019, `moteur/carnet.py`)
+L'écran d'un carnet de terrain dans un coin : le plan se trace côté après côté pendant que l'on marche, chaque borne arrive à son instant, puis la surface s'affiche et la carte prend l'écran.
+```json
+{"type": "carnet", "rect": [36, 210, 400, 560], "rect_grand": [120, 250, 840, 1176], "points": [[0, 0], [31.6, 3.4], [34.2, 29.8], [2.9, 33.1]], "leves": [0.6, 4.4, 8.4, 12.2, 15.0], "grand": 15.5, "exemple": true}
+```
+`points` en mètres, dans l'ordre de la marche ; `leves` : l'instant de chaque borne, puis le retour à la première (secondes ou `"@mot"`). Longueurs et surface sont calculées. `exemple` reste obligatoire
+quand les mesures sont inventées.
+
 ### Personnages figés (style « figé », `moteur/fige.py`, `marque/personnages/`)
 Des personnages en papier découpé, contour blanc : chaque pose est immobile, le mouvement vient du découpage que l'on déplace. Nom et idée du
 propriétaire (24 décembre 2026). Pour son avatar (`geometre`) et, plus tard, pour les scènes à plusieurs personnages (notaire, vendeur…).

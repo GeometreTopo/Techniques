@@ -1,0 +1,39 @@
+{
+ "mots": [
+  {
+   "mot": "Avant",
+   "debut": 0.06,
+   "fin": 0.174
+  },
+  {
+   "mot": "de",
+   "debut": 0.174,
+   "fin": 0.314
+  },
+  {
+   "mot": "payer,",
+   "debut": 0.314,
+   "fin": 0.818
+  },
+  {
+   "mot": "faites",
+   "debut": 0.948,
+   "fin": 1.234
+  },
+  {
+   "mot": "vérifier",
+   "debut": 1.234,
+   "fin": 1.694
+  },
+  {
+   "mot": "le",
+   "debut": 1.694,
+   "fin": 1.814
+  },
+  {
+   "mot": "terrain.",
+   "debut": 1.814,
+   "fin": 2.22
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+[
+ {
+  "date": "2026-12-24T16:59:35+01:00",
+  "reseau": "facebook",
+  "type": "reel",
+  "etat": "SCHEDULED",
+  "video_id": "1537966644962063",
+  "lien": "https://www.facebook.com/reel/1537966644962063/",
+  "heure": "2026-12-27T18:00:00+01:00",
+  "empreinte": "dbf0088c8d452e4f",
+  "fichier": "sortie/018-le-vendeur-presse/publication-meta.mp4"
+ },
+ {
+  "date": "2026-12-24T17:00:04+01:00",
+  "reseau": "instagram",
+  "etat": "PROGRAMME_BUFFER",
+  "buffer": "6b2d417ca2e9933895ef4a72",
+  "heure": "2026-12-27T18:00:00+01:00"
+ },
+ {
+  "date": "2026-12-24T17:00:04+01:00",
+  "reseau": "tiktok",
+  "etat": "PROGRAMME_BUFFER",
+  "buffer": "6b2d417c9b795f9a8dac442d",
+  "heure": "2026-12-27T18:00:00+01:00"
+ }
+]

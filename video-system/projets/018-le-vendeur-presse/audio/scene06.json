@@ -1,0 +1,64 @@
+{
+ "mots": [
+  {
+   "mot": "Car",
+   "debut": 0.06,
+   "fin": 0.125
+  },
+  {
+   "mot": "sans",
+   "debut": 0.17,
+   "fin": 0.325
+  },
+  {
+   "mot": "notaire,",
+   "debut": 0.325,
+   "fin": 0.954
+  },
+  {
+   "mot": "la",
+   "debut": 1.251,
+   "fin": 1.325
+  },
+  {
+   "mot": "vente",
+   "debut": 1.361,
+   "fin": 1.605
+  },
+  {
+   "mot": "d'un",
+   "debut": 1.605,
+   "fin": 1.785
+  },
+  {
+   "mot": "terrain",
+   "debut": 1.785,
+   "fin": 2.005
+  },
+  {
+   "mot": "est",
+   "debut": 2.005,
+   "fin": 2.225
+  },
+  {
+   "mot": "nulle.",
+   "debut": 2.225,
+   "fin": 2.749
+  },
+  {
+   "mot": "C'est",
+   "debut": 2.96,
+   "fin": 3.105
+  },
+  {
+   "mot": "la",
+   "debut": 3.105,
+   "fin": 3.165
+  },
+  {
+   "mot": "loi.",
+   "debut": 3.165,
+   "fin": 3.49
+  }
+ ]
+}

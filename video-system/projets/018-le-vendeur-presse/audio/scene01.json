@@ -1,0 +1,49 @@
+{
+ "mots": [
+  {
+   "mot": "Le",
+   "debut": 0.0,
+   "fin": 0.1
+  },
+  {
+   "mot": "vendeur",
+   "debut": 0.1,
+   "fin": 0.48
+  },
+  {
+   "mot": "est",
+   "debut": 0.48,
+   "fin": 0.54
+  },
+  {
+   "mot": "trop",
+   "debut": 0.54,
+   "fin": 0.74
+  },
+  {
+   "mot": "pressé",
+   "debut": 0.74,
+   "fin": 1.35
+  },
+  {
+   "mot": "?",
+   "debut": 1.35,
+   "fin": 1.836
+  },
+  {
+   "mot": "Dites-lui",
+   "debut": 1.836,
+   "fin": 2.16
+  },
+  {
+   "mot": "cette",
+   "debut": 2.16,
+   "fin": 2.36
+  },
+  {
+   "mot": "phrase.",
+   "debut": 2.36,
+   "fin": 2.927
+  }
+ ]
+}

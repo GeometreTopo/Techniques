@@ -415,8 +415,10 @@ def main():
                     help="créer projets/<p>/instagram.mp4 (copie légère aux normes Instagram, à versionner et pousser)")
     ap.add_argument("--url", help="Instagram : adresse publique de la vidéo (video_url) au lieu de l'envoi direct")
     ap.add_argument("--encore", action="store_true", help="republier une vidéo déjà publiée")
+    ap.add_argument("--ia", action="store_true", help="vidéo réaliste générée par IA : mention « infos IA » demandée par Meta")
     ap.add_argument("--rendre", action="store_true", help="refaire le rendu final s'il manque (session neuve)")
     a = ap.parse_args()
+    if a.ia: CFG["etiquette_ia"] = True
     if a.rattrapage:
         retard, echec = list(en_retard()), False
         if not retard: print("instagram : rien en retard")

@@ -1,0 +1,20 @@
+{
+ "note": "Plan tiré du Google Drive du propriétaire (dossier de l'entreprise, relié par Composio le 24 décembre 2026) ; original non versionné. Aucun visage. Préparer : python3 -I moteur/medias.py preparer projets/018-le-vendeur-presse --sources DOSSIER",
+ "etalonnage": "eq=contrast=1.05:saturation=1.12:gamma=1.04",
+ "crf": 26,
+ "plans": {
+  "recepteur": {
+   "source": "20260718_120101.mp4",
+   "debut": 0.0,
+   "fin": 2.45,
+   "recadrage": [
+    490,
+    0,
+    607,
+    1080
+   ],
+   "inverse": true,
+   "vitesse": 0.8
+  }
+ }
+}

@@ -20,6 +20,7 @@ from chantier import ChantierElements
 from reel import Reel
 from geant import Geant
 from fige import Fige
+from carnet import Carnet
 from sons import synth_musique, piste_bruitages
 
 W, H = 1080, 1920
@@ -32,7 +33,7 @@ from outils import _img
 MONDE_TYPES = ("trace", "cloture", "surbrillance", "emprise", "fil", "panneau")
 
 # ------------------------------------------------------------------ moteur
-class Video(Interfaces, ChantierElements, Reel, Geant, Fige):
+class Video(Interfaces, ChantierElements, Reel, Geant, Fige, Carnet):
     def __init__(self, dossier, brouillon=False):
         self.dossier = os.path.abspath(dossier); self.brouillon = brouillon
         self.sb = json.load(open(os.path.join(self.dossier, "storyboard.json"), encoding="utf-8"))

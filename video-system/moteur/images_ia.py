@@ -58,7 +58,8 @@ def generer(prompt, sortie, graine=1, style="plat", carre=False, largeur=576, ha
                "--llm", os.path.join(M, "Qwen2.5-VL-7B-Instruct.Q3_K_S.gguf"),
                "--lora-model-dir", M, "-p", texte, "--cfg-scale", "1", "--sampling-method", "euler",
                "--flow-shift", "3", "--steps", str(etapes), "-W", str(largeur), "-H", str(hauteur),
-               "-s", str(graine), "-t", str(os.cpu_count() or 4), "-o", brut, "--vae-tiling"]   # décodage par tuiles : tout en bloc, il a été tué faute de mémoire
+               "-s", str(graine), "-t", str(os.cpu_count() or 4), "-o", brut,
+               "--vae-tiling", "--vae-tile-size", "512x512", "--vae-tile-overlap", "0.25"]   # par tuiles : décodé en bloc, il a été tué faute de mémoire
         t0 = time.time()
         r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode or not os.path.exists(brut):

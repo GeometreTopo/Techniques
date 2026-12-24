@@ -34,6 +34,7 @@ Dans l'ordre, avec la recherche de Claude (gratuite), jamais les recherches paya
 Tout sujet intéressant va dans `journal/sujets.md`, avec sa source et ce qui reste à vérifier.
 
 ## 3. Choisir (5 min)
+- Lire `journal/conseils-facebook.md` (les conseils de l'assistant Facebook, transmis par le propriétaire) : appliquer ceux qui sont retenus et noter le résultat.
 - Lire `journal/historique.md` : jamais un message déjà donné. Un même thème peut revenir avec un autre angle après 30 jours.
 - Préférer, dans l'ordre : ce qui touche les gens cette semaine (saison, loi nouvelle, affaire publique) ; ce qui est utile tout de suite ; ce qui émeut. Le sujet doit tenir en une phrase.
 - **Style** : le mieux adapté dans `marque/styles/CATALOGUE.md`, jamais le même deux jours de suite.

@@ -1,0 +1,1004 @@
+{
+ "titre": "Le vendeur pressé",
+ "graine": 18,
+ "sous_titres": false,
+ "vignettage": 0,
+ "degrades": 0,
+ "avant": 0.3,
+ "ecart": 0.1,
+ "fin": 2.2,
+ "intentions": {
+  "signature": "Une seule phrase (« Rendez-vous chez le notaire ») et le faux vendeur s'évapore dans un nuage de poussière, son panneau avec lui.",
+  "soutien": [
+   "Style « figé » : vendeur (nouveau), notaire (nouveau), acheteuse, voisine, géomètre",
+   "Le réveil qui sonne de plus en plus gros",
+   "Un billet contre deux : l'impôt du vendeur double en liquide"
+  ],
+  "idees": [
+   "Le papier découpé laisse place au vrai terrain (plan du Drive) quand il faut vérifier",
+   "Nuance honnête : un vrai vendeur peut être pressé, il vient quand même chez le notaire"
+  ]
+ },
+ "voix": {
+  "fournisseur": "VoxCPM2 (local)",
+  "modele_catalogue": "voxcpm-femme",
+  "voix": "E",
+  "fichier": "audio/voix-complete.mp3"
+ },
+ "mixage": "audio/mixage.mp3",
+ "couverture": {
+  "fond": "village",
+  "degrades": 0,
+  "elements": [
+   {
+    "type": "fige",
+    "personnage": "decor",
+    "pose": "manguier",
+    "x": 165,
+    "y": 1345,
+    "hauteur": 610,
+    "entree": "fixe",
+    "debut": -1
+   },
+   {
+    "type": "fige",
+    "personnage": "decor",
+    "pose": "a-vendre",
+    "x": 232,
+    "y": 1540,
+    "hauteur": 580,
+    "entree": "fixe",
+    "debut": -1
+   },
+   {
+    "type": "fige",
+    "personnage": "decor",
+    "pose": "reveil",
+    "x": 920,
+    "y": 1190,
+    "hauteur": 480,
+    "entree": "fixe",
+    "debut": -1
+   },
+   {
+    "type": "fige",
+    "personnage": "vendeur",
+    "pose": "montre",
+    "x": 650,
+    "y": 1760,
+    "hauteur": 1060,
+    "entree": "fixe",
+    "debut": -1
+   },
+   {
+    "type": "ligne",
+    "texte": "Le vendeur est",
+    "y": 262,
+    "taille": 92,
+    "debut": -2,
+    "cascade": 0
+   },
+   {
+    "type": "mot",
+    "texte": "TROP PRESSÉ ?",
+    "y": 474,
+    "hauteur": 132,
+    "debut": -2,
+    "entree": "fixe",
+    "couleur": "rouge"
+   },
+   {
+    "type": "bandeau",
+    "texte": "DITES-LUI CETTE PHRASE",
+    "y": 640,
+    "largeur": 940,
+    "fond": "nuit",
+    "couleur": "blanc",
+    "debut": -2
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "sous_titre": "Le vendeur est trop pressé ? Dites-lui cette phrase.",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "manguier",
+     "x": 165,
+     "y": 1345,
+     "hauteur": 610,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "a-vendre",
+     "x": 228,
+     "y": 1530,
+     "hauteur": 560,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "reveil",
+     "x": 930,
+     "y": 1165,
+     "hauteur": 420,
+     "entree": "fixe",
+     "debut": -1,
+     "deplace": [
+      {
+       "debut": 0,
+       "x": 930.01,
+       "duree": 6,
+       "cadence": 9
+      }
+     ]
+    },
+    {
+     "type": "fige",
+     "personnage": "vendeur",
+     "pose": "montre",
+     "x": 645,
+     "y": 1735,
+     "hauteur": 1000,
+     "entree": "fixe",
+     "debut": -1,
+     "parle": true
+    },
+    {
+     "type": "ligne",
+     "texte": "Le vendeur est",
+     "y": 262,
+     "taille": 92,
+     "debut": -1.2,
+     "cascade": 0
+    },
+    {
+     "type": "mot",
+     "texte": "TROP PRESSÉ ?",
+     "y": 474,
+     "hauteur": 132,
+     "debut": -1.2,
+     "entree": "fixe",
+     "couleur": "rouge"
+    },
+    {
+     "type": "ligne",
+     "texte": "Dites-lui",
+     "y": 610,
+     "taille": 96,
+     "x": 300,
+     "debut": "@dites"
+    },
+    {
+     "type": "bandeau",
+     "texte": "CETTE PHRASE",
+     "x": 500,
+     "y": 618,
+     "largeur": 520,
+     "fond": "nuit",
+     "couleur": "blanc",
+     "debut": "@cette-0.05"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015
+  },
+  {
+   "sous_titre": "« Payez en liquide, je repars ce soir ! »",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "manguier",
+     "x": 165,
+     "y": 1345,
+     "hauteur": 610,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "a-vendre",
+     "x": 228,
+     "y": 1530,
+     "hauteur": 560,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "reveil",
+     "x": 930,
+     "y": 1165,
+     "hauteur": 420,
+     "entree": "fixe",
+     "debut": -1,
+     "deplace": [
+      {
+       "debut": 0,
+       "x": 930.01,
+       "duree": 6,
+       "cadence": 9
+      }
+     ],
+     "sortie": {
+      "debut": "@repars-0.2",
+      "type": "droite"
+     }
+    },
+    {
+     "type": "fige",
+     "personnage": "vendeur",
+     "pose": "demande",
+     "x": 470,
+     "y": 1735,
+     "hauteur": 1000,
+     "entree": "fixe",
+     "debut": -1,
+     "parle": true,
+     "poses": [
+      {
+       "debut": "@je",
+       "pose": "montre"
+      }
+     ]
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "billets",
+     "x": 850,
+     "y": 1500,
+     "hauteur": 560,
+     "entree": "pop",
+     "debut": "@liquide-0.1",
+     "sortie": {
+      "debut": "@repars-0.2",
+      "type": "bas"
+     }
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "reveil",
+     "x": 850,
+     "y": 1640,
+     "hauteur": 760,
+     "entree": "pop",
+     "debut": "@soir-0.15",
+     "deplace": [
+      {
+       "debut": "@soir",
+       "x": 850.01,
+       "duree": 6,
+       "cadence": 9
+      }
+     ]
+    },
+    {
+     "type": "bulle",
+     "rect": [
+      56,
+      214,
+      1024,
+      744
+     ],
+     "queue": [
+      612,
+      826
+     ],
+     "ombre": true,
+     "debut": -0.15
+    },
+    {
+     "type": "ligne",
+     "texte": "Payez",
+     "y": 312,
+     "taille": 88,
+     "x": 300,
+     "debut": "@payez"
+    },
+    {
+     "type": "mot",
+     "texte": "EN LIQUIDE",
+     "y": 456,
+     "hauteur": 106,
+     "x": 130,
+     "largeur": 820,
+     "debut": "@en-0.05",
+     "entree": "frappe",
+     "choc": 10
+    },
+    {
+     "type": "ligne",
+     "texte": "je repars",
+     "y": 558,
+     "taille": 88,
+     "x": 330,
+     "debut": "@je"
+    },
+    {
+     "type": "mot",
+     "texte": "CE SOIR !",
+     "y": 706,
+     "hauteur": 106,
+     "x": 130,
+     "largeur": 820,
+     "debut": "@ce-0.05",
+     "entree": "frappe",
+     "couleur": "rouge",
+     "choc": 10
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 0.15
+  },
+  {
+   "sous_titre": "Répondez : « D'accord. Rendez-vous chez le notaire. »",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "manguier",
+     "x": 165,
+     "y": 1345,
+     "hauteur": 610,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "a-vendre",
+     "x": 228,
+     "y": 1530,
+     "hauteur": 560,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "vendeur",
+     "pose": "montre",
+     "x": 800,
+     "y": 1735,
+     "hauteur": 1000,
+     "entree": "fixe",
+     "debut": -1,
+     "miroir": true,
+     "poses": [
+      {
+       "debut": "@notaire+0.1",
+       "pose": "montre"
+      }
+     ]
+    },
+    {
+     "type": "fige",
+     "personnage": "petite-fille",
+     "pose": "demande",
+     "x": 280,
+     "y": 1715,
+     "hauteur": 960,
+     "entree": "gauche",
+     "debut": 0.0,
+     "parle": true
+    },
+    {
+     "type": "ligne",
+     "texte": "Répondez :",
+     "y": 262,
+     "taille": 96,
+     "debut": 0.0
+    },
+    {
+     "type": "bulle",
+     "rect": [
+      56,
+      310,
+      1024,
+      752
+     ],
+     "queue": [
+      360,
+      868
+     ],
+     "ombre": true,
+     "debut": "@d'accord-0.2"
+    },
+    {
+     "type": "ligne",
+     "texte": "« D'accord.",
+     "y": 424,
+     "taille": 88,
+     "debut": "@d'accord"
+    },
+    {
+     "type": "ligne",
+     "texte": "Rendez-vous chez",
+     "y": 524,
+     "taille": 88,
+     "debut": "@rendez"
+    },
+    {
+     "type": "mot",
+     "texte": "LE NOTAIRE »",
+     "y": 694,
+     "hauteur": 124,
+     "x": 110,
+     "largeur": 860,
+     "debut": "@notaire-0.18",
+     "entree": "frappe",
+     "couleur": "vert",
+     "choc": 14
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 0.35
+  },
+  {
+   "sous_titre": "Le faux vendeur, lui, disparaît.",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "manguier",
+     "x": 165,
+     "y": 1345,
+     "hauteur": 610,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "a-vendre",
+     "x": 228,
+     "y": 1530,
+     "hauteur": 560,
+     "entree": "fixe",
+     "debut": -1,
+     "sortie": {
+      "debut": "@disparaît+0.2",
+      "type": "droite"
+     }
+    },
+    {
+     "type": "fige",
+     "personnage": "vendeur",
+     "pose": "montre",
+     "x": 800,
+     "y": 1735,
+     "hauteur": 1000,
+     "entree": "fixe",
+     "debut": -1,
+     "miroir": true,
+     "poses": [
+      {
+       "debut": "@lui",
+       "pose": "fuit",
+       "miroir": false
+      }
+     ],
+     "deplace": [
+      {
+       "debut": "@disparaît-0.1",
+       "x": 1750,
+       "duree": 0.72,
+       "cadence": 6
+      }
+     ]
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "nuage",
+     "x": 830,
+     "y": 1760,
+     "hauteur": 1050,
+     "entree": "pop",
+     "debut": "@disparaît+0.05",
+     "sortie": {
+      "debut": "@disparaît+0.45",
+      "type": "souffle",
+      "duree": 1.0
+     }
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "nuage",
+     "x": 1010,
+     "y": 1500,
+     "hauteur": 560,
+     "entree": "pop",
+     "debut": "@disparaît+0.16",
+     "sortie": {
+      "debut": "@disparaît+0.6",
+      "type": "souffle",
+      "duree": 0.9
+     },
+     "miroir": true
+    },
+    {
+     "type": "fige",
+     "personnage": "petite-fille",
+     "pose": "demande",
+     "x": 280,
+     "y": 1715,
+     "hauteur": 960,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "ligne",
+     "texte": "Le faux vendeur, lui,",
+     "y": 262,
+     "taille": 92,
+     "debut": 0.0
+    },
+    {
+     "type": "mot",
+     "texte": "DISPARAÎT",
+     "y": 480,
+     "hauteur": 140,
+     "debut": "@disparaît-0.1",
+     "entree": "frappe",
+     "couleur": "rouge",
+     "fantome": "@disparaît+0.75",
+     "sortie": {
+      "debut": "@disparaît+0.75",
+      "type": "droite"
+     }
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 0.85
+  },
+  {
+   "sous_titre": "Le vrai vendeur vous suit, même pressé.",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "etude",
+     "x": 1500,
+     "y": 1345,
+     "hauteur": 1050,
+     "entree": "fixe",
+     "debut": -1,
+     "sol": true
+    },
+    {
+     "type": "fige",
+     "personnage": "petite-fille",
+     "pose": "marche",
+     "x": 760,
+     "y": 1715,
+     "hauteur": 960,
+     "entree": "fixe",
+     "debut": -1,
+     "miroir": false,
+     "deplace": [
+      {
+       "debut": 0,
+       "x": 760.01,
+       "duree": 6,
+       "cadence": 2.6
+      }
+     ]
+    },
+    {
+     "type": "fige",
+     "personnage": "voisine",
+     "pose": "salue",
+     "x": 290,
+     "y": 1705,
+     "hauteur": 900,
+     "entree": "fixe",
+     "debut": -1,
+     "deplace": [
+      {
+       "debut": 0,
+       "x": 290.01,
+       "duree": 6,
+       "cadence": 3.1
+      }
+     ]
+    },
+    {
+     "type": "ligne",
+     "texte": "Le vrai vendeur",
+     "y": 262,
+     "taille": 96,
+     "debut": 0.0
+    },
+    {
+     "type": "mot",
+     "texte": "VOUS SUIT,",
+     "y": 452,
+     "hauteur": 136,
+     "debut": "@vous-0.09",
+     "entree": "gauche",
+     "couleur": "vert"
+    },
+    {
+     "type": "ligne",
+     "texte": "même pressé.",
+     "y": 566,
+     "taille": 100,
+     "debut": "@même"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "defile": {
+    "px": 760
+   },
+   "pause": 0.1
+  },
+  {
+   "sous_titre": "Car sans notaire, la vente d'un terrain est nulle. C'est la loi.",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "etude",
+     "x": 760,
+     "y": 1360,
+     "hauteur": 1050,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "notaire",
+     "pose": "accueille",
+     "x": 330,
+     "y": 1735,
+     "hauteur": 980,
+     "entree": "gauche",
+     "debut": 0.0,
+     "parle": true,
+     "poses": [
+      {
+       "debut": "@nulle-0.05",
+       "pose": "acte"
+      }
+     ]
+    },
+    {
+     "type": "ligne",
+     "texte": "Car sans notaire,",
+     "y": 262,
+     "taille": 96,
+     "debut": 0.0,
+     "sortie": {
+      "debut": "@c'est-0.1",
+      "type": "haut"
+     }
+    },
+    {
+     "type": "mot",
+     "texte": "LA VENTE",
+     "y": 432,
+     "hauteur": 112,
+     "debut": "@vente-0.09",
+     "entree": "frappe",
+     "sortie": {
+      "debut": "@c'est-0.1",
+      "type": "haut"
+     }
+    },
+    {
+     "type": "ligne",
+     "texte": "d'un terrain est",
+     "y": 530,
+     "taille": 84,
+     "debut": "@d'un",
+     "sortie": {
+      "debut": "@c'est-0.1",
+      "type": "haut"
+     }
+    },
+    {
+     "type": "bandeau",
+     "texte": "NULLE",
+     "y": 752,
+     "largeur": 430,
+     "fond": "rouge",
+     "couleur": "blanc",
+     "tampon": true,
+     "angle": -5,
+     "debut": "@nulle-0.06",
+     "fin": "@c'est-0.1",
+     "choc": 16
+    },
+    {
+     "type": "loi",
+     "y": 228,
+     "largeur": 960,
+     "taille": 45,
+     "reference": "Ordonnance n° 74-1 du 6 juillet 1974 fixant le régime foncier",
+     "article": "Art. 8",
+     "citation": "Les actes constitutifs, translatifs ou extinctifs de droits réels immobiliers doivent *à peine de nullité*, être établis *en la forme notariée*.",
+     "debut": "@c'est",
+     "surligne": "@loi",
+     "reste": true
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 2.1
+  },
+  {
+   "sous_titre": "Et payez par virement : en liquide, l'impôt du vendeur double.",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Et payez",
+     "y": 262,
+     "taille": 96,
+     "debut": 0.0
+    },
+    {
+     "type": "mot",
+     "texte": "PAR VIREMENT",
+     "y": 448,
+     "hauteur": 122,
+     "debut": "@par-0.09",
+     "entree": "frappe",
+     "couleur": "vert"
+    },
+    {
+     "type": "ligne",
+     "texte": "en liquide, l'impôt du vendeur",
+     "y": 550,
+     "taille": 64,
+     "debut": "@en"
+    },
+    {
+     "type": "mot",
+     "texte": "DOUBLE",
+     "y": 704,
+     "hauteur": 118,
+     "x": 240,
+     "largeur": 600,
+     "debut": "@double-0.24",
+     "couleur": "rouge",
+     "choc": 22
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "billets",
+     "x": 270,
+     "y": 1400,
+     "hauteur": 520,
+     "entree": "bond",
+     "debut": "@virement"
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "billets",
+     "x": 800,
+     "y": 1400,
+     "hauteur": 520,
+     "entree": "bond",
+     "debut": "@liquide"
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "billets",
+     "x": 800,
+     "y": 1236,
+     "hauteur": 520,
+     "entree": "pop",
+     "debut": "@double"
+    },
+    {
+     "type": "mot",
+     "texte": "5 %",
+     "y": 1060,
+     "hauteur": 130,
+     "x": 130,
+     "largeur": 300,
+     "debut": "@virement+0.15",
+     "entree": "leve",
+     "couleur": "vert"
+    },
+    {
+     "type": "mot",
+     "texte": "10 %",
+     "y": 904,
+     "hauteur": 150,
+     "x": 610,
+     "largeur": 390,
+     "debut": "@double-0.05",
+     "entree": "leve",
+     "couleur": "rouge"
+    },
+    {
+     "type": "bandeau",
+     "texte": "PAR VIREMENT",
+     "x": 90,
+     "y": 1500,
+     "largeur": 380,
+     "fond": "vert",
+     "couleur": "blanc",
+     "debut": "@virement+0.3"
+    },
+    {
+     "type": "bandeau",
+     "texte": "EN LIQUIDE",
+     "x": 620,
+     "y": 1500,
+     "largeur": 380,
+     "fond": "rouge",
+     "couleur": "blanc",
+     "debut": "@liquide+0.2"
+    },
+    {
+     "type": "ligne",
+     "texte": "Impôt sur la plus-value · Code général des impôts, art. 90",
+     "y": 1586,
+     "taille": 36,
+     "debut": "@l'impôt",
+     "cascade": 0,
+     "largeur": 1050
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 0.9
+  },
+  {
+   "sous_titre": "Avant de payer, faites vérifier le terrain.",
+   "fond": "video",
+   "transition": "coupe",
+   "degrades": 0,
+   "plans": [
+    {
+     "fichier": "medias/recepteur.mp4",
+     "zoom": [
+      1.0,
+      1.05
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "bandeau",
+     "texte": "AVANT DE PAYER",
+     "y": 330,
+     "largeur": 700,
+     "fond": "nuit",
+     "couleur": "blanc",
+     "debut": -0.1
+    },
+    {
+     "type": "bandeau",
+     "texte": "FAITES VÉRIFIER",
+     "y": 500,
+     "largeur": 940,
+     "fond": "jaune",
+     "couleur": "nuit",
+     "debut": "@faites-0.1"
+    },
+    {
+     "type": "bandeau",
+     "texte": "LE TERRAIN",
+     "y": 660,
+     "largeur": 700,
+     "fond": "nuit",
+     "couleur": "blanc",
+     "debut": "@le-0.05"
+    }
+   ],
+   "pause": 0.35
+  },
+  {
+   "sous_titre": "Géomètre Topo : écrivez-nous sur WhatsApp.",
+   "fond": "jaune",
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.0,
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "a-vendre",
+     "x": 745,
+     "y": 1650,
+     "hauteur": 740,
+     "entree": "droite",
+     "debut": 0.05
+    },
+    {
+     "type": "tampon",
+     "texte": "VÉRIFIÉ",
+     "x": 770,
+     "y": 1440,
+     "taille": 92,
+     "couleur": "vert",
+     "angle": -12,
+     "fond": "blanc",
+     "debut": "@écrivez",
+     "muet": true
+    },
+    {
+     "type": "fige",
+     "personnage": "geometre",
+     "pose": "pouce",
+     "x": 255,
+     "y": 1800,
+     "hauteur": 900,
+     "entree": "gauche",
+     "debut": 0.0,
+     "parle": true
+    },
+    {
+     "type": "mot",
+     "texte": "GÉOMÈTRE TOPO",
+     "y": 410,
+     "hauteur": 120,
+     "debut": "@géomètre-0.09",
+     "entree": "frappe"
+    },
+    {
+     "type": "ligne",
+     "texte": "Écrivez-nous sur",
+     "y": 520,
+     "taille": 84,
+     "debut": "@écrivez"
+    },
+    {
+     "type": "bandeau",
+     "texte": "WHATSAPP",
+     "y": 672,
+     "largeur": 620,
+     "fond": "vert",
+     "couleur": "blanc",
+     "debut": "@whatsapp-0.1"
+    },
+    {
+     "type": "bandeau",
+     "texte": "+237 697 813 446",
+     "y": 806,
+     "largeur": 780,
+     "fond": "nuit",
+     "couleur": "blanc",
+     "debut": "@whatsapp+0.35"
+    }
+   ]
+  }
+ ]
+}

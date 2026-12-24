@@ -74,14 +74,14 @@
  {
   "date": "2026-12-27",
   "heure": "18:00",
-  "source": "facebook",
-  "facebook": "935093092620255",
-  "nom": "fb-935093092620255",
-  "titre": "Le moins cher est cher… 😅",
-  "texte": "Le moins cher est cher… 😅\nElle veut vérifier les limites de son terrain.\nElle négocie le prix.\nOn fait effectivement les vérifications sur le terrain.\nQuelques jours plus tard, elle revient pour lancer son dossier technique :\n\n« Considérez l’argent que je devais vous donner pour la vérification, mélangez ça dedans. » 😂\n\nComme quoi, parfois, vouloir payer moins cher au départ peut finalement coûter plus cher… ou créer des situations compliquées.\nVous, vous lui répondez quoi ? Dites-moi en commentaire. 👇\nContactez nous sur Whatsapp: 6 97 81 34 46 \n#geometre_topo #geometre #topo",
-  "video_buffer": "6b2a58d35bf2ac49907f908a",
-  "couverture_ms": 1000,
-  "buffer": "6b2a5c350ae31c9840a44935"
+  "source": "projet",
+  "projet": "018-le-vendeur-presse",
+  "nom": "018-le-vendeur-presse",
+  "titre": "LE VENDEUR EST TROP PRESSÉ ? DITES-LUI CETTE PHRASE ⏰",
+  "texte": "LE VENDEUR EST TROP PRESSÉ ? DITES-LUI CETTE PHRASE ⏰\n\n« Payez en liquide, je repars ce soir ! » Avant de sortir l'argent, faites ce petit test.\n▶️ Dans la vidéo : la phrase qui fait le tri entre les vendeurs, ce que dit la loi, et pourquoi le virement arrange aussi le vendeur honnête. Regardez-la jusqu'au bout.\n\n💬 Et vous, quelle excuse vous a-t-on déjà donnée pour vous faire payer vite ?\n\n📌 Textes : ordonnance n° 74-1 du 6 juillet 1974, art. 8 ; Code général des impôts, art. 90 (impôt sur la plus-value : 5 %, ou 10 % si la vente est payée en espèces).\n\n📲 Avant de payer, contactez Géomètre Topo sur WhatsApp / appel : +237 697 813 446\ngeometre-topo.vercel.app · geometretopogeometre@gmail.com\n\n🙏 Encouragez-nous par un dépôt Orange Money au +237 697 813 446.\n\n#Cameroun #AcheterUnTerrain #Diaspora #Notaire #Geometre",
+  "video_buffer": "6b2d4168b82bb738b65e70ab",
+  "couverture_ms": 3000,
+  "buffer": "6b2d417c9b795f9a8dac442d"
  },
  {
   "date": "2026-12-28",
@@ -337,5 +337,17 @@
   "video_buffer": "6b2a58d26ee34ee738b8e7ee",
   "couverture_ms": 2500,
   "buffer": "6b2a5bf80ae31c9840a42b20"
+ },
+ {
+  "date": "2027-01-18",
+  "heure": "18:00",
+  "source": "facebook",
+  "facebook": "935093092620255",
+  "nom": "fb-935093092620255",
+  "titre": "Le moins cher est cher… 😅",
+  "texte": "Le moins cher est cher… 😅\nElle veut vérifier les limites de son terrain.\nElle négocie le prix.\nOn fait effectivement les vérifications sur le terrain.\nQuelques jours plus tard, elle revient pour lancer son dossier technique :\n\n« Considérez l’argent que je devais vous donner pour la vérification, mélangez ça dedans. » 😂\n\nComme quoi, parfois, vouloir payer moins cher au départ peut finalement coûter plus cher… ou créer des situations compliquées.\nVous, vous lui répondez quoi ? Dites-moi en commentaire. 👇\nContactez nous sur Whatsapp: 6 97 81 34 46 \n#geometre_topo #geometre #topo",
+  "video_buffer": "6b2a58d35bf2ac49907f908a",
+  "couverture_ms": 1000,
+  "buffer": "6b2a5c350ae31c9840a44935"
  }
 ]

@@ -1,0 +1,21 @@
+{
+ "reference": 1347,
+ "contour": 22,
+ "poses": {
+  "montre": {
+   "largeur": 606,
+   "hauteur": 1347,
+   "pied": 267
+  },
+  "demande": {
+   "largeur": 943,
+   "hauteur": 1344,
+   "pied": 322
+  },
+  "fuit": {
+   "largeur": 1047,
+   "hauteur": 1068,
+   "pied": 898
+  }
+ }
+}

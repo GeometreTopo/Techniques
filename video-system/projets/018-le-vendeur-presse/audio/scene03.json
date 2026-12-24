@@ -1,0 +1,49 @@
+{
+ "mots": [
+  {
+   "mot": "Répondez",
+   "debut": 0.06,
+   "fin": 0.597
+  },
+  {
+   "mot": ":",
+   "debut": 0.597,
+   "fin": 0.745
+  },
+  {
+   "mot": "«",
+   "debut": 0.745,
+   "fin": 0.745
+  },
+  {
+   "mot": "D'accord.",
+   "debut": 0.745,
+   "fin": 1.328
+  },
+  {
+   "mot": "Rendez-vous",
+   "debut": 1.448,
+   "fin": 1.933
+  },
+  {
+   "mot": "chez",
+   "debut": 1.933,
+   "fin": 2.073
+  },
+  {
+   "mot": "le",
+   "debut": 2.073,
+   "fin": 2.213
+  },
+  {
+   "mot": "notaire.",
+   "debut": 2.213,
+   "fin": 2.661
+  },
+  {
+   "mot": "»",
+   "debut": 2.661,
+   "fin": 2.661
+  }
+ ]
+}

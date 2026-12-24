@@ -1,0 +1,39 @@
+{
+ "mots": [
+  {
+   "mot": "Le",
+   "debut": 0.06,
+   "fin": 0.144
+  },
+  {
+   "mot": "vrai",
+   "debut": 0.17,
+   "fin": 0.404
+  },
+  {
+   "mot": "vendeur",
+   "debut": 0.404,
+   "fin": 0.864
+  },
+  {
+   "mot": "vous",
+   "debut": 0.864,
+   "fin": 0.964
+  },
+  {
+   "mot": "suit,",
+   "debut": 0.964,
+   "fin": 1.244
+  },
+  {
+   "mot": "même",
+   "debut": 1.324,
+   "fin": 1.684
+  },
+  {
+   "mot": "pressé.",
+   "debut": 1.684,
+   "fin": 2.237
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "mots": [
+  {
+   "mot": "Et",
+   "debut": 0.06,
+   "fin": 0.11
+  },
+  {
+   "mot": "payez",
+   "debut": 0.17,
+   "fin": 0.424
+  },
+  {
+   "mot": "par",
+   "debut": 0.424,
+   "fin": 0.524
+  },
+  {
+   "mot": "virement",
+   "debut": 0.524,
+   "fin": 0.884
+  },
+  {
+   "mot": ":",
+   "debut": 0.884,
+   "fin": 0.984
+  },
+  {
+   "mot": "en",
+   "debut": 0.984,
+   "fin": 1.095
+  },
+  {
+   "mot": "liquide,",
+   "debut": 1.222,
+   "fin": 1.764
+  },
+  {
+   "mot": "l'impôt",
+   "debut": 1.784,
+   "fin": 2.324
+  },
+  {
+   "mot": "du",
+   "debut": 2.324,
+   "fin": 2.444
+  },
+  {
+   "mot": "vendeur",
+   "debut": 2.444,
+   "fin": 2.784
+  },
+  {
+   "mot": "double.",
+   "debut": 2.784,
+   "fin": 3.101
+  }
+ ]
+}
