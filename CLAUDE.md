@@ -291,7 +291,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 - **Avatar et style « figé »** (24 décembre 2026) : « tu vas créer un avatar […] un outline blanc autour […] plusieurs profils du personnage figé, que tu
   pourras mettre en mouvement […] on pourra nommer ce style « figé » ». Avatar `marque/personnages/geometre/` : 8 poses, visage inventé (aucune photo de
   lui), tenue de ses planches ; dessiné par Canva (son compte, relié par Composio), agrandi et découpé ici (`SOURCE.md` : consigne à
-  reprendre pour les autres personnages). Le même concept servira aux vidéos à plusieurs personnages (notaire, géomètre, vendeur…). « On va lui trouver
-  une vidéo après » : **attendre son sujet**, et son avis sur l'avatar.
+  reprendre pour les autres personnages). Le même concept servira aux vidéos à plusieurs personnages (notaire, géomètre, vendeur…). **Style validé**
+  le jour même : « J'aime vraiment ce style de personnages avec les outline blanc en mouvement, j'ai presque envie de te demander de reprendre
+  certaines vidéos… bref on verra ». Ne reprendre une vidéo dans ce style que s'il le demande ; la meilleure candidate est la 007 (acquéreur,
+  géomètre, cadastre, notaire).
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.
