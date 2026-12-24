@@ -31,6 +31,10 @@
       1.0,
       1.05
      ],
+     "centre": [
+      0.5,
+      0.45
+     ],
      "fondu": 0
     },
     {
@@ -38,8 +42,12 @@
      "debut": 4.1,
      "vitesse": 0.8,
      "zoom": [
-      1.04,
-      1.0
+      1.0,
+      1.05
+     ],
+     "centre": [
+      0.5,
+      0.45
      ],
      "fondu": 0
     },
@@ -49,7 +57,11 @@
      "vitesse": 0.8,
      "zoom": [
       1.0,
-      1.05
+      1.06
+     ],
+     "centre": [
+      0.5,
+      0.45
      ],
      "fondu": 0
     },
@@ -61,6 +73,10 @@
       1.0,
       1.04
      ],
+     "centre": [
+      0.5,
+      0.3
+     ],
      "fondu": 0
     }
    ],
@@ -68,16 +84,16 @@
     {
      "type": "carnet",
      "rect": [
-      36,
-      210,
-      400,
-      560
+      30,
+      226,
+      350,
+      490
      ],
      "rect_grand": [
-      225,
-      640,
-      630,
-      882
+      250,
+      584,
+      580,
+      676
      ],
      "points": [
       [
@@ -111,8 +127,8 @@
     {
      "type": "bandeau",
      "texte": "UN TOUR DE VOTRE TERRAIN",
-     "y": 1330,
-     "largeur": 960,
+     "y": 1176,
+     "largeur": 900,
      "fond": "nuit",
      "couleur": "blanc",
      "debut": -1,
@@ -121,8 +137,8 @@
     {
      "type": "bandeau",
      "texte": "ET LE PLAN SE DESSINE",
-     "y": 1478,
-     "largeur": 860,
+     "y": 1312,
+     "largeur": 800,
      "fond": "jaune",
      "couleur": "nuit",
      "debut": -1,
@@ -131,7 +147,7 @@
     {
      "type": "bandeau",
      "texte": "GÉOMÈTRE TOPO",
-     "y": 1632,
+     "y": 1394,
      "largeur": 720,
      "fond": "jaune",
      "couleur": "nuit",
@@ -140,7 +156,7 @@
     {
      "type": "bandeau",
      "texte": "WHATSAPP +237 697 813 446",
-     "y": 1752,
+     "y": 1524,
      "largeur": 900,
      "fond": "vert",
      "couleur": "blanc",
@@ -149,12 +165,12 @@
     {
      "type": "bandeau",
      "texte": "IMAGES GÉNÉRÉES PAR IA",
-     "y": 178,
-     "largeur": 400,
+     "y": 190,
+     "largeur": 350,
      "fond": "nuit",
      "couleur": "blanc",
      "debut": -1,
-     "x": 36
+     "x": 30
     }
    ]
   }
@@ -172,6 +188,68 @@
    }
   ],
   "degrades": 0,
-  "elements": []
+  "elements": [
+   {
+    "type": "carnet",
+    "rect": [
+     36,
+     250,
+     440,
+     600
+    ],
+    "rect_grand": [
+     250,
+     584,
+     580,
+     676
+    ],
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      31.6,
+      3.4
+     ],
+     [
+      34.2,
+      29.8
+     ],
+     [
+      2.9,
+      33.1
+     ]
+    ],
+    "leves": [
+     -9,
+     -8,
+     -7,
+     -6,
+     -5
+    ],
+    "grand": 15.5,
+    "exemple": true,
+    "debut": -1
+   },
+   {
+    "type": "bandeau",
+    "texte": "UN TOUR DE VOTRE TERRAIN",
+    "y": 1300,
+    "largeur": 1000,
+    "fond": "nuit",
+    "couleur": "blanc",
+    "debut": -5
+   },
+   {
+    "type": "bandeau",
+    "texte": "ET LE PLAN SE DESSINE",
+    "y": 1450,
+    "largeur": 890,
+    "fond": "jaune",
+    "couleur": "nuit",
+    "debut": -5
+   }
+  ]
  }
 }

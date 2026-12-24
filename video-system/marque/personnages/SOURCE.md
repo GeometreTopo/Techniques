@@ -7,7 +7,7 @@
 | `petite-fille` | demande, photo, note, marche (valise) |
 | `voisine` | salue, signe |
 | `chef` | chef du village : salue, signe |
-| `vendeur` | le vendeur pressé : montre, demande, telephone, fuit |
+| `vendeur` | le vendeur pressé : montre, demande, fuit |
 | `notaire` | accueille, acte (tampon levé) |
 | `decor` | manguier, arbre-abattu, rocher, maison ; a-vendre (texte posé par nous), reveil, billets, etude (office du notaire), nuage, loupe |
 
