@@ -34,6 +34,16 @@ Pour les autres, le jeton du compte (huggingface.co/settings/tokens, type « Rea
 (`request_credential`, un par serveur, en-tête `X-HF-Authorization`, préfixe `Bearer`). Hugging Face le lit pour compter le quota et ne
 le transmet pas à la démonstration. Jamais dans la conversation ni dans le dépôt.
 
+## Sur notre serveur, sans compte ni quota (`--modele local`)
+**Wan 2.2 TI2V 5B Turbo** (Apache 2.0, 4 étapes), par stable-diffusion.cpp, le même programme que nos images. Rien ne sort du serveur, aucun quota ; en échange, c'est lent (plus de 25 min pour 3,4 s, durée exacte à mesurer) et en 480 × 832.
+Installé et employé pour la première fois pour la 019, le 24 décembre 2026.
+```bash
+bash moteur/installer-images-ia.sh video                                 # programme et modèles (une fois par conteneur, environ 10 Go de plus)
+python3 moteur/video_ia.py "The surveyor walks away along the trail…" brut.mp4 --image depart.jpg --modele local --duree 3.4 --graine 21
+python3 moteur/cinema.py brut.mp4 projets/<p>/medias/plan.mp4 --vitesse 0.8        # 1080 × 1920, 30 i/s, ralenti sans saccade ; --aller-retour double la durée
+```
+Jamais en même temps qu'une image, une voix ou un rendu : 9 Go de mémoire. Lancer en arrière-plan avec une limite de 2 h.
+
 ## MiniMax H3 : un essai, des pays permis, une alerte
 Demande du propriétaire (24 décembre 2026) : « faire un essai avec MiniMax H3 pour voir à quoi ça ressemble, montrer ce type uniquement dans les continents valides, et garder une alerte pour
 quand ce sera validé dans le monde entier ».
