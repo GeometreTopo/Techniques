@@ -1,0 +1,177 @@
+{
+ "titre": "Le tour du terrain, en forêt",
+ "graine": 19,
+ "sous_titres": false,
+ "vignettage": 0.12,
+ "degrades": 0,
+ "mixage": "audio/mixage.mp3",
+ "intentions": {
+  "signature": "Un homme de dos fait le tour d'un terrain en forêt ; à chaque borne, le plan se trace dans le carnet, jusqu'à la surface.",
+  "soutien": [
+   "Titre fixe, lisible sans le son",
+   "Aucune voix : musique, forêt, un bip à chaque borne"
+  ],
+  "idees": [
+   "Refait d'après un Reel envoyé par le propriétaire le 24 décembre 2026 (Baoture, terrain de basket) : même idée, avatar, décor, texte et plan à nous"
+  ]
+ },
+ "scenes": [
+  {
+   "sous_titre": "",
+   "fond": "video",
+   "duree": 17.4,
+   "transition": "coupe",
+   "degrades": 0,
+   "plans": [
+    {
+     "fichier": "medias/marche.mp4",
+     "debut": 0.0,
+     "vitesse": 0.8,
+     "zoom": [
+      1.0,
+      1.05
+     ],
+     "fondu": 0
+    },
+    {
+     "fichier": "medias/borne.mp4",
+     "debut": 4.1,
+     "vitesse": 0.8,
+     "zoom": [
+      1.04,
+      1.0
+     ],
+     "fondu": 0
+    },
+    {
+     "fichier": "medias/layon.mp4",
+     "debut": 8.1,
+     "vitesse": 0.8,
+     "zoom": [
+      1.0,
+      1.05
+     ],
+     "fondu": 0
+    },
+    {
+     "fichier": "medias/avatar.mp4",
+     "debut": 11.9,
+     "vitesse": 0.8,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "carnet",
+     "rect": [
+      36,
+      210,
+      400,
+      560
+     ],
+     "rect_grand": [
+      225,
+      640,
+      630,
+      882
+     ],
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       31.6,
+       3.4
+      ],
+      [
+       34.2,
+       29.8
+      ],
+      [
+       2.9,
+       33.1
+      ]
+     ],
+     "leves": [
+      0.6,
+      4.4,
+      8.4,
+      12.2,
+      15.0
+     ],
+     "grand": 15.5,
+     "exemple": true,
+     "debut": -1
+    },
+    {
+     "type": "bandeau",
+     "texte": "UN TOUR DE VOTRE TERRAIN",
+     "y": 1330,
+     "largeur": 960,
+     "fond": "nuit",
+     "couleur": "blanc",
+     "debut": -1,
+     "fin": 15.4
+    },
+    {
+     "type": "bandeau",
+     "texte": "ET LE PLAN SE DESSINE",
+     "y": 1478,
+     "largeur": 860,
+     "fond": "jaune",
+     "couleur": "nuit",
+     "debut": -1,
+     "fin": 15.4
+    },
+    {
+     "type": "bandeau",
+     "texte": "GÉOMÈTRE TOPO",
+     "y": 1632,
+     "largeur": 720,
+     "fond": "jaune",
+     "couleur": "nuit",
+     "debut": 15.9
+    },
+    {
+     "type": "bandeau",
+     "texte": "WHATSAPP +237 697 813 446",
+     "y": 1752,
+     "largeur": 900,
+     "fond": "vert",
+     "couleur": "blanc",
+     "debut": 16.3
+    },
+    {
+     "type": "bandeau",
+     "texte": "IMAGES GÉNÉRÉES PAR IA",
+     "y": 178,
+     "largeur": 400,
+     "fond": "nuit",
+     "couleur": "blanc",
+     "debut": -1,
+     "x": 36
+    }
+   ]
+  }
+ ],
+ "couverture": {
+  "fond": "video",
+  "plans": [
+   {
+    "fichier": "medias/marche.mp4",
+    "vitesse": 0.8,
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   }
+  ],
+  "degrades": 0,
+  "elements": []
+ }
+}

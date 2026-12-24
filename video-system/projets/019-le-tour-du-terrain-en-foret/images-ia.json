@@ -1,0 +1,20 @@
+{
+ "style": "photo",
+ "images": [
+  {
+   "nom": "marche",
+   "graine": 5,
+   "prompt": "Rear view, full body, medium distance, centered: a Cameroonian land surveyor seen from behind, his face not visible, wearing a yellow hard hat, a bright neon yellow high-visibility vest with wide grey reflective bands and black edging over a white long-sleeved shirt, navy blue cargo trousers and black work boots, holding a tall red and white striped surveying pole vertically in his right hand, walking away from the camera along a narrow forest trail that follows a white string line stretched near the ground, bright dense green tropical rainforest of Cameroon, tall straight tree trunks, broad leaves, brown dry leaves on the ground, soft daylight, vertical photo."
+  },
+  {
+   "nom": "borne",
+   "graine": 6,
+   "prompt": "Rear three-quarter view, full body: a Cameroonian land surveyor seen from behind, his face not visible, wearing a yellow hard hat, a bright neon yellow high-visibility vest with wide grey reflective bands and black edging over a white long-sleeved shirt, navy blue cargo trousers and black work boots, holding a tall red and white striped surveying pole vertically in his right hand, standing still and placing the tip of the pole on top of a small white concrete boundary marker with a red painted top that sticks out of the ground, bright dense green tropical rainforest of Cameroon, tall straight tree trunks, broad leaves, brown dry leaves on the ground, soft daylight, vertical photo."
+  },
+  {
+   "nom": "layon",
+   "graine": 7,
+   "prompt": "Wide rear view from farther away, full body, small in the frame: a Cameroonian land surveyor seen from behind, his face not visible, wearing a yellow hard hat, a bright neon yellow high-visibility vest with wide grey reflective bands and black edging over a white long-sleeved shirt, navy blue cargo trousers and black work boots, holding a tall red and white striped surveying pole vertically in his right hand, walking away along a straight cleared line cut through the forest, white string line on the left, light rays between the trees, bright dense green tropical rainforest of Cameroon, tall straight tree trunks, broad leaves, brown dry leaves on the ground, soft daylight, vertical photo."
+  }
+ ]
+}
