@@ -64,13 +64,17 @@ Une vidéo refusée se corrige. Si la correction n'aboutit pas dans la nuit, on 
   avant la fin de la saison sur les trois comptes. Si un réseau échoue, la republier avant cette date. Date passée : abandonner le sujet.
 - **Heure** : 18 h (les sorties du soir font le plus de vues), 7 h le samedi. À revoir chaque mois avec `statistiques.py`.
 - Marche à suivre : `docs/PUBLICATION.md`, « Programmer une nouvelle vidéo ». Sur TikTok, la nouvelle vidéo prend la place de l'ancienne vidéo du jour, qui passe au premier jour
-  libre après la dernière ; mettre `tiktok/calendrier.json` à jour.
+  libre après la dernière : `python3 moteur/noter.py projets/<p> "AAAA-MM-JJ HH:MM" --ancienne` donne la publication à déplacer et sa nouvelle date.
+  Une fois tout programmé, `noter.py` avec les identifiants de Buffer remplit `publications.json`, `tiktok/calendrier.json` et la ligne de `journal/historique.md`.
+- **Images réalistes générées par IA** (visage, lieu, scène que l'on pourrait croire filmés, comme la 019) : le dire à l'écran et dans le texte, et poser l'étiquette sur les trois réseaux
+  (`publier.py --ia` ; Buffer `isAiGenerated: true`). Les dessins (Figé, Carte, Drone…) n'en ont pas besoin ; pour la voix de
+  synthèse, voir `docs/PUBLICATION.md`, « Étiquette IA ».
 - Pas de copie `instagram.mp4` dans le dépôt : à une vidéo par jour, il deviendrait trop lourd. Buffer garde la vidéo ; le storyboard et la voix permettent de la refaire.
 - **Vérifier** : relire la publication chez Meta (`GET <id>?fields=scheduled_publish_time,published`) et dans Buffer (`get_post`, `status: scheduled`, `error: null`) avant d'écrire « programmée ».
 
 ## 7. Rendre compte (5 min)
 1. `journal/AAAA-MM-JJ.md` : 1. sujet retenu · 2. recherches · 3. sources · 4. vidéo · 5. plateformes · 6. date et heure · 7. **statut réel** · 8. difficultés · leçon des statistiques.
-2. Une ligne dans `journal/historique.md` ; `journal/sujets.md` à jour. Dépôt public : aucun chiffre confidentiel, aucun nom.
+2. `journal/historique.md` (ligne écrite par `noter.py`) et `journal/sujets.md` à jour. Dépôt public : aucun chiffre confidentiel, aucun nom.
 3. Commit, push, puis envoyer la vidéo et la couverture au propriétaire (SendUserFile) avec un message court. **Ne lui demander aucune autorisation ordinaire.**
 
 ## 8. Si quelque chose bloque

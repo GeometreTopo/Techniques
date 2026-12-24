@@ -26,7 +26,6 @@
     {
      "fichier": "medias/marche.mp4",
      "debut": 0.0,
-     "vitesse": 0.8,
      "zoom": [
       1.0,
       1.05
@@ -40,7 +39,6 @@
     {
      "fichier": "medias/borne.mp4",
      "debut": 4.1,
-     "vitesse": 0.8,
      "zoom": [
       1.0,
       1.05
@@ -54,7 +52,6 @@
     {
      "fichier": "medias/layon.mp4",
      "debut": 8.1,
-     "vitesse": 0.8,
      "zoom": [
       1.0,
       1.06
@@ -68,7 +65,6 @@
     {
      "fichier": "medias/avatar.mp4",
      "debut": 11.9,
-     "vitesse": 0.8,
      "zoom": [
       1.0,
       1.04
@@ -180,7 +176,6 @@
   "plans": [
    {
     "fichier": "medias/marche.mp4",
-    "vitesse": 0.8,
     "zoom": [
      1.0,
      1.0

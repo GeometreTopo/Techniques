@@ -154,8 +154,13 @@ Versionnée et poussée, elle sert de `video_url` à Instagram. Avant de program
   essai s'en passe et prend la première image de la vidéo.
 - **Doublon.** Juste avant de publier sur Instagram, le script lit les dernières publications du compte. Si l'une commence
   par le même texte (publiée à la main, par exemple), il ne publie pas et note `DEJA_SUR_LE_COMPTE` avec son lien.
-- **Étiquette IA.** Le réglage `"etiquette_ia"` de `marque.json` coche l'option « contenu généré par IA » des Reels
-  Facebook. Le propriétaire décide.
+- **Étiquette IA** (règles relues à la source le 24 décembre 2026 : help.instagram.com/761121959519495, support.tiktok.com « About AI-generated content »).
+  - **Obligatoire** chez Meta et TikTok pour une image ou une vidéo réaliste **et pour un son réaliste** (« realistic-sounding audio ») créés par IA. Pas pour un dessin, une animation ou une retouche légère.
+  - **Sans l'étiquette, Meta retire la vidéo des recommandations** (Reels et fil) ; à force, le profil entier peut en sortir. L'étiquette elle-même ne réduit pas la diffusion (TikTok l'écrit ; Instagram
+    l'a dit à la presse le 2 décembre).
+  - **Image réaliste générée** (019) : toujours l'étiquette. Facebook : `publier.py … --ia` ; Buffer : `isAiGenerated: true` (Instagram et TikTok).
+  - **Voix de synthèse** (E, grand-père, Nord, sa voix copiée, ElevenLabs) sur des images dessinées ou filmées : la lettre de la règle la couvre, les exemples officiels ne la citent pas.
+    Le propriétaire décide (question posée le 24 décembre) ; s'il dit oui, `"etiquette_ia": true` dans `marque.json` et `isAiGenerated: true` partout, publications déjà programmées comprises.
 
 ## Limites de Meta (documentation officielle, API v27.0)
 - **Reels Facebook publiés par l'API :** 3 à 90 s, 30 par 24 h. Au-delà de 90 s, le script publie une vidéo classique de la Page.
