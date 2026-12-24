@@ -54,16 +54,27 @@ def vert(nom, a, b, nervure, rug=0.45, transl=0.42):
     q = N.new("ShaderNodeMixShader"); q.inputs[0].default_value = transl; L.new(p.outputs[0], q.inputs[1]); L.new(t.outputs[0], q.inputs[2]); L.new(q.outputs[0], N["Material Output"].inputs["Surface"]); return m
 
 
+def ecarter(P, r):
+    """Retire les points trop proches d'un précédent (grille de pas r)."""
+    vus = {}; G = []
+    for i, (x, y) in enumerate(P):
+        a, b = int(x // r), int(y // r)
+        if all((x - u) ** 2 + (y - v) ** 2 > r * r for da in (-1, 0, 1) for db in (-1, 0, 1) for u, v in vus.get((a + da, b + db), ())): vus.setdefault((a, b), []).append((x, y)); G.append(i)
+    return P[G]
+
+
 def reserve(nom):
     c = bpy.data.collections.new(nom); return c                          # hors de la scène : ne sert qu'aux copies
 
 
 def mais(k, c, mats):
-    rs = np.random.default_rng(100 + k); p = Plante(); H = rs.uniform(1.75, 2.35); px, py = rs.uniform(-0.05, 0.05, 2); T = lambda z: (px * (z / H) ** 2, py * (z / H) ** 2, z); p.tige([T(z) for z in np.linspace(-0.05, H, 12)], 0.0150, 0.0060, 8); az = rs.uniform(0, 6.28)
+    """Pied de maïs ; ses feuilles s'ouvrent surtout le long du rang, ce qui garde les rangs lisibles vus du ciel."""
+    rs = np.random.default_rng(100 + k); p = Plante(); H = rs.uniform(1.75, 2.35); px, py = rs.uniform(-0.05, 0.05, 2); T = lambda z: (px * (z / H) ** 2, py * (z / H) ** 2, z); p.tige([T(z) for z in np.linspace(-0.05, H, 12)], 0.0150, 0.0060, 8); az = rs.normal(0, 0.30)
     for i in range(int(rs.integers(10, 13))):
-        s = (i + 1.2) / 13; z = H * (0.10 + 0.86 * s); L = 0.62 + 0.42 * math.sin(math.pi * min(1, s * 1.05)); el = rs.uniform(0.95, 1.25) * (0.80 + 0.35 * s); p.limbe(feuille(L * rs.uniform(0.9, 1.1), rs.uniform(0.072, 0.095), rs.uniform(1.9, 2.7) * (1.1 - 0.45 * s), 0.30, 15, 0.28, rs, 0.28), T(z), az + math.pi * i + rs.normal(0, 0.22), el, rs.normal(0, 0.25))
-    for i in range(7): a = rs.uniform(0, 6.28); e = rs.uniform(0.25, 0.75); p.tige([np.float64(T(H)) + np.float64([math.cos(a) * e * q * 0.22, math.sin(a) * e * q * 0.22, 0.26 * q * (1 - 0.35 * e * q)]) for q in np.linspace(0, 1, 5)], 0.0028, 0.0018, 4)          # la fleur mâle
-    return p.objet(f"mais{k}", mats, c)
+        s = (i + 1.2) / 13; z = H * (0.10 + 0.86 * s); L = 0.60 + 0.40 * math.sin(math.pi * min(1, s * 1.05)); el = rs.uniform(1.00, 1.28) * (0.82 + 0.33 * s); p.limbe(feuille(L * rs.uniform(0.9, 1.1), rs.uniform(0.072, 0.095), rs.uniform(1.8, 2.6) * (1.1 - 0.45 * s), 0.30, 15, 0.28, rs, 0.28), T(z), az + math.pi * i + rs.normal(0, 0.30), el, rs.normal(0, 0.25))
+    F0 = len(p.F)
+    for i in range(11): a = rs.uniform(0, 6.28); e = rs.uniform(0.2, 0.8) * (i > 0); p.tige([np.float64(T(H)) + np.float64([math.cos(a) * e * q * 0.24, math.sin(a) * e * q * 0.24, 0.30 * q * (1 - 0.35 * e * q)]) for q in np.linspace(0, 1, 6)], 0.0050, 0.0030, 4)          # la fleur mâle
+    p.M[F0:] = [2] * (len(p.F) - F0); return p.objet(f"mais{k}", mats, c)
 
 
 def etoile(k, c, mats, H):
@@ -80,18 +91,21 @@ def morte(k, c, m):
     rs = np.random.default_rng(500 + k); L = rs.uniform(0.055, 0.130); V, F, uv = feuille(L, L * rs.uniform(0.24, 0.40), rs.uniform(-2.2, 2.4), rs.uniform(-0.6, 1.1), 14, rs.uniform(0.15, 0.6), rs, 0.42); V[:, 0] -= L * 0.45; return M.objet(f"morte{k}", V, F, m, uv=[uv[i] for f in F for i in f], coll=c)
 
 
-def tronc(k, c, mats):
-    """Arbre fin de lisière : tronc de 12 à 17 cm, branches dès 2,8 m, feuilles en étoile."""
-    rs = np.random.default_rng(700 + k); H = rs.uniform(6.0, 8.0); r = rs.uniform(0.060, 0.085); T = lambda z: np.float64([0.16 * math.sin(z * 0.7 + k) * z / H, 0.16 * math.cos(z * 0.55 + 2 * k) * z / H, z]); p = Plante(); n = 18; Z = np.linspace(-0.15, H, 26); V, F, uv = [], [], []
+def tronc(k, c, mats, H, r, base, R, touffes, n_=6):
+    """Arbre : tronc, branches maîtresses, houppier en ellipsoïde garni de touffes de feuilles en étoile."""
+    rs = np.random.default_rng(700 + k); T = lambda z: np.float64([0.22 * math.sin(z * 0.55 + k) * z / H, 0.22 * math.cos(z * 0.45 + 2 * k) * z / H, z]); p = Plante(); n = 16; Z = np.linspace(-0.15, H * 0.94, 30); V, F, uv = [], [], []
     for i, z in enumerate(Z):
-        q = T(z); t = i / 25
-        for j in range(n + 1): a = 2 * math.pi * j / n; w = r * (1 - 0.72 * t) * (1 + 0.30 * math.exp(-t * 40)) * (1 + 0.05 * math.sin(3 * a + i * 0.5) + 0.03 * math.sin(7 * a - i)); V.append((q[0] + w * math.cos(a), q[1] + w * math.sin(a), q[2]))
-    for i in range(25):
-        for j in range(n): F.append((i * (n + 1) + j, i * (n + 1) + j + 1, (i + 1) * (n + 1) + j + 1, (i + 1) * (n + 1) + j)); uv += [(jj / n, ii * H / 25 / 0.75) for ii, jj in ((i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j))]
-    p.V.append(np.float64(V)); p.F += F; p.U += uv; p.M += [1] * len(F); p.n += len(V)
-    for b in range(int(rs.integers(15, 20))):
-        z0 = rs.uniform(2.8, H * 0.98); a = rs.uniform(0, 6.28); L = rs.uniform(0.9, 1.9) * (1.15 - 0.5 * z0 / H); mt = rs.uniform(0.35, 0.8); Q = lambda q: T(z0) + np.float64([math.cos(a) * L * q, math.sin(a) * L * q, L * (mt * q - 0.35 * q * q)]); p.tige([Q(q) for q in np.linspace(0, 1, 6)], 0.012, 0.004, 5)
-        for q in (0.35, 0.55, 0.72, 0.87, 1.0): m = int(rs.integers(5, 8)); f = rs.uniform(0, 6.28); [p.limbe(feuille(rs.uniform(0.20, 0.32), rs.uniform(0.055, 0.080), rs.uniform(0.8, 1.7), 0.22, 7, 0.05, rs, 0.42), Q(q), f + 6.283 * i / m, rs.uniform(-0.2, 0.5), rs.normal(0, 0.2)) for i in range(m)]
+        q = T(z); t = i / 29
+        for j in range(n + 1): a = 2 * math.pi * j / n; w = r * (1 - 0.80 * t) * (1 + 0.45 * math.exp(-t * 45)) * (1 + 0.05 * math.sin(3 * a + i * 0.5) + 0.03 * math.sin(7 * a - i)); V.append((q[0] + w * math.cos(a), q[1] + w * math.sin(a), q[2]))
+    for i in range(29):
+        for j in range(n): F.append((i * (n + 1) + j, i * (n + 1) + j + 1, (i + 1) * (n + 1) + j + 1, (i + 1) * (n + 1) + j)); uv += [(jj / n, ii * H / 29 / 0.75) for ii, jj in ((i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j))]
+    p.V.append(np.float64(V)); p.F += F; p.U += uv; p.M += [1] * len(F); p.n += len(V); C = np.float64([0, 0, (base + H) / 2]); E = np.float64([R, R, (H - base) / 2]); axes = []
+    for b in range(11):
+        z0 = base * 0.92 + (H - base) * 0.72 * (b / 10); a = b * 2.4 + rs.normal(0, 0.3); d = np.float64([math.cos(a), math.sin(a), rs.uniform(0.25, 0.75)]); L = R * rs.uniform(0.75, 1.0) * (1 - 0.45 * b / 10); P = [T(z0) + d * L * q + np.float64([0, 0, 0.18 * L * q * q]) for q in np.linspace(0, 1, 7)]; p.tige(P, r * 0.34 * (1 - 0.6 * b / 10), 0.010, 6); axes += P[2:]
+    axes = np.float64(axes)
+    for i in range(touffes):
+        u = rs.normal(0, 1, 3); u /= np.linalg.norm(u); q = C + E * u * rs.uniform(0.35, 1.0) ** 0.45 * (1 + 0.14 * math.sin(3.1 * u[0] + 2.3 * u[1] + k) + 0.10 * math.sin(6 * u[2] + 4 * u[0])); g = axes[np.argmin(((axes - q) ** 2).sum(1))]; (p.tige([g, (g + q) / 2 + np.float64([0, 0, 0.05]), q], 0.007, 0.003, 4) if i % 2 == 0 else None); m = int(rs.integers(5, 8)); f = rs.uniform(0, 6.28); L = rs.uniform(0.20, 0.31)
+        for j in range(m): p.limbe(feuille(L * rs.uniform(0.85, 1.1), L * rs.uniform(0.25, 0.32), rs.uniform(0.7, 1.7), 0.22, n_, 0.05, rs, 0.42), q, f + 6.283 * j / m, rs.uniform(-0.45, 0.35), rs.normal(0, 0.25))
     return p.objet(f"tronc{k}", mats, c)
 
 
@@ -104,22 +118,31 @@ def motte(k, c, m):
 def terre():
     """Terre rouge émiettée : teinte variable d'une motte à l'autre, grain fin."""
     m = M.matiere("terre", (0.2, 0.07, 0.03), 0.98); N, L = m.node_tree.nodes, m.node_tree.links; p = N["Principled BSDF"]; o = N.new("ShaderNodeObjectInfo"); c = N.new("ShaderNodeTexCoord"); n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 3.5; n.inputs["Detail"].default_value = 8; n.inputs["Roughness"].default_value = 0.75; L.new(c.outputs["Object"], n.inputs[0])
-    a = N.new("ShaderNodeMath"); a.operation = "MULTIPLY_ADD"; a.inputs[1].default_value = 0.6; L.new(o.outputs["Random"], a.inputs[0]); b = N.new("ShaderNodeMath"); b.operation = "MULTIPLY"; b.inputs[1].default_value = 0.6; L.new(n.outputs[0], b.inputs[0]); L.new(b.outputs[0], a.inputs[2]); r = N.new("ShaderNodeValToRGB"); r.color_ramp.elements[0].color = (0.085, 0.030, 0.014, 1); r.color_ramp.elements[1].color = (0.330, 0.150, 0.070, 1)
+    a = N.new("ShaderNodeMath"); a.operation = "MULTIPLY_ADD"; a.inputs[1].default_value = 0.6; L.new(o.outputs["Random"], a.inputs[0]); b = N.new("ShaderNodeMath"); b.operation = "MULTIPLY"; b.inputs[1].default_value = 0.6; L.new(n.outputs[0], b.inputs[0]); L.new(b.outputs[0], a.inputs[2]); r = N.new("ShaderNodeValToRGB"); r.color_ramp.elements[0].color = (0.100, 0.034, 0.015, 1); r.color_ramp.elements[1].color = (0.420, 0.185, 0.085, 1)
     L.new(a.outputs[0], r.inputs[0]); L.new(r.outputs[0], p.inputs["Base Color"]); u = N.new("ShaderNodeBump"); u.inputs["Strength"].default_value = 0.8; u.inputs["Distance"].default_value = 0.25; L.new(n.outputs[0], u.inputs["Height"]); L.new(u.outputs[0], p.inputs["Normal"]); p.inputs["Specular IOR Level"].default_value = 0.15; return m
 
 
-def semer(nom, P, ech, rot, ind, c):
-    """Copies d'une réserve posées sur des points, avec taille, rotation et choix du modèle."""
+def semer(nom, P, ech, rot, ind, c, vent=0.0):
+    """Copies d'une réserve posées sur des points, avec taille, rotation et choix du modèle. « vent » : balancement en radians, déphasé selon la position."""
     n = len(P); me = bpy.data.meshes.new(nom); me.vertices.add(n); me.vertices.foreach_set("co", np.float32(P).ravel()); a = me.attributes.new("ech", "FLOAT", "POINT"); a.data.foreach_set("value", np.float32(ech)); a = me.attributes.new("rot", "FLOAT_VECTOR", "POINT"); a.data.foreach_set("vector", np.float32(rot).ravel()); a = me.attributes.new("ind", "INT", "POINT"); a.data.foreach_set("value", np.int32(ind))
     o = bpy.data.objects.new(nom, me); bpy.context.scene.collection.objects.link(o); g = bpy.data.node_groups.new(nom, "GeometryNodeTree"); g.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry"); g.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry"); N, L = g.nodes, g.links
     i, s, ip, ci = N.new("NodeGroupInput"), N.new("NodeGroupOutput"), N.new("GeometryNodeInstanceOnPoints"), N.new("GeometryNodeCollectionInfo"); ci.inputs["Collection"].default_value = c; ci.inputs["Separate Children"].default_value = True; ci.inputs["Reset Children"].default_value = True; ip.inputs["Pick Instance"].default_value = True
     def at(k, t): q = N.new("GeometryNodeInputNamedAttribute"); q.data_type = t; q.inputs["Name"].default_value = k; return q.outputs["Attribute"]
-    L.new(i.outputs[0], ip.inputs["Points"]); L.new(ci.outputs[0], ip.inputs["Instance"]); L.new(at("ind", "INT"), ip.inputs["Instance Index"]); L.new(at("ech", "FLOAT"), ip.inputs["Scale"]); L.new(at("rot", "FLOAT_VECTOR"), ip.inputs["Rotation"]); L.new(ip.outputs[0], s.inputs[0]); m = o.modifiers.new("semis", "NODES"); m.node_group = g; return o
+    L.new(i.outputs[0], ip.inputs["Points"]); L.new(ci.outputs[0], ip.inputs["Instance"]); L.new(at("ind", "INT"), ip.inputs["Instance Index"]); L.new(at("ech", "FLOAT"), ip.inputs["Scale"]); R = at("rot", "FLOAT_VECTOR")
+    if vent:
+        T = N.new("GeometryNodeInputSceneTime").outputs["Seconds"]; X = N.new("ShaderNodeSeparateXYZ"); L.new(N.new("GeometryNodeInputPosition").outputs[0], X.inputs[0]); ix = N.new("GeometryNodeInputIndex").outputs[0]
+        def m(op, a, b, c_=None):
+            q = N.new("ShaderNodeMath"); q.operation = op
+            for i_, v in enumerate((a, b, c_)): (setattr(q.inputs[i_], "default_value", v) if isinstance(v, (int, float)) else L.new(v, q.inputs[i_])) if v is not None else None
+            return q.outputs[0]
+        def onde(w, kx, ky, ki): return m("SINE", m("ADD", m("ADD", m("MULTIPLY", T, w), m("MULTIPLY", X.outputs[0], kx)), m("ADD", m("MULTIPLY", X.outputs[1], ky), m("MULTIPLY", ix, ki))), None)
+        bouffee = m("MULTIPLY_ADD", onde(0.9, -0.35, 0.22, 0.0), 0.4, 0.6); V = N.new("ShaderNodeCombineXYZ"); L.new(m("MULTIPLY", m("MULTIPLY", onde(3.1, 0.5, 0.3, 1.7), bouffee), vent), V.inputs[0]); L.new(m("MULTIPLY", m("MULTIPLY", onde(2.3, -0.3, 0.6, 2.9), bouffee), vent), V.inputs[1]); A = N.new("ShaderNodeVectorMath"); L.new(R, A.inputs[0]); L.new(V.outputs[0], A.inputs[1]); R = A.outputs[0]
+    L.new(R, ip.inputs["Rotation"]); L.new(ip.outputs[0], s.inputs[0]); m = o.modifiers.new("semis", "NODES"); m.node_group = g; return o
 
 
 def sol():
     """Terrain : litière brune sur terre rouge ; la terre rouge affleure sur le sentier et autour des bornes."""
-    n = 760; x = np.linspace(-42, 77, n); y = np.linspace(-42, 76, n); X, Y = np.meshgrid(x, y); Z = relief(X, Y); V = np.stack([X, Y, Z], -1).reshape(-1, 3); I = np.arange(n * n).reshape(n, n); F = np.stack([I[:-1, :-1], I[:-1, 1:], I[1:, 1:], I[1:, :-1]], -1).reshape(-1, 4)
+    M.objet("sol-loin", [(-150, -170, -0.4), (190, -170, -0.4), (190, 190, -0.4), (-150, 190, -0.4)], [(0, 1, 2, 3)], M.matiere("sol-loin", (0.045, 0.050, 0.018), 1.0)); n = 760; x = np.linspace(-42, 77, n); y = np.linspace(-42, 76, n); X, Y = np.meshgrid(x, y); Z = relief(X, Y); V = np.stack([X, Y, Z], -1).reshape(-1, 3); I = np.arange(n * n).reshape(n, n); F = np.stack([I[:-1, :-1], I[:-1, 1:], I[1:, 1:], I[1:, :-1]], -1).reshape(-1, 4)
     me = bpy.data.meshes.new("sol"); me.vertices.add(n * n); me.vertices.foreach_set("co", V.astype(np.float32).ravel()); me.loops.add(F.size); me.loops.foreach_set("vertex_index", F.astype(np.int32).ravel()); me.polygons.add(len(F)); me.polygons.foreach_set("loop_start", np.arange(0, F.size, 4, dtype=np.int32)); me.polygons.foreach_set("use_smooth", [True] * len(F)); me.update(); me.validate()
     d = dans(V[:, :2], BORNES); r = np.min([np.hypot(V[:, 0] - a, V[:, 1] - b) for a, b in BORNES], 0); rouge = np.clip(1 - abs(d - 0.35) / 1.15, 0, 1) * 0.62 + np.clip((d - 1.0) / 1.5, 0, 1) * 0.75; rouge = np.maximum(rouge, np.clip((0.62 - r) / 0.16, 0, 1) * 1.4); a = me.attributes.new("rouge", "FLOAT", "POINT"); a.data.foreach_set("value", rouge.astype(np.float32))
     o = bpy.data.objects.new("sol", me); bpy.context.scene.collection.objects.link(o); m = bpy.data.materials.new("sol"); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; p = N["Principled BSDF"]; co = N.new("ShaderNodeTexCoord")
@@ -135,29 +158,30 @@ def sol():
     L.new(mel(ha.outputs[0], hb.outputs[0]), p.inputs["Base Color"]); L.new(mel(A[1], B[1]), p.inputs["Roughness"]); nm = N.new("ShaderNodeNormalMap"); nm.space = "OBJECT" if False else "TANGENT"; bu = N.new("ShaderNodeBump"); bu.inputs["Strength"].default_value = 0.9; bu.inputs["Distance"].default_value = 0.028; L.new(mel(A[3], B[3]), bu.inputs["Height"]); L.new(bu.outputs[0], p.inputs["Normal"]); N.remove(nm); o.data.materials.append(m); return o
 
 
-def lieu(proche=None, graine=7):
-    """Tout le lieu. « proche » : (x, y, rayon) où la litière, les mottes et les jeunes plants sont denses (autour de la caméra)."""
+def lieu(proche=None, graine=7, loin=True, vides=()):
+    """Tout le lieu. « proche » : (x, y, rayon) où la litière est dense (autour de la caméra) ; « vides » : cercles sans plantes (x, y, rayon)."""
     rs = np.random.default_rng(graine); sol(); B = np.float64(BORNES); C = B.mean(0); obj = [M.borne(k + 1) for k in range(4)]
     for k, (o, (x, y)) in enumerate(zip(obj, BORNES)): o.location = (x, y, float(relief(x, y)) - 0.005); o.rotation_euler = (0, 0, [0.35, -0.5, 0.9, -0.15][k]); o.name = f"borne{k + 1}"
-    tige = M.matiere("tige", (0.17, 0.24, 0.055), 0.6); bois = M.matiere("bois-vert", (0.12, 0.10, 0.045), 0.8); fm = [vert("mais", (0.050, 0.150, 0.014), (0.105, 0.230, 0.022), (0.34, 0.42, 0.14)), tige]; fe = [vert("etoile", (0.055, 0.165, 0.016), (0.155, 0.300, 0.030), (0.36, 0.46, 0.13), 0.38), bois]
+    tige = M.matiere("tige", (0.17, 0.24, 0.055), 0.6); bois = M.matiere("bois-vert", (0.12, 0.10, 0.045), 0.8); fm = [vert("mais", (0.050, 0.150, 0.014), (0.105, 0.230, 0.022), (0.34, 0.42, 0.14)), tige, M.matiere("panicule", (0.42, 0.33, 0.14), 0.8)]; fe = [vert("etoile", (0.055, 0.165, 0.016), (0.155, 0.300, 0.030), (0.36, 0.46, 0.13), 0.38), bois]
     ec = bpy.data.materials.new("ecorce"); ec.use_nodes = True; N, L = ec.node_tree.nodes, ec.node_tree.links; t = N.new("ShaderNodeTexImage"); t.image = M.image(PH + "bark_brown_02/Diffuse.jpg"); L.new(t.outputs[0], N["Principled BSDF"].inputs["Base Color"]); d = N.new("ShaderNodeTexImage"); d.image = M.image(PH + "bark_brown_02/Displacement.jpg", False); b = N.new("ShaderNodeBump"); b.inputs["Distance"].default_value = 0.012; L.new(d.outputs[0], b.inputs["Height"]); L.new(b.outputs[0], N["Principled BSDF"].inputs["Normal"]); N["Principled BSDF"].inputs["Roughness"].default_value = 0.9
-    mm = vert("morte", (0.105, 0.050, 0.022), (0.330, 0.195, 0.105), (0.30, 0.19, 0.11), 0.8, 0.22); mo = terre(); cm, cg, cp, cf, ct, cc = (reserve(n) for n in ("r-mais", "r-grands", "r-petits", "r-mortes", "r-troncs", "r-mottes"))
-    [mais(k, cm, fm) for k in range(7)]; [etoile(k, cg, fe, (1.3, 1.7, 2.1, 2.5, 2.9, 1.0)[k]) for k in range(6)]; [etoile(20 + k, cp, fe, (0.16, 0.24, 0.32, 0.45)[k]) for k in range(4)]; [morte(k, cf, mm) for k in range(16)]; [tronc(k, ct, [fe[0], ec]) for k in range(5)]; [motte(k, cc, mo) for k in range(5)]
-    z = lambda P: np.column_stack([P, relief(P[:, 0], P[:, 1])]); lib = lambda P, r: np.min([np.hypot(P[:, 0] - a, P[:, 1] - b) for a, b in BORNES], 0) > r; tz = lambda n: np.column_stack([np.zeros(n), np.zeros(n), rs.uniform(0, 6.283, n)])
-    u = (B[1] - B[0]) / np.linalg.norm(B[1] - B[0]); v = np.array([-u[1], u[0]]); G = np.array([B[0] + u * i * 0.42 + v * j * 0.82 for i in range(-4, 95) for j in range(-4, 50)]); G += rs.normal(0, 0.05, G.shape); G = G[(dans(G, BORNES) > 1.45) & lib(G, 1.9)]; k = len(G); semer("champ", z(G), rs.uniform(0.86, 1.10, k), tz(k) + np.column_stack([rs.normal(0, 0.05, k), rs.normal(0, 0.05, k), np.zeros(k)]), rs.integers(0, 7, k), cm)     # le maïs : rangs de 82 cm
-    P = rs.uniform((-26, -26), (61, 60), (36000, 2)); d = dans(P, BORNES); Q = P[(d < -0.95) & (d > -20) & (rs.random(len(P)) < np.clip(0.16 + 0.55 * np.exp((d + 0.95) / 2.6), 0, 0.66)) & lib(P, 1.35)]; k = len(Q); semer("foret", z(Q), rs.uniform(0.75, 1.18, k), tz(k), rs.integers(0, 6, k), cg)
-    P = rs.uniform((-34, -34), (69, 68), (2600, 2)); d = dans(P, BORNES); Q = P[(d < -1.25) & (d > -30) & lib(P, 1.6) & (rs.random(len(P)) < 0.35 + 0.45 * (d > -6))]; k = len(Q); semer("troncs", z(Q), rs.uniform(0.8, 1.25, k), tz(k), rs.integers(0, 5, k), ct)
-    P = rs.uniform((-14, -14), (48, 47), (30000, 2)); d = dans(P, BORNES); Q = P[(d < 1.7) & (d > -7) & lib(P, 0.62) & (rs.random(len(P)) < np.where((d > -0.55) & (d < 1.1), 0.09, 0.40))]; k = len(Q); semer("jeunes", z(Q), rs.uniform(0.6, 1.25, k), tz(k), rs.integers(0, 4, k), cp)
+    mm = vert("morte", (0.110, 0.062, 0.034), (0.390, 0.275, 0.170), (0.34, 0.24, 0.15), 0.8, 0.22); mo = terre(); cm, cg, cp, cf, ct, cc = (reserve(n) for n in ("r-mais", "r-grands", "r-petits", "r-mortes", "r-troncs", "r-mottes"))
+    [mais(k, cm, fm) for k in range(7)]; [etoile(k, cg, fe, (1.3, 1.7, 2.1, 2.5, 2.9, 1.0)[k]) for k in range(6)]; [etoile(20 + k, cp, fe, (0.16, 0.24, 0.32, 0.45)[k]) for k in range(4)]; [morte(k, cf, mm) for k in range(16)]; [tronc(k, ct, [fe[0], ec], *A) for k, A in enumerate(((8.6, 0.085, 3.3, 1.9, 620), (7.4, 0.070, 2.9, 1.7, 520), (10.2, 0.115, 3.9, 2.4, 860), (9.3, 0.095, 3.6, 2.1, 720), (5.4, 0.040, 1.5, 1.15, 330), (4.4, 0.032, 1.2, 0.95, 260)))]; cl = reserve("r-loin"); fl = vert("houppier", (0.028, 0.092, 0.012), (0.130, 0.235, 0.028), (0.30, 0.38, 0.12), 0.40); loin and [tronc(20 + k, cl, [fl, ec], *A) for k, A in enumerate(((10.5, 0.14, 3.0, 3.3, 1500, 4), (12.0, 0.16, 3.6, 3.9, 1900, 4), (9.0, 0.12, 2.4, 2.8, 1200, 4), (13.0, 0.18, 4.2, 3.4, 1700, 4)))]; [motte(k, cc, mo) for k in range(5)]
+    z = lambda P: np.column_stack([P, relief(P[:, 0], P[:, 1])]); lib = lambda P, r: (np.min([np.hypot(P[:, 0] - a, P[:, 1] - b) for a, b in BORNES], 0) > r) & np.all([np.hypot(P[:, 0] - a, P[:, 1] - b) > q for a, b, q in vides] or [np.full(len(P), True)], 0); tz = lambda n: np.column_stack([np.zeros(n), np.zeros(n), rs.uniform(0, 6.283, n)])
+    u = (B[1] - B[0]) / np.linalg.norm(B[1] - B[0]); v = np.array([-u[1], u[0]]); G = np.array([B[0] + u * i * 0.33 + v * j * 0.90 for i in range(-4, 122) for j in range(-4, 46)]); G += rs.normal(0, 0.035, G.shape); G = G[(dans(G, BORNES) > 1.45) & lib(G, 1.9)]; k = len(G); semer("champ", z(G), rs.uniform(0.86, 1.10, k), np.column_stack([rs.normal(0, 0.05, k), rs.normal(0, 0.05, k), math.atan2(u[1], u[0]) + rs.integers(0, 2, k) * math.pi + rs.normal(0, 0.30, k)]), rs.integers(0, 7, k), cm, 0.030)     # le maïs : rangs de 90 cm
+    P = rs.uniform((-26, -26), (61, 60), (36000, 2)); d = dans(P, BORNES); Q = P[(d < -0.95) & (d > -20) & (rs.random(len(P)) < np.clip(0.16 + 0.55 * np.exp((d + 0.95) / 2.6), 0, 0.66)) & lib(P, 1.35)]; k = len(Q); semer("foret", z(Q), rs.uniform(0.75, 1.18, k), tz(k), rs.integers(0, 6, k), cg, 0.026)
+    P = rs.uniform((-40, -40), (75, 74), (7000, 2)); d = dans(P, BORNES); Q = P[(d < -1.35) & (d > -36) & lib(P, 1.7) & (rs.random(len(P)) < np.where(d > -9, 0.62, 0.42))]; Q = ecarter(Q, 0.75); k = len(Q); i = rs.integers(0, 6, k); i = np.where((dans(Q, BORNES) > -2.6) & (i == 2), 0, i); semer("troncs", z(Q), rs.uniform(0.85, 1.20, k), tz(k), i, ct, 0.006)
+    if loin: P = rs.uniform((-95, -110), (130, 125), (9000, 2)); d = dans(P, BORNES); Q = ecarter(P[(d < -5.5)], 2.9); k = len(Q); q = z(Q); q[:, 2] -= 0.3; semer("foret-loin", q, rs.uniform(0.75, 1.25, k), tz(k), rs.integers(0, 4, k), cl)
+    P = rs.uniform((-14, -14), (48, 47), (30000, 2)); d = dans(P, BORNES); Q = P[(d < 1.7) & (d > -7) & lib(P, 0.62) & (rs.random(len(P)) < np.where((d > -0.55) & (d < 1.1), 0.10, 0.62))]; k = len(Q); semer("jeunes", z(Q), rs.uniform(0.6, 1.25, k), tz(k), rs.integers(0, 4, k), cp, 0.045)
     def litiere(cx, cy, R, n, nom):
-        a, r = rs.uniform(0, 6.283, n), R * np.sqrt(rs.random(n)); P = np.column_stack([cx + r * np.cos(a), cy + r * np.sin(a)]); d = dans(P, BORNES); g = (d < 1.9) & lib(P, 0.34) & (rs.random(n) < np.where((d > -0.45) & (d < 0.95), 0.42, 1.0)) & (rs.random(n) < np.clip((np.min([np.hypot(P[:, 0] - a_, P[:, 1] - b_) for a_, b_ in BORNES], 0) - 0.25) / 0.6, 0.12, 1)); P = P[g]; k = len(P); q = z(P); q[:, 2] += rs.uniform(0.004, 0.030, k)
-        semer(nom, q, rs.uniform(0.6, 1.25, k), np.column_stack([rs.normal(0, 0.30, k), rs.normal(0, 0.30, k), rs.uniform(0, 6.283, k)]), rs.integers(0, 16, k), cf)
+        a, r = rs.uniform(0, 6.283, n), R * np.sqrt(rs.random(n)); P = np.column_stack([cx + r * np.cos(a), cy + r * np.sin(a)]); d = dans(P, BORNES); g = (d < 1.9) & lib(P, 0.34) & (rs.random(n) < np.where((d > -0.45) & (d < 0.95), 0.42, 1.0)) & (rs.random(n) < np.clip((np.min([np.hypot(P[:, 0] - a_, P[:, 1] - b_) for a_, b_ in BORNES], 0) - 0.42) / 0.75, 0.05, 1)); P = P[g]; k = len(P); q = z(P); q[:, 2] += rs.uniform(0.004, 0.030, k)
+        semer(nom, q, rs.uniform(0.45, 1.05, k), np.column_stack([rs.normal(0, 0.30, k), rs.normal(0, 0.30, k), rs.uniform(0, 6.283, k)]), rs.integers(0, 16, k), cf)
     litiere(17, 16, 27, 90000, "litiere")
     for i, (x, y) in enumerate(BORNES):                                 # terre rouge remuée autour de chaque borne
-        n = 5200; a, r = rs.uniform(0, 6.283, n), 0.11 + 0.44 * rs.random(n) ** 0.85; P = np.column_stack([x + r * np.cos(a), y + r * np.sin(a)]); q = z(P); e = 0.0022 + 0.0150 * rs.random(n) ** 5.0; q[:, 2] += e * 0.35 + 0.020 * np.clip(1 - (r - 0.12) / 0.26, 0, 1); semer(f"mottes{i}", q, e, rs.uniform(0, 6.283, (n, 3)), rs.integers(0, 5, n), cc)
-    if proche: litiere(*proche, int(4200 * proche[2] ** 2), "litiere-proche")
+        n = 9000; a, r = rs.uniform(0, 6.283, n), 0.11 + 0.44 * rs.random(n) ** 0.85; P = np.column_stack([x + r * np.cos(a), y + r * np.sin(a)]); q = z(P); e = 0.0020 + 0.0130 * rs.random(n) ** 7.0; q[:, 2] += e * 0.35 + 0.020 * np.clip(1 - (r - 0.12) / 0.26, 0, 1); e[:26] = rs.uniform(0.016, 0.034, 26); q[:26, 2] += 0.004; semer(f"mottes{i}", q, e, rs.uniform(0, 6.283, (n, 3)), rs.integers(0, 5, n), cc)
+    if proche: litiere(*proche, int(1700 * proche[2] ** 2), "litiere-proche")
     return obj
 
 
-def lumiere(hdri="farmland_overcast", force=1.5, soleil=5.0, haut=44, azimut=150, chaleur=(1.0, 0.90, 0.76), rot=0.0):
+def lumiere(hdri="farmland_overcast", force=2.2, soleil=3.8, haut=44, azimut=150, chaleur=(1.0, 0.90, 0.76), rot=0.0):
     sc = bpy.context.scene; w = bpy.data.worlds.new("ciel"); sc.world = w; w.use_nodes = True; N, L = w.node_tree.nodes, w.node_tree.links; e = N.new("ShaderNodeTexEnvironment"); e.image = M.image(PH + hdri + ".hdr", False); e.image.colorspace_settings.name = "Linear Rec.709"; m = N.new("ShaderNodeMapping"); m.inputs["Rotation"].default_value = (0, 0, rot); c = N.new("ShaderNodeTexCoord"); L.new(c.outputs["Generated"], m.inputs[0]); L.new(m.outputs[0], e.inputs[0]); L.new(e.outputs[0], N["Background"].inputs[0]); N["Background"].inputs[1].default_value = force
     s = bpy.data.lights.new("soleil", "SUN"); s.energy = soleil; s.angle = math.radians(2.2); s.color = chaleur; o = bpy.data.objects.new("soleil", s); sc.collection.objects.link(o); o.rotation_euler = (math.radians(90 - haut), 0, math.radians(azimut)); return o

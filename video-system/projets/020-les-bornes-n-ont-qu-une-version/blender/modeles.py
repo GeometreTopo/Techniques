@@ -138,14 +138,14 @@ def gilet(corps, arm):
     cou = ma("SUBTRACT", ma("SQRT", ma("ADD", ma("POWER", ax, 2.0), ma("POWER", ma("SUBTRACT", y, 0.014), 2.0))), 0.079); vee = ma("SUBTRACT", ma("ADD", 1.250, ma("MULTIPLY", ax, 2.35)), z); d1 = ma("MINIMUM", cou, ma("ADD", ma("MULTIPLY", vee, 0.42), ma("MULTIPLY", ma("GREATER_THAN", y, -0.030), 9.0)))                                              # encolure : ronde autour du cou, V devant
     em = ma("SUBTRACT", ma("ADD", 0.178, ma("MULTIPLY", ma("POWER", ma("ABSOLUTE", ma("SUBTRACT", z, 1.30)), 2.0), 1.1)), ax); em = ma("MAXIMUM", em, ma("MULTIPLY", ma("SUBTRACT", 1.215, z), 10.0)); d2 = ma("SUBTRACT", z, 0.905)                                      # emmanchure, ourlet
     d = ma("MINIMUM", ma("MINIMUM", d1, em), d2); al = ma("GREATER_THAN", d, 0.0); li = ma("MAXIMUM", ma("LESS_THAN", d, 0.0065), ma("MULTIPLY", av, bande(x, 0.0, 0.004)))
-    n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 420; bu = N.new("ShaderNodeBump"); bu.inputs["Strength"].default_value = 0.25; bu.inputs["Distance"].default_value = 0.0008; L.new(at.outputs["Vector"], n.inputs["Vector"]); L.new(n.outputs[0], bu.inputs["Height"]); L.new(bu.outputs[0], p.inputs["Normal"])
+    n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 420; bu = N.new("ShaderNodeBump"); bu.inputs["Strength"].default_value = 0.25; bu.inputs["Distance"].default_value = 0.0008; L.new(at.outputs["Vector"], n.inputs["Vector"]); L.new(n.outputs[0], bu.inputs["Height"]); pl = N.new("ShaderNodeTexNoise"); pl.inputs["Scale"].default_value = 6.5; pl.inputs["Detail"].default_value = 3; pl.inputs["Distortion"].default_value = 1.4; mq = N.new("ShaderNodeMapping"); mq.inputs["Scale"].default_value = (1.5, 1.5, 0.7); L.new(at.outputs["Vector"], mq.inputs[0]); L.new(mq.outputs[0], pl.inputs[0]); b2 = N.new("ShaderNodeBump"); b2.inputs["Strength"].default_value = 0.75; b2.inputs["Distance"].default_value = 0.030; L.new(pl.outputs[0], b2.inputs["Height"]); L.new(b2.outputs[0], bu.inputs["Normal"]); L.new(bu.outputs[0], p.inputs["Normal"])          # plis du tissu
     def mel(f, A, Bc):
         k = N.new("ShaderNodeMix"); k.data_type = "RGBA"; L.new(f, k.inputs["Factor"])
         for s, v in (("A", A), ("B", Bc)):
             if isinstance(v, tuple): k.inputs[s].default_value = (*v, 1)
             else: L.new(v, k.inputs[s])
         return k.outputs["Result"]
-    c = mel(li, mel(gr, (0.62, 0.95, 0.012), (0.27, 0.285, 0.31)), (0.018, 0.018, 0.020)); L.new(c, p.inputs["Base Color"]); L.new(al, p.inputs["Alpha"]); p.inputs["Roughness"].default_value = 0.72; em_ = mel(ma("MAXIMUM", gr, li), (0.55, 0.95, 0.0), (0, 0, 0)); L.new(em_, p.inputs["Emission Color"]); p.inputs["Emission Strength"].default_value = 0.10
+    c = mel(li, mel(gr, (0.56, 0.95, 0.004), (0.27, 0.285, 0.31)), (0.018, 0.018, 0.020)); L.new(c, p.inputs["Base Color"]); L.new(al, p.inputs["Alpha"]); p.inputs["Roughness"].default_value = 0.72; em_ = mel(ma("MAXIMUM", gr, li), (0.55, 0.95, 0.0), (0, 0, 0)); L.new(em_, p.inputs["Emission Color"]); p.inputs["Emission Strength"].default_value = 0.10
     g.data.materials.clear(); g.data.materials.append(m); s = g.modifiers.new("epaisseur", "SOLIDIFY"); s.thickness = 0.0025; s.offset = 1; g.modifiers.move(len(g.modifiers) - 1, 0); return g
 
 
