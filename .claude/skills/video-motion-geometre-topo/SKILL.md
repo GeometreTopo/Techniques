@@ -148,7 +148,9 @@ en est un. Appeler `account_get_usage` : si `tier` vaut `free`, ne rien génére
 Prendre alors une voix du catalogue Chatterbox (`docs/VOIX-LIBRE.md`, « Catalogue des voix » ; `voix_libre.py --modele NOM`) :
 jamais la voix du propriétaire s'il ne la demande pas, jamais une voix ElevenLabs copiée. Le 20 décembre 2026, il a refusé
 l'offre payante et sa propre voix pour la 012 (« Utilisez les moyens à votre disposition… pourvu que ce ne soit pas ma voix »).
-**Voix des prochaines vidéos** : la **E** (`voxcpm-femme`, voix de synthèse créée par VoxCPM2 de VoiceStudio), sa
+**Vidéos en français** : **Manon** (Fish Audio, choisie le 24 décembre 2026 ; `text_to_speech`, `s3-pro`, `timestamps: true`, voir `CLAUDE.md`),
+publiable seulement avec l'offre Plus. Modèle : `projets/016-montrez-nous-vos-limites/`. Sinon, voix gratuite et publiable :
+la **E** (`voxcpm-femme`, voix de synthèse créée par VoxCPM2 de VoiceStudio), sa
 préférée parmi les nouvelles, « à essayer » (20 décembre 2026). La 012 garde `pere-age`. Méthode commune à Chatterbox et à
 VoiceStudio (`docs/VOIX-LIBRE.md`, « Chatterbox et VoiceStudio ») :
 ```bash

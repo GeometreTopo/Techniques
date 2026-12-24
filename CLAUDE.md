@@ -77,7 +77,8 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   sous licence Apache 2.0, Qwen3-TTS et VoxCPM2, servent (`moteur/voix_studio.py`). Son moteur par défaut, OmniVoice,
   est non commercial. Cinq voix de synthèse (A à E) lui ont été envoyées le 20 décembre. Elles sont toutes au catalogue,
   avec leur moteur (`voxcpm`, `qwen`).
-  **Voix des prochaines vidéos** : sa préférée est la **E** (`voxcpm-femme`, VoxCPM2). Il a dit « les prochaines on
+  **Voix des prochaines vidéos** : depuis le 24 décembre 2026, **Manon** (Fish Audio, plus bas) ; la **E** reste la voix gratuite que l'on peut
+  publier. Avant cela, sa préférée était la **E** (`voxcpm-femme`, VoxCPM2). Il a dit « les prochaines on
   essaiera la voix E ». On la prend donc, sauf autre demande de sa part, avec `voix_libre.py projets/<p> --modele
   voxcpm-femme`. S'il ne l'aime pas sur une vraie vidéo, on revient à `pere-age`.
   **Voix du Nord** (`voix-du-nord`, moteur `qwen`), ajoutée au catalogue à sa demande le 22 décembre 2026 : une personne réelle
