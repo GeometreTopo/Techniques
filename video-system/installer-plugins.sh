@@ -31,4 +31,18 @@ fi
 # Blender (pour Blender Skills, en mode script sans écran : blender -b -P script.py)
 command -v blender >/dev/null || { apt-get install -y -q blender >/dev/null 2>&1 || echo "! Blender non installé (apt)"; }
 
-echo "Prêt : skillspector, earshot, agent-reach, FreeLLMAPI (~/freellmapi, arrêté), blender $(blender --version 2>/dev/null | head -1 | cut -d' ' -f2)"
+# Trois skills de motion design (sa demande du 24 décembre 2026), à version fixée après analyse (docs/PLUGINS.md) : motionmaxxing (Apache 2.0), Cinetic Studio (MIT), reanimate (MIT)
+skill() {                                                                       # dépôt, version, dossier dans le dépôt, nom
+  local d="$HOME/.cache/geometre-topo/skills/$4"
+  if [ "$(git -C "$d" rev-parse HEAD 2>/dev/null)" != "$2" ]; then
+    rm -rf "$d"; git init -q "$d"; git -C "$d" fetch -q --depth 1 "https://github.com/$1" "$2"; GIT_LFS_SKIP_SMUDGE=1 git -C "$d" checkout -q FETCH_HEAD
+  fi
+  mkdir -p "$HOME/.claude/skills"; ln -sfn "$d/$3" "$HOME/.claude/skills/$4"
+}
+skill Tejashmakwana/motionmaxxing 8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c . motionmaxxing
+skill Leonxlnx/cinetic 3f7836b6b7b49f09c4b9768d8930b1ca8004164b skills/cinetic-studio cinetic-studio
+skill NiazMorshed2007/reanimate 3f7a55a2986a84ca2173e86ee9127eefe31d046d skills/reanimate reanimate
+# reanimate a besoin de Bun ; Chromium et ffmpeg sont déjà sur la machine : pas de « playwright install »
+command -v bun >/dev/null || npm install -g --silent bun
+
+echo "Prêt : skillspector, earshot, agent-reach, motionmaxxing, cinetic-studio, reanimate, FreeLLMAPI (~/freellmapi, arrêté), blender $(blender --version 2>/dev/null | head -1 | cut -d' ' -f2)"
