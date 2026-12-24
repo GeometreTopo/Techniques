@@ -2,7 +2,7 @@
 
   python3 montage.py [--images DOSSIER] [--sortie FICHIER] [--maquette] [--image T]
 « --maquette » : images d'une maquette (une sur deux, petite taille), sans finition. « --image T » : une seule image, à T secondes."""
-import argparse, glob, json, math, os, subprocess, sys
+import argparse, json, math, os, subprocess, sys
 import cv2
 import numpy as np
 
@@ -39,7 +39,7 @@ def etalonner(im):
     gilet = np.clip((g - 0.80) / 0.06, 0, 1) * np.clip((1.04 - g) / 0.04, 0, 1) * np.clip((0.74 - vert) / 0.10, 0, 1) * np.clip((f[..., 1] - 70) / 40, 0, 1); gilet = cv2.GaussianBlur(gilet, (0, 0), 0.8)          # rouge ≈ vert, peu de bleu : le gilet, pas les feuilles
     h = cv2.cvtColor(im, cv2.COLOR_RGB2HSV).astype(np.float32); v = np.clip(1 - np.abs(h[..., 0] - 52) / 24, 0, 1) * (1 - gilet); h[..., 0] -= 4.5 * v; h[..., 1] *= 1 - 0.14 * v; f = cv2.cvtColor(np.clip(h, 0, [179, 255, 255]).astype(np.uint8), cv2.COLOR_HSV2RGB).astype(np.float32) / 255
     f = f ** 0.94; f = f + 0.10 * (f - 0.5) * (1 - np.abs(2 * f - 1)) * 2; l = f.mean(2, keepdims=True); f *= 1 + (np.float32([1.03, 1.0, 0.965]) - 1) * np.clip(l * 1.5 - 0.25, 0, 1)
-    k = gilet[..., None]; f = f * (1 - k) + f * np.float32([0.965, 1.045, 0.40]) * k; return np.clip(f * 255 + 0.5, 0, 255).astype(np.uint8)
+    k = gilet[..., None]; f = f * (1 - k) + f * np.float32([0.97, 1.03, 0.50]) * k; return np.clip(f * 255 + 0.5, 0, 255).astype(np.uint8)
 
 
 def lire(d, p, f, pas=1):
@@ -58,7 +58,7 @@ def fin(im, t, coins):
     c = c.resize((W, H), Image.LANCZOS); o = Image.fromarray(im).convert("RGBA"); l = Image.new("RGBA", (W, H)); l.putalpha(c.getchannel("A").filter(ImageFilter.GaussianBlur(7)).point(lambda v: int(v * 0.55))); o.alpha_composite(l); o.alpha_composite(c); k = doux((t - 4.15) / 0.5)
     if k > 0:
         y = np.arange(H, dtype=np.float32); g = np.clip((y - 1130) / 260, 0, 1) * 0.62 * k; n = np.zeros((H, W, 4), np.uint8); n[..., 1] = 14; n[..., 3] = (g * 255).astype(np.uint8)[:, None]; o.alpha_composite(Image.fromarray(n)); e = Image.new("RGBA", (W, H)); m = ImageDraw.Draw(e)
-        g = Image.open(os.path.join(R, "marque", "logo-transparent.png")).convert("RGBA"); g = g.crop(g.getbbox()); w = 520; g = g.resize((w, round(w * g.height / g.width)), Image.LANCZOS); dy = round(18 * (1 - k)); e.alpha_composite(g, ((W - w) // 2, 1395 - g.height + dy)); f = ImageFont.truetype(sorted(glob.glob(os.path.join(R, "polices", "*SemiBold*.ttf")) or glob.glob(os.path.join(R, "polices", "*.ttf")))[0], 58); m.text((W / 2, 1462 + dy), "+237 697 813 446", font=f, fill="white", anchor="mm"); e.putalpha(e.getchannel("A").point(lambda v: int(v * k))); o.alpha_composite(e)
+        g = Image.open(os.path.join(R, "marque", "logo-transparent.png")).convert("RGBA"); g = g.crop(g.getbbox()); w = 420; g = g.resize((w, round(w * g.height / g.width)), Image.LANCZOS); dy = round(18 * (1 - k)); e.alpha_composite(g, ((W - w) // 2, 1455 - g.height + dy)); f = ImageFont.truetype(os.path.join(R, "polices", "Inter-SemiBold.otf"), 52); m.text((W / 2, 1512 + dy), "+237 697 813 446", font=f, fill="white", anchor="mm"); e.putalpha(e.getchannel("A").point(lambda v: int(v * k))); o.alpha_composite(e)
     return np.asarray(o.convert("RGB"))
 
 

@@ -43,6 +43,28 @@ zéro 24 h après la première utilisation.
 - Sans connecteur, `video_ia.py` appelle les mêmes serveurs : 2 min par jour pour toute l'adresse réseau, presque toujours épuisées, sauf avec le jeton du compte donné par le formulaire sécurisé
   (en-tête `X-HF-Authorization`, préfixe `Bearer`). Jamais dans la conversation ni dans le dépôt.
 
+### Autres démonstrations gratuites, repérées le 24 décembre 2026 (pas encore essayées)
+Appel : `dynamic_space`, `operation: invoke`, `space_name`, `tool_name`, `parameters` (texte JSON). Images et vidéos données par leur adresse publique.
+
+| Serveur | Ce qu'il fait | Outil |
+|---|---|---|
+| `josetopi/previs-vace-2` | suit la **profondeur d'une scène Blender** (`blender/film.py … --profondeur`), avec deux images de référence | `previs_vace_2_generate` |
+| `hugging-apps/ltx25-multi-subject-reference` | jusqu'à 4 sujets et un décor donnés en images, 704 × 1280 | `ltx25_multi_subject_reference_generate` |
+| `hugging-apps/wan2-2-animate-2-14b` | un personnage (image) joue le mouvement d'une vidéo | `wan2_2_animate_2_14b_animate` |
+| `linoyts/Qwen-Image-Edit-2511-Fast` | retouche d'une image d'après d'autres | `Qwen_Image_Edit_2511_Fast_infer` |
+| `nguyenthanhkhiemvn/seedvr2-restoration-demo`, `hugging-apps/swift-vr` | agrandissement de vidéos | |
+
+### Happy Wan (demandé par le propriétaire le 24 décembre 2026) : payant partout
+| Où | Prix vérifié le 24 décembre 2026 |
+|---|---|
+| Vercel AI Gateway (`alibaba/happywan`) | 0,05 $ la seconde en 480p, 0,10 $ en 720p, 0,20 $ en 1080p ; crédit d'au moins 10 $ d'avance |
+| Fish Audio (connecteur déjà relié) | offre Plus, 15 $ par mois ; 17 250 crédits les 5 s |
+| Alibaba Model Studio | aucun quota gratuit |
+| Site officiel HappyWan | quelques crédits par jour, à la main, 720p, filigrane |
+| Higgsfield | 2 essais offerts, filigrane |
+
+Un film de 27 s en 1080p revient à environ 5,40 $ par prise. Règle du propriétaire : « Si c'est payant laissez tomber ».
+
 **Objet exact dans un plan généré** (la borne, le récepteur) : le modèle d'images dessine toujours autre chose. Générer le plan, puis poser le vrai objet, suivi image par image
 (`projets/019-le-tour-du-terrain-en-foret/borne.py` : sol reconstruit, objet détouré, terre et ombre, gros plan puis recul de la caméra).
 

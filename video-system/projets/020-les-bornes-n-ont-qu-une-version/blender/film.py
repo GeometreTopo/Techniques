@@ -1,5 +1,5 @@
 """020 · le film dans Blender, 24 i/s.
-blender -b --factory-startup -P film.py -- PLAN --sortie DOSSIER [--de A --a B --pas N] [--larg 720] [--ech 12] [--images 0,30,60] [--coins] [--fin HEURE_UNIX]
+blender -b --factory-startup -P film.py -- PLAN --sortie DOSSIER [--de A --a B --pas N] [--larg 720] [--ech 12] [--images 0,30,60] [--coins] [--profondeur 2.2,45] [--fin HEURE_UNIX]
 Les images déjà calculées sont gardées : relancer la même commande reprend là où elle s'est arrêtée.
 Plans : 1 pointe sur la borne 1 ; 2 de dos en forêt ; 3 sentier ; 4 du récepteur à la borne 2 ; 5 l'écran ; 6 à travers le maïs ; 7 pointe sur la borne 3 ; 8 main sur la borne 4 ; 9 vue du ciel."""
 import argparse, json, math, os, sys, time
@@ -84,7 +84,7 @@ def p8():
     def cam(t): u = t / 2.8; return cadrer(t, L @ Vector((-0.80 + 0.06 * u, -0.52 + 0.04 * u, 0.52)), L @ Vector((0.02, 0.10, 0.27)), 38, 2.5, L @ Vector((0, 0, 0.30)), 8.0, 0.7)
     return dict(duree=2.6, proche=(*B[3].to_2d(), 1.8), vides=[(L @ Vector((-0.7, -0.45, 0))).to_2d().to_tuple() + (0.6,)], jeu=jeu, cam=cam, ev=0.6)
 def p9():
-    m = Marche(3, 0.0, 1.2); C = sum(B, Vector()) / 4; a = B[3] + Vector((0.35, -0.35, 4.8)); b = Vector((C.x, C.y - 6.5, 47.0))
+    m = Marche(3, 0.0, 1.2); C = sum(B, Vector()) / 4; a = B[3] + Vector((0.35, -0.35, 4.8)); b = Vector((C.x, C.y - 8.7, 47.0))
     def cam(t):
         u = doux(t / 3.9) ** 1.15; z = 4.8 * (47.0 / 4.8) ** u; w = (z - 4.8) / 42.2; P = Vector((mel(a.x, b.x, w), mel(a.y, b.y, w), z + 0.5 * max(0, t - 3.9))); return dict(pos=P + tremble(t, 9, 2.0), vise=None, cap=math.radians(-24 * (1 - doux(t / 4.4))), lens=24, f=None, net=None, roulis=0)
     return dict(duree=5.8, proche=(*B[3].to_2d(), 3.0), vides=[], jeu=lambda A, f, t: m.image(A, f, 1.2 + t, tape=0), cam=cam, ev=0.1)
@@ -102,6 +102,13 @@ def scene(n, larg, ech, ecrans=None):
     return sc, p, A, cam, N
 
 
+def profondeur(sc, pres, loin):
+    """Remplace toutes les matières par la distance à la caméra (proche = blanc), pour les outils d'IA qui suivent une profondeur."""
+    m = bpy.data.materials.new("profondeur"); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); c, e, o = N.new("ShaderNodeCameraData"), N.new("ShaderNodeEmission"), N.new("ShaderNodeOutputMaterial"); d = N.new("ShaderNodeMath"); d.operation = "DIVIDE"; d.inputs[0].default_value = 1.0; L.new(c.outputs["View Z Depth"], d.inputs[1])
+    r = N.new("ShaderNodeMapRange"); r.inputs["From Min"].default_value, r.inputs["From Max"].default_value = 1 / loin, 1 / pres; L.new(d.outputs[0], r.inputs["Value"]); L.new(r.outputs[0], e.inputs["Color"]); L.new(e.outputs[0], o.inputs["Surface"]); sc.view_layers[0].material_override = m; sc.world.node_tree.nodes["Background"].inputs[1].default_value = 0.0
+    y = sc.cycles; y.samples = 4; y.use_denoising = y.use_fast_gi = False; y.max_bounces = 0; sc.view_settings.view_transform = "Raw"; sc.view_settings.look = "None"; sc.view_settings.exposure = 0.0
+
+
 def poser(sc, p, A, cam, f):
     sc.frame_set(f); t = f / IPS; p["jeu"](A, f, t); q = p["cam"](t); c = cam.data; cam.location = q["pos"]; c.lens = q["lens"]
     if q["vise"] is None: cam.rotation_euler = (0, 0, q["cap"])
@@ -112,13 +119,14 @@ def poser(sc, p, A, cam, f):
 
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("plan", type=int); a.add_argument("--sortie", required=True); a.add_argument("--de", type=int, default=0); a.add_argument("--a", type=int); a.add_argument("--pas", type=int, default=1); a.add_argument("--larg", type=int, default=720); a.add_argument("--ech", type=int, default=12); a.add_argument("--images"); a.add_argument("--ecrans"); a.add_argument("--coins", action="store_true"); a.add_argument("--exr", action="store_true"); a.add_argument("--fin", type=float, default=0); o = a.parse_args(sys.argv[sys.argv.index("--") + 1:])
-    t0 = time.time(); sc, p, A, cam, N = scene(o.plan, o.larg, o.ech, o.ecrans); os.makedirs(o.sortie, exist_ok=True); print("v-scène", round(time.time() - t0, 1), "s", N, "images", flush=True); i = sc.render.image_settings; i.file_format = "OPEN_EXR" if o.exr else "PNG"; i.color_mode = "RGB"; i.color_depth = "16" if o.exr else "8"; (setattr(i, "exr_codec", "DWAA") if o.exr else None); L = [int(x) for x in o.images.split(",")] if o.images else range(o.de, min(N, o.a if o.a is not None else N), o.pas); coins = {}
+    a = argparse.ArgumentParser(); a.add_argument("plan", type=int); a.add_argument("--sortie", required=True); a.add_argument("--de", type=int, default=0); a.add_argument("--a", type=int); a.add_argument("--pas", type=int, default=1); a.add_argument("--larg", type=int, default=720); a.add_argument("--ech", type=int, default=12); a.add_argument("--images"); a.add_argument("--ecrans"); a.add_argument("--coins", action="store_true"); a.add_argument("--exr", action="store_true"); a.add_argument("--fin", type=float, default=0); a.add_argument("--profondeur", help="PRES,LOIN en mètres : carte de profondeur au lieu de l'image"); o = a.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    t0 = time.time(); sc, p, A, cam, N = scene(o.plan, o.larg, o.ech, o.ecrans); os.makedirs(o.sortie, exist_ok=True); print("v-scène", round(time.time() - t0, 1), "s", N, "images", flush=True); profondeur(sc, *map(float, o.profondeur.split(","))) if o.profondeur else None; i = sc.render.image_settings; i.file_format = "OPEN_EXR" if o.exr else "PNG"; i.color_mode = "RGB"; i.color_depth = "16" if o.exr else "8"; (setattr(i, "exr_codec", "DWAA") if o.exr else None); L = [int(x) for x in o.images.split(",")] if o.images else range(o.de, min(N, o.a if o.a is not None else N), o.pas); coins = {}
     for f in L:
         x = f"{o.sortie}/p{o.plan}_{f:04d}." + ("exr" if o.exr else "png")
         if os.path.exists(x) and os.path.getsize(x) > 1000 and not o.images: continue
         if o.fin and time.time() > o.fin: print("v-pause à l'image", f); sys.exit(0)
         poser(sc, p, A, cam, f)
+        if o.profondeur: cam.data.dof.use_dof = False
         if o.coins:
             from bpy_extras.object_utils import world_to_camera_view as wcv
             coins[f] = [list(wcv(sc, cam, b + Vector((0, 0, 0.1))))[:2] for b in B]; continue
