@@ -112,6 +112,20 @@ Police : Mona Sans, largeur variable, lettres serrées ; italique : Playfair Dis
   "distance", "altitude", "cap", "zoom", "ecran"}]}`.
 - Mona Sans : écrire en capitales (ses minuscules accentuées ne sortent pas de skia).
 
+### Personnages figés (style « figé », `moteur/fige.py`, `marque/personnages/`)
+Des personnages en papier découpé, contour blanc : chaque pose est immobile, le mouvement vient du découpage que l'on déplace. Nom et idée du
+propriétaire (24 décembre 2026). Pour son avatar (`geometre`) et, plus tard, pour les scènes à plusieurs personnages (notaire, vendeur…).
+```json
+{"type": "fige", "personnage": "geometre", "pose": "marche", "x": -330, "y": 1770, "hauteur": 1230, "entree": "fixe",
+ "deplace": [{"debut": 0, "x": 520, "duree": 1.5}], "poses": [{"debut": "@borne", "pose": "borne"}]}
+```
+- `pose` : `bras-croises`, `montre`, `marche`, `dos`, `borne`, `plan`, `stop`, `pouce` (liste : `poses.json` du personnage). `poses` : changements
+  de pose sur un mot, avec un petit rebond. `miroir` : retourne le personnage (deux personnages face à face).
+- `x`, `y` : le sol sous ses pieds ; `hauteur` : taille debout (les poses gardent la même échelle, un personnage à genoux est donc plus petit).
+- `entree` : `bond` (défaut, monte du bas), `gauche`, `droite`, `fixe` ; `deplace` : marche en se balançant ; `sortie` : `{"debut", "type": "bas|gauche|droite"}` ;
+  `"parle": true` : il bouge un peu pendant qu'un mot est dit.
+- Un mot géant se place au-dessus (`"y": 530, "hauteur": 240`) et avant le personnage dans la liste, pour passer derrière lui.
+
 ### Carte illustrée et détails (vidéo 005 v2 : « plan général, puis détails »)
 Une grande illustration (la carte 3D du propriétaire, `medias/carte.jpg`) sert de monde continu : la caméra y **vole** d'un
 lieu à l'autre, le **détail** (une illustration de la scène) **sort de sa zone** de la carte comme une carte photo à bord blanc

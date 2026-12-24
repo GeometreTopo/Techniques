@@ -83,11 +83,12 @@ def orchestre(total, sons, graine):
             pose("voix", x, instant, 1 / 1.2 / math.cos(math.pi / 4))
         rms = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-12)
         v = bus["voix"]; parle = np.abs(v).max(1); parle = fftconvolve(parle, np.ones(2400) / 2400, "same") > 0.01
-        v *= 10 ** ((-17.0 - rms(v[parle])) / 20)
+        if parle.any(): v *= 10 ** ((-17.0 - rms(v[parle])) / 20)                       # un essai peut être sans voix
         h = np.hanning(int(0.22 * SR)); e = np.clip(fftconvolve(parle.astype(float), h / h.sum(), "same"), 0, 1)[:, None]      # effacement sous la voix
         fond = bus["musique"] * (1 - 0.66 * e) * 0.84 + bus["sons"] * (1 - 0.46 * e) * 0.72 + bus["ambiance"]; x = v + fond
         for i, (d, l) in enumerate(scenes):                                         # voix au-dessus du fond : 7 dB au moins ; silences jamais vides
             q = slice(int(d * SR), int((d + l) * SR)); w = parle[q]
+            if not w.any(): continue
             print(f"scène {i + 1:2d} : voix {rms(v[q][w]):6.1f}  fond sous la voix {rms(fond[q][w]):6.1f}  fond seul {rms(fond[q][~w]) if (~w).any() else 0:6.1f}")
         for k in bus: print(f"{k:9s} {rms(bus[k]):6.1f} dB efficace, crête {20 * np.log10(np.abs(bus[k]).max() + 1e-9):5.1f}")
         k = int(1.4 * SR); x[-k:] *= np.linspace(1, 0, k)[:, None] ** 1.2; x = x[:int(total * SR)]

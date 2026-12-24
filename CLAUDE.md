@@ -136,6 +136,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/images_ia.py`, `installer-images-ia.sh` | Images générées (Qwen-Image, Apache 2.0, local, sur processeur) pour illustrer les détails des scènes : `docs/IMAGES-IA.md` |
 | `video-system/docs/PLUGINS.md`, `.claude/settings.json`, `installer-plugins.sh` | Plugins et outils tiers : ce qui est installé, l'analyse SkillSpector, les précautions |
 | `video-system/moteur/video_ia.py`, `docs/VIDEO-IA.md` | Vidéo générée par des modèles libres (NVIDIA Cosmos 3, LTX-2.5) sur les serveurs gratuits de Hugging Face : comparatif avec Kling, licences, quota, règles |
+| `video-system/moteur/fige.py`, `marque/personnages/` | **Style « figé »** : personnages en papier découpé (contour blanc), poses immobiles mises en mouvement ; avatar du propriétaire (`geometre`, 8 poses) ; découpe d'une planche en poses. Format : `docs/STORYBOARD.md` |
 | `video-system/moteur/medias.py` | Prépare les vidéos et photos du propriétaire (recette `medias/recette.json` : extraits, recadrage sans visage, stabilisation, étalonnage) et leurs planches de contrôle |
 | `video-system/moteur/plan_pdf.py` | Plan topographique PDF → géométrie anonymisée (`medias/plan-courbes.json`) : courbes, parcelle, bornes, bâtiment ; aucun texte ni nom ni coordonnée géoréférencée |
 | `video-system/moteur/publier.py`, `test_publications.py` | Publication Facebook (API Meta) et secours Instagram (`--rattrapage`) : vérification des comptes visés, copie aux spécifications Meta, brouillon, programmation, suivi dans `projets/<p>/publications.json` |
@@ -287,5 +288,10 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   montrez-nous ses limites. Cet arbre ? Ce mur ? Ce chemin ? Aucun n'est une limite sûre. Une vraie limite, c'est une borne… ». **Texte écrit
   par Claude**, à faire valider. La limite se trace en jaune sur la terre, puis s'efface. Voix de Manon (424 crédits), musique et
   bruitages originaux (`bande_son.py`). **En attente de son avis** ; publication impossible avec la voix Fish sans l'offre Plus.
+- **Avatar et style « figé »** (24 décembre 2026) : « tu vas créer un avatar […] un outline blanc autour […] plusieurs profils du personnage figé, que tu
+  pourras mettre en mouvement […] on pourra nommer ce style « figé » ». Avatar `marque/personnages/geometre/` : 8 poses, visage inventé (aucune photo de
+  lui), tenue de ses planches ; dessiné par Canva (son compte, relié par Composio), agrandi et découpé ici (`SOURCE.md` : consigne à
+  reprendre pour les autres personnages). Le même concept servira aux vidéos à plusieurs personnages (notaire, géomètre, vendeur…). « On va lui trouver
+  une vidéo après » : **attendre son sujet**, et son avis sur l'avatar.
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.

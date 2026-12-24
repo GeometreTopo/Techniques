@@ -1,0 +1,46 @@
+{
+ "reference": 1137,
+ "contour": 22,
+ "poses": {
+  "bras-croises": {
+   "largeur": 424,
+   "hauteur": 1117,
+   "pied": 212
+  },
+  "montre": {
+   "largeur": 679,
+   "hauteur": 1107,
+   "pied": 238
+  },
+  "marche": {
+   "largeur": 596,
+   "hauteur": 1116,
+   "pied": 294
+  },
+  "dos": {
+   "largeur": 541,
+   "hauteur": 1113,
+   "pied": 279
+  },
+  "borne": {
+   "largeur": 585,
+   "hauteur": 879,
+   "pied": 292
+  },
+  "plan": {
+   "largeur": 585,
+   "hauteur": 1131,
+   "pied": 287
+  },
+  "stop": {
+   "largeur": 446,
+   "hauteur": 1131,
+   "pied": 229
+  },
+  "pouce": {
+   "largeur": 538,
+   "hauteur": 1137,
+   "pied": 257
+  }
+ }
+}

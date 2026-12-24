@@ -106,6 +106,9 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
      qui passent derrière les gens. Lire `docs/CINEMA.md` (règles, boîte à outils, pièges), partir de
      `projets/015-le-piege-bande-annonce/` (`film.py`, `bande_son.py`, `audio/calage.json`). Lancer les détourages et les rendus
      Blender en tâche de fond dès le début, la voix d'abord (ces calculs se gênent). 25 à 30 s, 24 i/s.
+   - **Style « figé »** (24 décembre 2026) : quand il demande son avatar ou une scène à personnages (notaire, géomètre, vendeur, acheteur…) :
+     élément `fige`, personnages de `marque/personnages/` (`docs/STORYBOARD.md`, « Personnages figés »). Personnage manquant : reprendre la
+     consigne de `marque/personnages/geometre/SOURCE.md`, puis `fige.py decouper`.
    - **Lettres géantes, style américain** (vidéo 014) : quand il demande un film « cinématographique », des lettres géantes ou une
      synthèse. Une phrase = un mot géant qui joue son sens ; fonds unis, italique jaune ou rouge, coupes franches sur la musique, pas de
      sous-titres (les textes portent toute la phrase). Éléments : `docs/STORYBOARD.md`, « Lettres géantes ». Modèle :
