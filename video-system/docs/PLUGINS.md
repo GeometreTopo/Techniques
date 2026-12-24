@@ -18,6 +18,9 @@ requête vers graph.facebook.com, quel que soit le programme qui l'envoie. Aucun
 | **Blender Skills** (`arjun988/blender-skills`, MIT) | plugin (95 skills en texte) + Blender 4.0 (apt) | pilotage de Blender, modélisation, rendu 3D | « DO_NOT_INSTALL » : dépendances vulnérables de son site de documentation, qui n'est pas installé |
 | **Agent Reach** (`Panniantong/Agent-Reach`, MIT) | outil `agent-reach` + skill | lecture seule de pages web, GitHub, YouTube, Reddit… | « DO_NOT_INSTALL » : navigateur anti-détection et réutilisation des sessions connectées |
 | **FreeLLMAPI** (`tashfeenahmed/freellmapi`, MIT) | serveur Node dans `~/freellmapi`, arrêté | un point d'accès unique vers des modèles gratuits d'autres fournisseurs | non analysé (pas un skill) |
+| **motionmaxxing** (`Tejashmakwana/motionmaxxing`, Apache 2.0), 24 décembre | skill | méthode de films motion design (lancement, typographie animée) rendus par navigateur | « CRITICAL » : lu ligne par ligne, sans danger ; il ne cherche une clé ElevenLabs que pour appeler ElevenLabs, et nous n'en mettons pas |
+| **Cinetic Studio** (`Leonxlnx/cinetic`, MIT), 24 décembre | skill | même famille : publicités, films de produit, musique et bruitages | 32/100, moyen : appels à ffmpeg |
+| **reanimate** (`NiazMorshed2007/reanimate`, MIT), 24 décembre | skill + Bun | reproduire l'animation d'une page ou d'une vidéo de référence | 48/100, moyen : deux « HIGH » dues à une limite de l'analyseur (fonctions mathématiques) |
 | **SkillSpector** (`NVIDIA/SkillSpector`, Apache 2.0) | outil `skillspector` | analyse de sécurité d'un skill ou d'un plugin | — |
 
 Les plugins sont déclarés dans `.claude/settings.json` : les sessions suivantes devraient les installer d'elles-mêmes (à vérifier
@@ -29,7 +32,8 @@ avec `claude plugin list`). Les programmes hors plugin s'installent à chaque se
 | `/video-motion-geometre-topo` | notre studio : texte, voix, mise en scène, lettres géantes, livraison | **toutes nos vidéos** |
 | `/earshot:make`, `/earshot:make-set`, `/earshot:real-sound` | impacts, souffles, montées de tension, ambiances | bande-son (014) |
 | `/lemo-opuscar:lemo-opuscar` | 99 styles, dont ceux fondés sur la lettre : Swiss Motion Graphics, 60s Spy Title Sequence, Dark Tech Keynote | en observation : seulement s'il le redemande |
-| `/blender-skills:camera-cinematography`, `lighting`, `lookdev`, `rendering`, `compositing`, `animation`, `vfx-fx`, `geometry-nodes`, `scene-assembly` | règles de cadrage, de lumière et de rendu pour Blender | conseils de mise en scène ; un film entier serait trop lent sans carte graphique |
+| `/motionmaxxing`, `/cinetic-studio`, `/reanimate` | films de graphisme animé calculés dans un navigateur | textes et interfaces en mouvement ; **pas d'images réalistes** : pour cela, Blender (`projets/020-…/blender/`) |
+| `/blender-skills:camera-cinematography`, `lighting`, `lookdev`, `rendering`, `compositing`, `animation`, `vfx-fx`, `geometry-nodes`, `scene-assembly` | règles de cadrage, de lumière et de rendu pour Blender | conseils de mise en scène ; un film réaliste de 27 s demande environ 10 h de calcul sur ce serveur (020) |
 
 ## Précautions qui restent
 - **Agent Reach** : canaux par défaut seulement, **jamais de connexion** à Facebook, Instagram ou un autre compte du

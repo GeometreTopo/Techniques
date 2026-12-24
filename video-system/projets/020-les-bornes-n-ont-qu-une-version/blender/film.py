@@ -83,7 +83,7 @@ def p8():
     def cam(t): u = t / 2.8; return cadrer(t, L @ Vector((-0.80 + 0.06 * u, -0.52 + 0.04 * u, 0.52)), L @ Vector((0.02, 0.10, 0.27)), 38, 2.5, L @ Vector((0, 0, 0.30)), 8.0, 0.7)
     return dict(duree=2.6, proche=(*B[3].to_2d(), 1.8), vides=[(L @ Vector((-0.7, -0.45, 0))).to_2d().to_tuple() + (0.6,)], jeu=jeu, cam=cam, ev=0.30)
 def p9():
-    m = Marche(3, 0.0, 1.2); C = sum(B, Vector()) / 4; a = B[3] + Vector((0.5, -0.4, 7.0)); b = Vector((C.x, C.y, 47.0))
+    m = Marche(3, 0.0, 1.2); C = sum(B, Vector()) / 4; a = B[3] + Vector((0.5, -0.4, 7.0)); b = Vector((C.x, C.y - 6.5, 47.0))
     def cam(t):
         u = doux(t / 3.9) ** 1.15; z = 7.0 * (47.0 / 7.0) ** u; w = (z - 7.0) / 40.0; P = Vector((mel(a.x, b.x, w), mel(a.y, b.y, w), z + 0.5 * max(0, t - 3.9))); return dict(pos=P + tremble(t, 9, 2.0), vise=None, cap=math.radians(-24 * (1 - doux(t / 4.4))), lens=24, f=None, net=None, roulis=0)
     return dict(duree=5.8, proche=(*B[3].to_2d(), 3.0), vides=[], jeu=lambda A, f, t: m.image(A, f, 1.2 + t, tape=0), cam=cam, ev=-0.05)

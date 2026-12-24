@@ -1,0 +1,14 @@
+{
+ "titre": "Les bornes n'ont qu'une version",
+ "graine": 20,
+ "note": "Film calculé dans Blender (blender/film.py) et monté par montage.py ; ce fichier ne sert qu'à la voix et à son contrôle.",
+ "voix": {"fournisseur": "VoxCPM2 (local, Apache 2.0)", "modele": "voxcpm-femme"},
+ "scenes": [
+  {"sous_titre": "Sur ce terrain, le vendeur a *sa version*."},
+  {"sous_titre": "Le voisin a *la sienne*."},
+  {"sous_titre": "La famille *aussi*."},
+  {"sous_titre": "Les *bornes*, elles, n'en ont *qu'une*."},
+  {"sous_titre": "Avant de payer, *faites-les parler*."},
+  {"sous_titre": "*Géomètre Topo*."}
+ ]
+}
