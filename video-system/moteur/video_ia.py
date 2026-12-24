@@ -7,7 +7,6 @@
 cosmos (défaut) : NVIDIA Cosmos 3 Super, la meilleure image parmi les modèles libres publiables, 480 × 832, muet.
 ltx             : LTX-2.5, 832 × 1472 avec le son, avec ou sans image de départ.
 wan             : Wan 2.2 14B, secours, 480 × 832, muet.
-local           : Wan 2.2 5B Turbo (Apache 2.0) sur notre serveur, sans compte ni quota ni envoi : 480 × 832, muet, lent. Avec --image (conseillé) ou sans.
 
 L'image part chez Hugging Face : jamais de visage, de nom de client ni de plan identifiable.
 Le jeton du compte (gratuit) est ajouté par le proxy, en-tête X-HF-Authorization ; hors du cloud, variable HF_TOKEN."""
@@ -29,26 +28,7 @@ def lien(x):
         if u: return u
 
 
-def local(prompt, sortie, image, duree, graine):
-    """Wan 2.2 TI2V 5B Turbo par stable-diffusion.cpp (installé par installer-images-ia.sh ; modèles : docs/VIDEO-IA.md)."""
-    import subprocess, tempfile
-    from PIL import Image, ImageOps
-    C = os.path.expanduser("~/.cache/geometre-topo/images-ia"); M = os.path.join(C, "modeles"); t = time.time()
-    with tempfile.TemporaryDirectory() as d:
-        cmd = [os.path.join(C, "sdcpp/build/bin/sd-cli"), "-M", "vid_gen", "--diffusion-model", os.path.join(M, "Wan2_2-TI2V-5B-Turbo-Q6_K.gguf"), "--vae", os.path.join(M, "wan2.2_vae.safetensors"),
-               "--t5xxl", os.path.join(M, "umt5-xxl-encoder-Q5_K_M.gguf"), "-p", prompt, "--cfg-scale", "1", "--sampling-method", "euler", "--steps", "4", "--flow-shift", "5", "-W", "480", "-H", "832",
-               "--video-frames", str(round(duree * 24 / 4) * 4 + 1), "--fps", "24", "-s", str(graine), "-t", str(os.cpu_count() or 4), "--diffusion-fa",
-               "--vae-tiling", "--vae-tile-size", "256x256", "--vae-tile-overlap", "0.25", "-o", os.path.join(d, "v.avi")]
-        if image:
-            ImageOps.fit(Image.open(image).convert("RGB"), (480, 832), Image.LANCZOS).save(os.path.join(d, "i.png")); cmd += ["-i", os.path.join(d, "i.png")]
-        r = subprocess.run(cmd, capture_output=True, text=True)
-        if r.returncode or not os.path.exists(os.path.join(d, "v.avi")): sys.exit("échec de sd-cli :\n" + (r.stderr or r.stdout)[-1500:])
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(d, "v.avi"), "-an", "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", sortie], check=True)
-    print(f"{sortie} : local, {duree:.1f} s d'image en {time.time() - t:.0f} s de calcul")
-
-
 def generer(prompt, sortie, image=None, modele="cosmos", duree=4.0, graine=1):
-    if modele == "local": return local(prompt, sortie, image, duree, graine)
     hote, commande, maxi, arguments = MODELES[modele]
     if not image and modele != "ltx": sys.exit(f"{modele} anime une image : ajouter --image (ou --modele ltx)")
     s = requests.Session(); base = f"https://{hote}.hf.space/gradio_api"; t = time.time(); fichier = None
@@ -74,6 +54,6 @@ def generer(prompt, sortie, image=None, modele="cosmos", duree=4.0, graine=1):
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("prompt"); a.add_argument("sortie"); a.add_argument("--image"); a.add_argument("--modele", choices=[*MODELES, "local"], default="cosmos")
+    a.add_argument("prompt"); a.add_argument("sortie"); a.add_argument("--image"); a.add_argument("--modele", choices=MODELES, default="cosmos")
     a.add_argument("--duree", type=float, default=4.0); a.add_argument("--graine", type=int, default=1)
     generer(**vars(a.parse_args()))

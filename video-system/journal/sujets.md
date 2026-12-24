@@ -5,6 +5,10 @@ Classés par intérêt. Un sujet sort de la liste quand sa vidéo est programmé
 **Dates limites** : la 017 (fêtes) et la 018 (vendeur pressé) doivent être en ligne sur les trois comptes avant le 31 décembre 2026 ; à contrôler les nuits du 25 et du 28.
 
 ## Prêts à travailler
+**À faire en premier, avec ses images du 24 décembre au soir : « La borne dans le maïs ».** Il a envoyé sa borne au milieu du champ, et un homme de dos avec le récepteur GNSS
+   (`marque/borne/borne-terre-rouge.jpg`, `marque/personnages/homme-casquette/`). Idée : une borne cachée par les cultures, on la cherche, on la trouve, on la mesure ; « ne la déplacez jamais ».
+   *À lire à la source avant d'écrire : ce que dit le Code pénal (loi n° 2016/007 du 12 juillet 2016) de la destruction ou du déplacement de bornes ; à défaut, rester sur le conseil.*
+   15 à 20 s, tout avec cet homme-là, mouvements de caméra seulement, voix E ou sans voix. Premier jour libre après le 29 décembre.
 0. **Payez par virement : vos droits d'enregistrement baissent en 2027** (loi de finances 2027, article 543 du Code général des impôts). Si **tout** le prix est payé par virement
    ou par un autre moyen électronique : 6 % au lieu de 10 % (immeuble urbain bâti), 3 % au lieu de 5 % (terrain urbain nu, immeuble rural bâti), 1,5 % au lieu de 2 % (terrain rural nu).
    Sinon, les anciens taux restent (exposé des motifs, § 272). Notre calcul, à signaler comme exemple : un terrain urbain nu de 10 millions, 300 000 FCFA au lieu de 500 000.

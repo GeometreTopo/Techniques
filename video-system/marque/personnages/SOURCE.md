@@ -11,6 +11,8 @@
 | `notaire` | accueille, acte (tampon levé) |
 | `decor` | manguier, arbre-abattu, rocher, maison ; a-vendre (texte posé par nous), reveil, billets, etude (office du notaire), nuage, loupe |
 
+En images réalistes, à part : `homme-gnss` (l'avatar au casque jaune, 019) et `homme-casquette` (vues de dos), chacun avec son `SOURCE.md`.
+
 Créés le 24 décembre 2026 pour la 017, dans le même dessin que l'avatar : Canva (compte du propriétaire, relié par Composio), `generate-image`,
 format `LANDSCAPE_3_2`, avec l'avatar en référence (`imageReferences` : média `MAHemVFMaZI`). Visages inventés. Planches : médias `MAHemo6b0JQ` (famille) et
 `MAHemv9FhnI` (village). Préparation : page Canva exportée en PNG (1536 × 1024), agrandie ×4 (`illustrations.py agrandir`, 80 à 130 s), réduite à 68 %,

@@ -14,7 +14,7 @@ Claude lit ce fichier au début de chaque session. Il contient le protocole de t
   `video-system/docs/CYCLE-QUOTIDIEN.md`. Mémoire du cycle : `video-system/journal/` (`historique.md`, `sujets.md`, un compte rendu par jour).
 - **« Le catalogue de styles »** : quand il le demande, `python3 video-system/moteur/styles.py`, puis lui envoyer la planche, le film (`sortie/styles/`) et la liste
   avec le « pourquoi » de chacun (`marque/styles/CATALOGUE.md`). Il a nommé **Figé**, **Carte**, **Classique** et **Illustrepolice** (lettres géantes, vidéo 014) ; nous avons
-  nommé Drone, Terrain, Bande-annonce, Maquette, Épuré, Dossier, Dessin animé et Guide. S'il cite un style avec son texte, la vidéo se fait dans ce style.
+  nommé Drone, Terrain, Bande-annonce, Maquette, Épuré, Dossier, Dessin animé, Guide et Pas à pas. S'il cite un style avec son texte, la vidéo se fait dans ce style.
 - Quand une version lui plaît, ne changer que ce qu'il demande.
 - Quand il corrige un mot (par exemple « éléments » au lieu de « documents »), appliquer la correction partout : voix, sous-titres,
   titres, couverture, texte de publication.
@@ -36,6 +36,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   signaler dans le rapport ce qui mérite une vérification.
 - **Accents** : tous les accents dans le texte affiché et dans la voix (« Géomètre Topo »). Aucun accent ni espace dans les chemins,
   les noms de fichiers et les identifiants (`projets/003-titre-foncier/`, `audio/scene01.mp3`).
+- **Borne** (24 décembre 2026, « Le modèle de borne ») : toujours la sienne, `video-system/marque/borne/` : tronc de pyramide en béton brut, fer au sommet, terre rouge autour. Jamais le poteau
+  blanc à tête rouge, ni dans une image générée, ni dans un dessin. La pointe du mât GNSS se pose sur le fer.
+- **Étiquette « contenu IA »** (24 décembre 2026, « Oui, mets l'étiquette IA partout ») : par défaut sur Facebook, Instagram et TikTok (`docs/PUBLICATION.md`) ; jamais sur une vidéo de terrain brute.
 - **Contact** (ne pas modifier sans confirmation) : WhatsApp/appel +237 697 813 446 · geometre-topo.vercel.app ·
   geometretopogeometre@gmail.com. Le logo officiel est `video-system/marque/logo-geometre-topo.pdf`. Il porte « Géometre » sans accent
   grave : ne pas le retoucher ici.
@@ -107,8 +110,8 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   la photo réaliste lui a été montrée et ne lui convient pas).
 - **Son Google Drive** (24 décembre 2026 : « Connecte-toi à mon Drive pour que tu aies davantage de vidéos à utiliser ») : relié par Composio, dossier « Geometre topo ». Le relire à chaque cycle
   et employer d'abord les fichiers nouveaux ; inventaire, marche à suivre et ce qui ne se montre jamais : `video-system/references/banque-images.md`. Ne lire que ce dossier.
-- **Hugging Face, MiniMax H3, Google AI Studio** (sa demande du 24 décembre 2026, offres gratuites) : lui seul peut ouvrir ces comptes. **Hugging Face** : relié le 24 décembre, mais le
-  connecteur de l'annuaire ne fait que lire ; pour générer, connecteur personnalisé (adresse dans `docs/VIDEO-IA.md`). **Clé Google** : créée ; le formulaire sécurisé refuse l'en-tête `x-goog-api-key`, elle
+- **Hugging Face, MiniMax H3, Google AI Studio** (sa demande du 24 décembre 2026, offres gratuites) : lui seul peut ouvrir ces comptes. **Hugging Face** : c'est le connecteur
+  personnalisé « Huggingface_MCP » qui génère (celui de l'annuaire ne fait que lire) ; 5 min de calcul par jour, **Wan 2.2 14B d'abord** (environ 45 plans de 3,4 s), Cosmos 3 pour un plan difficile (2 par jour). **Clé Google** : créée ; le formulaire sécurisé refuse l'en-tête `x-goog-api-key`, elle
   s'ajoute donc à la main dans l'environnement, « Secrets réseau » (`docs/VOIX.md`). **H3** : interdit d'utiliser ou de montrer ses vidéos dans l'Union européenne, au Royaume-Uni, en Corée du Sud et aux États-Unis, où se trouve notre serveur ; il fait
   l'essai depuis son téléphone ; jamais de H3 sur Instagram ni TikTok ; `moteur/veille-h3.sh` relit la licence chaque nuit et **l'alerter le jour où c'est permis partout**
   (`docs/VIDEO-IA.md`). **Google** : son offre gratuite donne des voix (Gemini TTS, usage professionnel permis), pas d'images ni de vidéo (`docs/OUTILS.md`).
@@ -148,7 +151,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/images_ia.py`, `installer-images-ia.sh` | Images générées (Qwen-Image, Apache 2.0, local, sur processeur) pour illustrer les détails des scènes : `docs/IMAGES-IA.md` |
 | `video-system/docs/CYCLE-QUOTIDIEN.md`, `journal/` | Le cycle autonome de 3 h : protocole, historique des messages, sujets à venir, réserve, comptes rendus |
 | `video-system/docs/OUTILS.md` | Connecteurs et outils du dépôt comparés par fonction (24 décembre 2026) : offres, limites, ce qui sert chaque jour |
-| `video-system/moteur/styles.py`, `marque/styles/` | Catalogue des 12 styles : `styles.json` (textes), un extrait de 3 s par style, planche et fiche |
+| `video-system/moteur/styles.py`, `marque/styles/` | Catalogue des 13 styles : `styles.json` (textes), un extrait de 3 s par style, planche et fiche |
 | `video-system/moteur/statistiques.py` | Vues, durée regardée, courbe d'abandon, partages (Facebook et Instagram), lues chez Meta sans rien enregistrer |
 | `video-system/docs/PLUGINS.md`, `.claude/settings.json`, `installer-plugins.sh` | Plugins et outils tiers : ce qui est installé, l'analyse SkillSpector, les précautions |
 | `video-system/moteur/video_ia.py`, `docs/VIDEO-IA.md` | Vidéo générée par des modèles libres (NVIDIA Cosmos 3, LTX-2.5) sur les serveurs gratuits de Hugging Face : comparatif avec Kling, licences, quota, règles |
@@ -316,6 +319,10 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 - `018-le-vendeur-presse` (24 décembre 2026) : « Fais la vidéo du vendeur pressé pour le 27 décembre ». « Payez en liquide, je repars ce soir ! » ; la phrase qui fait le tri : « Rendez-vous chez le
   notaire. » Style Figé (nouveaux : vendeur, notaire, réveil, billets, étude), voix E, ordonnance 74-1 art. 8 et Code général des impôts art. 90 (plus-value : 5 %, 10 % en espèces). Première
   image de son Drive : le récepteur GNSS remplace le papier quand il faut « faire vérifier le terrain ».
+- `019-le-tour-du-terrain-en-foret` (24 décembre 2026) : « voici une vidéo que tu vas devoir reproduire, changer l'avatar et l'environnement, il est en forêt, reproduire simplement » (Reel d'un homme de dos qui
+  marche pendant que le plan se dessine). 20 s, **sans voix**, style « Pas à pas » : son avatar au casque jaune (`marque/personnages/homme-gnss/`), plans animés par Cosmos 3 et Wan 2.2, nouvel élément `carnet`
+  (le plan se trace, 936 m² à la fin, « Exemple »). Ses corrections : « Il tient un GNSS » (jamais de canne rouge et blanche dans ses mains), « Le modèle de borne » (gros plan : la pointe se pose sur le
+  fer, puis la caméra recule ; `borne.py`). Ses vues de dos d'un homme à la casquette noire (`marque/personnages/homme-casquette/`) sont gardées pour un film à part. Programmée le 29 décembre.
 - **014 programmée le 25 décembre** par le cycle, voix de grand-père : c'est la version qu'il a aimée (« 014 est mieux ») ; la voix a été réalignée avant.
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.

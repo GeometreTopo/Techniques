@@ -122,3 +122,13 @@ Un pas-à-pas : étapes numérotées, formulaires, délais, pièces à fournir.
 - **Pour quels sujets** : Procédures complètes, comme l'immatriculation directe.
 - **À savoir** : Plus long (2 min 40 pour la 011), donc rarement regardé jusqu'au bout : à couper en épisodes.
 - Moteur : à recréer : `document`, `liste`, `progression` ; référence : projets/011-immatriculation-directe/video.mp4
+
+## 13. Pas à pas
+*Modèle : 019*
+
+Un homme de dos fait le tour du terrain ; dans un coin, le carnet trace le plan à chaque borne. Gros plan sur la borne, puis la caméra recule.
+
+- **Pourquoi le choisir** : On suit quelqu'un et on attend la fin du tracé : une raison de rester, même sans le son.
+- **Pour quels sujets** : Montrer le métier : levé, bornage, surface, implantation. Aucun texte à dire.
+- **À savoir** : Images réalistes générées par IA : étiquette obligatoire sur les trois réseaux. Le quota vidéo gratuit est limité chaque jour.
+- Moteur : élément `carnet`, plans animés (`docs/VIDEO-IA.md`), borne et récepteur posés par `projets/019-le-tour-du-terrain-en-foret/borne.py`

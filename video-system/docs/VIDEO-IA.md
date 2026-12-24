@@ -23,31 +23,28 @@ Notes du classement indépendant Artificial Analysis, image → vidéo (plus hau
 Les projets GitHub « Open Higgsfield » ne sont que des vitrines vers l'API payante MuAPI (`docs/IMAGES-IA.md`).
 
 ## Où cela tourne
-Ces modèles demandent une carte graphique de 48 à 96 Go : notre serveur n'en a pas. Ils tournent sur les démonstrations
-gratuites de Hugging Face (ZeroGPU), que l'outil appelle directement.
-- **Sans compte** : 2 min de calcul par jour pour toute l'adresse réseau, partagée, donc presque toujours épuisées.
-- **Compte gratuit** : 5 min par jour. Un plan Cosmos de 4 s en consomme environ 1 min 30 : 3 plans par jour.
-- **PRO** (9 $ par mois) : 40 min par jour.
+Ces modèles demandent une carte graphique de 48 à 96 Go : notre serveur n'en a pas (un essai sur processeur, Wan 2.2 5B, n'a pas fini un plan de 3,4 s en 50 min : abandonné le 24 décembre).
+Ils tournent sur les démonstrations gratuites de Hugging Face, avec le compte gratuit du propriétaire : **5 min de calcul par jour**, partagées avec ses essais depuis le téléphone, remises à
+zéro 24 h après la première utilisation.
 
-**Le connecteur « Hugging Face » de l'annuaire de claude.ai** (relié par le propriétaire le 24 décembre 2026) sait seulement lire le site : il est réglé sur `gradio=none` et refuse de lancer une
-démonstration (« The invoke operation is disabled »). Pour générer, il faut un **connecteur personnalisé** avec cette adresse, essayée le même jour (les outils `…_generate` apparaissent), puis se connecter avec le
-même compte : `https://huggingface.co/mcp?login&gradio=hugging-apps/cosmos3-super-image2video-4step,Upsampler/wan-2-2-14b-image-to-video`.
-L'image de départ se donne par son adresse publique : celle du fichier versionné (`raw.githubusercontent.com/…/<commit>/…`), jamais une image privée.
+**Le bon connecteur** est le connecteur personnalisé « Huggingface_MCP », relié par lui le 24 décembre 2026 (celui de l'annuaire, « Hugging Face », ne fait que lire). Outils :
 
-Autre voie, avec `video_ia.py` : le jeton du compte (huggingface.co/settings/tokens, type « Read »), donné seulement par le formulaire sécurisé
-(`request_credential`, un par serveur, en-tête `X-HF-Authorization`, préfixe `Bearer`). Hugging Face le lit pour compter le quota et ne
-le transmet pas à la démonstration. Jamais dans la conversation ni dans le dépôt.
-Quota : 5 min par jour pour tout le compte, remis à zéro 24 h après la première utilisation ; un essai fait depuis le téléphone compte dedans.
+| Outil (`mcp__Huggingface_MCP__…`) | Modèle | Durée demandée | Consommé, mesuré | Par jour |
+|---|---|---|---|---|
+| `gr2_wan_2_2_14b_image_to_video_generate_video` | **Wan 2.2 14B** (Apache 2.0), 480 × 832, 16 i/s, 4 étapes, 3,4 s | 48 s | **environ 5,5 s** | environ 45 : **à prendre d'abord** |
+| `gr1_cosmos3_super_image2video_4step_generate` | Cosmos 3 Super, 480 × 832, 24 i/s, 81 images | 166 s | environ 126 s | 2 au plus : pour un seul plan difficile |
+| `gr3_z_image_turbo_generate` | images | 60 s | non mesuré | |
 
-## Sur notre serveur, sans compte ni quota (`--modele local`)
-**Wan 2.2 TI2V 5B Turbo** (Apache 2.0, 4 étapes), par stable-diffusion.cpp, le même programme que nos images. Rien ne sort du serveur, aucun quota ; en échange, c'est lent (plus de 25 min pour 3,4 s, durée exacte à mesurer) et en 480 × 832.
-Installé et employé pour la première fois pour la 019, le 24 décembre 2026.
-```bash
-bash moteur/installer-images-ia.sh video                                 # programme et modèles (une fois par conteneur, environ 10 Go de plus)
-python3 moteur/video_ia.py "The surveyor walks away along the trail…" brut.mp4 --image depart.jpg --modele local --duree 3.4 --graine 21
-python3 moteur/cinema.py brut.mp4 projets/<p>/medias/plan.mp4 --vitesse 0.8        # 1080 × 1920, 30 i/s, ralenti sans saccade  ; --duree 8 --queue 16 : la fin rejouée en va-et-vient
-```
-Jamais en même temps qu'une image, une voix ou un rendu : 9 Go de mémoire. Lancer en arrière-plan avec une limite de 2 h.
+- Une demande est refusée si le reste du jour est inférieur à la **durée demandée**, même quand le calcul serait court : commencer par les demandes longues.
+- L'image de départ se donne par son adresse publique : le fichier versionné (`raw.githubusercontent.com/…/<commit>/…`), jamais une image privée.
+- Ensuite : `python3 moteur/cinema.py brut.mp4 projets/<p>/medias/plan.mp4 --vitesse 0.8 --cadence 16` (1080 × 1920, 30 i/s, sans saccade ; `--duree 8.6 --queue 16` : la fin rejouée en va-et-vient).
+- Ne pas employer `hf_jobs` ni `hf_sandbox` : ils sont payants.
+- Adresse du connecteur, s'il faut le refaire : `https://huggingface.co/mcp?login&gradio=hugging-apps/cosmos3-super-image2video-4step,Upsampler/wan-2-2-14b-image-to-video`.
+- Sans connecteur, `video_ia.py` appelle les mêmes serveurs : 2 min par jour pour toute l'adresse réseau, presque toujours épuisées, sauf avec le jeton du compte donné par le formulaire sécurisé
+  (en-tête `X-HF-Authorization`, préfixe `Bearer`). Jamais dans la conversation ni dans le dépôt.
+
+**Objet exact dans un plan généré** (la borne, le récepteur) : le modèle d'images dessine toujours autre chose. Générer le plan, puis poser le vrai objet, suivi image par image
+(`projets/019-le-tour-du-terrain-en-foret/borne.py` : sol reconstruit, objet détouré, terre et ombre, gros plan puis recul de la caméra).
 
 ## MiniMax H3 : un essai, des pays permis, une alerte
 Demande du propriétaire (24 décembre 2026) : « faire un essai avec MiniMax H3 pour voir à quoi ça ressemble, montrer ce type uniquement dans les continents valides, et garder une alerte pour

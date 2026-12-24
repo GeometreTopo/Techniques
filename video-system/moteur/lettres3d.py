@@ -77,13 +77,12 @@ class SiteLettres(Site3D):
 
     # ---------- objets de l'instant
     def bornes(self):
-        """Les quatre bornes de la parcelle : prisme blanc, tête rouge."""
+        """Les quatre bornes de la parcelle : tronc de pyramide en béton, fer au sommet (marque/borne/)."""
         if not hasattr(self, "_bornes"):
             x0, y0, x1, y1 = self.parcelle; P = []
             for x, y in ((x0 + 0.5, y0 + 0.6), (x1 - 0.5, y0 + 0.6), (x1 - 0.5, y1 - 0.6), (x0 + 0.5, y1 - 0.6)):
                 z = self.hauteur(x, y, 0.0)
-                P.append(place(joindre(boite(-0.32, -0.32, -0.6, 0.32, 0.32, 1.25, "#F5F3EC"),
-                                       boite(-0.34, -0.34, 1.25, 0.34, 0.34, 1.75, "#E5484D", dessus="#EF6A6E")), x, y, z))
+                P.append(place(joindre(cylindre(0.62, -0.5, 1.5, "#CFCABE", n=4, r1=0.36, dessus="#E0DCD1"), cylindre(0.05, 1.5, 1.8, "#7E563A", n=6)), x, y, z, ang=np.pi / 4))
             self._bornes = joindre(*P)
         return self._bornes
 

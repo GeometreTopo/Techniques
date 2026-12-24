@@ -53,6 +53,14 @@ def decoupe(c, chemin, coul, bord=12, ombre=True):
     c.drawPath(chemin, p); c.drawPath(chemin, skia.Paint(AntiAlias=True, Color=coul))
 
 
+def borne(c):
+    """La borne du propriétaire (marque/borne/) en papier : tronc de pyramide en béton brut, fer au sommet ; pied en (0, 8), 100 de haut."""
+    import skia
+    poly = lambda *q: skia.Path().addPoly([skia.Point(*a) for a in q], True); corps = poly((-17, -80), (15, -82), (29, 6), (-28, 8)); fer = skia.Path().addRoundRect(skia.Rect.MakeXYWH(-4, -98, 7, 24), 2, 2); tout = skia.Op(corps, fer, skia.kUnion_PathOp)
+    decoupe(c, tout, skia.Color(206, 201, 190), 9); p = lambda *k: skia.Paint(AntiAlias=True, Color=skia.Color(*k)); c.save(); c.clipPath(tout, True); c.drawPath(poly((4, -76), (15, -84), (30, 8), (11, 8)), p(176, 170, 158)); c.drawPath(poly((-17, -80), (15, -84), (4, -75)), p(224, 220, 210))
+    c.drawPath(fer, p(126, 86, 58)); [c.drawCircle(x, y, r, p(150, 144, 132)) for x, y, r in ((-9, -56, 1.8), (-14, -30, 2.2), (-2, -40, 1.6), (0, -14, 2.0), (-18, -8, 1.8), (17, -34, 1.6), (20, -10, 1.8))]; c.restore()
+
+
 def calque_decor(haut, relief, ondes, coul, touffes):
     """Une bande de papier ondulée, large d'une période, avec son grain et (au premier plan) ses touffes d'herbe."""
     import random, skia
@@ -137,8 +145,7 @@ class Fige:
             for i, (x, y) in enumerate(el["points"]):
                 u = clamp((k - du * i / len(el["points"])) / 0.3)
                 if u <= 0: continue
-                z = el["bornes"]; g = skia.Path().addRoundRect(skia.Rect.MakeXYWH(-24, -92, 48, 100), 8, 8); c.save(); c.translate(x, y - 700 * (1 - overshoot(u, 1.2))); c.scale(z, z); decoupe(c, g, skia.Color(246, 243, 236), 9)
-                c.clipPath(g, True); c.drawRect(skia.Rect.MakeXYWH(-24, -92, 48, 34), skia.Paint(Color=self.col("rouge"))); c.restore()
+                c.save(); c.translate(x, y - 700 * (1 - overshoot(u, 1.2))); c.scale(el["bornes"], el["bornes"]); borne(c); c.restore()
 
     def el_photo(self, c, sc, el, k, a, P):
         """La scène devient une photo : éclair, puis l'image pleine page (« fond », « elements ») se range dans son cadre blanc."""

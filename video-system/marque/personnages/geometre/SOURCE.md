@@ -22,3 +22,4 @@ Consigne donnée à Canva :
 > on top; 4) back view, hands on hips, looking away. Second row: 5) kneeling on one knee, one hand on a small white concrete boundary marker with a
 > red top; 6) front view, holding open a large unrolled land plan with both hands; 7) front view, serious face, one open palm raised forward to say
 > stop; 8) three-quarter view, holding a smartphone in one hand and giving a thumbs up with the other. No text, no letters, no numbers, no logo.
+- Pose `borne` : le poteau blanc à tête rouge de Canva a été remplacé le 24 décembre 2026 par la borne du propriétaire (`marque/borne/`).

@@ -1,0 +1,27 @@
+[
+ {
+  "date": "2026-12-24T19:06:28+01:00",
+  "reseau": "facebook",
+  "type": "reel",
+  "etat": "SCHEDULED",
+  "video_id": "1155288013794641",
+  "lien": "https://www.facebook.com/reel/1155288013794641/",
+  "heure": "2026-12-29T18:00:00+01:00",
+  "empreinte": "d026476e937aa12b",
+  "fichier": "sortie/019-le-tour-du-terrain-en-foret/publication-meta.mp4"
+ },
+ {
+  "date": "2026-12-24T19:07:08+01:00",
+  "reseau": "instagram",
+  "etat": "PROGRAMME_BUFFER",
+  "buffer": "6b2d5f3d780f48bf2a758269",
+  "heure": "2026-12-29T18:00:00+01:00"
+ },
+ {
+  "date": "2026-12-24T19:07:08+01:00",
+  "reseau": "tiktok",
+  "etat": "PROGRAMME_BUFFER",
+  "buffer": "6b2d5f3e61e424a9f8ac5386",
+  "heure": "2026-12-29T18:00:00+01:00"
+ }
+]

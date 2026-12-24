@@ -15,13 +15,15 @@
   "reseau": "instagram",
   "etat": "PROGRAMME_BUFFER",
   "buffer": "6b2c887f19ced2050a897589",
-  "heure": "2026-12-24T18:00:00+01:00"
+  "heure": "2026-12-24T18:00:00+01:00",
+  "lien": "https://www.instagram.com/reel/DhVscCczcU3/"
  },
  {
   "date": "2026-12-24T03:50:54+01:00",
   "reseau": "tiktok",
   "etat": "PROGRAMME_BUFFER",
   "buffer": "6b2c887fcf4001168b4d0143",
-  "heure": "2026-12-24T18:00:00+01:00"
+  "heure": "2026-12-24T18:00:00+01:00",
+  "lien": "https://tiktok.com/@geometre_.topo_/video/7722917116499889428"
  }
 ]
