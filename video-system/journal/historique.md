@@ -1,0 +1,26 @@
+# Historique des vidéos : un message ne se répète pas
+
+À lire avant de choisir un sujet. « Sortie » : Facebook et Instagram ; TikTok le même jour, sauf mention.
+
+| N° | Sortie | Message en une phrase | Style | Voix | État |
+|---|---|---|---|---|---|
+| 002 | 14 déc. 2026 | Sans ces 5 éléments, acheter un terrain, c'est acheter un procès | Classique | Rose | parue (TikTok : 5 janv.) |
+| 006 | 16 déc. | « On fera les papiers après » : les phrases de vendeur qui doivent arrêter net | Épuré | la sienne | parue (TikTok : 31 déc.) |
+| 004 | 19 déc. | Retour de terrain : des bornes déplacées, un levé, un plan à courbes | Terrain | Tony | parue (TikTok : 1er janv.) |
+| 005 | 21 déc. | Avant d'acheter : cadastre, conservation foncière, notaire | Carte | Rose | parue |
+| 003 | 23 déc. | Nous implantons votre bâtiment et mesurons la pente réelle | Drone | Rose | parue |
+| 017 | 24 déc. | Les anciens connaissent les limites du terrain : faites-en un plan pendant qu'ils peuvent les montrer | Figé | E | voir `2026-12-24.md` |
+| 014 | 25 déc. | Un terrain se voit, un piège non : synthèse de nos conseils | Illustrepolice | grand-père | voir `2026-12-24.md` |
+| 007 | 26 déc. | Avoir l'argent ne suffit pas : les étapes du morcellement | Carte | la sienne, copiée | programmée |
+| 008 | 28 déc. | Terrain perdu, dette maintenue : vérifier avant d'emprunter | Dossier | la sienne | programmée |
+| 009 | 30 déc. | Un titre foncier peut être retiré | Dossier | la sienne | programmée |
+| 010 | 2 janv. 2027 | La clause d'inaliénabilité : lire le certificat avant de payer | Dessin animé | la sienne | programmée |
+| 011 | 4 janv. | L'immatriculation directe, étape par étape | Guide | la sienne | programmée |
+| 012 | 6 janv. | L'argent ne suffit pas : il faut de bons conseils | Drone | grand-père | programmée |
+| 016 | réserve | Un arbre, un mur, un chemin : aucun n'est une limite sûre ; une borne, si | Terrain et Illustrepolice | Manon (non publiable) | à redire avec la voix E |
+| 013, 015 | non publiées | essais : même texte que la 012 ; bande-annonce du thème de la 014 | Maquette ; Bande-annonce | E ; Nord | non validées |
+
+**Vidéos plus anciennes de la Page** (toutes au calendrier TikTok, `tiktok/calendrier.json`) : aucun travail n'est à négliger ; en route vers le terrain ; précision au millimètre ;
+le moins cher est cher ; nouveau chantier topographique ; vendeur qui n'a pas le droit de vendre ; la topographie, c'est aussi du tourisme ; un travail fini en 45 minutes ;
+terrain de succession, 3 erreurs ; mission de la semaine ; est-ce au géomètre de placer les bornes ? ; le bornage en action ; « mon frère, on m'a frappé » ; ça a tourné au
+vinaigre ; tutoriel RTK.

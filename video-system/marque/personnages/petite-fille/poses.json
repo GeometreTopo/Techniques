@@ -1,0 +1,26 @@
+{
+ "reference": 1306,
+ "contour": 22,
+ "poses": {
+  "demande": {
+   "largeur": 636,
+   "hauteur": 1298,
+   "pied": 290
+  },
+  "photo": {
+   "largeur": 477,
+   "hauteur": 1303,
+   "pied": 247
+  },
+  "note": {
+   "largeur": 405,
+   "hauteur": 1306,
+   "pied": 204
+  },
+  "marche": {
+   "largeur": 1017,
+   "hauteur": 1289,
+   "pied": 494
+  }
+ }
+}

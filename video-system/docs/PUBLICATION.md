@@ -4,7 +4,7 @@ Comptes visés (`marque/marque.json`, section `"reseaux"`) : la **Page Facebook 
 **@geometre_topo_**. Avant chaque envoi, `moteur/publier.py` vérifie que le jeton ouvre bien ces deux comptes. Sinon, il n'envoie rien.
 
 ## Règles
-- Publier **seulement à la demande du propriétaire** (« publie la 005 », « publie la 003 demain à 18 h »).
+- On publie à la demande du propriétaire, et **chaque jour par le cycle autonome** qu'il a demandé le 24 décembre 2026 (`docs/CYCLE-QUOTIDIEN.md`), après le contrôle qualité.
 - La première fois, faire un essai invisible (`--essai`) : un brouillon sur Facebook, et une vidéo envoyée sur Instagram mais pas publiée.
 - Tout envoi est noté dans `projets/<p>/publications.json` (identifiants et liens publics), qui se versionne.
 - Le jeton ne passe jamais dans la conversation ni dans le dépôt.
@@ -125,9 +125,8 @@ TikTok continue jusqu'au 15 janvier, une vidéo par jour à 18 h (« Calendrier 
 | 011 | lundi 4 janv., 18 h | vidéo 1058250210630799 |
 | 012 | mercredi 6 janv., 18 h | Reel 4752940128326551 |
 
-**Un seul rappel** : `trig_01MBBGvkB1MH89m1abQ3YcUw` (session `session_01D2zg5UGqPdSNusNJgF97au`, à ne pas archiver avant le
-15 janvier), à 23 h 52 les 23, 26, 28 et 30 décembre, 2, 4, 6 et 15 janvier : il bascule les brouillons TikTok, traite les
-erreurs de Buffer et lance `--rattrapage`. Les 14 anciens rappels Instagram de la session du 20 décembre
+**Une seule tâche planifiée** : `trig_01MBBGvkB1MH89m1abQ3YcUw` (session `session_01D2zg5UGqPdSNusNJgF97au`, à ne jamais archiver), chaque nuit à
+2 h 58 depuis le 24 décembre : elle lance le cycle quotidien, qui commence par basculer les brouillons TikTok, traiter les erreurs de Buffer et lancer `--rattrapage`. Les 14 anciens rappels Instagram de la session du 20 décembre
 (`session_01D2zg5WF6mzrd6qgjo3PRVp`) sont **désactivés** : ne pas les réactiver, ils feraient des doublons.
 Ne pas reprendre pour Instagram la copie que rend Facebook (champ `source`) : elle est en 720p à 1,5 Mbit/s.
 

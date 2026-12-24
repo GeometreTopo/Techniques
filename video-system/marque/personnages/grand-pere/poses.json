@@ -1,0 +1,26 @@
+{
+ "reference": 1212,
+ "contour": 22,
+ "poses": {
+  "assis": {
+   "largeur": 595,
+   "hauteur": 994,
+   "pied": 297
+  },
+  "montre": {
+   "largeur": 844,
+   "hauteur": 1212,
+   "pied": 289
+  },
+  "pense": {
+   "largeur": 464,
+   "hauteur": 1206,
+   "pied": 226
+  },
+  "marche": {
+   "largeur": 677,
+   "hauteur": 1198,
+   "pied": 338
+  }
+ }
+}

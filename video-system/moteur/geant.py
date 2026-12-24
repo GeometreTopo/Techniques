@@ -12,7 +12,7 @@ import lettres as L
 from outils import clamp, ease_out, ease_in_out, overshoot, lerp, couleur, normalise, image, _img
 
 W, H = 1080, 1920
-FONDS = {"papier": "#F4F0E7", "jaune": "#F7BE0B", "rouge": "#E23B42", "nuit": "#0D1B4B", "ciel": "#BFE1FF", "vert": "#2FB45A"}
+FONDS = {"papier": "#F4F0E7", "jaune": "#F7BE0B", "rouge": "#E23B42", "nuit": "#0D1B4B", "ciel": "#BFE1FF", "vert": "#2FB45A", "village": "#D3ECF8"}
 CHUTE = 0.24                                  # durée de la chute d'un mot : l'impact tombe sur le mot de la voix
 
 
@@ -89,6 +89,7 @@ class Geant:
         c.drawColor(self.col(nom))
         p = skia.Paint(BlendMode=skia.BlendMode.kSoftLight); p.setAlphaf(0.9 if nom == "papier" else 0.55)
         c.drawImage(grain(), -60, -60, skia.SamplingOptions(), p)
+        if nom == "village": self.decor_papier(c, nom, sc, t)                   # collines de papier (moteur/fige.py)
 
     def cadre_geant(self, c, sc, t):
         """Caméra à plat : poussée lente, coups de zoom ("coups"), secousse à chaque impact ("choc" des éléments)."""
@@ -400,10 +401,11 @@ class Geant:
 
     # ------------------------------------------------------------------ bulle, étiquette de prix
     def el_bulle(self, c, sc, el, k, a, P):
-        """Bulle de parole à plat (le texte se pose dessus avec « ligne »)."""
-        x0, y0, x1, y1 = el["rect"]; s = overshoot(k / 0.32, 1.4); c.translate(x0 + 160, y1); c.scale(s, s); c.translate(-x0 - 160, -y1)
-        p = skia.Path(); p.addRoundRect(skia.Rect.MakeLTRB(x0, y0, x1, y1), 70, 70); q = skia.Path().addPoly([skia.Point(x0 + 120, y1 - 40), skia.Point(x0 + 90, y1 + 120), skia.Point(x0 + 290, y1 - 40)], True)
-        c.drawPath(skia.Op(p, q, skia.kUnion_PathOp), skia.Paint(AntiAlias=True, Color=self.col(el.get("couleur", "blanc"))))
+        """Bulle de parole à plat (le texte se pose dessus avec « ligne ») ; « queue » : [x, y] de sa pointe, « ombre » : papier découpé."""
+        x0, y0, x1, y1 = el["rect"]; qx, qy = el.get("queue", (x0 + 90, y1 + 120)); bx = min(max(qx + (30 if "queue" not in el else 0), x0 + 120), x1 - 290); s = overshoot(k / 0.32, 1.4)
+        c.translate(bx + 40, y1); c.scale(s, s); c.translate(-bx - 40, -y1)
+        p = skia.Path(); p.addRoundRect(skia.Rect.MakeLTRB(x0, y0, x1, y1), 70, 70); q = skia.Path().addPoly([skia.Point(bx, y1 - 40), skia.Point(qx, qy), skia.Point(bx + 170, y1 - 40)], True)
+        c.drawPath(skia.Op(p, q, skia.kUnion_PathOp), skia.Paint(AntiAlias=True, Color=self.col(el.get("couleur", "blanc")), ImageFilter=skia.ImageFilters.DropShadow(0, 12, 14, 14, skia.Color(6, 12, 40, 80)) if el.get("ombre") else None))
 
     def el_prix(self, c, sc, el, k, a, P):
         """Étiquette de prix qui se balance au bout de son fil."""

@@ -45,6 +45,8 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
   Modèle : `projets/005-acheter-terrain-cadastre/publication.txt`.
 
 ## 3. Choisir la mise en scène
+0. **Le style d'abord** (`marque/styles/CATALOGUE.md`, 12 styles, avec un projet modèle pour chacun) : celui que le propriétaire nomme, sinon celui qui sert le mieux le sujet,
+   jamais le même que la vidéo de la veille. Style Figé : partir de `projets/017-la-question-a-grand-pere/storyboard.json`.
 1. Lire `references/selection-geometre-topo.md` : les idées et effets retenus, avec l'élément du moteur qui les réalise.
 2. Chercher dans les catalogues par mots-clés du sujet (ils sont longs, ne pas tout lire) :
    `grep -n -i "tampon\|notaire\|enquête" references/1000-idees-mise-en-scene.md | head -40`
@@ -234,8 +236,8 @@ Le propriétaire demande « la miniature » : elle est la vignette du fichier, l
 3. Versionner le projet : `git add video-system/projets/<p>` (storyboard, script, publication, audio MP3 et JSON), commit, push.
 
 ## Ce que le skill ne fait pas
-Publier sans qu'on le demande. On publie seulement quand le propriétaire le dit (« publie la 00X », « programme »), et alors **le
-même jour sur les trois plateformes** : Facebook avec `moteur/publier.py`, Instagram et TikTok avec Buffer. Suivre
-`docs/PUBLICATION.md`, « Programmer une nouvelle vidéo », sans rien lui faire publier à la main.
+Publier hors de ses deux cas : le propriétaire le dit (« publie la 00X », « programme »), ou **le cycle quotidien de 3 h** l'a produite et contrôlée
+(son mandat du 24 décembre 2026, `docs/CYCLE-QUOTIDIEN.md`). Toujours **le même jour sur les trois plateformes** : Facebook avec `moteur/publier.py`,
+Instagram et TikTok avec Buffer. Suivre `docs/PUBLICATION.md`, « Programmer une nouvelle vidéo », sans rien lui faire publier à la main.
 Publier dans les groupes Facebook : impossible par l'API depuis avril 2024 (Graph API v19). Le propriétaire partage à la main
 (Partager › Groupe), avec une phrase différente par groupe ; lui en donner une prête à coller.

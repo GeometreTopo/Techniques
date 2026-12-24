@@ -1,0 +1,124 @@
+# Catalogue des styles de vidéo
+
+Dites le nom du style avec votre texte (« fais-la en Illustrepolice »). Sans précision, on prend celui qui sert le mieux le sujet,
+jamais le même deux jours de suite. Les styles se mélangent : la 016 est un Terrain avec des lettres Illustrepolice.
+
+## 1. Figé
+*Modèle : avatar du géomètre, 017*
+
+Des personnages découpés, avec un contour blanc. Ils sont immobiles, mais on les déplace, on change leur pose, ils entrent, marchent et se parlent.
+
+- **Pourquoi le choisir** : Un visage attire l'œil avant tout le reste, et la situation se comprend même sans le son.
+- **Pour quels sujets** : Scènes de vie, dialogues, erreurs à éviter, humour : vendeur, notaire, famille, voisin…
+- **À savoir** : Chaque nouveau personnage se dessine une seule fois. Prêts : le géomètre (8 poses), le grand-père, la petite-fille, la voisine, le chef du village.
+- Moteur : élément `fige`, dossiers `marque/personnages/` ; docs/STORYBOARD.md, « Personnages figés »
+
+## 2. Carte
+*Modèle : 005, 007*
+
+On part d'un plan général illustré, puis la caméra plonge dans chaque lieu et en ressort. Tout se passe sur la même carte.
+
+- **Pourquoi le choisir** : Le spectateur sait toujours où il en est : une démarche compliquée devient un trajet.
+- **Pour quels sujets** : Démarches en plusieurs étapes : cadastre, conservation foncière, notaire.
+- **À savoir** : Il faut une carte et une illustration par étape.
+- Moteur : `"fond": "video"`, plans `portail` et `retour` ; modèle : projets/005-acheter-terrain-cadastre/storyboard.json
+
+## 3. Classique
+*Modèle : 002*
+
+Une ville dessinée en bleu nuit, des titres surlignés, des étiquettes et des étapes numérotées.
+
+- **Pourquoi le choisir** : Tout est nommé et numéroté : on retient la liste. C'est le ton d'une administration sérieuse.
+- **Pour quels sujets** : Listes (« les 5 éléments »), vérifications avant achat, rappels de règles.
+- **À savoir** : Vous l'avez trouvé trop sombre pour la 005 : on l'éclaircit ou on choisit un autre style quand le sujet est positif.
+- Moteur : `"monde": {"style": "iso"}` ; modèle : projets/002-achat-terrain-5-elements/storyboard.json
+
+## 4. Illustrepolice
+*Modèle : 014 (voix de grand-père)*
+
+Des lettres géantes qui jouent leur sens : l'ombre de TERRAIN dit PIÈGE, l'Œ de ŒIL regarde, les mots tombent, se barrent, s'ouvrent.
+
+- **Pourquoi le choisir** : On lit le message même sans le son, et chaque mot frappe : c'est le style qu'on retient.
+- **Pour quels sujets** : Messages forts, slogans, synthèses, idées qui tiennent en peu de mots.
+- **À savoir** : Phrases courtes obligatoires. Trop de texte tue l'effet.
+- Moteur : `geant.py`, `lettres.py`, `lettres3d.py` ; modèle : projets/014-un-piege-ne-se-voit-pas/storyboard.json
+
+## 5. Drone
+*Modèle : 003, 012*
+
+Un vol au-dessus d'un quartier et d'un chantier en 3D, en plein soleil, avec les étapes nommées au sol.
+
+- **Pourquoi le choisir** : Il fait voyager et montre un projet entier d'un seul regard, du terrain nu à la maison finie.
+- **Pour quels sujets** : Construction, implantation, pente, lotissement, suivi de projet.
+- **À savoir** : Aucune image à fournir : tout est calculé.
+- Moteur : `"monde": {"style": "drone3d"}` ; modèles : projets 003 et 012
+
+## 6. Terrain
+*Modèle : 004, 016*
+
+Vos vidéos et photos de mission, avec des repères dessinés sur le sol et le vrai plan qui se trace.
+
+- **Pourquoi le choisir** : C'est la preuve du métier. Vos vidéos brutes de terrain de 12 à 23 secondes ont été les plus montrées sur Facebook (5 000 à 10 000 fois).
+- **Pour quels sujets** : Retours de mission, matériel, avant et après, erreurs vues sur place.
+- **À savoir** : Il faut vos images. Jamais votre visage, ni le nom d'un client, ni une position GPS.
+- Moteur : `reel.py`, `medias.py` ; modèle : projets/004-leve-bornes-courbes-niveau/storyboard.json
+
+## 7. Bande-annonce
+*Modèle : 015*
+
+Vos images traitées comme au cinéma : ralentis, mots peints sur un mur ou plantés dans la terre, musique de film.
+
+- **Pourquoi le choisir** : Il crée l'attente et donne une image haut de gamme de l'entreprise.
+- **Pour quels sujets** : Lancement, annonce, campagne, vidéo de présentation.
+- **À savoir** : Le plus long à fabriquer : à garder pour les grandes occasions.
+- Moteur : `cinema.py`, `detourage.py`, Blender ; docs/CINEMA.md, projets/015-le-piege-bande-annonce/film.py
+
+## 8. Maquette
+*Modèle : 013*
+
+Un plateau en 3D aux couleurs pâles, où les pièces se posent et se relient toutes seules.
+
+- **Pourquoi le choisir** : Il montre comment les choses dépendent les unes des autres.
+- **Pour quels sujets** : Expliquer un système, les étapes d'un projet, un partage de terrain.
+- **À savoir** : En observation : vous avez dit que ce n'était « pas encore ça ».
+- Moteur : plugin Lemo-Opuscar (Isometric Infographic), seulement à sa demande ; projets/013-lemo-iso-argent-conseils/film
+
+## 9. Épuré
+*Modèle : 006 (votre montage)*
+
+Un fond crème, une phrase, un petit dessin. Le vide autour laisse toute la place aux mots.
+
+- **Pourquoi le choisir** : Rien ne distrait : on dirait une confidence, et la phrase du vendeur saute aux yeux.
+- **Pour quels sujets** : Un conseil unique, une phrase entendue sur le terrain, une question.
+- **À savoir** : Monté hors de notre moteur ; à refaire chez nous avec les cartes, les boutons et le fond clair.
+- Moteur : à recréer : `texte`, `bouton`, `carte` sur fond clair ; référence : projets/006-on-fera-les-papiers-apres/video.mp4
+
+## 10. Dossier
+*Modèle : 008, 009 (vos montages)*
+
+Un dossier d'enquête : image encadrée, tampons rouges, loupe, papiers épinglés, bandeau d'alerte.
+
+- **Pourquoi le choisir** : On a l'impression d'examiner les preuves soi-même : cela rend prudent et donne confiance en vous.
+- **Pour quels sujets** : Arnaques, faux papiers, titres retirés, cas pratiques.
+- **À savoir** : Monté hors de notre moteur ; à refaire chez nous avec les tampons, les documents et les images encadrées.
+- Moteur : à recréer : `document`, `tampon`, `image`, `liste` ; références : projets 008 et 009
+
+## 11. Dessin animé
+*Modèle : 010 (votre montage)*
+
+Un décor de dessin animé (ciel, herbe, parcelle) avec de petits personnages et des objets qui parlent d'eux-mêmes : cadenas, balance, panneau.
+
+- **Pourquoi le choisir** : Un sujet de droit fait peur ; en dessin animé, tout le monde le regarde.
+- **Pour quels sujets** : Expliquer une clause, une interdiction, un risque au grand public.
+- **À savoir** : Monté hors de notre moteur. Le style Figé joue ce rôle avec de plus beaux personnages.
+- Moteur : à recréer avec `fige` et un décor de papier ; référence : projets/010-clause-inalienabilite/video.mp4
+
+## 12. Guide
+*Modèle : 011 (votre montage)*
+
+Un pas-à-pas : étapes numérotées, formulaires, délais, pièces à fournir.
+
+- **Pourquoi le choisir** : On l'enregistre pour s'en servir plus tard : c'est la vidéo utile par excellence.
+- **Pour quels sujets** : Procédures complètes, comme l'immatriculation directe.
+- **À savoir** : Plus long (2 min 40 pour la 011), donc rarement regardé jusqu'au bout : à couper en épisodes.
+- Moteur : à recréer : `document`, `liste`, `progression` ; référence : projets/011-immatriculation-directe/video.mp4

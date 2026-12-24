@@ -58,7 +58,7 @@
       "texte_reference": "Bonjour, nous sommes Géomètre Topo. Avant d'acheter un terrain, faites-le vérifier par un géomètre. Nous vous accompagnons à chaque étape, du bornage de votre parcelle jusqu'à la construction de votre maison.",
       "cfg": 2.0,
       "graine": 1,
-      "videos": ["013-lemo-iso-argent-conseils", "014-un-piege-ne-se-voit-pas-voix-e (essai)"],
+      "videos": ["013-lemo-iso-argent-conseils", "014-un-piege-ne-se-voit-pas-voix-e (essai)", "017-la-question-a-grand-pere"],
       "choix": "Préférée du propriétaire parmi les nouvelles voix (20 décembre 2026) : la 012 garde pere-age ; à essayer pour les prochaines vidéos",
       "description": "A woman in her thirties with a warm, clear voice speaks French at a natural pace, with a friendly, confident and reassuring tone, like a professional narrator. Clear, close-up studio recording.",
       "accord": "Voix de synthèse qui n'appartient à personne : VoxCPM2 (Apache 2.0), voix décrite par un texte, sans locuteur nommé (SOURCE.md)",

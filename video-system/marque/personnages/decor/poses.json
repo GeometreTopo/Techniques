@@ -1,0 +1,26 @@
+{
+ "reference": 1127,
+ "contour": 22,
+ "poses": {
+  "manguier": {
+   "largeur": 1085,
+   "hauteur": 1127,
+   "pied": 536
+  },
+  "rocher": {
+   "largeur": 904,
+   "hauteur": 606,
+   "pied": 451
+  },
+  "maison": {
+   "largeur": 1080,
+   "hauteur": 677,
+   "pied": 542
+  },
+  "arbre-abattu": {
+   "largeur": 1102,
+   "hauteur": 723,
+   "pied": 432
+  }
+ }
+}

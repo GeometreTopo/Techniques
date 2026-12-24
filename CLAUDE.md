@@ -9,6 +9,12 @@ Claude lit ce fichier au début de chaque session. Il contient le protocole de t
 - Il ouvre souvent une session avec **un texte, un speech ou une histoire, sans autre consigne**. C'est une commande de vidéo complète :
   suivre le skill **`video-motion-geometre-topo`** (`.claude/skills/video-motion-geometre-topo/SKILL.md`) de bout en bout, sans
   validation intermédiaire, puis livrer. Règle d'or : **livrer directement**, sans proposer un catalogue d'options.
+- **Cycle quotidien autonome (son mandat du 24 décembre 2026)** : chaque nuit à 3 h, heure du Cameroun, chercher, choisir, produire, contrôler et **programmer
+  une vidéo originale par jour**, sans rien lui faire valider : « Ne me demande pas mon avis avant de programmer une vidéo. » Protocole à suivre à la lettre :
+  `video-system/docs/CYCLE-QUOTIDIEN.md`. Mémoire du cycle : `video-system/journal/` (`historique.md`, `sujets.md`, un compte rendu par jour).
+- **« Le catalogue de styles »** : quand il le demande, `python3 video-system/moteur/styles.py`, puis lui envoyer la planche, le film (`sortie/styles/`) et la liste
+  avec le « pourquoi » de chacun (`marque/styles/CATALOGUE.md`). Il a nommé **Figé**, **Carte**, **Classique** et **Illustrepolice** (lettres géantes, vidéo 014) ; nous avons
+  nommé Drone, Terrain, Bande-annonce, Maquette, Épuré, Dossier, Dessin animé et Guide. S'il cite un style avec son texte, la vidéo se fait dans ce style.
 - Quand une version lui plaît, ne changer que ce qu'il demande.
 - Quand il corrige un mot (par exemple « éléments » au lieu de « documents »), appliquer la correction partout : voix, sous-titres,
   titres, couverture, texte de publication.
@@ -50,11 +56,10 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   vidéo qu'il commande. `delete_post` seulement à sa demande (`docs/PUBLICATION.md`, « Autorisations »).
   **En cours** : Facebook et Instagram jusqu'au **6 janvier 2027 à 18 h** ; TikTok, **une vidéo par jour à 18 h** (sa demande du
   22 décembre : « 01 parte chaque jour »), jusqu'au **15 janvier** (`tiktok/calendrier.json`). Une nouvelle création sort le même
-  jour partout : sur TikTok, elle prend la place de l'ancienne vidéo du jour, qui passe à la fin. Les nouvelles vidéos suivent
-  le rythme habituel (lundi 18 h, mercredi 18 h, samedi 7 h ; TikTok le même jour à 18 h) : la prochaine place est le **samedi
-  9 janvier**. Un seul rappel, `trig_01MBBGvkB1MH89m1abQ3YcUw` (session
-  `session_01D2zg5UGqPdSNusNJgF97au`, à ne pas archiver avant le 15 janvier), bascule les derniers brouillons TikTok de Buffer et
-  contrôle Instagram (`publier.py --rattrapage`).
+  jour partout : sur TikTok, elle prend la place de l'ancienne vidéo du jour, qui passe à la fin. **Depuis le 24 décembre : une vidéo par jour partout**
+  (18 h ; 7 h le samedi), au premier jour libre. Une seule tâche planifiée, `trig_01MBBGvkB1MH89m1abQ3YcUw` (session
+  `session_01D2zg5UGqPdSNusNJgF97au`, **à ne jamais archiver**), lance le cycle chaque nuit à 2 h 58 ; il contrôle aussi la veille, bascule les brouillons TikTok
+  et rattrape Instagram.
   Le jeton Meta ne passe jamais dans la conversation ni dans le dépôt.
 - **Voix** : ElevenLabs, voix « Rose » (`J98ihvzfUhntVxCl0jCF`), modèle `eleven_v4`. Une seule voix par vidéo, toujours la même.
   Les crédits sont limités : toujours estimer le coût avant de générer, **ne jamais relancer une génération** (chaque appel est facturé),
@@ -134,9 +139,13 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/reel.py` | Images réelles (fond `video`) : plans vidéo et photos de terrain, zooms lents, ralentis, arrêt sur image ; éléments `plan_courbes` (plan réel sur carte ou projeté au sol) et `cible` |
 | `video-system/moteur/illustrations.py`, `installer-agrandissement.sh` | Illustrations du propriétaire : découpe d'une planche, voile blanc retiré, agrandissement ×4 (Real-ESRGAN anime 6B, CPU, environnement à part), copies quadrillées pour relever les coordonnées |
 | `video-system/moteur/images_ia.py`, `installer-images-ia.sh` | Images générées (Qwen-Image, Apache 2.0, local, sur processeur) pour illustrer les détails des scènes : `docs/IMAGES-IA.md` |
+| `video-system/docs/CYCLE-QUOTIDIEN.md`, `journal/` | Le cycle autonome de 3 h : protocole, historique des messages, sujets à venir, réserve, comptes rendus |
+| `video-system/docs/OUTILS.md` | Connecteurs et outils du dépôt comparés par fonction (24 décembre 2026) : offres, limites, ce qui sert chaque jour |
+| `video-system/moteur/styles.py`, `marque/styles/` | Catalogue des 12 styles : `styles.json` (textes), un extrait de 3 s par style, planche et fiche |
+| `video-system/moteur/statistiques.py` | Vues, durée regardée, courbe d'abandon, partages (Facebook et Instagram), lues chez Meta sans rien enregistrer |
 | `video-system/docs/PLUGINS.md`, `.claude/settings.json`, `installer-plugins.sh` | Plugins et outils tiers : ce qui est installé, l'analyse SkillSpector, les précautions |
 | `video-system/moteur/video_ia.py`, `docs/VIDEO-IA.md` | Vidéo générée par des modèles libres (NVIDIA Cosmos 3, LTX-2.5) sur les serveurs gratuits de Hugging Face : comparatif avec Kling, licences, quota, règles |
-| `video-system/moteur/fige.py`, `marque/personnages/` | **Style « figé »** : personnages en papier découpé (contour blanc), poses immobiles mises en mouvement ; avatar du propriétaire (`geometre`, 8 poses) ; découpe d'une planche en poses. Format : `docs/STORYBOARD.md` |
+| `video-system/moteur/fige.py`, `marque/personnages/` | **Style « figé »** : personnages en papier découpé (contour blanc), poses immobiles mises en mouvement ; avatar du propriétaire (`geometre`, 8 poses), grand-père, petite-fille, voisine, chef du village, objets ; décor de papier `village`, limite en pointillés, photo finale ; découpe d'une planche en poses. Format : `docs/STORYBOARD.md` |
 | `video-system/moteur/medias.py` | Prépare les vidéos et photos du propriétaire (recette `medias/recette.json` : extraits, recadrage sans visage, stabilisation, étalonnage) et leurs planches de contrôle |
 | `video-system/moteur/plan_pdf.py` | Plan topographique PDF → géométrie anonymisée (`medias/plan-courbes.json`) : courbes, parcelle, bornes, bâtiment ; aucun texte ni nom ni coordonnée géoréférencée |
 | `video-system/moteur/publier.py`, `test_publications.py` | Publication Facebook (API Meta) et secours Instagram (`--rattrapage`) : vérification des comptes visés, copie aux spécifications Meta, brouillon, programmation, suivi dans `projets/<p>/publications.json` |
@@ -266,9 +275,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   Il a aussi demandé le recensement des commandes « / » utiles : `docs/PLUGINS.md`.
   Son avis du 24 décembre : **« 014 est mieux »** (que la 015), « utilise un peu la voix E pour voir ce que ça donne ». Essai complet dans
   `014-un-piege-ne-se-voit-pas-voix-e/` : même film, voix E (`voxcpm-femme`), images et musique recalées (`bande_son.py caler`), 63 s.
-  La version grand-papa reste intacte. **En attente de son choix de voix** : ne pas la programmer avant qu'il le dise (prochaine
-  place : samedi 9 janvier). Si la voix grand-papa est choisie, réaligner d'abord la voix (`voix.py aligner`) et refaire le rendu : ses mots
-  dits après une pause arrivent à l'écran 0,2 à 0,5 s trop tôt (corrigé dans l'outil depuis).
+  La version grand-papa a été réalignée puis programmée le 24 décembre (ses mots dits après une pause arrivaient à l'écran 0,2 à 0,5 s trop tôt).
 - `015-le-piege-bande-annonce` (23 décembre 2026) : « Connecte-toi à Kling AI et Fish Audio, Blender en ligne, fais des recherches
   pour les meilleures vidéos cinéma et mets en application », avec deux références (*The Triangle of Editing* ; *How does animation
   work?*). **Bande-annonce de 28 s en 24 i/s**, avec ses images de terrain (004 et vidéos 1080p de sa Page) et des sols en 3D
@@ -287,13 +294,17 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   GNSS, trépied, chantier ; aucun visage, position GPS retirée) et les lettres géantes de la 014 : « Ce terrain est à vous ? Alors,
   montrez-nous ses limites. Cet arbre ? Ce mur ? Ce chemin ? Aucun n'est une limite sûre. Une vraie limite, c'est une borne… ». **Texte écrit
   par Claude**, à faire valider. La limite se trace en jaune sur la terre, puis s'efface. Voix de Manon (424 crédits), musique et
-  bruitages originaux (`bande_son.py`). **En attente de son avis** ; publication impossible avec la voix Fish sans l'offre Plus.
+  bruitages originaux (`bande_son.py`). En réserve du cycle : à redire avec la voix E (publication impossible avec la voix Fish sans l'offre Plus).
 - **Avatar et style « figé »** (24 décembre 2026) : « tu vas créer un avatar […] un outline blanc autour […] plusieurs profils du personnage figé, que tu
   pourras mettre en mouvement […] on pourra nommer ce style « figé » ». Avatar `marque/personnages/geometre/` : 8 poses, visage inventé (aucune photo de
   lui), tenue de ses planches ; dessiné par Canva (son compte, relié par Composio), agrandi et découpé ici (`SOURCE.md` : consigne à
-  reprendre pour les autres personnages). Le même concept servira aux vidéos à plusieurs personnages (notaire, géomètre, vendeur…). **Style validé**
+  reprendre pour les autres personnages, `marque/personnages/SOURCE.md`). Le même concept servira aux vidéos à plusieurs personnages (notaire, géomètre, vendeur…). **Style validé**
   le jour même : « J'aime vraiment ce style de personnages avec les outline blanc en mouvement, j'ai presque envie de te demander de reprendre
   certaines vidéos… bref on verra ». Ne reprendre une vidéo dans ce style que s'il le demande ; la meilleure candidate est la 007 (acquéreur,
   géomètre, cadastre, notaire).
+- `017-la-question-a-grand-pere` (24 décembre 2026) : **première vidéo du cycle autonome** et premier film en style Figé. « Pendant les fêtes, posez une question à votre
+  grand-père : où s'arrête notre terrain ? » 35 s, voix E, famille au village, limite de papier qui s'envole avec la mémoire, décret 76/165 (art. 14 : les voisins signent le
+  procès-verbal de bornage, lu dans FAOLEX), photo de famille finale. Sujet de saison, choisi sans le consulter, comme il l'a demandé.
+- **014 programmée le 25 décembre** par le cycle, voix de grand-père : c'est la version qu'il a aimée (« 014 est mieux ») ; la voix a été réalignée avant.
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.

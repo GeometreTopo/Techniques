@@ -119,12 +119,22 @@ propriétaire (24 décembre 2026). Pour son avatar (`geometre`) et, plus tard, p
 {"type": "fige", "personnage": "geometre", "pose": "marche", "x": -330, "y": 1770, "hauteur": 1230, "entree": "fixe",
  "deplace": [{"debut": 0, "x": 520, "duree": 1.5}], "poses": [{"debut": "@borne", "pose": "borne"}]}
 ```
+- `personnage` : `geometre`, `grand-pere`, `petite-fille`, `voisine`, `chef`, et `decor` (manguier, arbre-abattu, rocher, maison) ; ajouter les suivants avec
+  `marque/personnages/SOURCE.md`.
 - `pose` : `bras-croises`, `montre`, `marche`, `dos`, `borne`, `plan`, `stop`, `pouce` (liste : `poses.json` du personnage). `poses` : changements
   de pose sur un mot, avec un petit rebond. `miroir` : retourne le personnage (deux personnages face à face).
 - `x`, `y` : le sol sous ses pieds ; `hauteur` : taille debout (les poses gardent la même échelle, un personnage à genoux est donc plus petit).
 - `entree` : `bond` (défaut, monte du bas), `gauche`, `droite`, `fixe` ; `deplace` : marche en se balançant ; `sortie` : `{"debut", "type": "bas|gauche|droite"}` ;
   `"parle": true` : il bouge un peu pendant qu'un mot est dit.
 - Un mot géant se place au-dessus (`"y": 530, "hauteur": 240`) et avant le personnage dans la liste, pour passer derrière lui.
+- **Décor de papier** : `"fond": "village"` (ciel, soleil, collines, sol de latérite ; horizon à y ≈ 1275, pieds des personnages entre 1600 et 1735, textes au-dessus de 760).
+  `"defile": {"px": 1500, "debut", "duree"}` sur la scène : le sol avance, les personnages marchent sur place (`deplace` vers le même `x`) ; `"sol": true` sur un élément
+  (`fige`, `limite`, `papier`) l'attache au sol qui défile.
+- `limite` : tracé en bandes de papier posées une à une (`points`, `ferme`, `duree`, `epaisseur`, `tirets`) ; `"efface": "@mot"` : les bandes s'envolent ; `"plein": true` et
+  `"bornes": 0.95` : la limite devient ferme, avec ses bornes. Petite épaisseur (7) : tracé sur le plan que tient le géomètre.
+- `papier` : forme découpée libre (`points`, `lisse`, `couleur`), par exemple un ruisseau. `bulle` : `"queue": [x, y]` (la bouche de celui qui parle), `"ombre": true`.
+- `photo` : la scène entière (`fond`, `elements`) devient une photo encadrée à l'éclair `flash` (`rect`, `haut` : où commence le cadrage, `legende`, `angle`).
+- Modèle complet : `projets/017-la-question-a-grand-pere/` (storyboard, bande-son, bruitages). Une ligne italique au-dessus d'un mot en capitales accentuées : laisser 210 px.
 
 ### Carte illustrée et détails (vidéo 005 v2 : « plan général, puis détails »)
 Une grande illustration (la carte 3D du propriétaire, `medias/carte.jpg`) sert de monde continu : la caméra y **vole** d'un

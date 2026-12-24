@@ -1,0 +1,39 @@
+# Connecteurs disponibles et outils du dépôt : comparaison
+
+État vérifié en direct le 24 décembre 2026, à la demande du propriétaire (« faites également une comparaison des outils disponibles, connecteurs et ceux installés
+dans le dépôt »). À refaire quand un connecteur est ajouté ou qu'une offre change.
+
+## Par fonction
+| Fonction | Connecteurs | Installé dans le dépôt | Ce qui sert chaque jour, et pourquoi |
+|---|---|---|---|
+| **Voix** | **Fish Audio** (Manon : la plus naturelle, 1 crédit par octet) et **ElevenLabs** (Rose, Tony). Offres gratuites : **usage personnel seulement**, aucune vidéo d'entreprise | **VoxCPM2** (voix E), **Chatterbox** (grand-père), **Qwen3-TTS** (Voix du Nord) : gratuits, publiables, environ 30 s de calcul par phrase, contrôlés mot à mot | **Dépôt, voix E.** Manon dès que l'offre Fish Plus est prise (15 $ par mois) |
+| **Personnages, dessins** | **Canva** (par Composio) : une planche de 8 poses en 1 min, même dessin d'une planche à l'autre, usage commercial permis | **Qwen-Image** : 8 à 9 min par image, sans compte ni quota | **Canva** pour les personnages ; Qwen-Image pour les décors, ou si Canva refuse |
+| **Vidéo générée par IA** | **Kling** (dans Fish Audio) : refusé sans l'offre Plus. **Higgsfield** : payant, connexion inachevée | `video_ia.py` (NVIDIA Cosmos, LTX) : gratuit, mais il faut un compte Hugging Face, gratuit lui aussi | Aucun pour l'instant : notre moteur anime tout |
+| **Mise en scène, montage** | Canva sait monter, mais pas suivre une voix mot à mot | **Notre moteur** : 12 styles (`marque/styles/`), 3D, Blender, lettres géantes, personnages figés | **Dépôt** : aucun connecteur ne le remplace |
+| **Musique, bruitages** | Fish Audio (bruitages, crédits) ; ElevenLabs (connecteur restreint, sans musique) | `orchestre.py` et **Earshot** (922 sons) : originaux, gratuits, sans droits à payer | **Dépôt** |
+| **Contrôle de la voix** | Fish : 500 à 3 000 crédits par minute | **Whisper large-v3** : gratuit | **Dépôt** |
+| **Agrandir, découper** | Canva (fond retiré) | Real-ESRGAN, SAM 2.1, `fige.py` | **Dépôt** : contour blanc et poses à la même échelle |
+| **Recherche** | Composio (chaque recherche est payante) | Recherche et lecture du Web de Claude (comprises) ; Agent Reach (lecture seule ; YouTube refuse souvent) | **Recherche de Claude**, et les textes officiels téléchargés à leur source |
+| **Publier** | **Buffer** : Instagram et TikTok (offre gratuite : 3 comptes, 10 publications programmées par compte). Composio : TikTok en privé seulement | `publier.py` : Facebook chez Meta, secours Instagram | **Les deux** : `publier.py` pour Facebook, Buffer pour Instagram et TikTok |
+| **Statistiques** | Buffer (totaux) ; Composio (vues et J'aime TikTok) | `statistiques.py` : durée regardée et courbe d'abandon, chez Meta | **Dépôt** pour Facebook et Instagram, Composio pour TikTok |
+| **Travail programmé** | Tâches planifiées de Claude | — | **Une tâche chaque nuit à 3 h** (`docs/CYCLE-QUOTIDIEN.md`) |
+
+## État de chaque connecteur
+| Connecteur | État le 24 décembre 2026 |
+|---|---|
+| Buffer | relié, offre gratuite |
+| Fish Audio | relié, offre gratuite, 5 181 crédits |
+| ElevenLabs | relié, offre gratuite, 8 940 crédits utilisés sur 10 000 (retour à zéro le 9 janvier) |
+| Composio | relié ; dedans : Canva, TikTok, TikTok Ads (aucun compte publicitaire), Facebook, Google Drive, Google Photos, Notion, GitHub |
+| Meta (Facebook, Instagram) | jeton de la Page dans l'environnement : publier et lire les statistiques |
+| Higgsfield, Google Drive (direct) | connexion commencée, jamais finie |
+| Gmail, Google Agenda | non reliés, inutiles ici |
+
+## Ce que la comparaison montre
+- **Le dépôt fait presque tout, gratuitement et sans quota.** Les connecteurs servent là où il ne peut rien : dessiner vite des personnages (Canva), publier (Buffer, Meta).
+- **Doublons** : ElevenLabs et Fish Audio (un seul suffit : Fish) ; Kling et Higgsfield ; Google Drive relié par Composio et commencé en direct. Rien à payer ni à finir de ce côté.
+- **Trois manques**, par ordre d'intérêt :
+  1. **des images de terrain fraîches** : c'est ce que le public regarde le plus (5 000 à 10 000 vues) et aucun outil ne les invente ;
+  2. une voix comme Manon avec le droit de publier (Fish Plus) ;
+  3. de la vidéo générée gratuite (compte Hugging Face).
+- Personne n'écoute à l'oreille : la voix et le mixage sont contrôlés par transcription et par mesure.

@@ -1,0 +1,16 @@
+{
+ "reference": 1359,
+ "contour": 22,
+ "poses": {
+  "salue": {
+   "largeur": 687,
+   "hauteur": 1359,
+   "pied": 370
+  },
+  "signe": {
+   "largeur": 575,
+   "hauteur": 1335,
+   "pied": 301
+  }
+ }
+}
