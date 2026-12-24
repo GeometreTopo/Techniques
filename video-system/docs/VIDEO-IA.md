@@ -54,6 +54,14 @@ Appel : `dynamic_space`, `operation: invoke`, `space_name`, `tool_name`, `parame
 | `linoyts/Qwen-Image-Edit-2511-Fast` | retouche d'une image d'après d'autres | `Qwen_Image_Edit_2511_Fast_infer` |
 | `nguyenthanhkhiemvn/seedvr2-restoration-demo`, `hugging-apps/swift-vr` | agrandissement de vidéos | |
 
+### Google Flow (demandé par le propriétaire le 24 décembre 2026) : gratuit, mais à la main
+Pages officielles lues le 24 décembre (support.google.com/flow : 16526234, 16352836, 16353333, 16353544). **Aucun connecteur ni API officiels.** Les connecteurs trouvés ailleurs pilotent sa session Google ouverte
+(risque pour son compte) ou coûtent 15 $ par mois (useapi.net) : ne pas les installer.
+- Sans abonnement : **50 crédits par jour**, non cumulables ; Cameroun permis, 18 ans au moins ; vidéo parfois fermée de 15 h à 18 h, heure du Cameroun.
+- **Omni Flash 1.2** : 3 crédits la seconde en 720p, jusqu'à 10 s ; il sait **transformer une vidéo fournie** (notre plan Blender). **Veo 3.1 Lite** : 10 crédits le plan de 4, 6 ou 8 s en 720p, première et dernière images.
+- « Frames to Video » : seulement sur le site, pas dans l'application. Filigrane invisible SynthID ; filigrane visible réglable sous la photo de profil. Usage commercial : la page renvoie aux conditions, sans règle pour l'offre gratuite.
+- Marche à suivre : lui préparer un kit (première et dernière images, clip Blender, texte à coller) ; il lance et renvoie la vidéo ici.
+
 ### Happy Wan (demandé par le propriétaire le 24 décembre 2026) : payant partout
 | Où | Prix vérifié le 24 décembre 2026 |
 |---|---|

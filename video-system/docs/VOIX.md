@@ -75,6 +75,8 @@ Demandé par le propriétaire le 24 décembre 2026 ; pages officielles lues le m
 - **Contrepartie** : Google garde et fait relire ce qu'on envoie en gratuit. N'envoyer que le texte d'une vidéo destinée au public : jamais de client, de plan ni de document.
 - **Clé** : créée par le propriétaire sur aistudio.google.com/apikey, jamais dans la conversation. Le formulaire sécurisé (`request_credential`) refuse l'en-tête `x-goog-api-key` (essai du 24 décembre), et Google refuse la clé en `Authorization: Bearer` pour les voix :
   il l'ajoute donc lui-même sur claude.ai, dans un navigateur, réglages de l'environnement, « Secrets réseau » : hôte `generativelanguage.googleapis.com`, en-tête `x-goog-api-key`, sans préfixe. Elle sert environ une minute après.
+  **État au 24 décembre, 22 h 30** : la clé est enregistrée par le formulaire, donc en `Authorization: Bearer`. Elle marche sur l'adresse compatible (`/v1beta/openai/chat/completions`) : lire des images, écrire, transcrire
+  (`projets/020-…/juge.py`, second avis sur la fidélité d'une image). Les voix, elles, ne sortent pas par cette adresse (« Unhandled generated data mime type ») : il faut changer l'en-tête dans ses réglages.
 - **Voix** : 30 voix de studio, et des centaines d'autres à filtrer : `GET /v1beta/voices` (langue `fr-FR`, genre, hauteur, contexte). Une voix peut aussi se décrire par un texte (« voice design »).
 - **Appel** : `POST /v1beta/interactions`, `{"model": "gemini-3.8-flash-tts", "input": [{"type": "user_input", "content": [{"type": "text", "text": "…", "annotations": [{"type": "speech_metadata",
   "style": "…"}]}]}], "response_format": {"type": "audio"}, "generation_config": {"speech_config": [{"voice": "…"}]}}` ; le WAV est en base64 dans `steps[].content[].data`.

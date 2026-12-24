@@ -11,7 +11,7 @@ def image(f, couleur=True):
     i = bpy.data.images.load(f if os.path.isabs(f) else TEX + f, check_existing=True); i.colorspace_settings.name = "sRGB" if couleur else "Non-Color"; return i
 
 
-def matiere(nom, coul=(0.8, 0.8, 0.8), rug=0.6, metal=0.0, tex=None, normale=None, sss=0.0, vernis=0.0, alpha=False, emission=0.0, coord=None):
+def matiere(nom, coul=(0.8, 0.8, 0.8), rug=0.6, metal=0.0, tex=None, normale=None, sss=0.0, vernis=0.0, alpha=False, emission=0.0, relief=0.8):
     m = bpy.data.materials.new(nom); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; p = N["Principled BSDF"]; p.inputs["Base Color"].default_value = (*coul, 1); p.inputs["Roughness"].default_value = rug; p.inputs["Metallic"].default_value = metal
     p.inputs["Coat Weight"].default_value = vernis; p.inputs["Subsurface Weight"].default_value = sss; p.inputs["Subsurface Radius"].default_value = (0.012, 0.005, 0.003); p.inputs["Subsurface Scale"].default_value = 1.0
     if tex:
@@ -19,7 +19,7 @@ def matiere(nom, coul=(0.8, 0.8, 0.8), rug=0.6, metal=0.0, tex=None, normale=Non
         if alpha: L.new(t.outputs["Alpha"], p.inputs["Alpha"])
         if emission: L.new(t.outputs["Color"], p.inputs["Emission Color"]); p.inputs["Emission Strength"].default_value = emission
     if normale:
-        t = N.new("ShaderNodeTexImage"); t.image = image(normale, False); n = N.new("ShaderNodeNormalMap"); n.inputs["Strength"].default_value = 0.8; L.new(t.outputs["Color"], n.inputs["Color"]); L.new(n.outputs["Normal"], p.inputs["Normal"])
+        t = N.new("ShaderNodeTexImage"); t.image = image(normale, False); n = N.new("ShaderNodeNormalMap"); n.inputs["Strength"].default_value = relief; L.new(t.outputs["Color"], n.inputs["Color"]); L.new(n.outputs["Normal"], p.inputs["Normal"])
     return m
 
 
@@ -146,7 +146,7 @@ def gilet(corps, arm):
             if isinstance(v, tuple): k.inputs[s].default_value = (*v, 1)
             else: L.new(v, k.inputs[s])
         return k.outputs["Result"]
-    c = mel(li, mel(gr, (0.56, 0.95, 0.004), (0.27, 0.285, 0.31)), (0.018, 0.018, 0.020)); L.new(c, p.inputs["Base Color"]); L.new(al, p.inputs["Alpha"]); p.inputs["Roughness"].default_value = 0.72; em_ = mel(ma("MAXIMUM", gr, li), (0.55, 0.95, 0.0), (0, 0, 0)); L.new(em_, p.inputs["Emission Color"]); p.inputs["Emission Strength"].default_value = 0.10
+    c = mel(li, mel(gr, (0.56, 0.95, 0.004), (0.27, 0.285, 0.31)), (0.018, 0.018, 0.020)); us = N.new("ShaderNodeTexNoise"); us.inputs["Scale"].default_value = 11; us.inputs["Detail"].default_value = 7; us.inputs["Roughness"].default_value = 0.68; L.new(at.outputs["Vector"], us.inputs[0]); ur = N.new("ShaderNodeMapRange"); ur.inputs["From Min"].default_value, ur.inputs["From Max"].default_value, ur.inputs["To Min"].default_value, ur.inputs["To Max"].default_value = 0.34, 0.62, 0.70, 1.04; L.new(us.outputs[0], ur.inputs["Value"]); hv = N.new("ShaderNodeHueSaturation"); L.new(ur.outputs["Result"], hv.inputs["Value"]); L.new(c, hv.inputs["Color"]); L.new(hv.outputs[0], p.inputs["Base Color"]); L.new(al, p.inputs["Alpha"]); p.inputs["Roughness"].default_value = 0.72; em_ = mel(ma("MAXIMUM", gr, li), (0.55, 0.95, 0.0), (0, 0, 0)); L.new(em_, p.inputs["Emission Color"]); p.inputs["Emission Strength"].default_value = 0.10
     g.data.materials.clear(); g.data.materials.append(m); s = g.modifiers.new("epaisseur", "SOLIDIFY"); s.thickness = 0.0025; s.offset = 1; g.modifiers.move(len(g.modifiers) - 1, 0); return g
 
 
@@ -219,10 +219,21 @@ def bottines(arm):
     return out
 
 
+def tissu(m, vetement=True):
+    """Usure : grain de toile, délavage inégal, léger voile de poussière. Rien n'est uni dans la réalité."""
+    if not vetement: return m
+    N, L = m.node_tree.nodes, m.node_tree.links; p = N["Principled BSDF"]; c = [l.from_socket for l in L if l.to_socket == p.inputs["Base Color"]][0]; nr = [l.from_socket for l in L if l.to_socket == p.inputs["Normal"]][0]; u = N.new("ShaderNodeUVMap")
+    def bruit(e, d, b=0.6): q = N.new("ShaderNodeTexNoise"); q.inputs["Scale"].default_value = e; q.inputs["Detail"].default_value = d; q.inputs["Roughness"].default_value = b; L.new(u.outputs[0], q.inputs[0]); return q.outputs[0]
+    def borne_(x, a, b, c_, d): q = N.new("ShaderNodeMapRange"); q.inputs["From Min"].default_value, q.inputs["From Max"].default_value, q.inputs["To Min"].default_value, q.inputs["To Max"].default_value = a, b, c_, d; L.new(x, q.inputs["Value"]); return q.outputs["Result"]
+    f, g = bruit(620, 3, 0.7), bruit(9, 5); mu = N.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; L.new(borne_(f, 0.35, 0.65, 0.80, 1.16), mu.inputs[0]); L.new(borne_(g, 0.32, 0.68, 0.78, 1.14), mu.inputs[1]); v = N.new("ShaderNodeHueSaturation"); L.new(mu.outputs[0], v.inputs["Value"]); L.new(c, v.inputs["Color"])
+    x = N.new("ShaderNodeMix"); x.data_type = "RGBA"; x.inputs["B"].default_value = (0.30, 0.17, 0.10, 1); L.new(borne_(bruit(5, 6, 0.7), 0.52, 0.80, 0.0, 0.22), x.inputs["Factor"]); L.new(v.outputs[0], x.inputs["A"]); L.new(x.outputs["Result"], p.inputs["Base Color"])          # poussière rouge, par endroits
+    b = N.new("ShaderNodeBump"); b.inputs["Strength"].default_value = 0.35; b.inputs["Distance"].default_value = 0.0012; L.new(f, b.inputs["Height"]); L.new(nr, b.inputs["Normal"]); L.new(b.outputs[0], p.inputs["Normal"]); return m
+
+
 def homme():
     a, corps = fbx(RB + "Avatars/Adults/Male_Adult_11/Export/Male_Adult_11.fbx"); b, tete = fbx(RB + "Avatars/Adults/Male_Adult_12/Export/Male_Adult_12.fbx"); a.name = "Homme"; chaussure = lambda c, uv: c.z < 0.25 and (lambda q, v: (156 < q < 226 and v > 486) or (156 < q < 272 and v > 598))(min(uv.x, 1 - uv.x) * 700, (1 - uv.y) * 700); garder(corps, lambda m, c, uv: m == 0 and not chaussure(c, uv)); ourlet(corps); garder(tete, lambda m, c, uv: m == 1)
     for o, t, n, s in ((corps, "corps.jpg", "corps-n.png", 0.02), (tete, "tete.jpg", "tete-n.png", 0.06)):
-        o.data.materials.clear(); o.data.materials.append(matiere(o.name, tex=t, normale=n, rug=0.62, sss=s)); o.data.polygons.foreach_set("material_index", [0] * len(o.data.polygons))
+        o.data.materials.clear(); o.data.materials.append(tissu(matiere(o.name, tex=t, normale=n, rug=0.62, sss=s, relief=1.7 if o is corps else 0.9), o is corps)); o.data.polygons.foreach_set("material_index", [0] * len(o.data.polygons))
         for m in o.modifiers:
             if m.type == "ARMATURE": m.object = a
         o.parent = a; o.matrix_parent_inverse = a.matrix_world.inverted()

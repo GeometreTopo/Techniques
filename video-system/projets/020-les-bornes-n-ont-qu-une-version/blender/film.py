@@ -54,16 +54,16 @@ def p1():
     return dict(duree=3.4, proche=(0, 0, 2.0), vides=[(L @ Vector((0.34, -1.12, 0))).to_2d().to_tuple() + (0.55,), (L @ Vector((0.2, -0.6, 0))).to_2d().to_tuple() + (0.5,)], jeu=lambda A, f, t: m.image(A, f, t), cam=cam, ev=0.55)
 def p2():
     m = Marche(0, 2.65, 0.70); L = rep(0)
-    def cam(t): u = t / 3.0; return cadrer(t, L @ Vector((-0.42 + 0.05 * u, 3.15 - 0.28 * u, 1.42)), L @ Vector((0.12, 0.1, 1.03)), 36, 3.5, L @ Vector((0.27, 0.45, 1.2)), 2.0, 0.6)
-    return dict(duree=2.7, proche=(0, 0.8, 2.4), vides=[(L @ Vector((-0.42, y, 0))).to_2d().to_tuple() + (0.8,) for y in (3.3, 2.7, 2.1, 1.5)], jeu=lambda A, f, t: m.image(A, f, 3.4 + t, tape=doux((t - 0.10) / 0.4) * (1 - doux((t - 1.55) / 0.4)), appui=max(0, math.sin(t * 9)), leve=(t - 2.05) / 0.6 if t > 2.05 else None), cam=cam, ev=0.15, clair=True)
+    def cam(t): u = t / 3.0; return cadrer(t, L @ Vector((-0.42 + 0.05 * u, 3.15 - 0.28 * u, 1.42)), L @ Vector((0.12, 0.1, 1.03)), 36, 1.8, L @ Vector((0.27, 0.45, 1.2)), 2.0, 0.6)
+    return dict(duree=2.7, proche=(0, 0.8, 2.4), vides=[(L @ Vector((-0.42, y, 0))).to_2d().to_tuple() + (0.8,) for y in (3.3, 2.7, 2.1, 1.5)], jeu=lambda A, f, t: m.image(A, f, 3.4 + t, tape=doux((t - 0.10) / 0.4) * (1 - doux((t - 1.55) / 0.4)), appui=max(0, math.sin(t * 9)), leve=(t - 2.05) / 0.6 if t > 2.05 else None), cam=cam, ev=0.40, clair=True)
 def p3():
     c = Chemin(0, 1, 9.0)
-    def cam(t): P = c.lieu(t); r = 3.05 - 0.10 * t; return cadrer(t, P - c.u * r - c.n * 0.10 + Vector((0, 0, 1.52 - 0.02 * t)), P + c.u * 1.2 + c.n * 0.05 + Vector((0, 0, 1.02)), 33, 4.0, P + Vector((0, 0, 1.2)), 3.0, 2.2)
+    def cam(t): P = c.lieu(t); r = 3.05 - 0.10 * t; return cadrer(t, P - c.u * r - c.n * 0.10 + Vector((0, 0, 1.52 - 0.02 * t)), P + c.u * 1.2 + c.n * 0.05 + Vector((0, 0, 1.02)), 33, 1.6, P + Vector((0, 0, 1.2)), 3.0, 2.2)
     return dict(duree=3.1, proche=(10.5, 1.4, 3.6), vides=[tuple((B[0] + c.u * x + c.n * 0.3).to_2d()) + (0.62,) for x in np.arange(5.0, 9.6, 0.4)], jeu=lambda A, f, t: c.image(A, f, t), cam=cam, ev=0.6)
 def p4():
     m = Marche(1, 2.25, 0.6, 2.4); L = rep(1)
     def cam(t):
-        u = doux((t - 0.15) / 1.85); z = mel(2.13, 0.36, u); y = -0.02 - 0.24 * doux((t - 0.10) / 0.60) + 0.31 * doux((t - 1.10) / 0.85); return cadrer(t, L @ Vector((-1.02 - 0.04 * u, -0.34 - 0.10 * u, mel(1.98, 0.50, u))), L @ Vector((0.0, y, z)), 42, 2.8, L @ Vector((0, 0, z)), 4.0, 0.8)
+        u = doux((t - 0.15) / 1.85); z = mel(2.13, 0.36, u); y = -0.02 - 0.24 * doux((t - 0.10) / 0.60) + 0.31 * doux((t - 1.10) / 0.85); return cadrer(t, L @ Vector((-1.02 - 0.04 * u, -0.34 - 0.10 * u, mel(1.98, 0.50, u))), L @ Vector((0.0, y, z)), 42, 2.2, L @ Vector((0, 0, z)), 4.0, 0.8)
     return dict(duree=2.8, proche=(*B[1].to_2d(), 1.8), vides=[(L @ Vector((-1.1, -0.35, 0))).to_2d().to_tuple() + (1.15,), (L @ Vector((-0.5, -0.2, 0))).to_2d().to_tuple() + (0.7,)], jeu=lambda A, f, t: m.image(A, f, t), cam=cam, ev=0.5)
 def p5():
     m = Marche(1, 2.35, 1.2); L = rep(1)
@@ -71,7 +71,7 @@ def p5():
     return dict(duree=2.4, proche=(*B[1].to_2d(), 1.6), vides=[], jeu=lambda A, f, t: m.image(A, f, 2.8 + t, tape=doux((t - 0.10) / 0.45) * (1 - doux((t - 1.80) / 0.5)), appui=doux((t - 0.72) / 0.14) * (1 - doux((t - 1.02) / 0.2))), cam=cam, ev=0.4, clair=True, ecran=1)
 def p6():
     c = Chemin(1, 2, 12.0)
-    def cam(t): P = c.lieu(t); return cadrer(t, P + c.n * 2.55 - c.u * (0.25 - 0.12 * t) + Vector((0, 0, 1.28)), P + Vector((0, 0, 1.15)), 34, 2.4, P + Vector((0, 0, 1.2)), 6.0, 1.4)
+    def cam(t): P = c.lieu(t); return cadrer(t, P + c.n * 2.55 - c.u * (0.25 - 0.12 * t) + Vector((0, 0, 1.28)), P + Vector((0, 0, 1.15)), 34, 1.9, P + Vector((0, 0, 1.2)), 6.0, 1.4)
     return dict(duree=2.8, proche=(*(B[1] + c.u * 13.5).to_2d(), 2.6), vides=[tuple((B[1] + c.u * x + c.n * 2.98).to_2d()) + (0.62,) for x in np.arange(10.6, 16.8, 0.35)], jeu=lambda A, f, t: c.image(A, f, t), cam=cam, ev=0.75)
 def p7():
     m = Marche(2, 0.95, 1.2); L = rep(2)
@@ -98,7 +98,7 @@ def scene(n, larg, ech, ecrans=None):
             if q.type == "TEX_IMAGE": i = bpy.data.images.load(ecrans + "/e_0000.png"); i.source = "SEQUENCE"; q.image = i; q.image_user.frame_duration = 400; q.image_user.frame_start = 0; q.image_user.frame_offset = -1; q.image_user.use_auto_refresh = True
     sc.render.fps = IPS; N = round(p["duree"] * IPS); c = bpy.data.cameras.new("c"); cam = bpy.data.objects.new("c", c); sc.collection.objects.link(cam); sc.camera = cam; c.clip_end = 400; c.clip_start = 0.02
     y = sc.cycles; sc.render.engine = "CYCLES"; y.samples = ech; y.use_adaptive_sampling = False; y.use_denoising = True; y.max_bounces = 3; y.diffuse_bounces = 2; y.glossy_bounces = 1; y.transmission_bounces = 2; y.transparent_max_bounces = 4; y.sample_clamp_indirect = 4; y.caustics_reflective = y.caustics_refractive = False
-    y.use_fast_gi = True; y.fast_gi_method = "REPLACE"; y.ao_bounces_render = 1; sc.world.light_settings.distance = 1.6; sc.world.light_settings.ao_factor = 1.0; sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = p["ev"]; sc.render.use_persistent_data = True; sc.render.resolution_x, sc.render.resolution_y = larg, larg * 16 // 9
+    y.use_fast_gi = True; y.fast_gi_method = "REPLACE"; y.ao_bounces_render = 1; sc.world.light_settings.distance = 1.6; sc.world.light_settings.ao_factor = 0.72; sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = p["ev"]; sc.render.use_persistent_data = True; sc.render.resolution_x, sc.render.resolution_y = larg, larg * 16 // 9
     return sc, p, A, cam, N
 
 
