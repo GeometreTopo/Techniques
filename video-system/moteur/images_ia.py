@@ -2,7 +2,7 @@
 
 Installation (une fois par session, environ 13,5 Go, hors du dépôt) : bash moteur/installer-images-ia.sh
 
-    python3 -I moteur/images_ia.py generer "PROMPT" sortie.jpg [--graine 1] [--style plat|illustration|photo] [--carre]
+    python3 -I moteur/images_ia.py generer "PROMPT" sortie.jpg [--graine 1] [--style plat|illustration|photo|fige] [--carre]
     python3 -I moteur/images_ia.py lot projets/<p>          # toutes les images de projets/<p>/images-ia.json
     python3 -I moteur/images_ia.py planche projets/<p>      # planche de contrôle des images du projet
 
@@ -31,6 +31,10 @@ STYLES = {
               "soft colors, uncluttered composition, no text, no letters, no logo, no watermark."),
     "illustration": ("Clean modern flat illustration for motion design, bright and airy palette with white, green and "
                      "orange accents, soft shadows, set in Cameroon, no text, no letters, no logo, no watermark."),
+    # Personnages et objets du style Figé, à découper ensuite avec fige.py (secours quand Canva refuse).
+    "fige": ("Character sheet in one single row, all figures the same size, full body from head to shoes, wide empty gaps "
+             "between the figures. Clean modern flat 2D vector drawing, thin soft dark outlines, light cel shading, bright "
+             "colors, plain flat uniform light grey background, no ground, no shadows, no scenery, no text, no letters, no logo."),
 }
 
 
@@ -60,7 +64,8 @@ def generer(prompt, sortie, graine=1, style="plat", carre=False, largeur=576, ha
         if r.returncode or not os.path.exists(brut):
             sys.exit("échec de sd-cli :\n" + (r.stderr or r.stdout)[-2000:])
         im = Image.open(brut).convert("RGB")
-    cible = (1080, 1080) if carre else (1080, 1920)
+    k = 1080 / min(largeur, hauteur)
+    cible = (round(largeur * k), round(hauteur * k))
     im = im.resize(cible, Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
     os.makedirs(os.path.dirname(os.path.abspath(sortie)), exist_ok=True)
     im.save(sortie, "JPEG", quality=92, optimize=True)  # nouvelle image : aucune métadonnée

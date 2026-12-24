@@ -184,11 +184,13 @@ class Fige:
         s = {"gauche": -1, "droite": 1}.get(el.get("entree", "bond"), 0); u = overshoot(clamp(k / 0.42), 1.3)
         if s: dx += s * 1200 * (1 - u); angle += s * 9 * (1 - u)
         elif el.get("entree", "bond") == "bond": dy += 1500 * (1 - u)
+        elif el["entree"] == "pop": e *= max(0.01, u)                           # gonfle sur place (objet, nuage)
         if dk > 0 or k > 0.42: r = math.exp(-dk / 0.09); e *= 1 + 0.09 * r * math.cos(dk * 38); angle += 5 * r * math.sin(dk * 34)
         if el.get("parle") and any(m - 0.02 <= t <= f + 0.06 for _, m, f in sc["_mots"]): angle += 1.1 * (1 if int(pas * 12) // 2 % 2 else -1); dy -= 7 * (int(pas * 12) // 2 % 2)
         if el.get("sortie"):
-            u = clamp((t - self.instant(sc, el["sortie"]["debut"], 1e9)) / 0.3) ** 2; g = el["sortie"].get("type", "bas")
+            u = clamp((t - self.instant(sc, el["sortie"]["debut"], 1e9)) / el["sortie"].get("duree", 0.3)) ** 2; g = el["sortie"].get("type", "bas")
             dx += {"gauche": -1400, "droite": 1400}.get(g, 0) * u; dy += 1700 * u * (g == "bas")
+            if g == "souffle": e *= 1 + 0.45 * u; a *= 1 - u                    # se dissipe : grandit et s'efface
         im, fiche, ref = self._pose(el.get("personnage", "geometre"), pose); z = el.get("hauteur", 1100) / ref * e
         c.translate(x + dx, y + dy); c.rotate(angle); c.scale(-z if miroir else z, z)
         p = skia.Paint(AntiAlias=True, ImageFilter=skia.ImageFilters.DropShadow(0, 16, 15, 15, skia.Color(6, 12, 40, 105))); p.setAlphaf(a)

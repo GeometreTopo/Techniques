@@ -26,7 +26,8 @@ Une seule tâche planifiée lance le cycle, chaque nuit à 2 h 58 (`CRON_TZ=Afri
 Dans l'ordre, avec la recherche de Claude (gratuite), jamais les recherches payantes de Composio :
 - **Textes** : prc.cm (lois, décrets, ordonnances), dgb.cm et minfi.gov.cm (lois de finances et exposés des motifs), MINDCAF, FAOLEX, Journal officiel OHADA, coursupreme.cm.
 - **Actualité** : Cameroon Tribune, allAfrica (Cameroun), Investir au Cameroun, EcoMatin, Journal du Cameroun, camer.be, 237online. La presse donne l'idée, **le texte officiel donne la preuve**.
-- **Terrain** : ses dernières vidéos et photos, les commentaires reçus, les questions qui reviennent.
+- **Terrain** : ses dernières vidéos et photos, **à commencer par son Google Drive** (`references/banque-images.md` : lire le dossier, employer d'abord les fichiers nouveaux, mettre
+  l'inventaire à jour), les commentaires reçus, les questions qui reviennent. Les images de terrain sont ce que le public regarde le plus.
 - **Publications semblables** : YouTube (`uvx yt-dlp --flat-playlist … "ytsearch10:…"`, qui refuse parfois), TikTok et Facebook par la recherche du Web : ce qui est déjà dit, ce qui manque.
 
 Tout sujet intéressant va dans `journal/sujets.md`, avec sa source et ce qui reste à vérifier.
@@ -75,7 +76,7 @@ Une vidéo refusée se corrige. Si la correction n'aboutit pas dans la nuit, on 
 |---|---|
 | Limite d'usage de Claude atteinte | Le cycle s'arrête là et reprend au suivant. L'avance du calendrier (viser 7 jours) évite les jours vides |
 | Voix trop longue ou modèle absent | `pere-age` (Chatterbox), puis la réserve |
-| Canva refuse | Qwen-Image (`docs/IMAGES-IA.md`), ou un style sans personnage |
+| Canva refuse (quota gratuit de dessins atteint le 24 décembre 2026) | Qwen-Image, `--style fige` (`docs/IMAGES-IA.md`, 10 à 14 min par planche, sans quota), les personnages déjà faits, ou un style sans personnage |
 | Buffer ou Meta refuse | Envoyer au propriétaire la vidéo, la couverture et le texte, avec l'heure à laquelle publier à la main ; le dire clairement |
 | Jeton Meta mort (code 190), compte Buffer déconnecté | Le signaler tout de suite : lui seul peut le refaire |
 

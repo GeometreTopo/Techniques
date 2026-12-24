@@ -21,7 +21,7 @@ recette.json :
 - `recadrage` : [x, y, largeur, hauteur] en pixels de l'image redressée (vidéo verticale, photo selon son orientation).
   Le cadre est ramené au format 9:16 (centré) puis mis à 1080 x 1920.
 - `stabiliser` : stabilisation en deux passes (vidstab), utile pour les plans tenus à la main.
-- `vitesse` : 0,5 = ralenti (images interpolées par mélange), 2 = accéléré.
+- `vitesse` : 0,5 = ralenti (images interpolées par mélange), 2 = accéléré. `inverse` : le plan passe à l'envers.
 """
 import sys, os, json, argparse, subprocess, tempfile, shutil
 
@@ -89,6 +89,7 @@ def preparer(projet, sources, seul=None, force=False):
                 filtres.append(f"vidstabtransform=input={trf}:smoothing={p.get('lissage', 18)}:optzoom=1:interpol=bicubic")
             filtres.append(f"crop={l}:{h}:{x}:{y}")
             filtres.append(f"scale={W}:{H}:flags=lanczos")
+            if p.get("inverse"): filtres.append("reverse")
             v = p.get("vitesse", 1.0)
             if v != 1.0:
                 filtres.append(f"setpts=PTS/{v}")

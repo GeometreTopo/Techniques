@@ -1,0 +1,43 @@
+# Banque d'images : le Google Drive du propriétaire
+
+Relié par Composio, vérifié le 24 décembre 2026 à sa demande (« Connecte-toi à mon Drive pour que tu aies davantage de vidéos à utiliser »).
+**À relire à chaque cycle** (`docs/CYCLE-QUOTIDIEN.md`, étape 2) : les fichiers ajoutés depuis la date ci-dessous sont des images fraîches, à employer en premier.
+
+Dernière lecture : **24 décembre 2026**, 3 vidéos et 86 photos.
+
+## Lire et télécharger
+1. `COMPOSIO_MULTI_EXECUTE_TOOL`, `GOOGLEDRIVE_FIND_FILE` : `q` = `name = 'Geometre topo' and mimeType = 'application/vnd.google-apps.folder'`, puis `'<ID du dossier>' in parents and
+   trashed = false` pour ses sous-dossiers (VIDEO1, VIDEO2, VIDEO3, photo drive 1, photo drive 2). `corpora: user`, `orderBy: createdTime desc`.
+2. Trier sur vignettes : `fields: files(name,thumbnailLink)`, remplacer `=s220` par `=s900`, `curl` dans le scratchpad, une planche par 24 photos.
+3. `GOOGLEDRIVE_DOWNLOAD_FILE` donne une adresse temporaire (1 h) : `curl` dans le scratchpad, puis `moteur/medias.py preparer` (recadrage 9:16, sans GPS).
+
+**Limites** : ne lire que le dossier de l'entreprise. « Doc perso » ne s'ouvre pas. Les cours en vidéo qu'on lui a partagés (photo, image de marque) ne lui appartiennent pas : jamais
+dans nos films. Aucun identifiant de fichier, aucune adresse et aucun nom de client dans ce dépôt, qui est public. Les originaux n'y entrent pas.
+
+## Vidéos (1920 × 1080, 2,5 à 2,9 s, aucun visage)
+| Fichier | Ce qu'on voit | Emploi |
+|---|---|---|
+| `20260718_120101` | récepteur GNSS posé dans la brousse, la caméra monte vers les feuillages | 018, scène « faites vérifier le terrain » (passée à l'envers) |
+| `20260731_071342` | deux paires de bottes au bord d'une route, un repère au sol | départ de mission, équipe |
+| `20260731_162825` | parcelle en friche, fleurs rouges, vieille clôture au fond | « ce terrain est-il libre ? », occupation, limite cachée |
+
+VIDEO1 est vide : le propriétaire a peut-être commencé un envoi qui n'a pas abouti.
+
+## Photos utilisables (4032 × 3024 ou 4032 × 2268)
+| Série | Ce qu'on voit | Emploi |
+|---|---|---|
+| `20260718_114137` | piste de latérite, une personne marche de dos | **la plus belle** : arrivée, village, voyage |
+| `20260719_125744`, `20260717_182821`, `20260719_1103xx` | route rouge, cour, palmiers et abri, grand ciel | lieux, silence, fin de film |
+| `20260311_103059` | opérateur au loin, station totale sur la piste | levé ; le visage ne se distingue pas, recadrer large |
+| `20260311_115649`, `115700`, `115718` | station totale jaune et blanche | **recadrer sur l'appareil** : le visage se voit |
+| `20260703_125729`, `130014` | toit-terrasse, canne à prisme, sable, planches | chantier, implantation, élévation (125733 : recadrer, une personne assise) |
+| `20260313_1109xx`, `112832` | mur de parpaings et terrain en pente | « un mur n'est pas une limite » |
+| `20260313_110813` à `110818`, `110908` | terre rouge remuée devant une maison | terrassement, doute sur l'occupation |
+| `20260313_111017`, `111029` | fouille et poteau en béton | construction, « avant de couler » |
+| `20260329_181510`, `181536` | bloc de béton tenu à la main, pied d'arbre et ciment au sol | borne, repère |
+| `20260117_120111`, `20260428_1401xx`, `20260501_144529`, `20260329_1815xx` | canne dans les herbes, brousse, bananiers | terrain difficile, limite introuvable |
+
+## À ne jamais montrer
+- Dossiers techniques, plans et calques (`20260305_143432`, `20260329_1753xx`, `20260329_1941xx`, `20260423_*`, `20260708_102212`) : noms, coordonnées, cachets.
+- Écrans d'ordinateur ou de carnet (`20260321_*`, `20260330_*`, `20260718_120342`) : noms de rues, coordonnées.
+- `257-20260411121859` : position GPS écrite dans l'image. `20260313_111349`, `111350` : visage.

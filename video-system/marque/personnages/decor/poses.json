@@ -21,6 +21,36 @@
    "largeur": 1102,
    "hauteur": 723,
    "pied": 432
+  },
+  "reveil": {
+   "largeur": 731,
+   "hauteur": 967,
+   "pied": 364
+  },
+  "billets": {
+   "largeur": 858,
+   "hauteur": 688,
+   "pied": 290
+  },
+  "etude": {
+   "largeur": 932,
+   "hauteur": 822,
+   "pied": 466
+  },
+  "nuage": {
+   "largeur": 932,
+   "hauteur": 795,
+   "pied": 420
+  },
+  "loupe": {
+   "largeur": 824,
+   "hauteur": 937,
+   "pied": 728
+  },
+  "a-vendre": {
+   "largeur": 944,
+   "hauteur": 1029,
+   "pied": 471
   }
  }
 }

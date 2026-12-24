@@ -1,0 +1,16 @@
+{
+ "reference": 1314,
+ "contour": 22,
+ "poses": {
+  "accueille": {
+   "largeur": 759,
+   "hauteur": 1296,
+   "pied": 444
+  },
+  "acte": {
+   "largeur": 679,
+   "hauteur": 1314,
+   "pied": 286
+  }
+ }
+}
