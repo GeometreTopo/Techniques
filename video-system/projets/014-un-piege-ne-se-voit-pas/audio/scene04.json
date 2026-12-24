@@ -3,102 +3,102 @@
   {
    "mot": "On",
    "debut": 0.06,
-   "fin": 0.084
+   "fin": 0.11
   },
   {
    "mot": "vous",
-   "debut": 0.084,
-   "fin": 0.224
+   "debut": 0.169,
+   "fin": 0.204
   },
   {
    "mot": "presse",
-   "debut": 0.224,
-   "fin": 0.764
+   "debut": 0.204,
+   "fin": 0.836
   },
   {
    "mot": "?",
-   "debut": 0.764,
-   "fin": 0.924
+   "debut": 0.836,
+   "fin": 1.367
   },
   {
    "mot": "Le",
-   "debut": 1.244,
-   "fin": 1.724
+   "debut": 1.367,
+   "fin": 1.417
   },
   {
    "mot": "prix",
-   "debut": 1.724,
-   "fin": 1.963
+   "debut": 1.477,
+   "fin": 1.623
   },
   {
    "mot": "est",
-   "debut": 1.963,
-   "fin": 2.143
+   "debut": 1.623,
+   "fin": 1.803
   },
   {
    "mot": "trop",
-   "debut": 2.143,
-   "fin": 2.323
+   "debut": 1.803,
+   "fin": 1.983
   },
   {
    "mot": "beau",
-   "debut": 2.323,
-   "fin": 2.544
+   "debut": 1.983,
+   "fin": 2.204
   },
   {
    "mot": "?",
-   "debut": 2.544,
-   "fin": 2.663
+   "debut": 2.204,
+   "fin": 2.323
   },
   {
    "mot": "«",
-   "debut": 2.663,
-   "fin": 2.663
+   "debut": 2.323,
+   "fin": 2.323
   },
   {
    "mot": "On",
-   "debut": 2.663,
-   "fin": 3.104
+   "debut": 2.323,
+   "fin": 2.373
   },
   {
    "mot": "fera",
-   "debut": 3.104,
-   "fin": 3.283
+   "debut": 2.788,
+   "fin": 2.944
   },
   {
    "mot": "les",
-   "debut": 3.283,
-   "fin": 3.443
+   "debut": 2.944,
+   "fin": 3.104
   },
   {
    "mot": "papiers",
-   "debut": 3.663,
-   "fin": 4.023
+   "debut": 3.104,
+   "fin": 3.463
   },
   {
    "mot": "après",
-   "debut": 4.023,
-   "fin": 4.203
+   "debut": 3.463,
+   "fin": 3.847
   },
   {
    "mot": "»",
-   "debut": 4.203,
-   "fin": 4.663
+   "debut": 3.847,
+   "fin": 4.253
   },
   {
    "mot": "?",
-   "debut": 4.663,
-   "fin": 4.663
+   "debut": 4.253,
+   "fin": 4.253
   },
   {
    "mot": "Arrêtez",
-   "debut": 4.663,
-   "fin": 5.144
+   "debut": 4.253,
+   "fin": 4.584
   },
   {
    "mot": "tout.",
-   "debut": 5.144,
-   "fin": 5.264
+   "debut": 4.584,
+   "fin": 4.845
   }
  ]
 }

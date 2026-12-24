@@ -3,47 +3,47 @@
   {
    "mot": "Ensuite,",
    "debut": 0.06,
-   "fin": 0.621
+   "fin": 0.451
   },
   {
    "mot": "gardez",
-   "debut": 0.621,
-   "fin": 1.221
+   "debut": 0.936,
+   "fin": 1.201
   },
   {
    "mot": "l'œil",
-   "debut": 1.221,
-   "fin": 1.621
+   "debut": 1.201,
+   "fin": 1.601
   },
   {
    "mot": ":",
-   "debut": 1.621,
-   "fin": 1.621
+   "debut": 1.601,
+   "fin": 1.601
   },
   {
    "mot": "une",
-   "debut": 1.621,
-   "fin": 1.841
+   "debut": 1.601,
+   "fin": 1.821
   },
   {
    "mot": "borne,",
-   "debut": 1.841,
-   "fin": 2.361
+   "debut": 1.821,
+   "fin": 2.341
   },
   {
    "mot": "ça",
-   "debut": 2.401,
-   "fin": 2.561
+   "debut": 2.381,
+   "fin": 2.541
   },
   {
    "mot": "se",
-   "debut": 2.561,
-   "fin": 2.681
+   "debut": 2.541,
+   "fin": 2.661
   },
   {
    "mot": "déplace.",
-   "debut": 2.681,
-   "fin": 3.141
+   "debut": 2.661,
+   "fin": 3.381
   }
  ]
 }

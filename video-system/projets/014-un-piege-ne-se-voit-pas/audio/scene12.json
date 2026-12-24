@@ -3,17 +3,17 @@
   {
    "mot": "c'est",
    "debut": 0.06,
-   "fin": 0.219
+   "fin": 0.199
   },
   {
    "mot": "notre",
-   "debut": 0.219,
-   "fin": 0.339
+   "debut": 0.199,
+   "fin": 0.319
   },
   {
    "mot": "métier.",
-   "debut": 0.339,
-   "fin": 0.959
+   "debut": 0.319,
+   "fin": 1.072
   }
  ]
 }

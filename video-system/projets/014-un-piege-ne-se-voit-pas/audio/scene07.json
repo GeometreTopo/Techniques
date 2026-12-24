@@ -7,43 +7,43 @@
   },
   {
    "mot": "de",
-   "debut": 0.11,
+   "debut": 0.17,
    "fin": 0.17
   },
   {
    "mot": "titre",
-   "debut": 0.17,
-   "fin": 0.53
+   "debut": 0.15,
+   "fin": 0.65
   },
   {
    "mot": "?",
-   "debut": 0.53,
-   "fin": 0.71
+   "debut": 0.65,
+   "fin": 1.029
   },
   {
    "mot": "Il",
-   "debut": 0.71,
-   "fin": 1.09
+   "debut": 1.029,
+   "fin": 1.079
   },
   {
    "mot": "s'obtient,",
-   "debut": 1.09,
-   "fin": 1.59
+   "debut": 1.139,
+   "fin": 1.57
   },
   {
    "mot": "en",
-   "debut": 1.59,
-   "fin": 1.99
+   "debut": 1.57,
+   "fin": 1.73
   },
   {
    "mot": "six",
-   "debut": 1.99,
-   "fin": 2.25
+   "debut": 1.937,
+   "fin": 2.23
   },
   {
    "mot": "étapes.",
-   "debut": 2.25,
-   "fin": 2.81
+   "debut": 2.23,
+   "fin": 2.857
   }
  ]
 }

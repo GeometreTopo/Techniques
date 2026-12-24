@@ -3,17 +3,17 @@
   {
    "mot": "Contactez-nous",
    "debut": 0.06,
-   "fin": 0.772
+   "fin": 0.752
   },
   {
    "mot": "sur",
-   "debut": 0.772,
-   "fin": 1.032
+   "debut": 0.752,
+   "fin": 1.012
   },
   {
    "mot": "WhatsApp.",
-   "debut": 1.032,
-   "fin": 1.372
+   "debut": 1.012,
+   "fin": 1.352
   }
  ]
 }

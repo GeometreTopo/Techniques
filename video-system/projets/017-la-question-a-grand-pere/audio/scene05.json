@@ -1,0 +1,74 @@
+{
+ "mots": [
+  {
+   "mot": "Car",
+   "debut": 0.06,
+   "fin": 0.113
+  },
+  {
+   "mot": "le",
+   "debut": 0.17,
+   "fin": 0.273
+  },
+  {
+   "mot": "jour",
+   "debut": 0.273,
+   "fin": 0.473
+  },
+  {
+   "mot": "du",
+   "debut": 0.473,
+   "fin": 0.633
+  },
+  {
+   "mot": "bornage",
+   "debut": 0.633,
+   "fin": 0.973
+  },
+  {
+   "mot": "officiel,",
+   "debut": 0.973,
+   "fin": 1.453
+  },
+  {
+   "mot": "les",
+   "debut": 1.593,
+   "fin": 1.708
+  },
+  {
+   "mot": "voisins",
+   "debut": 1.822,
+   "fin": 2.253
+  },
+  {
+   "mot": "signent",
+   "debut": 2.253,
+   "fin": 2.533
+  },
+  {
+   "mot": "aussi.",
+   "debut": 2.533,
+   "fin": 2.713
+  },
+  {
+   "mot": "C'est",
+   "debut": 2.933,
+   "fin": 3.513
+  },
+  {
+   "mot": "dans",
+   "debut": 3.513,
+   "fin": 3.613
+  },
+  {
+   "mot": "le",
+   "debut": 3.613,
+   "fin": 3.693
+  },
+  {
+   "mot": "décret.",
+   "debut": 3.693,
+   "fin": 4.158
+  }
+ ]
+}

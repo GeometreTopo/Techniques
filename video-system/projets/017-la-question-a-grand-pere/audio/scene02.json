@@ -1,0 +1,54 @@
+{
+ "mots": [
+  {
+   "mot": "Lui,",
+   "debut": 0.06,
+   "fin": 0.304
+  },
+  {
+   "mot": "il",
+   "debut": 0.304,
+   "fin": 0.484
+  },
+  {
+   "mot": "le",
+   "debut": 0.484,
+   "fin": 0.644
+  },
+  {
+   "mot": "sait.",
+   "debut": 0.644,
+   "fin": 1.091
+  },
+  {
+   "mot": "Le",
+   "debut": 1.311,
+   "fin": 1.564
+  },
+  {
+   "mot": "manguier,",
+   "debut": 1.564,
+   "fin": 1.964
+  },
+  {
+   "mot": "la",
+   "debut": 2.064,
+   "fin": 2.153
+  },
+  {
+   "mot": "pierre,",
+   "debut": 2.321,
+   "fin": 2.928
+  },
+  {
+   "mot": "le",
+   "debut": 3.126,
+   "fin": 3.184
+  },
+  {
+   "mot": "ruisseau.",
+   "debut": 3.236,
+   "fin": 3.716
+  }
+ ]
+}

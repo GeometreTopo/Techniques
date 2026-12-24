@@ -3,57 +3,57 @@
   {
    "mot": "Puis",
    "debut": 0.06,
-   "fin": 0.132
+   "fin": 0.112
   },
   {
    "mot": "bâtissez",
-   "debut": 0.132,
-   "fin": 0.652
+   "debut": 0.17,
+   "fin": 0.632
   },
   {
    "mot": "juste",
-   "debut": 0.652,
-   "fin": 1.092
+   "debut": 0.632,
+   "fin": 1.212
   },
   {
    "mot": ":",
-   "debut": 1.092,
-   "fin": 1.092
+   "debut": 1.212,
+   "fin": 1.339
   },
   {
    "mot": "au",
-   "debut": 1.092,
-   "fin": 1.512
+   "debut": 1.339,
+   "fin": 1.492
   },
   {
    "mot": "bon",
-   "debut": 1.512,
-   "fin": 1.732
+   "debut": 1.492,
+   "fin": 1.712
   },
   {
    "mot": "endroit,",
-   "debut": 1.732,
-   "fin": 2.072
+   "debut": 1.712,
+   "fin": 2.052
   },
   {
    "mot": "sur",
-   "debut": 2.072,
-   "fin": 2.572
+   "debut": 2.052,
+   "fin": 2.312
   },
   {
    "mot": "la",
-   "debut": 2.572,
-   "fin": 2.732
+   "debut": 2.491,
+   "fin": 2.712
   },
   {
    "mot": "vraie",
-   "debut": 2.732,
-   "fin": 2.992
+   "debut": 2.712,
+   "fin": 2.972
   },
   {
    "mot": "pente.",
-   "debut": 2.992,
-   "fin": 3.312
+   "debut": 2.972,
+   "fin": 3.477
   }
  ]
 }

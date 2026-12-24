@@ -18,22 +18,22 @@
   {
    "mot": "voit.",
    "debut": 0.56,
-   "fin": 0.82
+   "fin": 0.944
   },
   {
    "mot": "Un",
-   "debut": 1.26,
-   "fin": 1.74
+   "debut": 1.725,
+   "fin": 1.775
   },
   {
    "mot": "piège,",
-   "debut": 1.74,
-   "fin": 2.32
+   "debut": 1.835,
+   "fin": 2.403
   },
   {
    "mot": "non.",
-   "debut": 2.36,
-   "fin": 2.6
+   "debut": 2.513,
+   "fin": 2.756
   }
  ]
 }

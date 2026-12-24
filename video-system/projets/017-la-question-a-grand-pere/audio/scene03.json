@@ -1,0 +1,59 @@
+{
+ "mots": [
+  {
+   "mot": "Mais",
+   "debut": 0.06,
+   "fin": 0.164
+  },
+  {
+   "mot": "l'arbre",
+   "debut": 0.17,
+   "fin": 0.564
+  },
+  {
+   "mot": "tombe,",
+   "debut": 0.564,
+   "fin": 1.174
+  },
+  {
+   "mot": "la",
+   "debut": 1.299,
+   "fin": 1.404
+  },
+  {
+   "mot": "pierre",
+   "debut": 1.409,
+   "fin": 1.764
+  },
+  {
+   "mot": "bouge,",
+   "debut": 1.764,
+   "fin": 2.144
+  },
+  {
+   "mot": "et",
+   "debut": 2.144,
+   "fin": 2.244
+  },
+  {
+   "mot": "la",
+   "debut": 2.244,
+   "fin": 2.484
+  },
+  {
+   "mot": "mémoire",
+   "debut": 2.484,
+   "fin": 2.844
+  },
+  {
+   "mot": "s'en",
+   "debut": 2.844,
+   "fin": 3.004
+  },
+  {
+   "mot": "va.",
+   "debut": 3.004,
+   "fin": 3.261
+  }
+ ]
+}

@@ -3,32 +3,32 @@
   {
    "mot": "Sans",
    "debut": 0.06,
-   "fin": 0.182
+   "fin": 0.162
   },
   {
    "mot": "lui,",
-   "debut": 0.182,
-   "fin": 0.482
+   "debut": 0.17,
+   "fin": 0.638
   },
   {
    "mot": "la",
-   "debut": 0.642,
-   "fin": 0.862
+   "debut": 0.813,
+   "fin": 0.863
   },
   {
    "mot": "vente",
-   "debut": 0.862,
-   "fin": 1.202
+   "debut": 0.923,
+   "fin": 1.182
   },
   {
    "mot": "est",
-   "debut": 1.202,
-   "fin": 1.302
+   "debut": 1.182,
+   "fin": 1.282
   },
   {
    "mot": "nulle.",
-   "debut": 1.302,
-   "fin": 1.782
+   "debut": 1.282,
+   "fin": 1.784
   }
  ]
 }

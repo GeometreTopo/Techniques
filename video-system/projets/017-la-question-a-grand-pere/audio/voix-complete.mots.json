@@ -1,0 +1,439 @@
+{
+ "words": [
+  {
+   "text": "Pendant",
+   "start": 0.0,
+   "end": 0.22
+  },
+  {
+   "text": "les",
+   "start": 0.22,
+   "end": 0.32
+  },
+  {
+   "text": "fêtes,",
+   "start": 0.32,
+   "end": 0.7
+  },
+  {
+   "text": "posez",
+   "start": 0.74,
+   "end": 1.12
+  },
+  {
+   "text": "une",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "text": "question",
+   "start": 1.2,
+   "end": 1.5
+  },
+  {
+   "text": "à",
+   "start": 1.5,
+   "end": 1.66
+  },
+  {
+   "text": "votre",
+   "start": 1.66,
+   "end": 1.8
+  },
+  {
+   "text": "grand-père,",
+   "start": 1.8,
+   "end": 2.48
+  },
+  {
+   "text": "où",
+   "start": 2.52,
+   "end": 2.84
+  },
+  {
+   "text": "s'arrête",
+   "start": 2.84,
+   "end": 3.3
+  },
+  {
+   "text": "notre",
+   "start": 3.3,
+   "end": 3.54
+  },
+  {
+   "text": "terrain.",
+   "start": 3.54,
+   "end": 3.9
+  },
+  {
+   "text": "Lui,",
+   "start": 4.5,
+   "end": 4.98
+  },
+  {
+   "text": "il",
+   "start": 4.98,
+   "end": 5.16
+  },
+  {
+   "text": "le",
+   "start": 5.16,
+   "end": 5.32
+  },
+  {
+   "text": "sait.",
+   "start": 5.32,
+   "end": 5.54
+  },
+  {
+   "text": "Le",
+   "start": 5.76,
+   "end": 6.24
+  },
+  {
+   "text": "manguier,",
+   "start": 6.24,
+   "end": 6.64
+  },
+  {
+   "text": "la",
+   "start": 6.74,
+   "end": 7.06
+  },
+  {
+   "text": "pierre,",
+   "start": 7.06,
+   "end": 7.56
+  },
+  {
+   "text": "le",
+   "start": 7.58,
+   "end": 7.86
+  },
+  {
+   "text": "ruisseau.",
+   "start": 7.86,
+   "end": 8.28
+  },
+  {
+   "text": "Mais",
+   "start": 8.68,
+   "end": 9.16
+  },
+  {
+   "text": "l'arbre",
+   "start": 9.16,
+   "end": 9.56
+  },
+  {
+   "text": "tombe,",
+   "start": 9.56,
+   "end": 10.1
+  },
+  {
+   "text": "la",
+   "start": 10.14,
+   "end": 10.4
+  },
+  {
+   "text": "pierre",
+   "start": 10.4,
+   "end": 10.76
+  },
+  {
+   "text": "bouge",
+   "start": 10.76,
+   "end": 11.14
+  },
+  {
+   "text": "et",
+   "start": 11.14,
+   "end": 11.24
+  },
+  {
+   "text": "la",
+   "start": 11.24,
+   "end": 11.48
+  },
+  {
+   "text": "mémoire",
+   "start": 11.48,
+   "end": 11.84
+  },
+  {
+   "text": "s'en",
+   "start": 11.84,
+   "end": 12.0
+  },
+  {
+   "text": "va.",
+   "start": 12.0,
+   "end": 12.14
+  },
+  {
+   "text": "Alors,",
+   "start": 12.58,
+   "end": 13.06
+  },
+  {
+   "text": "avant",
+   "start": 13.22,
+   "end": 13.58
+  },
+  {
+   "text": "de",
+   "start": 13.58,
+   "end": 13.72
+  },
+  {
+   "text": "repartir,",
+   "start": 13.72,
+   "end": 14.24
+  },
+  {
+   "text": "faites",
+   "start": 14.32,
+   "end": 14.48
+  },
+  {
+   "text": "le",
+   "start": 14.48,
+   "end": 14.62
+  },
+  {
+   "text": "tour",
+   "start": 14.62,
+   "end": 14.86
+  },
+  {
+   "text": "des",
+   "start": 14.86,
+   "end": 15.0
+  },
+  {
+   "text": "limites",
+   "start": 15.0,
+   "end": 15.28
+  },
+  {
+   "text": "avec",
+   "start": 15.28,
+   "end": 15.48
+  },
+  {
+   "text": "lui",
+   "start": 15.48,
+   "end": 15.72
+  },
+  {
+   "text": "et",
+   "start": 15.72,
+   "end": 15.98
+  },
+  {
+   "text": "avec",
+   "start": 15.98,
+   "end": 16.2
+  },
+  {
+   "text": "les",
+   "start": 16.2,
+   "end": 16.38
+  },
+  {
+   "text": "voisins.",
+   "start": 16.38,
+   "end": 16.72
+  },
+  {
+   "text": "Car",
+   "start": 17.04,
+   "end": 17.52
+  },
+  {
+   "text": "le",
+   "start": 17.52,
+   "end": 17.68
+  },
+  {
+   "text": "jour",
+   "start": 17.68,
+   "end": 17.88
+  },
+  {
+   "text": "du",
+   "start": 17.88,
+   "end": 18.04
+  },
+  {
+   "text": "bornage",
+   "start": 18.04,
+   "end": 18.38
+  },
+  {
+   "text": "officiel,",
+   "start": 18.38,
+   "end": 18.86
+  },
+  {
+   "text": "les",
+   "start": 19.0,
+   "end": 19.28
+  },
+  {
+   "text": "voisins",
+   "start": 19.28,
+   "end": 19.66
+  },
+  {
+   "text": "signent",
+   "start": 19.66,
+   "end": 19.94
+  },
+  {
+   "text": "aussi.",
+   "start": 19.94,
+   "end": 20.12
+  },
+  {
+   "text": "C'est",
+   "start": 20.34,
+   "end": 20.92
+  },
+  {
+   "text": "dans",
+   "start": 20.92,
+   "end": 21.02
+  },
+  {
+   "text": "le",
+   "start": 21.02,
+   "end": 21.1
+  },
+  {
+   "text": "décret.",
+   "start": 21.1,
+   "end": 21.46
+  },
+  {
+   "text": "Puis",
+   "start": 21.82,
+   "end": 22.3
+  },
+  {
+   "text": "faites",
+   "start": 22.3,
+   "end": 22.56
+  },
+  {
+   "text": "venir",
+   "start": 22.56,
+   "end": 22.8
+  },
+  {
+   "text": "un",
+   "start": 22.8,
+   "end": 23.06
+  },
+  {
+   "text": "géomètre",
+   "start": 23.06,
+   "end": 23.58
+  },
+  {
+   "text": "pour",
+   "start": 23.58,
+   "end": 23.86
+  },
+  {
+   "text": "mesurer",
+   "start": 23.86,
+   "end": 24.38
+  },
+  {
+   "text": "et",
+   "start": 24.38,
+   "end": 24.6
+  },
+  {
+   "text": "dessiner",
+   "start": 24.6,
+   "end": 25.02
+  },
+  {
+   "text": "ses",
+   "start": 25.02,
+   "end": 25.16
+  },
+  {
+   "text": "limites.",
+   "start": 25.16,
+   "end": 25.46
+  },
+  {
+   "text": "Géomètre",
+   "start": 26.44,
+   "end": 26.86
+  },
+  {
+   "text": "Topo,",
+   "start": 26.86,
+   "end": 27.28
+  },
+  {
+   "text": "la",
+   "start": 27.32,
+   "end": 27.62
+  },
+  {
+   "text": "mémoire",
+   "start": 27.62,
+   "end": 28.04
+  },
+  {
+   "text": "de",
+   "start": 28.04,
+   "end": 28.12
+  },
+  {
+   "text": "votre",
+   "start": 28.12,
+   "end": 28.3
+  },
+  {
+   "text": "famille",
+   "start": 28.3,
+   "end": 28.7
+  },
+  {
+   "text": "sur",
+   "start": 28.7,
+   "end": 28.98
+  },
+  {
+   "text": "un",
+   "start": 28.98,
+   "end": 29.14
+  },
+  {
+   "text": "plan.",
+   "start": 29.14,
+   "end": 29.34
+  },
+  {
+   "text": "Écrivez-nous",
+   "start": 29.72,
+   "end": 30.26
+  },
+  {
+   "text": "sur",
+   "start": 30.26,
+   "end": 30.44
+  },
+  {
+   "text": "WhatsApp.",
+   "start": 30.44,
+   "end": 30.66
+  }
+ ]
+}

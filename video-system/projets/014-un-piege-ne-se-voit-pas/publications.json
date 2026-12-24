@@ -1,0 +1,27 @@
+[
+ {
+  "date": "2026-12-24T03:48:09+01:00",
+  "reseau": "facebook",
+  "type": "reel",
+  "etat": "SCHEDULED",
+  "video_id": "1648527527020746",
+  "lien": "https://www.facebook.com/reel/1648527527020746/",
+  "heure": "2026-12-25T18:00:00+01:00",
+  "empreinte": "644ab00bbed757f2",
+  "fichier": "sortie/014-un-piege-ne-se-voit-pas/publication-meta.mp4"
+ },
+ {
+  "date": "2026-12-24T03:50:54+01:00",
+  "reseau": "instagram",
+  "etat": "PROGRAMME_BUFFER",
+  "buffer": "6b2c880119ced2050a8962a2",
+  "heure": "2026-12-25T18:00:00+01:00"
+ },
+ {
+  "date": "2026-12-24T03:50:54+01:00",
+  "reseau": "tiktok",
+  "etat": "PROGRAMME_BUFFER",
+  "buffer": "6b2c880bcf4001168b4ce4e1",
+  "heure": "2026-12-25T18:00:00+01:00"
+ }
+]

@@ -3,47 +3,47 @@
   {
    "mot": "Vous",
    "debut": 0.06,
-   "fin": 0.084
+   "fin": 0.11
   },
   {
    "mot": "ne",
-   "debut": 0.084,
-   "fin": 0.204
+   "debut": 0.17,
+   "fin": 0.184
   },
   {
    "mot": "voyez",
-   "debut": 0.204,
-   "fin": 0.384
+   "debut": 0.184,
+   "fin": 0.364
   },
   {
    "mot": "pas",
-   "debut": 0.384,
-   "fin": 0.584
+   "debut": 0.364,
+   "fin": 0.564
   },
   {
    "mot": "le",
-   "debut": 0.584,
-   "fin": 0.704
+   "debut": 0.564,
+   "fin": 0.684
   },
   {
    "mot": "piège",
-   "debut": 0.704,
-   "fin": 1.264
+   "debut": 0.684,
+   "fin": 1.311
   },
   {
    "mot": "?",
-   "debut": 1.264,
-   "fin": 1.344
+   "debut": 1.311,
+   "fin": 1.76
   },
   {
    "mot": "Le",
-   "debut": 1.344,
-   "fin": 1.784
+   "debut": 1.76,
+   "fin": 1.81
   },
   {
    "mot": "voir,",
-   "debut": 1.784,
-   "fin": 2.084
+   "debut": 1.87,
+   "fin": 2.376
   }
  ]
 }

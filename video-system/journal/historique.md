@@ -9,8 +9,8 @@
 | 004 | 19 déc. | Retour de terrain : des bornes déplacées, un levé, un plan à courbes | Terrain | Tony | parue (TikTok : 1er janv.) |
 | 005 | 21 déc. | Avant d'acheter : cadastre, conservation foncière, notaire | Carte | Rose | parue |
 | 003 | 23 déc. | Nous implantons votre bâtiment et mesurons la pente réelle | Drone | Rose | parue |
-| 017 | 24 déc. | Les anciens connaissent les limites du terrain : faites-en un plan pendant qu'ils peuvent les montrer | Figé | E | voir `2026-12-24.md` |
-| 014 | 25 déc. | Un terrain se voit, un piège non : synthèse de nos conseils | Illustrepolice | grand-père | voir `2026-12-24.md` |
+| 017 | 24 déc. | Les anciens connaissent les limites du terrain : faites-en un plan pendant qu'ils peuvent les montrer | Figé | E | programmée |
+| 014 | 25 déc. | Un terrain se voit, un piège non : synthèse de nos conseils | Illustrepolice | grand-père | programmée |
 | 007 | 26 déc. | Avoir l'argent ne suffit pas : les étapes du morcellement | Carte | la sienne, copiée | programmée |
 | 008 | 28 déc. | Terrain perdu, dette maintenue : vérifier avant d'emprunter | Dossier | la sienne | programmée |
 | 009 | 30 déc. | Un titre foncier peut être retiré | Dossier | la sienne | programmée |

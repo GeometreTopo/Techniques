@@ -1,0 +1,59 @@
+{
+ "mots": [
+  {
+   "mot": "Puis",
+   "debut": 0.06,
+   "fin": 0.122
+  },
+  {
+   "mot": "faites",
+   "debut": 0.169,
+   "fin": 0.381
+  },
+  {
+   "mot": "venir",
+   "debut": 0.381,
+   "fin": 0.622
+  },
+  {
+   "mot": "un",
+   "debut": 0.622,
+   "fin": 0.881
+  },
+  {
+   "mot": "géomètre,",
+   "debut": 0.881,
+   "fin": 1.401
+  },
+  {
+   "mot": "pour",
+   "debut": 1.401,
+   "fin": 1.487
+  },
+  {
+   "mot": "mesurer",
+   "debut": 1.606,
+   "fin": 2.201
+  },
+  {
+   "mot": "et",
+   "debut": 2.201,
+   "fin": 2.422
+  },
+  {
+   "mot": "dessiner",
+   "debut": 2.422,
+   "fin": 2.841
+  },
+  {
+   "mot": "ces",
+   "debut": 2.841,
+   "fin": 2.982
+  },
+  {
+   "mot": "limites.",
+   "debut": 2.982,
+   "fin": 3.282
+  }
+ ]
+}

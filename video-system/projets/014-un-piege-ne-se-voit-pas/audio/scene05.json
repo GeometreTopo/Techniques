@@ -3,122 +3,122 @@
   {
    "mot": "Avant",
    "debut": 0.06,
-   "fin": 0.188
+   "fin": 0.168
   },
   {
    "mot": "de",
-   "debut": 0.188,
-   "fin": 0.368
+   "debut": 0.17,
+   "fin": 0.348
   },
   {
    "mot": "payer,",
-   "debut": 0.368,
-   "fin": 0.628
+   "debut": 0.348,
+   "fin": 0.608
   },
   {
    "mot": "trois",
-   "debut": 0.628,
-   "fin": 0.928
+   "debut": 0.608,
+   "fin": 0.908
   },
   {
    "mot": "portes.",
-   "debut": 0.928,
-   "fin": 1.488
+   "debut": 0.908,
+   "fin": 1.509
   },
   {
    "mot": "Le",
-   "debut": 1.628,
-   "fin": 2.108
+   "debut": 2.101,
+   "fin": 2.151
   },
   {
    "mot": "cadastre",
-   "debut": 2.108,
-   "fin": 2.648
+   "debut": 2.211,
+   "fin": 2.628
   },
   {
    "mot": "dit",
-   "debut": 2.648,
-   "fin": 2.888
+   "debut": 2.628,
+   "fin": 2.868
   },
   {
    "mot": "où.",
-   "debut": 2.888,
-   "fin": 3.188
+   "debut": 2.868,
+   "fin": 3.377
   },
   {
    "mot": "La",
-   "debut": 3.408,
-   "fin": 3.868
+   "debut": 3.769,
+   "fin": 3.848
   },
   {
    "mot": "conservation",
-   "debut": 3.868,
-   "fin": 4.308
+   "debut": 3.879,
+   "fin": 4.288
   },
   {
    "mot": "foncière",
-   "debut": 4.308,
-   "fin": 5.208
+   "debut": 4.288,
+   "fin": 5.188
   },
   {
    "mot": "dit",
-   "debut": 5.208,
-   "fin": 5.388
+   "debut": 5.188,
+   "fin": 5.368
   },
   {
    "mot": "à",
-   "debut": 5.388,
-   "fin": 5.548
+   "debut": 5.368,
+   "fin": 5.528
   },
   {
    "mot": "qui,",
-   "debut": 5.548,
-   "fin": 5.748
+   "debut": 5.528,
+   "fin": 5.848
   },
   {
    "mot": "et",
-   "debut": 5.848,
-   "fin": 6.168
+   "debut": 5.989,
+   "fin": 6.148
   },
   {
    "mot": "ce",
-   "debut": 6.168,
-   "fin": 6.168
+   "debut": 6.148,
+   "fin": 6.148
   },
   {
    "mot": "qu'on",
-   "debut": 6.168,
-   "fin": 6.288
+   "debut": 6.148,
+   "fin": 6.268
   },
   {
    "mot": "vous",
-   "debut": 6.288,
-   "fin": 6.388
+   "debut": 6.268,
+   "fin": 6.368
   },
   {
    "mot": "cache.",
-   "debut": 6.388,
-   "fin": 6.628
+   "debut": 6.368,
+   "fin": 6.907
   },
   {
    "mot": "Le",
-   "debut": 7.508,
-   "fin": 7.608
+   "debut": 7.575,
+   "fin": 7.625
   },
   {
    "mot": "notaire",
-   "debut": 7.608,
-   "fin": 8.048
+   "debut": 7.685,
+   "fin": 8.028
   },
   {
    "mot": "dresse",
-   "debut": 8.048,
-   "fin": 8.488
+   "debut": 8.028,
+   "fin": 8.468
   },
   {
    "mot": "l'acte.",
-   "debut": 8.488,
-   "fin": 9.108
+   "debut": 8.468,
+   "fin": 9.118
   }
  ]
 }

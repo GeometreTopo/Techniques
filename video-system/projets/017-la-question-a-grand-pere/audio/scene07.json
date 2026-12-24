@@ -1,0 +1,74 @@
+{
+ "mots": [
+  {
+   "mot": "Géomètre",
+   "debut": 0.193,
+   "fin": 0.613
+  },
+  {
+   "mot": "Topo",
+   "debut": 0.613,
+   "fin": 1.033
+  },
+  {
+   "mot": ":",
+   "debut": 1.033,
+   "fin": 1.073
+  },
+  {
+   "mot": "la",
+   "debut": 1.073,
+   "fin": 1.147
+  },
+  {
+   "mot": "mémoire",
+   "debut": 1.339,
+   "fin": 1.793
+  },
+  {
+   "mot": "de",
+   "debut": 1.793,
+   "fin": 1.873
+  },
+  {
+   "mot": "votre",
+   "debut": 1.873,
+   "fin": 2.053
+  },
+  {
+   "mot": "famille,",
+   "debut": 2.053,
+   "fin": 2.453
+  },
+  {
+   "mot": "sur",
+   "debut": 2.453,
+   "fin": 2.733
+  },
+  {
+   "mot": "un",
+   "debut": 2.733,
+   "fin": 2.893
+  },
+  {
+   "mot": "plan.",
+   "debut": 2.893,
+   "fin": 3.397
+  },
+  {
+   "mot": "Écrivez-nous",
+   "debut": 3.591,
+   "fin": 4.013
+  },
+  {
+   "mot": "sur",
+   "debut": 4.013,
+   "fin": 4.193
+  },
+  {
+   "mot": "WhatsApp.",
+   "debut": 4.193,
+   "fin": 4.413
+  }
+ ]
+}

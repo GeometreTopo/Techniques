@@ -343,7 +343,7 @@
    ],
    "transition": "coupe",
    "degrades": 0,
-   "pause": 0.07
+   "pause": 0.094
   },
   {
    "sous_titre": "Un même terrain peut être *vendu* trois fois. Un *titre* peut être retiré. Et la *dette*, elle, reste.",
@@ -506,12 +506,12 @@
    ],
    "transition": "coupe",
    "degrades": 0,
-   "pause": 0.178
+   "pause": 0.202
   },
   {
    "sous_titre": "On vous *presse* ? Le prix est trop *beau* ? « On fera les papiers *après* » ? *Arrêtez* tout.",
    "fond": "papier",
-   "pause": 0.406,
+   "pause": 0.634,
    "fonds": [
     {
      "debut": "@le-0.10",
@@ -863,12 +863,12 @@
    ],
    "transition": "coupe",
    "degrades": 0,
-   "pause": 0.082
+   "pause": 0.106
   },
   {
    "sous_titre": "Pas de *titre* ? Il s'obtient, en six *étapes*.",
    "fond": "papier",
-   "pause": 0.502,
+   "pause": 0.526,
    "elements": [
     {
      "type": "ligne",
@@ -1317,7 +1317,7 @@
   {
    "sous_titre": "c'est notre *métier*.",
    "fond": "papier",
-   "pause": 0.971,
+   "pause": 0.975,
    "elements": [
     {
      "type": "ligne",
@@ -1498,7 +1498,7 @@
    ],
    "transition": "coupe",
    "degrades": 0,
-   "pause": 0.192
+   "pause": 0.082
   },
   {
    "sous_titre": "Contactez-nous sur *WhatsApp*.",

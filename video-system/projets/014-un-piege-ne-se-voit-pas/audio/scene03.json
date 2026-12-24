@@ -3,92 +3,92 @@
   {
    "mot": "Un",
    "debut": 0.06,
-   "fin": 0.097
+   "fin": 0.11
   },
   {
    "mot": "même",
-   "debut": 0.097,
-   "fin": 0.377
+   "debut": 0.17,
+   "fin": 0.357
   },
   {
    "mot": "terrain",
-   "debut": 0.377,
-   "fin": 0.757
+   "debut": 0.357,
+   "fin": 0.737
   },
   {
    "mot": "peut",
-   "debut": 0.757,
-   "fin": 0.977
+   "debut": 0.737,
+   "fin": 0.957
   },
   {
    "mot": "être",
-   "debut": 0.977,
-   "fin": 1.217
+   "debut": 0.957,
+   "fin": 1.197
   },
   {
    "mot": "vendu",
-   "debut": 1.217,
-   "fin": 1.717
+   "debut": 1.197,
+   "fin": 1.697
   },
   {
    "mot": "trois",
-   "debut": 1.717,
-   "fin": 1.897
+   "debut": 1.697,
+   "fin": 1.877
   },
   {
    "mot": "fois.",
-   "debut": 1.897,
-   "fin": 2.097
+   "debut": 1.877,
+   "fin": 2.258
   },
   {
    "mot": "Un",
-   "debut": 2.417,
-   "fin": 2.897
+   "debut": 2.858,
+   "fin": 2.908
   },
   {
    "mot": "titre",
-   "debut": 2.897,
-   "fin": 3.157
+   "debut": 2.968,
+   "fin": 3.137
   },
   {
    "mot": "peut",
-   "debut": 3.157,
-   "fin": 3.357
+   "debut": 3.137,
+   "fin": 3.337
   },
   {
    "mot": "être",
-   "debut": 3.357,
-   "fin": 3.637
+   "debut": 3.337,
+   "fin": 3.617
   },
   {
    "mot": "retiré.",
-   "debut": 3.637,
-   "fin": 4.297
+   "debut": 3.617,
+   "fin": 4.304
   },
   {
    "mot": "Et",
-   "debut": 4.417,
-   "fin": 4.897
+   "debut": 4.879,
+   "fin": 4.929
   },
   {
    "mot": "la",
-   "debut": 4.897,
-   "fin": 5.017
+   "debut": 4.989,
+   "fin": 4.997
   },
   {
    "mot": "dette,",
-   "debut": 5.017,
-   "fin": 5.357
+   "debut": 4.997,
+   "fin": 5.391
   },
   {
    "mot": "elle,",
-   "debut": 5.417,
-   "fin": 5.697
+   "debut": 5.536,
+   "fin": 5.936
   },
   {
    "mot": "reste.",
-   "debut": 5.877,
-   "fin": 6.357
+   "debut": 6.104,
+   "fin": 6.49
   }
  ]
 }

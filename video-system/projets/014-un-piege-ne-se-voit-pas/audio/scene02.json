@@ -3,82 +3,82 @@
   {
    "mot": "L'argent",
    "debut": 0.06,
-   "fin": 0.329
+   "fin": 0.309
   },
   {
    "mot": "ne",
-   "debut": 0.329,
-   "fin": 0.509
+   "debut": 0.309,
+   "fin": 0.489
   },
   {
    "mot": "suffit",
-   "debut": 0.509,
-   "fin": 0.869
+   "debut": 0.489,
+   "fin": 0.849
   },
   {
    "mot": "pas.",
-   "debut": 0.869,
-   "fin": 1.029
+   "debut": 0.849,
+   "fin": 1.077
   },
   {
    "mot": "La",
-   "debut": 1.209,
-   "fin": 1.689
+   "debut": 1.647,
+   "fin": 1.697
   },
   {
    "mot": "confiance,",
-   "debut": 1.689,
-   "fin": 2.069
+   "debut": 1.756,
+   "fin": 2.049
   },
   {
    "mot": "encore",
-   "debut": 2.409,
-   "fin": 2.689
+   "debut": 2.389,
+   "fin": 2.669
   },
   {
    "mot": "moins.",
-   "debut": 2.689,
-   "fin": 3.009
+   "debut": 2.669,
+   "fin": 3.1
   },
   {
    "mot": "Et",
-   "debut": 3.129,
-   "fin": 3.389
+   "debut": 3.359,
+   "fin": 3.409
   },
   {
    "mot": "quatre",
-   "debut": 3.389,
-   "fin": 3.669
+   "debut": 3.469,
+   "fin": 3.649
   },
   {
    "mot": "bornes",
-   "debut": 3.669,
-   "fin": 4.209
+   "debut": 3.649,
+   "fin": 4.189
   },
   {
    "mot": "ne",
-   "debut": 4.209,
-   "fin": 4.309
+   "debut": 4.189,
+   "fin": 4.289
   },
   {
    "mot": "font",
-   "debut": 4.309,
-   "fin": 4.449
+   "debut": 4.289,
+   "fin": 4.429
   },
   {
    "mot": "pas",
-   "debut": 4.449,
-   "fin": 4.649
+   "debut": 4.429,
+   "fin": 4.629
   },
   {
    "mot": "un",
-   "debut": 4.649,
-   "fin": 4.809
+   "debut": 4.629,
+   "fin": 4.789
   },
   {
    "mot": "propriétaire.",
-   "debut": 4.809,
-   "fin": 5.689
+   "debut": 4.789,
+   "fin": 5.699
   }
  ]
 }

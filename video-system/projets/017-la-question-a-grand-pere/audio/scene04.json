@@ -1,0 +1,79 @@
+{
+ "mots": [
+  {
+   "mot": "Alors,",
+   "debut": 0.06,
+   "fin": 0.395
+  },
+  {
+   "mot": "avant",
+   "debut": 0.576,
+   "fin": 0.724
+  },
+  {
+   "mot": "de",
+   "debut": 0.724,
+   "fin": 0.864
+  },
+  {
+   "mot": "repartir,",
+   "debut": 0.864,
+   "fin": 1.384
+  },
+  {
+   "mot": "faites",
+   "debut": 1.464,
+   "fin": 1.624
+  },
+  {
+   "mot": "le",
+   "debut": 1.624,
+   "fin": 1.764
+  },
+  {
+   "mot": "tour",
+   "debut": 1.764,
+   "fin": 2.004
+  },
+  {
+   "mot": "des",
+   "debut": 2.004,
+   "fin": 2.144
+  },
+  {
+   "mot": "limites",
+   "debut": 2.144,
+   "fin": 2.424
+  },
+  {
+   "mot": "avec",
+   "debut": 2.424,
+   "fin": 2.624
+  },
+  {
+   "mot": "lui,",
+   "debut": 2.624,
+   "fin": 2.864
+  },
+  {
+   "mot": "et",
+   "debut": 2.864,
+   "fin": 3.124
+  },
+  {
+   "mot": "avec",
+   "debut": 3.124,
+   "fin": 3.344
+  },
+  {
+   "mot": "les",
+   "debut": 3.344,
+   "fin": 3.524
+  },
+  {
+   "mot": "voisins.",
+   "debut": 3.524,
+   "fin": 3.904
+  }
+ ]
+}

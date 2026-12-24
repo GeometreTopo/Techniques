@@ -1,0 +1,1147 @@
+{
+ "titre": "La question à poser à votre grand-père",
+ "graine": 17,
+ "sous_titres": false,
+ "vignettage": 0,
+ "degrades": 0,
+ "avant": 0.3,
+ "ecart": 0.12,
+ "fin": 2.2,
+ "intentions": {
+  "signature": "La limite du terrain, en bandes de papier posées d'un repère à l'autre, s'envole avec la mémoire ; le géomètre la rend pleine, avec ses bornes.",
+  "soutien": [
+   "Style « figé » : la famille en papier découpé (grand-père, petite-fille, voisine, chef du village, géomètre)",
+   "Le tour du terrain à pied, décor qui défile",
+   "La scène finale devient une photo de famille"
+  ],
+  "idees": [
+   "Sujet de saison : toute la famille est réunie, les anciens peuvent encore montrer les limites",
+   "Décret à l'écran : les voisins signent le procès-verbal de bornage"
+  ]
+ },
+ "voix": {
+  "fournisseur": "VoxCPM2 (local)",
+  "modele_catalogue": "voxcpm-femme",
+  "voix": "E",
+  "fichier": "audio/voix-complete.mp3"
+ },
+ "scenes": [
+  {
+   "sous_titre": "Pendant les fêtes, posez une question à votre grand-père : où s'arrête notre terrain ?",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "manguier",
+     "x": 165,
+     "y": 1345,
+     "hauteur": 610,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "maison",
+     "x": 850,
+     "y": 1330,
+     "hauteur": 600,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "grand-pere",
+     "pose": "assis",
+     "x": 300,
+     "y": 1700,
+     "hauteur": 920,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "petite-fille",
+     "pose": "marche",
+     "x": 1330,
+     "y": 1715,
+     "hauteur": 980,
+     "entree": "fixe",
+     "debut": -1,
+     "miroir": true,
+     "deplace": [
+      {
+       "debut": 0.05,
+       "x": 800,
+       "duree": 1.35
+      }
+     ],
+     "poses": [
+      {
+       "debut": "@question+0.1",
+       "pose": "demande"
+      }
+     ]
+    },
+    {
+     "type": "ligne",
+     "texte": "Pendant les fêtes, posez",
+     "y": 284,
+     "taille": 80,
+     "debut": -1.2,
+     "cascade": 0
+    },
+    {
+     "type": "mot",
+     "texte": "UNE QUESTION",
+     "y": 452,
+     "hauteur": 136,
+     "debut": -1.2,
+     "entree": "fixe"
+    },
+    {
+     "type": "ligne",
+     "texte": "à votre grand-père :",
+     "y": 548,
+     "taille": 88,
+     "debut": -1.2,
+     "cascade": 0
+    },
+    {
+     "type": "bulle",
+     "rect": [
+      48,
+      592,
+      672,
+      850
+     ],
+     "queue": [
+      716,
+      846
+     ],
+     "ombre": true,
+     "debut": "@où-0.12"
+    },
+    {
+     "type": "ligne",
+     "texte": "Où s'arrête",
+     "y": 690,
+     "taille": 84,
+     "x": 360,
+     "debut": "@où"
+    },
+    {
+     "type": "ligne",
+     "texte": "notre terrain ?",
+     "y": 790,
+     "taille": 84,
+     "x": 360,
+     "debut": "@notre",
+     "mots_cles": [
+      "terrain"
+     ],
+     "largeur": 600
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015
+  },
+  {
+   "sous_titre": "Lui, il le sait. Le manguier, la pierre, le ruisseau.",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "papier",
+     "points": [
+      [
+       1160,
+       1600
+      ],
+      [
+       930,
+       1640
+      ],
+      [
+       790,
+       1735
+      ],
+      [
+       640,
+       1790
+      ],
+      [
+       520,
+       1975
+      ],
+      [
+       790,
+       1975
+      ],
+      [
+       880,
+       1870
+      ],
+      [
+       1000,
+       1790
+      ],
+      [
+       1160,
+       1745
+      ]
+     ],
+     "couleur": "#5BB6E8",
+     "lisse": true,
+     "entree": "droite",
+     "debut": "@ruisseau-0.15"
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "manguier",
+     "x": 850,
+     "y": 1345,
+     "hauteur": 600,
+     "debut": "@manguier-0.15"
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "rocher",
+     "x": 950,
+     "y": 1540,
+     "hauteur": 430,
+     "debut": "@pierre-0.15"
+    },
+    {
+     "type": "limite",
+     "points": [
+      [
+       745,
+       1365
+      ],
+      [
+       925,
+       1530
+      ],
+      [
+       700,
+       1745
+      ],
+      [
+       470,
+       1470
+      ]
+     ],
+     "ferme": true,
+     "debut": "@manguier+0.35",
+     "duree": 1.9
+    },
+    {
+     "type": "fige",
+     "personnage": "grand-pere",
+     "pose": "montre",
+     "x": 215,
+     "y": 1705,
+     "hauteur": 860,
+     "debut": -1,
+     "entree": "fixe",
+     "parle": true
+    },
+    {
+     "type": "ligne",
+     "texte": "Lui, il le sait.",
+     "y": 330,
+     "taille": 128,
+     "debut": 0.02
+    },
+    {
+     "type": "mot",
+     "texte": "LE MANGUIER",
+     "y": 480,
+     "hauteur": 104,
+     "x": 56,
+     "largeur": 640,
+     "debut": "@manguier-0.09",
+     "entree": "frappe",
+     "couleur": "#2C8A4B"
+    },
+    {
+     "type": "mot",
+     "texte": "LA PIERRE",
+     "y": 612,
+     "hauteur": 104,
+     "x": 56,
+     "largeur": 510,
+     "debut": "@pierre-0.09",
+     "entree": "frappe",
+     "couleur": "#6A4034"
+    },
+    {
+     "type": "mot",
+     "texte": "LE RUISSEAU",
+     "y": 744,
+     "hauteur": 104,
+     "x": 56,
+     "largeur": 620,
+     "debut": "@ruisseau-0.09",
+     "entree": "frappe",
+     "couleur": "#2277B8"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 0.35
+  },
+  {
+   "sous_titre": "Mais l'arbre tombe, la pierre bouge, et la mémoire s'en va.",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "papier",
+     "points": [
+      [
+       1160,
+       1600
+      ],
+      [
+       930,
+       1640
+      ],
+      [
+       790,
+       1735
+      ],
+      [
+       640,
+       1790
+      ],
+      [
+       520,
+       1975
+      ],
+      [
+       790,
+       1975
+      ],
+      [
+       880,
+       1870
+      ],
+      [
+       1000,
+       1790
+      ],
+      [
+       1160,
+       1745
+      ]
+     ],
+     "couleur": "#5BB6E8",
+     "lisse": true,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "manguier",
+     "x": 850,
+     "y": 1345,
+     "hauteur": 600,
+     "entree": "fixe",
+     "debut": -1,
+     "poses": [
+      {
+       "debut": "@tombe",
+       "pose": "arbre-abattu"
+      }
+     ]
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "rocher",
+     "x": 950,
+     "y": 1540,
+     "hauteur": 430,
+     "entree": "fixe",
+     "debut": -1,
+     "deplace": [
+      {
+       "debut": "@bouge-0.1",
+       "x": 610,
+       "y": 1600,
+       "duree": 0.6
+      }
+     ]
+    },
+    {
+     "type": "limite",
+     "points": [
+      [
+       745,
+       1365
+      ],
+      [
+       925,
+       1530
+      ],
+      [
+       700,
+       1745
+      ],
+      [
+       470,
+       1470
+      ]
+     ],
+     "ferme": true,
+     "debut": -5,
+     "duree": 0.8,
+     "efface": "@mémoire+0.1"
+    },
+    {
+     "type": "fige",
+     "personnage": "grand-pere",
+     "pose": "montre",
+     "x": 215,
+     "y": 1705,
+     "hauteur": 860,
+     "entree": "fixe",
+     "debut": -1,
+     "poses": [
+      {
+       "debut": "@tombe+0.2",
+       "pose": "pense"
+      }
+     ]
+    },
+    {
+     "type": "ligne",
+     "texte": "Mais l'arbre",
+     "y": 310,
+     "taille": 104,
+     "debut": 0.0,
+     "sortie": {
+      "debut": "@et-0.1",
+      "type": "haut"
+     }
+    },
+    {
+     "type": "mot",
+     "texte": "TOMBE",
+     "y": 470,
+     "hauteur": 132,
+     "x": 240,
+     "largeur": 600,
+     "debut": "@tombe-0.24",
+     "choc": 22,
+     "angle": 5,
+     "couleur": "rouge",
+     "sortie": {
+      "debut": "@et-0.1",
+      "type": "haut"
+     }
+    },
+    {
+     "type": "ligne",
+     "texte": "la pierre",
+     "y": 590,
+     "taille": 104,
+     "debut": "@la",
+     "sortie": {
+      "debut": "@et-0.1",
+      "type": "haut"
+     }
+    },
+    {
+     "type": "mot",
+     "texte": "BOUGE",
+     "y": 748,
+     "hauteur": 132,
+     "x": 240,
+     "largeur": 600,
+     "debut": "@bouge-0.1",
+     "entree": "droite",
+     "couleur": "rouge",
+     "sortie": {
+      "debut": "@et-0.1",
+      "type": "haut"
+     }
+    },
+    {
+     "type": "ligne",
+     "texte": "et la",
+     "y": 350,
+     "taille": 116,
+     "debut": "@et"
+    },
+    {
+     "type": "mot",
+     "texte": "MÉMOIRE",
+     "y": 530,
+     "hauteur": 150,
+     "debut": "@mémoire-0.09",
+     "entree": "frappe",
+     "fantome": "@va-0.1",
+     "sortie": {
+      "debut": "@va-0.1",
+      "type": "droite"
+     }
+    },
+    {
+     "type": "ligne",
+     "texte": "s'en va.",
+     "y": 660,
+     "taille": 116,
+     "debut": "@s'en"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 0.5
+  },
+  {
+   "sous_titre": "Alors, avant de repartir, faites le tour des limites avec lui, et avec les voisins.",
+   "fond": "village",
+   "defile": {
+    "px": 1500
+   },
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "maison",
+     "x": 330,
+     "y": 1335,
+     "hauteur": 600,
+     "entree": "fixe",
+     "debut": -1,
+     "sol": true
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "manguier",
+     "x": 1330,
+     "y": 1345,
+     "hauteur": 600,
+     "entree": "fixe",
+     "debut": -1,
+     "sol": true
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "rocher",
+     "x": 2120,
+     "y": 1470,
+     "hauteur": 400,
+     "entree": "fixe",
+     "debut": -1,
+     "sol": true
+    },
+    {
+     "type": "limite",
+     "points": [
+      [
+       -220,
+       1800
+      ],
+      [
+       2780,
+       1800
+      ]
+     ],
+     "sol": true,
+     "debut": -3.2,
+     "duree": 10
+    },
+    {
+     "type": "fige",
+     "personnage": "petite-fille",
+     "pose": "photo",
+     "x": 200,
+     "y": 1715,
+     "hauteur": 900,
+     "entree": "fixe",
+     "debut": -1,
+     "deplace": [
+      {
+       "debut": 0,
+       "x": 200.01,
+       "duree": 6,
+       "cadence": 2.6
+      }
+     ],
+     "poses": [
+      {
+       "debut": "@limites",
+       "pose": "note"
+      }
+     ]
+    },
+    {
+     "type": "fige",
+     "personnage": "grand-pere",
+     "pose": "marche",
+     "x": 520,
+     "y": 1710,
+     "hauteur": 860,
+     "entree": "fixe",
+     "debut": -1,
+     "deplace": [
+      {
+       "debut": 0,
+       "x": 520.01,
+       "duree": 6,
+       "cadence": 3.0
+      }
+     ]
+    },
+    {
+     "type": "fige",
+     "personnage": "voisine",
+     "pose": "salue",
+     "x": 890,
+     "y": 1690,
+     "hauteur": 850,
+     "entree": "droite",
+     "debut": "@avec#2-0.1",
+     "deplace": [
+      {
+       "debut": "@voisins",
+       "x": 890.01,
+       "duree": 4,
+       "cadence": 3.0
+      }
+     ]
+    },
+    {
+     "type": "ligne",
+     "texte": "Alors, avant de repartir,",
+     "y": 300,
+     "taille": 86,
+     "debut": 0.0
+    },
+    {
+     "type": "mot",
+     "texte": "FAITES LE TOUR",
+     "y": 448,
+     "hauteur": 122,
+     "debut": "@faites-0.05",
+     "entree": "gauche"
+    },
+    {
+     "type": "ligne",
+     "texte": "des limites avec lui,",
+     "y": 552,
+     "taille": 92,
+     "debut": "@des"
+    },
+    {
+     "type": "ligne",
+     "texte": "et avec",
+     "y": 690,
+     "taille": 92,
+     "x": 200,
+     "debut": "@et"
+    },
+    {
+     "type": "mot",
+     "texte": "LES VOISINS",
+     "y": 692,
+     "hauteur": 104,
+     "x": 360,
+     "largeur": 640,
+     "debut": "@voisins-0.09",
+     "entree": "frappe",
+     "couleur": "rouge"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015
+  },
+  {
+   "sous_titre": "Car le jour du bornage officiel, les voisins signent aussi. C'est dans le décret.",
+   "fond": "village",
+   "pause": 1.3,
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "manguier",
+     "x": 165,
+     "y": 1345,
+     "hauteur": 610,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "maison",
+     "x": 850,
+     "y": 1330,
+     "hauteur": 600,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "chef",
+     "pose": "salue",
+     "x": 250,
+     "y": 1725,
+     "hauteur": 900,
+     "debut": 0.0,
+     "entree": "gauche",
+     "poses": [
+      {
+       "debut": "@signent",
+       "pose": "signe"
+      }
+     ]
+    },
+    {
+     "type": "fige",
+     "personnage": "voisine",
+     "pose": "salue",
+     "x": 820,
+     "y": 1725,
+     "hauteur": 870,
+     "debut": 0.12,
+     "entree": "droite",
+     "miroir": true,
+     "poses": [
+      {
+       "debut": "@signent+0.15",
+       "pose": "signe"
+      }
+     ]
+    },
+    {
+     "type": "ligne",
+     "texte": "Car le jour du",
+     "y": 290,
+     "taille": 92,
+     "debut": 0.0,
+     "sortie": {
+      "debut": "@c'est-0.1",
+      "type": "haut"
+     }
+    },
+    {
+     "type": "mot",
+     "texte": "BORNAGE OFFICIEL",
+     "y": 430,
+     "hauteur": 112,
+     "debut": "@bornage-0.09",
+     "entree": "frappe",
+     "sortie": {
+      "debut": "@c'est-0.1",
+      "type": "haut"
+     }
+    },
+    {
+     "type": "ligne",
+     "texte": "les voisins",
+     "y": 540,
+     "taille": 100,
+     "debut": "@les",
+     "sortie": {
+      "debut": "@c'est-0.1",
+      "type": "haut"
+     }
+    },
+    {
+     "type": "mot",
+     "texte": "SIGNENT AUSSI",
+     "y": 688,
+     "hauteur": 122,
+     "debut": "@signent-0.09",
+     "entree": "frappe",
+     "couleur": "rouge",
+     "sortie": {
+      "debut": "@c'est-0.1",
+      "type": "haut"
+     }
+    },
+    {
+     "type": "loi",
+     "y": 228,
+     "largeur": 960,
+     "taille": 45,
+     "reference": "Décret n° 76/165 du 27 avril 1976, modifié en 2005",
+     "article": "Art. 14",
+     "citation": "Le procès-verbal de bornage est signé […] *du chef du village concerné et des riverains.*",
+     "note": "Bornage d'immatriculation. Riverains : les voisins dont le terrain touche le vôtre.",
+     "debut": "@c'est",
+     "surligne": "@décret",
+     "reste": true
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015
+  },
+  {
+   "sous_titre": "Puis faites venir un géomètre, pour mesurer et dessiner ces limites.",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "maison",
+     "x": 880,
+     "y": 1300,
+     "hauteur": 520,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "limite",
+     "points": [
+      [
+       640,
+       1420
+      ],
+      [
+       985,
+       1390
+      ],
+      [
+       1010,
+       1660
+      ],
+      [
+       590,
+       1700
+      ]
+     ],
+     "ferme": true,
+     "plein": true,
+     "epaisseur": 12,
+     "bornes": 0.95,
+     "debut": "@mesurer",
+     "duree": 0.7
+    },
+    {
+     "type": "fige",
+     "personnage": "geometre",
+     "pose": "marche",
+     "x": -330,
+     "y": 1735,
+     "hauteur": 960,
+     "entree": "fixe",
+     "debut": 0.0,
+     "deplace": [
+      {
+       "debut": 0.05,
+       "x": 330,
+       "duree": 1.35
+      }
+     ],
+     "poses": [
+      {
+       "debut": "@mesurer-0.05",
+       "pose": "borne"
+      },
+      {
+       "debut": "@dessiner-0.05",
+       "pose": "plan"
+      }
+     ]
+    },
+    {
+     "type": "limite",
+     "points": [
+      [
+       212,
+       1082
+      ],
+      [
+       445,
+       1062
+      ],
+      [
+       462,
+       1212
+      ],
+      [
+       186,
+       1240
+      ]
+     ],
+     "ferme": true,
+     "plein": true,
+     "epaisseur": 7,
+     "couleur": "rouge",
+     "debut": "@dessiner+0.3",
+     "duree": 0.7
+    },
+    {
+     "type": "ligne",
+     "texte": "Puis faites venir",
+     "y": 262,
+     "taille": 92,
+     "debut": 0.0
+    },
+    {
+     "type": "mot",
+     "texte": "UN GÉOMÈTRE",
+     "y": 474,
+     "hauteur": 132,
+     "debut": "@géomètre-0.09",
+     "entree": "frappe"
+    },
+    {
+     "type": "ligne",
+     "texte": "pour mesurer et dessiner",
+     "y": 572,
+     "taille": 80,
+     "debut": "@pour"
+    },
+    {
+     "type": "mot",
+     "texte": "CES LIMITES",
+     "y": 718,
+     "hauteur": 118,
+     "debut": "@ces-0.05",
+     "entree": "frappe",
+     "couleur": "rouge"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 0.3
+  },
+  {
+   "sous_titre": "Géomètre Topo : la mémoire de votre famille, sur un plan. Écrivez-nous sur WhatsApp.",
+   "fond": "jaune",
+   "poussee": 0.0,
+   "elements": [
+    {
+     "type": "photo",
+     "rect": [
+      140,
+      652,
+      800,
+      618
+     ],
+     "haut": 790,
+     "fond": "village",
+     "flash": "@mémoire-0.1",
+     "debut": 0.0,
+     "legende": "En famille, décembre 2026",
+     "elements": [
+      {
+       "type": "fige",
+       "personnage": "decor",
+       "pose": "manguier",
+       "x": 165,
+       "y": 1345,
+       "hauteur": 610,
+       "entree": "fixe",
+       "debut": -1
+      },
+      {
+       "type": "fige",
+       "personnage": "decor",
+       "pose": "maison",
+       "x": 850,
+       "y": 1330,
+       "hauteur": 600,
+       "entree": "fixe",
+       "debut": -1
+      },
+      {
+       "type": "fige",
+       "personnage": "chef",
+       "pose": "salue",
+       "x": 150,
+       "y": 1600,
+       "hauteur": 820,
+       "entree": "fixe",
+       "debut": -1
+      },
+      {
+       "type": "fige",
+       "personnage": "voisine",
+       "pose": "salue",
+       "x": 925,
+       "y": 1600,
+       "hauteur": 800,
+       "entree": "fixe",
+       "debut": -1,
+       "miroir": true
+      },
+      {
+       "type": "fige",
+       "personnage": "petite-fille",
+       "pose": "demande",
+       "x": 345,
+       "y": 1660,
+       "hauteur": 830,
+       "entree": "fixe",
+       "debut": -1
+      },
+      {
+       "type": "fige",
+       "personnage": "geometre",
+       "pose": "plan",
+       "x": 735,
+       "y": 1665,
+       "hauteur": 850,
+       "entree": "fixe",
+       "debut": -1
+      },
+      {
+       "type": "fige",
+       "personnage": "grand-pere",
+       "pose": "assis",
+       "x": 540,
+       "y": 1745,
+       "hauteur": 860,
+       "entree": "fixe",
+       "debut": -1
+      }
+     ],
+     "pied": 86
+    },
+    {
+     "type": "mot",
+     "texte": "GÉOMÈTRE TOPO",
+     "y": 410,
+     "hauteur": 120,
+     "debut": "@géomètre-0.09",
+     "entree": "frappe"
+    },
+    {
+     "type": "ligne",
+     "texte": "la mémoire de votre famille,",
+     "y": 512,
+     "taille": 72,
+     "debut": "@la",
+     "mots_cles": [
+      "mémoire"
+     ]
+    },
+    {
+     "type": "ligne",
+     "texte": "sur un plan.",
+     "y": 602,
+     "taille": 84,
+     "debut": "@sur"
+    },
+    {
+     "type": "ligne",
+     "texte": "Écrivez-nous sur",
+     "y": 1448,
+     "taille": 72,
+     "debut": "@écrivez"
+    },
+    {
+     "type": "bandeau",
+     "texte": "WHATSAPP",
+     "y": 1620,
+     "largeur": 600,
+     "fond": "vert",
+     "couleur": "blanc",
+     "debut": "@whatsapp-0.1"
+    },
+    {
+     "type": "bandeau",
+     "texte": "+237 697 813 446",
+     "y": 1766,
+     "largeur": 760,
+     "fond": "nuit",
+     "couleur": "blanc",
+     "debut": "@whatsapp+0.35"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0
+  }
+ ],
+ "couverture": {
+  "fond": "village",
+  "degrades": 0,
+  "elements": [
+   {
+    "type": "fige",
+    "personnage": "decor",
+    "pose": "manguier",
+    "x": 165,
+    "y": 1345,
+    "hauteur": 610,
+    "entree": "fixe",
+    "debut": -1
+   },
+   {
+    "type": "fige",
+    "personnage": "decor",
+    "pose": "maison",
+    "x": 850,
+    "y": 1330,
+    "hauteur": 600,
+    "entree": "fixe",
+    "debut": -1
+   },
+   {
+    "type": "fige",
+    "personnage": "grand-pere",
+    "pose": "assis",
+    "x": 330,
+    "y": 1720,
+    "hauteur": 980,
+    "entree": "fixe",
+    "debut": -1
+   },
+   {
+    "type": "fige",
+    "personnage": "petite-fille",
+    "pose": "demande",
+    "x": 815,
+    "y": 1735,
+    "hauteur": 1010,
+    "entree": "fixe",
+    "debut": -1,
+    "miroir": true
+   },
+   {
+    "type": "ligne",
+    "texte": "La question à poser à",
+    "y": 266,
+    "taille": 92,
+    "debut": -2,
+    "cascade": 0
+   },
+   {
+    "type": "mot",
+    "texte": "GRAND-PÈRE",
+    "y": 500,
+    "hauteur": 150,
+    "debut": -2,
+    "entree": "fixe"
+   },
+   {
+    "type": "bandeau",
+    "texte": "OÙ S'ARRÊTE NOTRE TERRAIN ?",
+    "y": 652,
+    "largeur": 940,
+    "fond": "rouge",
+    "couleur": "blanc",
+    "debut": -2
+   }
+  ]
+ },
+ "mixage": "audio/mixage.mp3"
+}
