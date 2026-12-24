@@ -1,0 +1,657 @@
+{
+ "titre": "Montrez-nous vos limites",
+ "graine": 7,
+ "sous_titres": false,
+ "vignettage": 0.22,
+ "mixage": "audio/mixage.mp3",
+ "avant": 0.35,
+ "ecart": 0.1,
+ "fin": 2.4,
+ "intentions": {
+  "signature": "La limite se trace en jaune sur la terre nue, puis s'efface : personne ne la voit.",
+  "soutien": [
+   "Trois faux repères en plein écran (arbre, mur, chemin), un coup par mot, puis tous les trois rayés",
+   "Le O de BORNE devient une vraie borne, puis les appareils sur le terrain : mesurée, posée, reportée sur un plan"
+  ],
+  "idees": [
+   "Images réelles du propriétaire, lettres géantes de la 014",
+   "Voix de femme très douce, coupes franches"
+  ]
+ },
+ "voix": {
+  "fournisseur": "Fish Audio",
+  "voix": "Manon",
+  "voice_id": "10a3a20742114a4ea6dd441e7591850f",
+  "modele": "s3-pro",
+  "fichier": "audio/voix-complete.mp3",
+  "credits": 424,
+  "note": "Choisie par le propriétaire le 24 décembre 2026. Offre gratuite : usage personnel, pas de publication sans l'offre Plus"
+ },
+ "couverture": {
+  "fond": "video",
+  "degrades": 0,
+  "plans": [
+   {
+    "fichier": "medias/terre-fixe.jpg"
+   }
+  ],
+  "elements": [
+   {
+    "type": "contour",
+    "points": [
+     [
+      0.17,
+      0.29
+     ],
+     [
+      0.93,
+      0.315
+     ],
+     [
+      0.955,
+      0.52
+     ],
+     [
+      0.235,
+      0.55
+     ]
+    ],
+    "ferme": true,
+    "sommets": true,
+    "couleur": "accent",
+    "epaisseur": 10,
+    "remplir": 0.16,
+    "duree": 0.1,
+    "debut": -2
+   },
+   {
+    "type": "bandeau",
+    "texte": "MONTREZ-NOUS",
+    "y": 1400,
+    "reste": true,
+    "largeur": 900,
+    "fond": "blanc",
+    "couleur": "nuit",
+    "debut": -1
+   },
+   {
+    "type": "bandeau",
+    "texte": "VOS LIMITES",
+    "y": 1620,
+    "reste": true,
+    "largeur": 900,
+    "fond": "jaune",
+    "couleur": "nuit",
+    "debut": -1
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "sous_titre": "Ce terrain est à *vous* ?",
+   "fond": "video",
+   "pause": 0.527,
+   "plans": [
+    {
+     "fichier": "medias/terre.mp4",
+     "vitesse": 0.75,
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "centre": [
+      0.5,
+      0.45
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Ce terrain est",
+     "y": 1215,
+     "ombre": true,
+     "x": 60,
+     "aligne": "gauche",
+     "taille": 140,
+     "couleur": "blanc",
+     "debut": -0.9,
+     "cascade": 0,
+     "reste": true
+    },
+    {
+     "type": "mot",
+     "texte": "À VOUS ?",
+     "y": 1560,
+     "couleur": "jaune",
+     "ombre": true,
+     "debut": -0.8,
+     "reste": true
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0
+  },
+  {
+   "sous_titre": "Alors, montrez-nous ses *limites*.",
+   "fond": "video",
+   "pause": 0.717,
+   "plans": [
+    {
+     "fichier": "medias/terre-fixe.jpg",
+     "zoom": [
+      1.02,
+      1.1
+     ],
+     "centre": [
+      0.55,
+      0.45
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.17,
+       0.29
+      ],
+      [
+       0.93,
+       0.315
+      ],
+      [
+       0.955,
+       0.52
+      ],
+      [
+       0.235,
+       0.55
+      ]
+     ],
+     "ferme": true,
+     "sommets": true,
+     "couleur": "accent",
+     "epaisseur": 10,
+     "remplir": 0.16,
+     "duree": 1.25,
+     "debut": "@montrez-nous",
+     "fin": "@limites.+0.75"
+    },
+    {
+     "type": "ligne",
+     "texte": "Alors, montrez-nous ses",
+     "y": 1225,
+     "ombre": true,
+     "taille": 108,
+     "largeur": 1000,
+     "couleur": "blanc",
+     "debut": "@alors,",
+     "interligne": 1.05
+    },
+    {
+     "type": "mot",
+     "texte": "LIMITES",
+     "y": 1660,
+     "couleur": "blanc",
+     "ombre": true,
+     "choc": 18,
+     "debut": "@limites.-0.24"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0
+  },
+  {
+   "sous_titre": "Cet *arbre* ?",
+   "fond": "video",
+   "pause": 0.34,
+   "plans": [
+    {
+     "fichier": "medias/palmier.mp4",
+     "vitesse": 0.5,
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "centre": [
+      0.6,
+      0.3
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Cet",
+     "y": 1230,
+     "ombre": true,
+     "x": 60,
+     "aligne": "gauche",
+     "taille": 170,
+     "couleur": "blanc",
+     "debut": 0.0,
+     "cascade": 0
+    },
+    {
+     "type": "mot",
+     "texte": "ARBRE ?",
+     "y": 1600,
+     "couleur": "blanc",
+     "ombre": true,
+     "entree": "frappe",
+     "choc": 20,
+     "debut": "@arbre-0.1"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0
+  },
+  {
+   "sous_titre": "Ce *mur* ?",
+   "fond": "video",
+   "pause": 0.392,
+   "plans": [
+    {
+     "fichier": "medias/mur.mp4",
+     "vitesse": 0.8,
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "centre": [
+      0.5,
+      0.4
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Ce",
+     "y": 1200,
+     "ombre": true,
+     "x": 60,
+     "aligne": "gauche",
+     "taille": 170,
+     "couleur": "blanc",
+     "debut": 0.0,
+     "cascade": 0
+    },
+    {
+     "type": "mot",
+     "texte": "MUR ?",
+     "y": 1620,
+     "couleur": "blanc",
+     "ombre": true,
+     "entree": "frappe",
+     "choc": 24,
+     "debut": "@mur-0.1"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0
+  },
+  {
+   "sous_titre": "Ce *chemin* ?",
+   "fond": "video",
+   "pause": 0.419,
+   "plans": [
+    {
+     "fichier": "medias/chemin.mp4",
+     "vitesse": 0.6,
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "centre": [
+      0.25,
+      0.4
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Ce",
+     "y": 1270,
+     "ombre": true,
+     "x": 60,
+     "aligne": "gauche",
+     "taille": 170,
+     "couleur": "blanc",
+     "debut": 0.0,
+     "cascade": 0
+    },
+    {
+     "type": "mot",
+     "texte": "CHEMIN ?",
+     "y": 1600,
+     "couleur": "blanc",
+     "ombre": true,
+     "entree": "frappe",
+     "choc": 28,
+     "debut": "@chemin-0.1"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0
+  },
+  {
+   "sous_titre": "*Aucun* n'est une limite sûre.",
+   "fond": "papier",
+   "pause": 0.626,
+   "elements": [
+    {
+     "type": "mot",
+     "texte": "ARBRE",
+     "y": 560,
+     "hauteur": 270,
+     "debut": -1,
+     "barre": {
+      "debut": "@aucun"
+     }
+    },
+    {
+     "type": "mot",
+     "texte": "MUR",
+     "y": 880,
+     "hauteur": 270,
+     "debut": -1,
+     "barre": {
+      "debut": "@aucun+0.18"
+     }
+    },
+    {
+     "type": "mot",
+     "texte": "CHEMIN",
+     "y": 1200,
+     "hauteur": 270,
+     "debut": -1,
+     "barre": {
+      "debut": "@aucun+0.36"
+     }
+    },
+    {
+     "type": "ligne",
+     "texte": "Aucun n’est une",
+     "y": 1350,
+     "x": 50,
+     "aligne": "gauche",
+     "taille": 112,
+     "couleur": "rouge",
+     "debut": "@aucun"
+    },
+    {
+     "type": "bandeau",
+     "texte": "LIMITE SÛRE",
+     "y": 1650,
+     "debut": "@limite-0.08",
+     "fond": "rouge"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0
+  },
+  {
+   "sous_titre": "Une vraie limite, c'est une *borne* :",
+   "fond": "jaune",
+   "pause": 0.157,
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Une vraie limite,",
+     "y": 660,
+     "x": 50,
+     "aligne": "gauche",
+     "taille": 118,
+     "debut": 0.02,
+     "cascade": 0.12
+    },
+    {
+     "type": "ligne",
+     "texte": "c’est une",
+     "y": 800,
+     "x": 50,
+     "aligne": "gauche",
+     "taille": 118,
+     "couleur": "rouge",
+     "debut": "@c'est"
+    },
+    {
+     "type": "mot",
+     "texte": "BORNE",
+     "y": 1240,
+     "borne": 1,
+     "choc": 40,
+     "debut": "@borne-0.24"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0
+  },
+  {
+   "sous_titre": "*mesurée*, posée, reportée sur un plan.",
+   "fond": "video",
+   "pause": 0.286,
+   "plans": [
+    {
+     "fichier": "medias/recepteur.mp4",
+     "vitesse": 0.4,
+     "zoom": [
+      1.0,
+      1.05
+     ],
+     "centre": [
+      0.5,
+      0.1
+     ],
+     "fondu": 0
+    },
+    {
+     "fichier": "medias/trepied.mp4",
+     "debut": "@posée,-0.12",
+     "vitesse": 0.8,
+     "zoom": [
+      1.0,
+      1.08
+     ],
+     "centre": [
+      0.5,
+      0.6
+     ],
+     "fondu": 0
+    },
+    {
+     "fichier": "medias/terre-fixe.jpg",
+     "debut": "@reportée-0.12",
+     "flou": 18,
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "bandeau",
+     "texte": "MESURÉE",
+     "y": 1560,
+     "reste": true,
+     "debut": "@mesurée,-0.08",
+     "fond": "jaune",
+     "couleur": "nuit",
+     "fin": "@posée,-0.12"
+    },
+    {
+     "type": "bandeau",
+     "texte": "POSÉE",
+     "y": 1560,
+     "reste": true,
+     "debut": "@posée,-0.08",
+     "fond": "blanc",
+     "couleur": "nuit",
+     "fin": "@reportée-0.12"
+    },
+    {
+     "type": "plan_courbes",
+     "fichier": "../004-leve-bornes-courbes-niveau/medias/plan-courbes.json",
+     "mode": "carte",
+     "titre": "PLAN",
+     "rect": [
+      80,
+      240,
+      920,
+      1010
+     ],
+     "debut": "@reportée-0.1",
+     "courbes": 0.6,
+     "marge": 13,
+     "barre_echelle": 10
+    },
+    {
+     "type": "ligne",
+     "texte": "reportée sur un",
+     "y": 1358,
+     "ombre": true,
+     "x": 60,
+     "aligne": "gauche",
+     "taille": 112,
+     "couleur": "blanc",
+     "debut": "@reportée-0.05"
+    },
+    {
+     "type": "bandeau",
+     "texte": "PLAN",
+     "y": 1650,
+     "reste": true,
+     "debut": "@plan.-0.08",
+     "fond": "rouge",
+     "couleur": "blanc",
+     "largeur": 620,
+     "x": 60
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0
+  },
+  {
+   "sous_titre": "*Géomètre Topo* pose les vôtres.",
+   "fond": "video",
+   "pause": 0.508,
+   "plans": [
+    {
+     "fichier": "medias/chantier.mp4",
+     "vitesse": 0.8,
+     "zoom": [
+      1.0,
+      1.08
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "mot",
+     "texte": "GÉOMÈTRE",
+     "y": 1050,
+     "couleur": "blanc",
+     "ombre": true,
+     "choc": 18,
+     "debut": "@géomètre-0.24"
+    },
+    {
+     "type": "mot",
+     "texte": "TOPO",
+     "y": 1380,
+     "couleur": "jaune",
+     "ombre": true,
+     "choc": 18,
+     "debut": "@topo-0.24",
+     "hauteur": 262
+    },
+    {
+     "type": "bandeau",
+     "texte": "POSE LES VÔTRES",
+     "y": 1600,
+     "reste": true,
+     "debut": "@pose-0.05",
+     "fond": "blanc",
+     "couleur": "nuit"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0
+  },
+  {
+   "sous_titre": "Contactez-nous sur *WhatsApp*.",
+   "fond": "video",
+   "plans": [
+    {
+     "fichier": "medias/terre.mp4",
+     "depart": 0.0,
+     "vitesse": 0.42,
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "centre": [
+      0.5,
+      0.4
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "bandeau",
+     "texte": "CONTACTEZ-NOUS SUR",
+     "y": 1105,
+     "reste": true,
+     "largeur": 700,
+     "x": 50,
+     "debut": "@contactez-nous-0.05",
+     "fond": "blanc",
+     "couleur": "nuit"
+    },
+    {
+     "type": "bandeau",
+     "texte": "WHATSAPP",
+     "y": 1330,
+     "reste": true,
+     "debut": "@whatsapp.-0.08",
+     "fond": "vert",
+     "couleur": "blanc"
+    },
+    {
+     "type": "bandeau",
+     "texte": "+237 697 813 446",
+     "y": 1520,
+     "reste": true,
+     "debut": "@whatsapp.+0.25",
+     "fond": "blanc",
+     "couleur": "nuit"
+    },
+    {
+     "type": "ligne",
+     "texte": "geometre-topo.vercel.app",
+     "y": 1625,
+     "ombre": true,
+     "taille": 64,
+     "style": "sans",
+     "couleur": "blanc",
+     "debut": "@whatsapp.+0.55",
+     "reste": true
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0
+  }
+ ]
+}

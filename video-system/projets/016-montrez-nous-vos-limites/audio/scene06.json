@@ -1,0 +1,29 @@
+{
+ "mots": [
+  {
+   "mot": "Aucun",
+   "debut": 0.06,
+   "fin": 0.47
+  },
+  {
+   "mot": "n'est",
+   "debut": 0.47,
+   "fin": 0.55
+  },
+  {
+   "mot": "une",
+   "debut": 0.55,
+   "fin": 0.79
+  },
+  {
+   "mot": "limite",
+   "debut": 0.79,
+   "fin": 1.11
+  },
+  {
+   "mot": "sûre.",
+   "debut": 1.11,
+   "fin": 1.581
+  }
+ ]
+}

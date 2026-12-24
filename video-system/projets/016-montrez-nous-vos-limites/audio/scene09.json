@@ -1,0 +1,29 @@
+{
+ "mots": [
+  {
+   "mot": "Géomètre",
+   "debut": 0.254,
+   "fin": 0.814
+  },
+  {
+   "mot": "Topo",
+   "debut": 0.814,
+   "fin": 1.134
+  },
+  {
+   "mot": "pose",
+   "debut": 1.134,
+   "fin": 1.454
+  },
+  {
+   "mot": "les",
+   "debut": 1.454,
+   "fin": 1.614
+  },
+  {
+   "mot": "vôtres.",
+   "debut": 1.614,
+   "fin": 1.993
+  }
+ ]
+}

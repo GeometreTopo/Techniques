@@ -86,6 +86,13 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   `marque/voix-libre/extraits/texte-complet/`.
   Chatterbox et VoiceStudio partagent **un seul circuit** : même commande `--modele`, même contrôle par phrase, réécoute
   finale par Whisper large-v3 (`docs/VOIX-LIBRE.md`, « Chatterbox et VoiceStudio » ; skill, section 5).
+  **Fish Audio** (connecteur relié par lui le 24 décembre 2026) : « travaillons d'abord les vidéos en français », puis **« Utilisez Manon »**
+  (`10a3a20742114a4ea6dd441e7591850f`). Manon est donc la voix des vidéos en français, sauf autre demande. Appel `text_to_speech`, modèle
+  `s3-pro`, `timestamps: true` (les mots servent directement à `voix.py aligner`), indications de jeu entre crochets en anglais ; 1 crédit
+  par octet, 500 octets par appel, 8 000 crédits par mois. Six voix officielles au catalogue (`fish` : Manon, Clémence, Thérèse ; anglaises
+  Rhona, Briony, Margaret, gardées à sa demande). **L'offre gratuite est réservée à l'usage personnel** : ne programmer aucune vidéo dite
+  par Fish tant que `get_credit_balance` donne `free` (offre Plus : 15 $ par mois). Dans leur catalogue public, ne prendre que des voix
+  officielles ou sous licence : d'autres copient des célébrités.
 - **Images générées** (demande du 20 décembre 2026) : pour **garnir les montages** et illustrer les détails des scènes
   (argent, bureau, documents, terrain…), générer des images avec **Qwen-Image** (`moteur/images_ia.py`, `docs/IMAGES-IA.md`),
   en tâche de fond dès le début de chaque vidéo qui en a besoin. Ni Muse (pas d'API, passerelle hors conditions de Meta), ni
@@ -271,10 +278,13 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   non programmée.
   **Kling et Fish Audio** : un seul connecteur officiel (`https://api.fish.audio/mcp`), **relié par lui le 24 décembre 2026** (offre
   gratuite : 8 000 crédits par mois, usage personnel ; un devis Kling est refusé sans l'offre Plus, 15 $ par mois). Kling en direct
-  interdit l'usage commercial sans accord écrit. À sa demande, trois voix de femme anglaise « très douce et percutante » lui ont été
-  envoyées (voix officielles Fish, `s3-pro`, 317 crédits chacune) : Rhona `3ddbbc599bc14f25b8e7430679737357`, Briony
-  `10b2254869cf4340bdb801928e2fc88e`, Margaret `22220edad3e748d386b68377ae0fe0f2`. Dans ce catalogue public, ne prendre que des voix
-  officielles ou sous licence : d'autres copient des célébrités. **Alternative libre à Kling et Higgsfield** : `docs/VIDEO-IA.md`. **Blender en
+  interdit l'usage commercial sans accord écrit. Ses voix de femme : voir « Voix ». **Alternative libre à Kling et Higgsfield** : `docs/VIDEO-IA.md`. **Blender en
   ligne** : Higgsfield (`https://mcp.higgsfield.ai/mcp`), payant ; le nôtre tourne sur le serveur (`docs/CINEMA.md`).
+- `016-montrez-nous-vos-limites` (24 décembre 2026) : « Voici davantage de vidéo, travaillons d'abord les vidéos en français, donc utilise
+  Fish pour des voix de femme en français ». Film de 25 s avec **ses cinq nouvelles vidéos de terrain** (terre fraîchement ouverte, récepteur
+  GNSS, trépied, chantier ; aucun visage, position GPS retirée) et les lettres géantes de la 014 : « Ce terrain est à vous ? Alors,
+  montrez-nous ses limites. Cet arbre ? Ce mur ? Ce chemin ? Aucun n'est une limite sûre. Une vraie limite, c'est une borne… ». **Texte écrit
+  par Claude**, à faire valider. La limite se trace en jaune sur la terre, puis s'efface. Voix de Manon (424 crédits), musique et
+  bruitages originaux (`bande_son.py`). **En attente de son avis** ; publication impossible avec la voix Fish sans l'offre Plus.
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.

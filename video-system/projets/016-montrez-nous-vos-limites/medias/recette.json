@@ -1,0 +1,51 @@
+{
+ "note": "Plans tirés des cinq vidéos de terrain envoyées par le propriétaire le 24 décembre 2026 (originaux non versionnés : ils portent une position GPS). Aucun visage. Préparer : python3 -I moteur/medias.py preparer projets/016-montrez-nous-vos-limites --sources DOSSIER",
+ "etalonnage": "eq=contrast=1.07:saturation=1.14:gamma=1.03",
+ "crf": 27,
+ "plans": {
+  "terre": {
+   "source": "20261110_155220.mp4",
+   "debut": 3.6,
+   "fin": 5.5
+  },
+  "terre-fixe": {
+   "source": "20261110_155220.mp4",
+   "instant": 5.6
+  },
+  "chemin": {
+   "source": "20261110_155220.mp4",
+   "debut": 1.5,
+   "fin": 2.3
+  },
+  "palmier": {
+   "source": "20260918_144500.mp4",
+   "debut": 0.55,
+   "fin": 1.5,
+   "stabiliser": true
+  },
+  "mur": {
+   "source": "20261023_135652.mp4",
+   "debut": 0.0,
+   "fin": 1.6,
+   "stabiliser": true
+  },
+  "recepteur": {
+   "source": "20260918_144500.mp4",
+   "debut": 8.0,
+   "fin": 8.6,
+   "stabiliser": true
+  },
+  "trepied": {
+   "source": "20261023_132504.mp4",
+   "debut": 3.4,
+   "fin": 5.0,
+   "stabiliser": true
+  },
+  "chantier": {
+   "source": "20261023_132504.mp4",
+   "debut": 0.0,
+   "fin": 2.6,
+   "stabiliser": true
+  }
+ }
+}

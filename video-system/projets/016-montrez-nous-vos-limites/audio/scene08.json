@@ -1,0 +1,34 @@
+{
+ "mots": [
+  {
+   "mot": "mesurée,",
+   "debut": 0.06,
+   "fin": 0.623
+  },
+  {
+   "mot": "posée,",
+   "debut": 0.863,
+   "fin": 1.23
+  },
+  {
+   "mot": "reportée",
+   "debut": 1.495,
+   "fin": 1.969
+  },
+  {
+   "mot": "sur",
+   "debut": 1.969,
+   "fin": 2.129
+  },
+  {
+   "mot": "un",
+   "debut": 2.129,
+   "fin": 2.209
+  },
+  {
+   "mot": "plan.",
+   "debut": 2.209,
+   "fin": 2.529
+  }
+ ]
+}

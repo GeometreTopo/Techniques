@@ -1,5 +1,5 @@
 {
-  "note": "Catalogue des voix. « modeles » : voix qu'un moteur local peut dire, d'après une référence de 5 à 30 s (une personne qui a donné son accord, ou une voix de synthèse qui n'appartient à personne) et des réglages déjà essayés. « moteur » : chatterbox (défaut), voxcpm (VoxCPM2) ou qwen (Qwen3-TTS), ces deux-là venant de VoiceStudio (licence Apache 2.0) ; « texte_reference » : ce que dit la référence (voxcpm, qwen). S'utilise avec voix_libre.py --modele NOM. « lettre » : nom de l'extrait dans l'écoute du 20 décembre 2026 (A à E). « elevenlabs » : voix déjà utilisées chez ElevenLabs. Ce sont des personnes réelles qui ont prêté leur voix à ElevenLabs : on ne les copie jamais.",
+  "note": "Catalogue des voix. « modeles » : voix qu'un moteur local peut dire, d'après une référence de 5 à 30 s (une personne qui a donné son accord, ou une voix de synthèse qui n'appartient à personne) et des réglages déjà essayés. « moteur » : chatterbox (défaut), voxcpm (VoxCPM2) ou qwen (Qwen3-TTS), ces deux-là venant de VoiceStudio (licence Apache 2.0) ; « texte_reference » : ce que dit la référence (voxcpm, qwen). S'utilise avec voix_libre.py --modele NOM. « lettre » : nom de l'extrait dans l'écoute du 20 décembre 2026 (A à E). « elevenlabs » : voix déjà utilisées chez ElevenLabs. Ce sont des personnes réelles qui ont prêté leur voix à ElevenLabs : on ne les copie jamais. « fish » : voix officielles de Fish Audio, dites par le connecteur (text_to_speech, voice_id, modèle s3-pro) ; ne prendre dans leur catalogue public que des voix officielles ou sous licence.",
   "extrait": "Bonjour, nous sommes Géomètre Topo. Avant d'acheter un terrain, faites-le vérifier par un géomètre.",
   "modeles": {
     "proprietaire-vif": {
@@ -172,5 +172,15 @@
       "videos": [],
       "offre": "gratuite : deux prises générées pour la 012 le 19 décembre 2026, non utilisées (pas d'usage commercial) ; offre payante refusée le 20 décembre"
     }
+  ],
+  "fish_modele": "s3-pro",
+  "fish_offre": "gratuite : usage personnel seulement, 8 000 crédits par mois (1 crédit par octet de texte) ; publier demande l'offre Plus, 15 $ par mois",
+  "fish": [
+    {"nom": "Manon", "voice_id": "10a3a20742114a4ea6dd441e7591850f", "langue": "fr", "voix": "Femme jeune, claire, sûre d'elle, vive", "videos": ["016-montrez-nous-vos-limites"], "choix": "Choisie par le propriétaire le 24 décembre 2026 (« Utilisez Manon ») pour les vidéos en français"},
+    {"nom": "Clémence", "voice_id": "bdfbdcb27253419ba7e0746af7a154f8", "langue": "fr", "voix": "Femme jeune, douce, chaleureuse, intime", "videos": []},
+    {"nom": "Thérèse", "voice_id": "94702e20bb3e44d39c64ba74bb480dfc", "langue": "fr", "voix": "Femme posée, professionnelle, pauses nettes", "videos": []},
+    {"nom": "Rhona", "voice_id": "3ddbbc599bc14f25b8e7430679737357", "langue": "en", "voix": "Femme anglaise jeune, douce, calme", "videos": []},
+    {"nom": "Briony", "voice_id": "10b2254869cf4340bdb801928e2fc88e", "langue": "en", "voix": "Femme anglaise, conteuse", "videos": []},
+    {"nom": "Margaret", "voice_id": "22220edad3e748d386b68377ae0fe0f2", "langue": "en", "voix": "Femme anglaise mûre, expressive, dramatique", "videos": []}
   ]
 }

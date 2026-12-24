@@ -1,0 +1,24 @@
+{
+ "mots": [
+  {
+   "mot": "Alors,",
+   "debut": 0.06,
+   "fin": 0.498
+  },
+  {
+   "mot": "montrez-nous",
+   "debut": 0.682,
+   "fin": 1.111
+  },
+  {
+   "mot": "ses",
+   "debut": 1.111,
+   "fin": 1.271
+  },
+  {
+   "mot": "limites.",
+   "debut": 1.271,
+   "fin": 1.806
+  }
+ ]
+}

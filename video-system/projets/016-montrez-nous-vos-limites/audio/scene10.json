@@ -1,0 +1,19 @@
+{
+ "mots": [
+  {
+   "mot": "Contactez-nous",
+   "debut": 0.06,
+   "fin": 0.571
+  },
+  {
+   "mot": "sur",
+   "debut": 0.571,
+   "fin": 0.731
+  },
+  {
+   "mot": "WhatsApp.",
+   "debut": 0.731,
+   "fin": 1.211
+  }
+ ]
+}

@@ -61,6 +61,9 @@ def lister():
     print("Voix ElevenLabs utilisées (personnes réelles prêtées à ElevenLabs : jamais copiées) :")
     for v in c.get("elevenlabs", []):
         print(f"  {v['nom']} ({v['voice_id']}) ; vidéos : {', '.join(v.get('videos', [])) or 'aucune'} ; offre : {v.get('offre', '?')}")
+    print(f"Voix Fish Audio (connecteur, modèle {c.get('fish_modele')}) ; offre {c.get('fish_offre')} :")
+    for v in c.get("fish", []):
+        print(f"  {v['nom']} ({v['langue']}, {v['voice_id']}) {v['voix']} ; vidéos : {', '.join(v['videos']) or 'aucune'}")
 
 
 def modele(nom):

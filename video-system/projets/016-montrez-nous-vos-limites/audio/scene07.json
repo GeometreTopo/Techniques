@@ -1,0 +1,39 @@
+{
+ "mots": [
+  {
+   "mot": "Une",
+   "debut": 0.244,
+   "fin": 0.484
+  },
+  {
+   "mot": "vraie",
+   "debut": 0.484,
+   "fin": 0.644
+  },
+  {
+   "mot": "limite,",
+   "debut": 0.644,
+   "fin": 1.124
+  },
+  {
+   "mot": "c'est",
+   "debut": 1.204,
+   "fin": 1.444
+  },
+  {
+   "mot": "une",
+   "debut": 1.444,
+   "fin": 1.604
+  },
+  {
+   "mot": "borne",
+   "debut": 1.604,
+   "fin": 2.098
+  },
+  {
+   "mot": ":",
+   "debut": 2.098,
+   "fin": 2.098
+  }
+ ]
+}
