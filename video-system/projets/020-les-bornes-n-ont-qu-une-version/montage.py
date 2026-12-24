@@ -34,11 +34,12 @@ def flou_mouvement(av, im, ap, obturateur=0.5, n=4):
 
 
 def etalonner(im):
-    """Verts un peu plus jaunes et moins vifs (ceux de ses photos), gilet fluorescent, courbe douce, lumières chaudes, ombres débouchées."""
+    """Réglé sur ses images, mesures à l'appui : verdure deux fois moins vive et ombres débouchées, jean un peu moins saturé, gilet fluorescent, lumières chaudes."""
     f = im.astype(np.float32); g, vert = f[..., 0] / (f[..., 1] + 1), f[..., 2] / (f[..., 1] + 1)
     gilet = np.clip((g - 0.80) / 0.06, 0, 1) * np.clip((1.04 - g) / 0.04, 0, 1) * np.clip((0.74 - vert) / 0.10, 0, 1) * np.clip((f[..., 1] - 70) / 40, 0, 1); gilet = cv2.GaussianBlur(gilet, (0, 0), 0.8)          # rouge ≈ vert, peu de bleu : le gilet, pas les feuilles
-    h = cv2.cvtColor(im, cv2.COLOR_RGB2HSV).astype(np.float32); v = np.clip(1 - np.abs(h[..., 0] - 52) / 24, 0, 1) * (1 - gilet); h[..., 0] -= 4.5 * v; h[..., 1] *= 1 - 0.14 * v; f = cv2.cvtColor(np.clip(h, 0, [179, 255, 255]).astype(np.uint8), cv2.COLOR_HSV2RGB).astype(np.float32) / 255
-    f = f ** 0.94; f = f + 0.10 * (f - 0.5) * (1 - np.abs(2 * f - 1)) * 2; l = f.mean(2, keepdims=True); f *= 1 + (np.float32([1.03, 1.0, 0.965]) - 1) * np.clip(l * 1.5 - 0.25, 0, 1)
+    h = cv2.cvtColor(im, cv2.COLOR_RGB2HSV).astype(np.float32); v = np.clip(1.35 * (1 - np.abs(h[..., 0] - 52) / 24), 0, 1) * (1 - gilet); b = np.clip(1 - np.abs(h[..., 0] - 107) / 16, 0, 1)          # v : verdure, b : jean
+    h[..., 0] -= 4.5 * v; h[..., 1] *= (1 - 0.32 * v) * (1 - 0.08 * b); h[..., 2] = 255 * (h[..., 2] / 255) ** (1 - 0.14 * v); f = cv2.cvtColor(np.clip(h, 0, [179, 255, 255]).astype(np.uint8), cv2.COLOR_HSV2RGB).astype(np.float32) / 255
+    f = f ** 0.80; f = f + 0.10 * (f - 0.5) * (1 - np.abs(2 * f - 1)) * 2; l = f.mean(2, keepdims=True); f *= 1 + (np.float32([1.03, 1.0, 0.965]) - 1) * np.clip(l * 1.5 - 0.25, 0, 1)
     k = gilet[..., None]; f = f * (1 - k) + f * np.float32([0.97, 1.03, 0.50]) * k; return np.clip(f * 255 + 0.5, 0, 255).astype(np.uint8)
 
 

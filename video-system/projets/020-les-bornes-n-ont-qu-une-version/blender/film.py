@@ -63,8 +63,9 @@ def p3():
 def p4():
     m = Marche(1, 2.25, 0.6, 2.4); L = rep(1)
     def cam(t):
-        u = doux((t - 0.15) / 1.85); z = mel(2.13, 0.36, u); y = -0.02 - 0.24 * doux((t - 0.10) / 0.60) + 0.31 * doux((t - 1.10) / 0.85); return cadrer(t, L @ Vector((-1.02 - 0.04 * u, -0.34 - 0.10 * u, mel(1.98, 0.50, u))), L @ Vector((0.0, y, z)), 42, 2.2, L @ Vector((0, 0, z)), 4.0, 0.8)
-    return dict(duree=2.8, proche=(*B[1].to_2d(), 1.8), vides=[(L @ Vector((-1.1, -0.35, 0))).to_2d().to_tuple() + (1.15,), (L @ Vector((-0.5, -0.2, 0))).to_2d().to_tuple() + (0.7,)], jeu=lambda A, f, t: m.image(A, f, t), cam=cam, ev=0.5)
+        u = doux((t - 0.30) / 1.75); z = mel(2.12, 0.36, u); w = doux((u - 0.22) / 0.78); d = mel(0.68, 1.08, w); a = math.radians(mel(124, 187, w)); Q = (m.gnss(t) @ Vector((0, 0, max(0.0, z - 0.40)))).lerp(L @ Vector((0.03, 0.05, z)), 0.10 + 0.90 * w)
+        return cadrer(t, L @ Vector((math.cos(a) * d, math.sin(a) * d, mel(2.06, 0.52, u))), Q, 42, 2.8, Q, 4.0, 0.5)          # par-dessus son épaule droite : le mât, l'écran, la main, puis la borne ; jamais son visage
+    return dict(duree=2.8, proche=(*B[1].to_2d(), 1.8), vides=[(L @ Vector((x, y, 0))).to_2d().to_tuple() + (0.7,) for x, y in ((-1.05, 0.1), (-0.8, 0.45), (-0.45, 0.6), (-0.5, 0.0))], jeu=lambda A, f, t: m.image(A, f, t), cam=cam, ev=0.62)
 def p5():
     m = Marche(1, 2.35, 1.2); L = rep(1)
     def cam(t): u = t / 2.6; return cadrer(t, L @ Vector((-0.12 + 0.02 * u, 0.80 - 0.07 * u, 1.86 - 0.02 * u)), L @ Vector((0.0, 0.0, 1.452)), 86, 4.0, L @ Vector((0.0, 0.05, 1.46)), 5.0, 0.5)
@@ -82,7 +83,7 @@ def p8():
     def jeu(A, f, t):
         q, p, r = c.a(t, True); A.accroupi(f, (q, Vector((0, 0, p.z)), r), R, L, t)
     def cam(t): u = t / 2.8; return cadrer(t, L @ Vector((-0.80 + 0.06 * u, -0.52 + 0.04 * u, 0.52)), L @ Vector((0.02, 0.10, 0.27)), 38, 2.5, L @ Vector((0, 0, 0.30)), 8.0, 0.7)
-    return dict(duree=2.6, proche=(*B[3].to_2d(), 1.8), vides=[(L @ Vector((-0.7, -0.45, 0))).to_2d().to_tuple() + (0.6,)], jeu=jeu, cam=cam, ev=0.6)
+    return dict(duree=2.6, proche=(*B[3].to_2d(), 1.8), vides=[(L @ Vector((-0.7, -0.45, 0))).to_2d().to_tuple() + (0.6,)], jeu=jeu, cam=cam, ev=0.75)
 def p9():
     m = Marche(3, 0.0, 1.2); C = sum(B, Vector()) / 4; a = B[3] + Vector((0.35, -0.35, 4.8)); b = Vector((C.x, C.y - 8.7, 47.0))
     def cam(t):
