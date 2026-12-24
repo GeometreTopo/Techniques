@@ -29,10 +29,15 @@ gratuites de Hugging Face (ZeroGPU), que l'outil appelle directement.
 - **Compte gratuit** : 5 min par jour. Un plan Cosmos de 4 s en consomme environ 1 min 30 : 3 plans par jour.
 - **PRO** (9 $ par mois) : 40 min par jour.
 
-**Le plus simple** : le connecteur officiel « Hugging Face » de claude.ai (claude.ai/customize/connectors), une connexion et aucun jeton à copier ; il sait lancer les démonstrations compatibles.
-Pour les autres, le jeton du compte (huggingface.co/settings/tokens, type « Read ») se donne seulement par le formulaire sécurisé
+**Le connecteur « Hugging Face » de l'annuaire de claude.ai** (relié par le propriétaire le 24 décembre 2026) sait seulement lire le site : il est réglé sur `gradio=none` et refuse de lancer une
+démonstration (« The invoke operation is disabled »). Pour générer, il faut un **connecteur personnalisé** avec cette adresse, essayée le même jour (les outils `…_generate` apparaissent), puis se connecter avec le
+même compte : `https://huggingface.co/mcp?login&gradio=hugging-apps/cosmos3-super-image2video-4step,Upsampler/wan-2-2-14b-image-to-video`.
+L'image de départ se donne par son adresse publique : celle du fichier versionné (`raw.githubusercontent.com/…/<commit>/…`), jamais une image privée.
+
+Autre voie, avec `video_ia.py` : le jeton du compte (huggingface.co/settings/tokens, type « Read »), donné seulement par le formulaire sécurisé
 (`request_credential`, un par serveur, en-tête `X-HF-Authorization`, préfixe `Bearer`). Hugging Face le lit pour compter le quota et ne
 le transmet pas à la démonstration. Jamais dans la conversation ni dans le dépôt.
+Quota : 5 min par jour pour tout le compte, remis à zéro 24 h après la première utilisation ; un essai fait depuis le téléphone compte dedans.
 
 ## Sur notre serveur, sans compte ni quota (`--modele local`)
 **Wan 2.2 TI2V 5B Turbo** (Apache 2.0, 4 étapes), par stable-diffusion.cpp, le même programme que nos images. Rien ne sort du serveur, aucun quota ; en échange, c'est lent (plus de 25 min pour 3,4 s, durée exacte à mesurer) et en 480 × 832.

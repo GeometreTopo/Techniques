@@ -107,8 +107,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   la photo réaliste lui a été montrée et ne lui convient pas).
 - **Son Google Drive** (24 décembre 2026 : « Connecte-toi à mon Drive pour que tu aies davantage de vidéos à utiliser ») : relié par Composio, dossier « Geometre topo ». Le relire à chaque cycle
   et employer d'abord les fichiers nouveaux ; inventaire, marche à suivre et ce qui ne se montre jamais : `video-system/references/banque-images.md`. Ne lire que ce dossier.
-- **Hugging Face, MiniMax H3, Google AI Studio** (sa demande du 24 décembre 2026, offres gratuites) : lui seul peut ouvrir ces comptes (connecteur Hugging Face de claude.ai ; clé Google par le
-  formulaire sécurisé). **H3** : interdit d'utiliser ou de montrer ses vidéos dans l'Union européenne, au Royaume-Uni, en Corée du Sud et aux États-Unis, où se trouve notre serveur ; il fait
+- **Hugging Face, MiniMax H3, Google AI Studio** (sa demande du 24 décembre 2026, offres gratuites) : lui seul peut ouvrir ces comptes. **Hugging Face** : relié le 24 décembre, mais le
+  connecteur de l'annuaire ne fait que lire ; pour générer, connecteur personnalisé (adresse dans `docs/VIDEO-IA.md`). **Clé Google** : créée ; le formulaire sécurisé refuse l'en-tête `x-goog-api-key`, elle
+  s'ajoute donc à la main dans l'environnement, « Secrets réseau » (`docs/VOIX.md`). **H3** : interdit d'utiliser ou de montrer ses vidéos dans l'Union européenne, au Royaume-Uni, en Corée du Sud et aux États-Unis, où se trouve notre serveur ; il fait
   l'essai depuis son téléphone ; jamais de H3 sur Instagram ni TikTok ; `moteur/veille-h3.sh` relit la licence chaque nuit et **l'alerter le jour où c'est permis partout**
   (`docs/VIDEO-IA.md`). **Google** : son offre gratuite donne des voix (Gemini TTS, usage professionnel permis), pas d'images ni de vidéo (`docs/OUTILS.md`).
 - **Plugins** (20 décembre 2026, `video-system/docs/PLUGINS.md`) : installés à la demande du propriétaire (« j'ai déjà

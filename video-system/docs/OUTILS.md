@@ -27,8 +27,8 @@ dans le dépôt »). À refaire quand un connecteur est ajouté ou qu'une offre 
 | ElevenLabs | relié, offre gratuite, 8 940 crédits utilisés sur 10 000 (retour à zéro le 9 janvier) |
 | Composio | relié ; dedans : Canva, TikTok, TikTok Ads (aucun compte publicitaire), Facebook, **Google Drive (lu depuis le 24 décembre)**, Google Photos, Notion, GitHub |
 | Meta (Facebook, Instagram) | jeton de la Page dans l'environnement : publier et lire les statistiques |
-| Hugging Face | connecteur officiel dans claude.ai, **à relier par le propriétaire** (demandé le 24 décembre) : compte gratuit, 5 min de calcul par jour (`docs/VIDEO-IA.md`) |
-| Google AI Studio (Gemini) | **clé à créer par le propriétaire** (demandé le 24 décembre). Offre gratuite, lue le 24 décembre : **voix** (`gemini-3.8-flash-tts` et `-lite`, 30 voix, français compris) et texte ; ni images (Nano Banana), ni vidéo (Veo), ni musique (Lyria). Usage professionnel permis, Google ne revendique pas le résultat, le Cameroun est servi. Contrepartie : Google lit et réemploie ce qu'on lui envoie, donc **jamais de client, de plan ni de document** |
+| Hugging Face | relié le 24 décembre (compte gratuit, 5 min de calcul par jour), mais ce connecteur ne fait que lire le site. Pour générer : **connecteur personnalisé à ajouter par le propriétaire** (`docs/VIDEO-IA.md`) |
+| Google AI Studio (Gemini) | **clé créée par le propriétaire le 24 décembre, à ranger dans les secrets réseau** (`docs/VOIX.md`). Offre gratuite, lue le 24 décembre : **voix** (`gemini-3.8-flash-tts` et `-lite`, 30 voix, français compris) et texte ; ni images (Nano Banana), ni vidéo (Veo), ni musique (Lyria). Usage professionnel permis, Google ne revendique pas le résultat, le Cameroun est servi. Contrepartie : Google lit et réemploie ce qu'on lui envoie, donc **jamais de client, de plan ni de document** |
 | Higgsfield, Google Drive (direct) | connexion commencée, jamais finie |
 | Gmail, Google Agenda | non reliés, inutiles ici |
 

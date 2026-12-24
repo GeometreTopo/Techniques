@@ -73,7 +73,8 @@ Demandé par le propriétaire le 24 décembre 2026 ; pages officielles lues le m
 - **Offre gratuite** : `gemini-3.8-flash-tts` et `gemini-3.8-flash-lite-tts` sont « Free of charge ». Usage « for professional or business purposes », Google « won't claim ownership over that content » ;
   aucune interdiction de publier trouvée, contrairement à ElevenLabs et à Fish en gratuit. Nombre d'appels par jour non publié : le lire dans AI Studio.
 - **Contrepartie** : Google garde et fait relire ce qu'on envoie en gratuit. N'envoyer que le texte d'une vidéo destinée au public : jamais de client, de plan ni de document.
-- **Clé** : créée par le propriétaire sur aistudio.google.com/apikey, donnée seulement par le formulaire sécurisé (`request_credential`, hôte `generativelanguage.googleapis.com`, en-tête `x-goog-api-key`).
+- **Clé** : créée par le propriétaire sur aistudio.google.com/apikey, jamais dans la conversation. Le formulaire sécurisé (`request_credential`) refuse l'en-tête `x-goog-api-key` (essai du 24 décembre), et Google refuse la clé en `Authorization: Bearer` pour les voix :
+  il l'ajoute donc lui-même sur claude.ai, dans un navigateur, réglages de l'environnement, « Secrets réseau » : hôte `generativelanguage.googleapis.com`, en-tête `x-goog-api-key`, sans préfixe. Elle sert environ une minute après.
 - **Voix** : 30 voix de studio, et des centaines d'autres à filtrer : `GET /v1beta/voices` (langue `fr-FR`, genre, hauteur, contexte). Une voix peut aussi se décrire par un texte (« voice design »).
 - **Appel** : `POST /v1beta/interactions`, `{"model": "gemini-3.8-flash-tts", "input": [{"type": "user_input", "content": [{"type": "text", "text": "…", "annotations": [{"type": "speech_metadata",
   "style": "…"}]}]}], "response_format": {"type": "audio"}, "generation_config": {"speech_config": [{"voice": "…"}]}}` ; le WAV est en base64 dans `steps[].content[].data`.
