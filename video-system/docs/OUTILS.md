@@ -27,6 +27,8 @@ dans le dépôt »). À refaire quand un connecteur est ajouté ou qu'une offre 
 | ElevenLabs | relié, offre gratuite, 8 940 crédits utilisés sur 10 000 (retour à zéro le 9 janvier) |
 | Composio | relié ; dedans : Canva, TikTok, TikTok Ads (aucun compte publicitaire), Facebook, **Google Drive (lu depuis le 24 décembre)**, Google Photos, Notion, GitHub |
 | Meta (Facebook, Instagram) | jeton de la Page dans l'environnement : publier et lire les statistiques |
+| Hugging Face | connecteur officiel dans claude.ai, **à relier par le propriétaire** (demandé le 24 décembre) : compte gratuit, 5 min de calcul par jour (`docs/VIDEO-IA.md`) |
+| Google AI Studio (Gemini) | **clé à créer par le propriétaire** (demandé le 24 décembre). Offre gratuite, lue le 24 décembre : **voix** (`gemini-3.8-flash-tts` et `-lite`, 30 voix, français compris) et texte ; ni images (Nano Banana), ni vidéo (Veo), ni musique (Lyria). Usage professionnel permis, Google ne revendique pas le résultat, le Cameroun est servi. Contrepartie : Google lit et réemploie ce qu'on lui envoie, donc **jamais de client, de plan ni de document** |
 | Higgsfield, Google Drive (direct) | connexion commencée, jamais finie |
 | Gmail, Google Agenda | non reliés, inutiles ici |
 
@@ -36,6 +38,6 @@ dans le dépôt »). À refaire quand un connecteur est ajouté ou qu'une offre 
 - **Trois manques**, par ordre d'intérêt :
   1. **des images de terrain fraîches** : c'est ce que le public regarde le plus (5 000 à 10 000 vues) et aucun outil ne les invente ; son Drive en fournit, il suffit qu'il y dépose ses
      vidéos ;
-  2. une voix comme Manon avec le droit de publier (Fish Plus) ;
-  3. de la vidéo générée gratuite (compte Hugging Face).
+  2. une voix comme Manon avec le droit de publier : Fish Plus (payant), ou les voix gratuites de Google AI Studio, à écouter dès que la clé est là ;
+  3. de la vidéo générée gratuite (compte Hugging Face ; MiniMax H3 : règles et alerte dans `docs/VIDEO-IA.md`).
 - Personne n'écoute à l'oreille : la voix et le mixage sont contrôlés par transcription et par mesure.

@@ -88,6 +88,8 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
         Le PDF et son nom (qui contient souvent le nom du client) restent hors du dépôt.
      4. Mise en scène : coupes franches sur la voix, zooms lents, arrêt sur image (`gel`) pour poser au sol le levé
         (`plan_courbes` mode `sol`, `cible`), étapes nommées (`progression.libelles`), le vrai plan sur une carte à la fin.
+   - **Images de terrain de son Google Drive** : avant de chercher ailleurs, lire `references/banque-images.md` (inventaire, téléchargement par Composio, ce qui ne se montre jamais). Un seul
+     vrai plan suffit parfois : dans la 018, le décor de papier laisse place au récepteur GNSS filmé dans la brousse, sur « faites vérifier le terrain ».
    - **Illustrations envoyées par le propriétaire** (vidéo 005 v2, sa méthode : « on part d'un plan général, la carte 3D, puis
      on entre dans les détails à l'aide des images de chaque scène ») : une grande carte illustrée + une planche d'images
      (une par scène). Il les génère lui-même : si l'on manque d'images, lui donner des prompts (style commun, clair, 9:16,

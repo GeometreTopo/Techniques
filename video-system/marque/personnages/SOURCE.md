@@ -7,7 +7,9 @@
 | `petite-fille` | demande, photo, note, marche (valise) |
 | `voisine` | salue, signe |
 | `chef` | chef du village : salue, signe |
-| `decor` | manguier, arbre-abattu, rocher, maison |
+| `vendeur` | le vendeur pressé : montre, demande, telephone, fuit |
+| `notaire` | accueille, acte (tampon levé) |
+| `decor` | manguier, arbre-abattu, rocher, maison ; a-vendre (texte posé par nous), reveil, billets, etude (office du notaire), nuage, loupe |
 
 Créés le 24 décembre 2026 pour la 017, dans le même dessin que l'avatar : Canva (compte du propriétaire, relié par Composio), `generate-image`,
 format `LANDSCAPE_3_2`, avec l'avatar en référence (`imageReferences` : média `MAHemVFMaZI`). Visages inventés. Planches : médias `MAHemo6b0JQ` (famille) et
@@ -21,5 +23,9 @@ une rangée par personnage, puis `fige.py decouper … --rangees 1`.
 > from each other with wide empty space around each figure, on a plain flat uniform light grey background with no shadows on the ground. First row, the same
 > character four times: (âge, vêtements colorés, accessoire). Poses: 1) … 2) … 3) … 4) … Second row, the same character four times: … No text, no letters,
 > no numbers, no logo.
+
+**Pour la 018** (24 décembre 2026) : le notaire et les objets viennent encore de Canva (même appel, l'avatar et la famille en référence : médias `MAHemVFMaZI`, `MAHemo6b0JQ` ; planche : média `MAHepkEqoQ0`).
+Le quota gratuit de Canva a ensuite refusé la planche du vendeur : il est dessiné ici par Qwen-Image (Apache 2.0, sans quota) :
+`python3 -I moteur/images_ia.py generer "<description et poses>" planche.jpg --style fige --largeur 1216 --hauteur 768 --graine N`, 10 à 14 min sur processeur, puis agrandissement et découpe comme les autres.
 
 Éviter les vêtements blancs ou gris clair : ils se confondent avec le fond à la découpe.

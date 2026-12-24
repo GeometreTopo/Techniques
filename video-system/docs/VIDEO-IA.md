@@ -14,7 +14,7 @@ Notes du classement indépendant Artificial Analysis, image → vidéo (plus hau
 | Modèle | Note | Licence | Décision |
 |---|---|---|---|
 | Kling 4.5 Preview, Kling 4.0 | 1246, 1134 (avec son) | fermé, payant | par Fish Audio, offre Plus (`docs/CINEMA.md`) |
-| MiniMax H3 (libre) | 1131 (avec son), 1er des libres sans son | interdit d'utiliser **ou de montrer** ses vidéos aux États-Unis, dans l'Union européenne, au Royaume-Uni et en Corée | **exclu** : nos vidéos sont vues partout |
+| MiniMax H3 (libre) | 1131 (avec son), 1er des libres sans son | interdit d'utiliser **ou de montrer** ses vidéos aux États-Unis, dans l'Union européenne, au Royaume-Uni et en Corée | **essai privé seulement**, voir « MiniMax H3 » ; jamais dans nos films tant que la licence n'a pas changé |
 | **NVIDIA Cosmos 3 Super**, 4 étapes | 1275 sans son, 2e des libres après H3 | OpenMDW 1.1 : usage commercial, aucune limite sur les vidéos | **retenu** (`cosmos`), 480 × 832, 1 à 7,8 s |
 | **LTX-2.5** (Lightricks) | 912 (avec son) | gratuit sous 10 millions de dollars de revenus par an | **retenu** pour le son et la définition (`ltx`), 832 × 1472 |
 | Wan 2.2 14B (Alibaba) | plus classé | Apache 2.0 | secours (`wan`) |
@@ -29,9 +29,23 @@ gratuites de Hugging Face (ZeroGPU), que l'outil appelle directement.
 - **Compte gratuit** : 5 min par jour. Un plan Cosmos de 4 s en consomme environ 1 min 30 : 3 plans par jour.
 - **PRO** (9 $ par mois) : 40 min par jour.
 
-Le jeton du compte (huggingface.co/settings/tokens, type « Read ») se donne seulement par le formulaire sécurisé
+**Le plus simple** : le connecteur officiel « Hugging Face » de claude.ai (claude.ai/customize/connectors), une connexion et aucun jeton à copier ; il sait lancer les démonstrations compatibles.
+Pour les autres, le jeton du compte (huggingface.co/settings/tokens, type « Read ») se donne seulement par le formulaire sécurisé
 (`request_credential`, un par serveur, en-tête `X-HF-Authorization`, préfixe `Bearer`). Hugging Face le lit pour compter le quota et ne
 le transmet pas à la démonstration. Jamais dans la conversation ni dans le dépôt.
+
+## MiniMax H3 : un essai, des pays permis, une alerte
+Demande du propriétaire (24 décembre 2026) : « faire un essai avec MiniMax H3 pour voir à quoi ça ressemble, montrer ce type uniquement dans les continents valides, et garder une alerte pour
+quand ce sera validé dans le monde entier ».
+- **Ce que dit la licence** (lue le 24 décembre, version du 2 août 2026, articles I.5, II et V.4) : on ne peut ni utiliser le modèle, ni reproduire, ni montrer ses vidéos dans l'**Union européenne**, au
+  **Royaume-Uni**, en **Corée du Sud** et aux **États-Unis**. Partout ailleurs, dont l'Afrique : permis, usage commercial compris sous 20 millions de dollars de revenus par an, à condition d'afficher
+  « MiniMax H3 » et de dire que l'image est générée (articles III.3 et IV.2, annexe A.12). MiniMax H3 Image suit la même règle.
+- **Notre serveur est aux États-Unis** : il ne lance pas H3 et ne monte pas ses vidéos. L'essai se fait depuis le téléphone du propriétaire, au Cameroun, sur la démonstration officielle
+  (`huggingface.co/spaces/MiniMaxAI/MiniMax-H3-Turbo-Lora`), avec son compte gratuit.
+- **Montrer** : en privé et sur WhatsApp, au Cameroun. **Facebook** sait exclure des pays pour un Reel (`targeting.excluded_countries` de `video_reels`, jamais essayé ici : à tester sur un brouillon
+  avant de s'y fier). **Instagram et TikTok** ne le permettent pas : jamais de H3 sur ces deux comptes.
+- **Alerte** : `moteur/veille-h3.sh` relit la licence à chaque cycle. Dès que la liste des pays exclus change, il répond « ALERTE » : prévenir le propriétaire le jour même.
+- Pour nos films, en attendant : Cosmos 3 et LTX-2.5, permis partout.
 
 ## Règles
 - L'image de départ part chez Hugging Face : aucun visage, aucun nom de client, aucun plan identifiable, aucune position GPS.

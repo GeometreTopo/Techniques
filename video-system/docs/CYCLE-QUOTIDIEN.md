@@ -21,6 +21,7 @@ Une seule tâche planifiée lance le cycle, chaque nuit à 2 h 58 (`CRON_TZ=Afri
    `mode: customScheduled`, même date, `metadata.tiktok.isBrandOrganic: true`.
 4. `python3 moteur/statistiques.py --jours 14`, et `TIKTOK_LIST_VIDEOS` (Composio) : vues, durée regardée, part des gens encore là à 3 s et à 10 s, partages, commentaires.
    Écrire **une leçon** dans le compte rendu : pourquoi cela a marché, ou non, et ce qu'on change. Ne pas recopier une vidéo qui a marché.
+5. `moteur/veille-h3.sh` : l'alerte que le propriétaire a demandée sur la licence de MiniMax H3. S'il répond « ALERTE », le lui dire en premier dans le message du jour (`docs/VIDEO-IA.md`).
 
 ## 2. Chercher (30 à 45 min)
 Dans l'ordre, avec la recherche de Claude (gratuite), jamais les recherches payantes de Composio :

@@ -105,6 +105,12 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   imagestudio.ai (domaine en vente), ni Open Generative AI (modèles payants par MuAPI ; sa partie locale est notre moteur). Aucune personne réelle ou reconnaissable, aucun texte ni logo dans l'image.
   **Style imposé : très plat, très pâle, simpliste**, comme ses planches des vidéos 005 et 007 (style `plat`, par défaut ;
   la photo réaliste lui a été montrée et ne lui convient pas).
+- **Son Google Drive** (24 décembre 2026 : « Connecte-toi à mon Drive pour que tu aies davantage de vidéos à utiliser ») : relié par Composio, dossier « Geometre topo ». Le relire à chaque cycle
+  et employer d'abord les fichiers nouveaux ; inventaire, marche à suivre et ce qui ne se montre jamais : `video-system/references/banque-images.md`. Ne lire que ce dossier.
+- **Hugging Face, MiniMax H3, Google AI Studio** (sa demande du 24 décembre 2026, offres gratuites) : lui seul peut ouvrir ces comptes (connecteur Hugging Face de claude.ai ; clé Google par le
+  formulaire sécurisé). **H3** : interdit d'utiliser ou de montrer ses vidéos dans l'Union européenne, au Royaume-Uni, en Corée du Sud et aux États-Unis, où se trouve notre serveur ; il fait
+  l'essai depuis son téléphone ; jamais de H3 sur Instagram ni TikTok ; `moteur/veille-h3.sh` relit la licence chaque nuit et **l'alerter le jour où c'est permis partout**
+  (`docs/VIDEO-IA.md`). **Google** : son offre gratuite donne des voix (Gemini TTS, usage professionnel permis), pas d'images ni de vidéo (`docs/OUTILS.md`).
 - **Plugins** (20 décembre 2026, `video-system/docs/PLUGINS.md`) : installés à la demande du propriétaire (« j'ai déjà
   vérifié, aucun souci ») : **Lemo-Opuscar**, **Ponytail**, **Earshot** et **Blender Skills** (plugins déclarés dans
   `.claude/settings.json`) ; **Agent Reach**, **FreeLLMAPI**, **SkillSpector** et Blender 4.0 (programmes :
@@ -160,7 +166,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/docs/STORYBOARD.md` | Format du storyboard et liste de tous les éléments animés |
 | `video-system/docs/VOIX.md`, `docs/METHODE.md` | Méthode voix, charte éditoriale, contrôle |
 | `video-system/docs/VOIX-LIBRE.md` | Voix gratuite Chatterbox (installation, voix de référence) et évaluation d'Open Higgsfield |
-| `video-system/references/` | Catalogues du propriétaire (1000 idées, 10 000 effets), sélection retenue, skill v1, exemples à dépasser |
+| `video-system/references/` | Catalogues du propriétaire (1000 idées, 10 000 effets), sélection retenue, skill v1, exemples à dépasser, **`banque-images.md`** (inventaire de son Google Drive) |
 | `video-system/marque/` | Logo, palette, contact, réglages voix et audio (`marque.json`), présentation de l'entreprise |
 | `video-system/projets/NNN-titre/` | Une vidéo par dossier : `storyboard.json`, `script-voix.txt`, `publication.txt`, `audio/`, `medias/` (images réelles préparées) |
 
@@ -305,6 +311,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 - `017-la-question-a-grand-pere` (24 décembre 2026) : **première vidéo du cycle autonome** et premier film en style Figé. « Pendant les fêtes, posez une question à votre
   grand-père : où s'arrête notre terrain ? » 35 s, voix E, famille au village, limite de papier qui s'envole avec la mémoire, décret 76/165 (art. 14 : les voisins signent le
   procès-verbal de bornage, lu dans FAOLEX), photo de famille finale. Sujet de saison, choisi sans le consulter, comme il l'a demandé.
+- `018-le-vendeur-presse` (24 décembre 2026) : « Fais la vidéo du vendeur pressé pour le 27 décembre ». « Payez en liquide, je repars ce soir ! » ; la phrase qui fait le tri : « Rendez-vous chez le
+  notaire. » Style Figé (nouveaux : vendeur, notaire, réveil, billets, étude), voix E, ordonnance 74-1 art. 8 et Code général des impôts art. 90 (plus-value : 5 %, 10 % en espèces). Première
+  image de son Drive : le récepteur GNSS remplace le papier quand il faut « faire vérifier le terrain ».
 - **014 programmée le 25 décembre** par le cycle, voix de grand-père : c'est la version qu'il a aimée (« 014 est mieux ») ; la voix a été réalignée avant.
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.

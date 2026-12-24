@@ -26,7 +26,8 @@ python3 -I moteur/images_ia.py planche projets/<p>       # planche de contrôle 
 `images-ia.json` : `{"style": "plat", "images": [{"nom": "argent", "prompt": "…", "graine": 1}]}`.
 **Style par défaut : `plat`**, demandé par le propriétaire le 20 décembre 2026 : « très très flat, très très fade, simpliste,
 comme les boards » (ses planches d'illustrations des vidéos 005 et 007) : aplats sans dégradé ni texture, couleurs pastel
-délavées, fond clair et vide, peu de détails. Autres styles, seulement sur demande : `illustration`, `photo`. Le style commun (clair, Cameroun, sans texte)
+délavées, fond clair et vide, peu de détails. Autres styles, seulement sur demande : `illustration`, `photo` ; `fige` pour une planche de personnages à découper (`--largeur 1024 --hauteur 640`, 4 poses, environ 10 min).
+Un dessin prend 10 à 12 Go de mémoire sur 16 : **ne rien lancer de lourd en même temps** (ni voix, ni rendu), il serait tué. Le style commun (clair, Cameroun, sans texte)
 s'ajoute tout seul. Écrire les prompts en anglais (mieux compris).
 
 ## Limites de la machine
