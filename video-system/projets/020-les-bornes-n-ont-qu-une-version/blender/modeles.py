@@ -100,7 +100,7 @@ def borne(graine=1):
         for j in range(8): F.append((d + i * 9 + j, d + i * 9 + j + 1, d + (i + 1) * 9 + j + 1, d + (i + 1) * 9 + j)); uv += [(0.1 + j / 14, 0.1 + i / 14), (0.1 + (j + 1) / 14, 0.1 + i / 14), (0.1 + (j + 1) / 14, 0.1 + (i + 1) / 14), (0.1 + j / 14, 0.1 + (i + 1) / 14)]
     o = objet("borne", V, F, [m, m1], uv=uv); o.data.polygons.foreach_set("material_index", [int(i < n * n) for i in range(len(F))]); w = o.modifiers.new("souder", "WELD"); w.merge_threshold = 0.0005; b = o.modifiers.new("aretes", "BEVEL"); b.width = 0.009; b.segments = 3; b.limit_method = "ANGLE"; b.angle_limit = 0.7
     t = bpy.data.textures.new("grain", "CLOUDS"); t.noise_scale = 0.018; t.noise_depth = 4; d = o.modifiers.new("grain", "DISPLACE"); d.texture = t; d.strength = 0.0028; d.texture_coords = "LOCAL"; t2 = bpy.data.textures.new("bosses", "CLOUDS"); t2.noise_scale = 0.09; d = o.modifiers.new("bosses", "DISPLACE"); d.texture = t2; d.strength = 0.007; d.texture_coords = "LOCAL"
-    fer = tour("fer", [(0.0060, 0.27), (0.0062, 0.322), (0.0052, 0.330)], matiere("rouille", (0.22, 0.10, 0.045), 0.85, 0.3), 14); fer.parent = o; return o                                      # la pointe se pose à z = 0,330
+    fer = tour("fer", [(0.0060, 0.27), (0.0062, 0.322), (0.0052, 0.330)], matiere("rouille", (0.115, 0.050, 0.024), 0.9, 0.25), 14); fer.parent = o; return o                                      # la pointe se pose à z = 0,330
 
 
 # ---------- l'homme
