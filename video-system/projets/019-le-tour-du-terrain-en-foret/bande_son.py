@@ -7,6 +7,7 @@ Sol majeur, 108 à la minute."""
 import json, math, os, sys
 
 P = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(P, "..", "..", "moteur")); B = 60 / 108
+PAS = 0.56                                                                      # durée d'un pas à l'image (s)
 
 
 def mix():
@@ -30,9 +31,10 @@ def mix():
         if e >= 4: mar(acc[0], t + B / 2, 0.5, 0.55); (pied(t, 0.7, 0.5) if i % 2 == 0 else mains(t, 0.5, 0.42))
         if e >= 5: mar(acc[2], t + 0.75 * B, 0.42, 0.5); mar(acc[3], t + 0.25 * B, 0.4, 0.45, 0.2)
         i += 1
-    n = 0                                                                       # pas dans les feuilles pendant la marche
-    while 0.25 + 0.56 * n < L[3] + 1.0:
-        t = 0.25 + 0.56 * n; son("pas", t, 0.20, (-0.2, 0.2)[n % 2], dur=0.45, vit=0.95 + 0.08 * (n % 3)); n += 1
+    plans = sc["plans"] + [{"debut": sc["duree"]}]                               # pas dans les feuilles, seulement dans les plans où il marche
+    for p, q in zip(plans, plans[1:]):
+        for n in range(int((q["debut"] - p["debut"] - 0.3) / PAS) + 1 if any(m in p["fichier"] for m in ("marche", "layon")) else 0):
+            son("pas", p["debut"] + 0.2 + PAS * n, 0.20, (-0.2, 0.2)[n % 2], dur=0.45, vit=0.95 + 0.08 * (n % 3))
     for j, t in enumerate(L[:4]): son("canne", t, 0.42, 0.15); son("bip", t + 0.03, 0.30, -0.35, vit=1.0 + 0.06 * j); impact(t, 0.35)
     impact(L[4], 0.8); son("fini", L[4] + 0.05, 0.34, -0.2, pic=False); son("vif", plein + 0.1, 0.26); son("scintille", plein + 0.5, 0.18, pic=False)
     pied(dernier, 0.9, 0.9); mains(dernier, 0.8, 0.8); bas("G1", dernier, 0.9, 1.1, 1.6); [(kal(p, dernier + 0.05 * j, 0.7, 1.0), mar(p, dernier + 0.05 * j, 0.6, 0.8, d=1.6)) for j, p in enumerate(("G4", "B4", "D5", "G5"))]
