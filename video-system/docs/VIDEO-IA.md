@@ -45,7 +45,7 @@ Installé et employé pour la première fois pour la 019, le 24 décembre 2026.
 ```bash
 bash moteur/installer-images-ia.sh video                                 # programme et modèles (une fois par conteneur, environ 10 Go de plus)
 python3 moteur/video_ia.py "The surveyor walks away along the trail…" brut.mp4 --image depart.jpg --modele local --duree 3.4 --graine 21
-python3 moteur/cinema.py brut.mp4 projets/<p>/medias/plan.mp4 --vitesse 0.8        # 1080 × 1920, 30 i/s, ralenti sans saccade ; --aller-retour double la durée
+python3 moteur/cinema.py brut.mp4 projets/<p>/medias/plan.mp4 --vitesse 0.8        # 1080 × 1920, 30 i/s, ralenti sans saccade  ; --duree 8 --queue 16 : la fin rejouée en va-et-vient
 ```
 Jamais en même temps qu'une image, une voix ou un rendu : 9 Go de mémoire. Lancer en arrière-plan avec une limite de 2 h.
 

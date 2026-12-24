@@ -5,7 +5,7 @@
   devant          redessine le sujet par-dessus un mot : le mot passe derrière lui
   peindre         peint un mot sur une surface (mur, route, terre) en perspective, usé par la matière
   finition        halo des hautes lumières, vignette légère et grain de pellicule
-  fluidifier      clip court -> plan 1080 × 1920 à 30 i/s, ralenti sans saccade : python3 moteur/cinema.py brut.mp4 medias/plan.mp4 --vitesse 0.8 [--aller-retour]
+  fluidifier      clip court -> plan 1080 × 1920 à 30 i/s, ralenti sans saccade : python3 moteur/cinema.py brut.mp4 medias/plan.mp4 --vitesse 0.8 [--duree 8 --queue 16]
 
 Images : tableaux numpy (1920, 1080, 3) en uint8 RVB. Mots : calques (…, 4) RVBA, couleurs non prémultipliées."""
 import math, os, subprocess, sys
@@ -180,12 +180,15 @@ def finition(im, n, halo=0.22, grain=4.2, vignette=0.34):
     return np.clip(f + 0.5, 0, 255).astype(np.uint8)
 
 
-def fluidifier(source, sortie, vitesse=0.8, aller_retour=False, cadence=24, ips=30, filtre="unsharp=5:5:0.6"):
-    """Plan ralenti par flux optique ; « aller_retour » : rejoué à l'envers pour durer deux fois plus (jamais pour quelqu'un qui marche)."""
-    plan = Plan(source, filtre=filtre); n = int((plan.n - 1) * ips / (cadence * vitesse)) + 1; ordre = [*range(n), *(range(n - 2, 0, -1) if aller_retour else ())]
+def fluidifier(source, sortie, vitesse=0.8, duree=0.0, queue=0, cadence=24, ips=30, filtre="unsharp=5:5:0.6"):
+    """Plan ralenti par flux optique. « duree » plus longue que le plan : les « queue » dernières images (toutes par défaut) sont rejouées en va-et-vient, sans saut ; jamais pour quelqu'un qui marche."""
+    plan = Plan(source, filtre=filtre); pas, fin = cadence * vitesse / ips, plan.n - 1; q = min(queue or fin, fin)
+    def position(k):
+        r = max(0.0, k * pas - fin) % (2 * q); return k * pas if k * pas <= fin else fin - min(r, 2 * q - r)
+    ordre = [position(k) for k in range(max(int(fin / pas), round(duree * ips)) + 1)]
     f = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(ips), "-i", "-", "-an", "-c:v", "libx264", "-crf", "17",
                           "-pix_fmt", "yuv420p", "-movflags", "+faststart", sortie], stdin=subprocess.PIPE)
-    for k in ordre: f.stdin.write(np.ascontiguousarray(plan[k * cadence * vitesse / ips][0]).tobytes())
+    for p in ordre: f.stdin.write(np.ascontiguousarray(plan[p][0]).tobytes())
     f.stdin.close()
     if f.wait(): sys.exit("échec de ffmpeg")
     print(f"{sortie} : {len(ordre) / ips:.1f} s")
@@ -194,7 +197,7 @@ def fluidifier(source, sortie, vitesse=0.8, aller_retour=False, cadence=24, ips=
 if __name__ == "__main__" and len(sys.argv) > 1:
     import argparse
     a = argparse.ArgumentParser(description="Clip court -> plan 1080 × 1920 à 30 i/s, ralenti fluide"); a.add_argument("source"); a.add_argument("sortie")
-    a.add_argument("--vitesse", type=float, default=0.8); a.add_argument("--aller-retour", action="store_true"); a.add_argument("--cadence", type=float, default=24)
+    a.add_argument("--vitesse", type=float, default=0.8); a.add_argument("--duree", type=float, default=0.0); a.add_argument("--queue", type=int, default=0); a.add_argument("--cadence", type=float, default=24)
     fluidifier(**vars(a.parse_args()))
 elif __name__ == "__main__":               # sans argument : contrôle : un mot derrière un sujet, une homographie exacte, une image neutre reste neutre
     im = np.full((H, W, 3), 120, np.uint8); m = np.zeros((H, W), np.uint8); m[900:1100, 500:600] = 255

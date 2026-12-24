@@ -66,9 +66,8 @@ Une vidéo refusée se corrige. Si la correction n'aboutit pas dans la nuit, on 
 - Marche à suivre : `docs/PUBLICATION.md`, « Programmer une nouvelle vidéo ». Sur TikTok, la nouvelle vidéo prend la place de l'ancienne vidéo du jour, qui passe au premier jour
   libre après la dernière : `python3 moteur/noter.py projets/<p> "AAAA-MM-JJ HH:MM" --ancienne` donne la publication à déplacer et sa nouvelle date.
   Une fois tout programmé, `noter.py` avec les identifiants de Buffer remplit `publications.json`, `tiktok/calendrier.json` et la ligne de `journal/historique.md`.
-- **Images réalistes générées par IA** (visage, lieu, scène que l'on pourrait croire filmés, comme la 019) : le dire à l'écran et dans le texte, et poser l'étiquette sur les trois réseaux
-  (`publier.py --ia` ; Buffer `isAiGenerated: true`). Les dessins (Figé, Carte, Drone…) n'en ont pas besoin ; pour la voix de
-  synthèse, voir `docs/PUBLICATION.md`, « Étiquette IA ».
+- **Étiquette « contenu IA » sur chaque vidéo** (décision du propriétaire, 24 décembre) : Facebook la reçoit par défaut ; dans Buffer, toujours `isAiGenerated: true` pour Instagram et TikTok.
+  Seule exception : une vidéo de terrain brute, sans voix ni image créée par IA (`docs/PUBLICATION.md`, « Étiquette IA »). Images réalistes générées (comme la 019) : le dire aussi à l'écran et dans le texte.
 - Pas de copie `instagram.mp4` dans le dépôt : à une vidéo par jour, il deviendrait trop lourd. Buffer garde la vidéo ; le storyboard et la voix permettent de la refaire.
 - **Vérifier** : relire la publication chez Meta (`GET <id>?fields=scheduled_publish_time,published`) et dans Buffer (`get_post`, `status: scheduled`, `error: null`) avant d'écrire « programmée ».
 

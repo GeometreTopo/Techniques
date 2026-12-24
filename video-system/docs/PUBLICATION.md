@@ -158,9 +158,13 @@ Versionnée et poussée, elle sert de `video_url` à Instagram. Avant de program
   - **Obligatoire** chez Meta et TikTok pour une image ou une vidéo réaliste **et pour un son réaliste** (« realistic-sounding audio ») créés par IA. Pas pour un dessin, une animation ou une retouche légère.
   - **Sans l'étiquette, Meta retire la vidéo des recommandations** (Reels et fil) ; à force, le profil entier peut en sortir. L'étiquette elle-même ne réduit pas la diffusion (TikTok l'écrit ; Instagram
     l'a dit à la presse le 2 décembre).
-  - **Image réaliste générée** (019) : toujours l'étiquette. Facebook : `publier.py … --ia` ; Buffer : `isAiGenerated: true` (Instagram et TikTok).
-  - **Voix de synthèse** (E, grand-père, Nord, sa voix copiée, ElevenLabs) sur des images dessinées ou filmées : la lettre de la règle la couvre, les exemples officiels ne la citent pas.
-    Le propriétaire décide (question posée le 24 décembre) ; s'il dit oui, `"etiquette_ia": true` dans `marque.json` et `isAiGenerated: true` partout, publications déjà programmées comprises.
+  - **Décision du propriétaire, 24 décembre 2026 : « Oui, mets l'étiquette IA partout ».** Toute vidéo avec une voix de synthèse ou des images générées la porte, sur les trois réseaux. Seules les vidéos
+    brutes de terrain, sans voix ni image créée par IA, n'en ont pas (TikTok interdit d'étiqueter un contenu qui n'est pas de l'IA).
+  - **Facebook** : posée par défaut par `publier.py` (`"etiquette_ia": true` ; `--sans-ia` pour une vidéo brute). Sur une publication déjà programmée ou parue : `POST /<id de la publication>` avec
+    `is_ai_generated=true` ; Meta accepte et garde l'heure, mais ne permet pas de relire le réglage.
+  - **Instagram et TikTok** : `isAiGenerated: true` dans Buffer, avant la parution. Ensuite, ni l'interface d'Instagram ni celle de TikTok ne permet de l'ajouter. Contrôle après parution sur Instagram :
+    champ `is_ai_generated` de la publication.
+  - Fait le 24 décembre : les 8 Reels Instagram et les 13 vidéos TikTok encore à venir, 8 Reels Facebook programmés et 9 déjà parus. Restent sans étiquette les 9 Reels Instagram et les TikTok déjà parus.
 
 ## Limites de Meta (documentation officielle, API v27.0)
 - **Reels Facebook publiés par l'API :** 3 à 90 s, 30 par 24 h. Au-delà de 90 s, le script publie une vidéo classique de la Page.

@@ -8,6 +8,7 @@
  "intentions": {
   "signature": "Un homme de dos fait le tour d'un terrain en forêt ; à chaque borne, le plan se trace dans le carnet, jusqu'à la surface.",
   "soutien": [
+   "La borne du propriétaire en gros plan : la pointe du mât se pose sur le fer, puis la caméra recule",
    "Titre fixe, lisible sans le son",
    "Aucune voix : musique, forêt, un bip à chaque borne"
   ],
@@ -41,7 +42,7 @@
      "debut": 4.1,
      "zoom": [
       1.0,
-      1.05
+      1.0
      ],
      "centre": [
       0.5,
@@ -67,11 +68,11 @@
      "debut": 11.9,
      "zoom": [
       1.0,
-      1.04
+      1.03
      ],
      "centre": [
       0.5,
-      0.3
+      0.5
      ],
      "fondu": 0
     }
@@ -82,14 +83,14 @@
      "rect": [
       30,
       226,
-      350,
-      490
+      326,
+      458
      ],
      "rect_grand": [
-      250,
-      584,
+      96,
+      590,
       580,
-      676
+      664
      ],
      "points": [
       [
@@ -111,7 +112,7 @@
      ],
      "leves": [
       0.6,
-      4.4,
+      4.8,
       8.4,
       12.2,
       15.0
@@ -187,16 +188,16 @@
    {
     "type": "carnet",
     "rect": [
-     36,
+     30,
      250,
-     440,
-     600
+     400,
+     546
     ],
     "rect_grand": [
-     250,
-     584,
+     96,
+     590,
      580,
-     676
+     664
     ],
     "points": [
      [

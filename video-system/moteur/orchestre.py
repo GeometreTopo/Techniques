@@ -93,11 +93,11 @@ def orchestre(total, sons, graine):
         for k in bus: print(f"{k:9s} {rms(bus[k]):6.1f} dB efficace, crête {20 * np.log10(np.abs(bus[k]).max() + 1e-9):5.1f}")
         k = int(1.4 * SR); x[-k:] *= np.linspace(1, 0, k)[:, None] ** 1.2; x = x[:int(total * SR)]
         brut = sortie + ".wav"; sf.write(brut, np.clip(x * 0.5, -1, 1), SR, subtype="PCM_24")
-        # niveau final : gain fixe (pas de pompage) puis limiteur, −15 LUFS et −1,5 dBTP au plus
+        # niveau final : gain fixe (pas de pompage) puis limiteur, −15 LUFS et −1,5 dBTP au plus, une fois la vidéo encodée en AAC (elle ajoute environ 0,6 dB)
         mes = lambda f_: json.loads(subprocess.run(["ffmpeg", "-hide_banner", "-i", f_, "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr.rsplit("{", 1)[1].join(["{", ""]))
         g = -15.0 - float(mes(brut)["input_i"])
         for _ in range(3):
-            subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", brut, "-af", f"volume={g:.2f}dB,aresample=192000,alimiter=limit=0.80:attack=4:release=60:level=false,aresample={SR}", "-c:a", "libmp3lame", "-b:a", "256k", sortie])
+            subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", brut, "-af", f"volume={g:.2f}dB,aresample=192000,alimiter=limit=0.74:attack=4:release=60:level=false,aresample={SR}", "-c:a", "libmp3lame", "-b:a", "256k", sortie])
             m = mes(sortie); g += -15.0 - float(m["input_i"])
             if abs(float(m["input_i"]) + 15) < 0.3: break
         os.remove(brut); print("mixage :", m["input_i"], "LUFS, crête", m["input_tp"], "dBTP, dynamique", m["input_lra"], "LU")

@@ -259,7 +259,7 @@ def attendre_facebook(vid, brouillon):
 
 def facebook(page, fichier, duree, texte, etat, quand, couverture):
     """Reel (3 à 90 s) ou vidéo classique de la Page au-delà. etat : PUBLISHED, DRAFT ou SCHEDULED."""
-    ia = bool(CFG.get("etiquette_ia", False))
+    ia = bool(CFG.get("etiquette_ia", True))
     if duree <= REEL_FB_MAX:
         d = graph("POST", f"{page}/video_reels", json={"upload_phase": "start"})
         vid = d["video_id"]
@@ -325,7 +325,7 @@ def instagram_envoyer(ig, fichier, texte, offset_ms, url=None, essais=2, couvert
     conteneur) : avec url, un nouveau conteneur est créé une fois avant d'abandonner. Rien n'est publié ici.
     couverture : adresse publique de l'image de couverture (cover_url), au premier essai seulement : le nouvel essai s'en
     passe et garde l'image de la vidéo à offset_ms."""
-    p = {"media_type": "REELS", "caption": texte, "share_to_feed": "true", "thumb_offset": str(offset_ms)}
+    p = {"media_type": "REELS", "caption": texte, "share_to_feed": "true", "thumb_offset": str(offset_ms), "is_ai_generated": str(bool(CFG.get("etiquette_ia", True))).lower()}
     for essai in range(1, essais + 1):
         image = {"cover_url": couverture} if couverture and essai == 1 else {}
         d = graph("POST", f"{ig}/media", data={**p, **image, **({"video_url": url} if url else {"upload_type": "resumable"})})
@@ -415,10 +415,10 @@ def main():
                     help="créer projets/<p>/instagram.mp4 (copie légère aux normes Instagram, à versionner et pousser)")
     ap.add_argument("--url", help="Instagram : adresse publique de la vidéo (video_url) au lieu de l'envoi direct")
     ap.add_argument("--encore", action="store_true", help="republier une vidéo déjà publiée")
-    ap.add_argument("--ia", action="store_true", help="vidéo réaliste générée par IA : mention « infos IA » demandée par Meta")
+    ap.add_argument("--sans-ia", action="store_true", help="vidéo de terrain sans voix ni image créée par IA : pas d'étiquette « contenu IA » (posée par défaut)")
     ap.add_argument("--rendre", action="store_true", help="refaire le rendu final s'il manque (session neuve)")
     a = ap.parse_args()
-    if a.ia: CFG["etiquette_ia"] = True
+    if a.sans_ia: CFG["etiquette_ia"] = False
     if a.rattrapage:
         retard, echec = list(en_retard()), False
         if not retard: print("instagram : rien en retard")
