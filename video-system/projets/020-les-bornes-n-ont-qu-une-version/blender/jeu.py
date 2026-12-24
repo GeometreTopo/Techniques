@@ -83,8 +83,8 @@ class Acteur:
         q, p, r = pose
         for b in s.arm.pose.bones: b.location, b.scale, b.rotation_quaternion = (0, 0, 0), (1, 1, 1), q.get(b.name, Quaternion())
         W = racine @ Matrix.LocRotScale(p, r, None); s.arm.location, s.arm.rotation_quaternion = W.to_translation(), W.to_quaternion(); s.arm.scale = s.ech; s.g.rotation_mode = "QUATERNION"; s.g.location = (0, 0, -50); bpy.context.view_layer.update(); R = L.to_quaternion(); v = lambda x, y, z: R @ Vector((x, y, z)); P = lambda x, y, z: L @ Vector((x, y, z))
-        [s.tourner(n, Quaternion(v(1, 0, 0), math.radians(k))) for n, k in (("Bip01 Spine", 7), ("Bip01 Spine1", 7))]; u = doux((t - 0.10) / 0.60); w = doux((t - 0.75) / 0.45) * (1 - 0.35 * doux((t - 1.9) / 0.5)); s.regard(P(0, 0, 0.33), 0.9)
-        d = v(-0.42, -0.76, -0.40); s.bras(G, P(0.090, 0.118, 0.386 + 0.11 * (1 - u)), v(1.0, 0.5, -0.2)); s.main(G, d, v(-0.85, 0.40, 0.0)); s.fermer(G, (14, 34, 24), (12, 18, 16))
+        [s.tourner(n, Quaternion(v(1, 0, 0), math.radians(k))) for n, k in (("Bip01 Spine", 7), ("Bip01 Spine1", 7))]; u = doux((t - 0.10) / 0.60); w = doux((t - 0.75) / 0.45) * (1 - 0.35 * doux((t - 1.9) / 0.5)); toc = max(0.0, math.sin(math.pi * (t - 1.20) / 0.27)) ** 1.5 if 1.20 < t < 1.47 or 1.74 < t < 2.01 else 0.0; toc = (math.sin(math.pi * (t - 1.74) / 0.27) ** 1.5 if 1.74 < t < 2.01 else 0.0) if t >= 1.6 else toc; s.regard(P(0, 0, 0.33), 0.9)          # deux petites tapes : il touche le béton à 1,47 et 2,01 s
+        d = v(-0.42, -0.76, -0.40); s.bras(G, P(0.090, 0.118, 0.386 + 0.11 * (1 - u) + 0.040 * toc), v(1.0, 0.5, -0.2)); s.main(G, d, v(-0.85, 0.40, 0.0)); s.fermer(G, (14, 34, 24), (12, 18, 16))
         d = v(0.50, -0.55, -0.42); s.bras(D, P(-0.185 - 0.05 * (1 - w), 0.150 + 0.06 * (1 - w), 0.425 + 0.02 * (1 - w)), v(-1.0, 0.5, -0.4)); s.main(D, d, v(0.55, 0.35, 0.60)); s.fermer(D, (58, 78, 50), sauf=(1,)); s.fermer(D, (6, 8, 6), (0, 0, 0), sauf=(2, 3, 4))
 
 

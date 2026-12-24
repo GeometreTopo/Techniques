@@ -7,9 +7,22 @@ doit être le même durant toute la vidéo, le géomètre lève les bornes l'une
 tu peux dire autre chose dans la même logique, je compte sur toi pour la fidélité, c'est la consigne pour noter les différents résultats. »
 
 ## Ce que l'on voit, ce que l'on dit
-Un seul homme (casquette noire, vu de dos, de profil, mains ; jamais son visage de face), un seul terrain, quatre bornes levées dans l'ordre. La voix dit autre chose :
-1. « Sur ce terrain, le vendeur a sa version. » 2. « Le voisin a la sienne. » 3. « La famille aussi. » 4. « Les bornes, elles, n'en ont qu'une. » Puis le logo et le numéro. Ni bandeaux ni carnet : le plan
-se ferme sur l'écran du contrôleur, dans l'image.
+Un seul homme (casquette noire, barbe courte ; de dos, de profil, mains ; jamais son visage de face), un seul terrain de 936 m², quatre bornes levées dans l'ordre. Aucun texte à l'image, sauf le logo et le
+numéro à la fin. La voix dit autre chose, dans la même logique : chacun a sa version, les bornes n'en ont qu'une.
+
+| Plan | Durée | Image | Son |
+|---|---|---|---|
+| 1 | 3,4 s | borne 1 au ras du sol, il arrive, la pointe se pose sur le fer | « Sur ce terrain, le vendeur a sa version. » |
+| 2 | 2,7 s | de dos en lisière (son image) : il touche l'écran, relève le mât | « Le voisin a la sienne. » |
+| 3 | 3,1 s | on le suit sur le sentier, maïs à gauche, forêt à droite | « La famille aussi. » |
+| 4 | 2,8 s | du récepteur, on descend le mât jusqu'à la borne 2 | musique, pointe |
+| 5 | 2,4 s | l'écran du contrôleur : le deuxième point se relie au premier | bip |
+| 6 | 2,8 s | à travers les feuilles de maïs, vers la borne 3 | « Les bornes, elles, |
+| 7 | 1,6 s | très gros plan : la pointe sur le fer de la borne 3 | n'en ont qu'une. » |
+| 8 | 2,6 s | accroupi à la borne 4, comme sur sa photo ; deux tapes sur le béton | « Avant de payer, faites-les parler. » |
+| 9 | 5,8 s | le drone monte à la verticale : la parcelle entière, le trait jaune relie les quatre bornes | accord, « Géomètre Topo. » |
+
+La musique suit : une note de piano par borne, l'accord complet quand le trait se ferme.
 
 ## Modèles à respecter (la note, c'est la fidélité)
 | Modèle | Où | À retenir |
@@ -20,11 +33,17 @@ se ferme sur l'écran du contrôleur, dans l'image.
 | Lieu | `homme-casquette/de-dos-borne.jpg` | lisière dense, feuilles en étoile, troncs fins, litière brune sur terre rouge, lumière douce de jour |
 
 ## Chaîne de travail
-1. **Blender** (`blender/`) : terrain de 936 m², quatre bornes, homme animé, GNSS, végétation, caméras. Sorties : maquette, profondeur, rendu réaliste.
-2. **Images clés** réalistes à partir de ses propres images.
-3. **Vidéo** par les outils gratuits de Hugging Face (5 min de calcul par jour ; remise à zéro le 25 décembre vers 18 h 30), par `dynamic_space` du connecteur « Huggingface_MCP » : `josetopi/previs-vace-2`
-   (profondeur de Blender + 2 images de référence), `hugging-apps/wan2-2-animate-2-14b` (image de l'homme + vidéo de mouvement), `hugging-apps/ltx25-multi-subject-reference` (4 sujets + décor, 704 × 1280),
-   Wan 2.2 14B et Cosmos 3 (outils `gr1`, `gr2`), `linoyts/Qwen-Image-Edit-2511-Fast` (images clés), agrandissement `nguyenthanhkhiemvn/seedvr2-restoration-demo` ou `hugging-apps/swift-vr`.
+1. **Blender** (`blender/`, 5.2, Cycles sur processeur). `textures.py` (sa planche, la borne, le contrôleur), `ecrans.py` (écran animé), `modeles.py` (homme, GNSS, borne), `decor.py` (lieu, vent), `jeu.py` (marche,
+   main sur le mât, index sur la touche, regard), `film.py` (neuf plans), `nuit.sh SECONDES` (rendu HD par tranches, reprend où il s'est arrêté). 720 × 1280, 8 échantillons débruités, environ 35 s par image, 652 images.
+   Sources libres : avatars Microsoft Rocketbox (MIT), textures et ciel Poly Haven (CC0).
+2. **Montage** : `montage.py` (flou de mouvement par flux optique, étalonnage, agrandissement, grain, trait de la parcelle, logo), `sons.sh`, `bande_son.py` (instruments CC0), voix E (`voix_libre.py`).
+3. **Comparatif** avec les outils de vidéo par IA gratuits de Hugging Face (5 min de calcul par jour ; remise à zéro le 25 décembre vers 18 h 30), par `dynamic_space` du connecteur « Huggingface_MCP » :
+   `josetopi/previs-vace-2` (profondeur de Blender + 2 images de référence), `hugging-apps/wan2-2-animate-2-14b` (image de l'homme + vidéo de mouvement), `hugging-apps/ltx25-multi-subject-reference`
+   (4 sujets + décor, 704 × 1280), Wan 2.2 14B et Cosmos 3 (outils `gr2`, `gr1`). Même plan (le 3), mêmes modèles, note sur la fidélité.
 4. **Happy Wan** : payant partout (vérifié le 24 décembre). Vercel AI Gateway : 0,05 $ la seconde en 480p, 0,10 $ en 720p, 0,20 $ en 1080p, 10 $ de crédit d'avance. Fish Audio : offre Plus (15 $ par mois),
    17 250 crédits les 5 s. Site officiel : gratuit avec filigrane et 720p, à la main. Higgsfield : 2 essais offerts, filigrane.
-5. Montage 24 i/s, étalonnage, sons réels, voix.
+
+## Pièges rencontrés
+- Un clip de mouvement peut avoir une autre pose de repos que l'avatar (`crouch_idle`) : toujours calculer les rotations par rapport au squelette de l'homme (`jeu.Clip`).
+- Remettre position et échelle de chaque os à zéro à chaque image : sinon la déformation s'accumule et Cycles se bloque dans Embree après une dizaine d'images.
+- Trois calculs à la fois (deux Blender et la voix) dépassent les 15 Go de mémoire : la voix seule avec un rendu, pas plus.

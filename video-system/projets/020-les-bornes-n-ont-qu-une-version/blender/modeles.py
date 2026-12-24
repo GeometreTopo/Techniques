@@ -95,12 +95,13 @@ def borne(graine=1):
         for i in range(n):
             for j in range(n):
                 F.append((d + i * (n + 1) + j, d + i * (n + 1) + j + 1, d + (i + 1) * (n + 1) + j + 1, d + (i + 1) * (n + 1) + j)); e = lambda ii, jj: ((jj / n if k % 2 == 0 else 1 - jj / n), max(0.0, (z0 + (z1 - z0) * ii / n) / z1)); uv += [e(i, j), e(i, j + 1), e(i + 1, j + 1), e(i + 1, j)]
-    d = len(V); V += [(haut * (j / 8 * 2 - 1), haut * (i / 8 * 2 - 1), z1) for i in range(9) for j in range(9)]
-    for i in range(8):
-        for j in range(8): F.append((d + i * 9 + j, d + i * 9 + j + 1, d + (i + 1) * 9 + j + 1, d + (i + 1) * 9 + j)); uv += [(0.1 + j / 14, 0.1 + i / 14), (0.1 + (j + 1) / 14, 0.1 + i / 14), (0.1 + (j + 1) / 14, 0.1 + (i + 1) / 14), (0.1 + j / 14, 0.1 + (i + 1) / 14)]
+    d = len(V); V += [(haut * (j / n * 2 - 1), haut * (i / n * 2 - 1), z1) for i in range(n + 1) for j in range(n + 1)]; g = lambda j, i: (0.1 + j / n * 0.57, 0.1 + i / n * 0.57)          # même pas que les côtés : l'arête reste fermée
+    for i in range(n):
+        for j in range(n): F.append((d + i * (n + 1) + j, d + i * (n + 1) + j + 1, d + (i + 1) * (n + 1) + j + 1, d + (i + 1) * (n + 1) + j)); uv += [g(j, i), g(j + 1, i), g(j + 1, i + 1), g(j, i + 1)]
     o = objet("borne", V, F, [m, m1], uv=uv); o.data.polygons.foreach_set("material_index", [int(i < n * n) for i in range(len(F))]); w = o.modifiers.new("souder", "WELD"); w.merge_threshold = 0.0005; b = o.modifiers.new("aretes", "BEVEL"); b.width = 0.009; b.segments = 3; b.limit_method = "ANGLE"; b.angle_limit = 0.7
     t = bpy.data.textures.new("grain", "CLOUDS"); t.noise_scale = 0.018; t.noise_depth = 4; d = o.modifiers.new("grain", "DISPLACE"); d.texture = t; d.strength = 0.0028; d.texture_coords = "LOCAL"; t2 = bpy.data.textures.new("bosses", "CLOUDS"); t2.noise_scale = 0.09; d = o.modifiers.new("bosses", "DISPLACE"); d.texture = t2; d.strength = 0.007; d.texture_coords = "LOCAL"
-    fer = tour("fer", [(0.0060, 0.27), (0.0062, 0.322), (0.0052, 0.330)], matiere("rouille", (0.115, 0.050, 0.024), 0.9, 0.25), 14); fer.parent = o; return o                                      # la pointe se pose à z = 0,330
+    ro = matiere("rouille", (0.115, 0.050, 0.024), 0.88, 0.15); N, L = ro.node_tree.nodes, ro.node_tree.links; q = N.new("ShaderNodeTexNoise"); q.inputs["Scale"].default_value = 260; q.inputs["Detail"].default_value = 6; q.inputs["Roughness"].default_value = 0.7; c = N.new("ShaderNodeTexCoord"); L.new(c.outputs["Object"], q.inputs[0]); e = N.new("ShaderNodeValToRGB"); e.color_ramp.elements[0].position, e.color_ramp.elements[1].position = 0.32, 0.68; e.color_ramp.elements[0].color = (0.035, 0.016, 0.010, 1); e.color_ramp.elements[1].color = (0.290, 0.115, 0.042, 1); L.new(q.outputs[0], e.inputs[0]); L.new(e.outputs[0], N["Principled BSDF"].inputs["Base Color"]); b = N.new("ShaderNodeBump"); b.inputs["Strength"].default_value = 0.9; b.inputs["Distance"].default_value = 0.0012; L.new(q.outputs[0], b.inputs["Height"]); L.new(b.outputs[0], N["Principled BSDF"].inputs["Normal"])          # fer rouillé, grenu
+    fer = tour("fer", [(0.0056, 0.27), (0.0058, 0.290), (0.0054, 0.305), (0.0059, 0.318), (0.0056, 0.326), (0.0042, 0.330)], ro, 18); fer.parent = o; return o                                      # la pointe se pose à z = 0,330
 
 
 # ---------- l'homme

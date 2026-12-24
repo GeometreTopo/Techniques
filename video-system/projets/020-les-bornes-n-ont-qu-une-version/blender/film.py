@@ -72,11 +72,11 @@ def p5():
 def p6():
     c = Chemin(1, 2, 12.0)
     def cam(t): P = c.lieu(t); return cadrer(t, P + c.n * 2.55 - c.u * (0.25 - 0.12 * t) + Vector((0, 0, 1.28)), P + Vector((0, 0, 1.15)), 34, 2.4, P + Vector((0, 0, 1.2)), 6.0, 1.4)
-    return dict(duree=2.8, proche=(*(B[1] + c.u * 13.5).to_2d(), 2.6), vides=[tuple((B[1] + c.u * x + c.n * 2.98).to_2d()) + (0.52,) for x in np.arange(10.6, 16.8, 0.35)], jeu=lambda A, f, t: c.image(A, f, t), cam=cam, ev=0.30)
+    return dict(duree=2.8, proche=(*(B[1] + c.u * 13.5).to_2d(), 2.6), vides=[tuple((B[1] + c.u * x + c.n * 2.98).to_2d()) + (0.62,) for x in np.arange(10.6, 16.8, 0.35)], jeu=lambda A, f, t: c.image(A, f, t), cam=cam, ev=0.30)
 def p7():
     m = Marche(2, 0.95, 1.2); L = rep(2)
     def cam(t): return cadrer(t, L @ Vector((0.40, -0.44, 0.47)), L @ Vector((0.0, 0.0, 0.345)), 50, 2.0, L @ Vector((0, 0, 0.335)), 7.0, 0.35)
-    return dict(duree=1.6, proche=(*B[2].to_2d(), 1.6), vides=[(L @ Vector((0.4, -0.44, 0))).to_2d().to_tuple() + (0.5,)], jeu=lambda A, f, t: m.image(A, f, t), cam=cam, ev=0.30)
+    return dict(duree=1.6, proche=(*B[2].to_2d(), 1.6), vides=[(L @ Vector((0.4, -0.44, 0))).to_2d().to_tuple() + (0.5,)], jeu=lambda A, f, t: m.image(A, f, t), cam=cam, ev=0.65)
 def p8():
     L = rep(3); c = J.Clip("crouch_idle", "static"); R = L @ J.PLACE
     def jeu(A, f, t):
@@ -84,9 +84,9 @@ def p8():
     def cam(t): u = t / 2.8; return cadrer(t, L @ Vector((-0.80 + 0.06 * u, -0.52 + 0.04 * u, 0.52)), L @ Vector((0.02, 0.10, 0.27)), 38, 2.5, L @ Vector((0, 0, 0.30)), 8.0, 0.7)
     return dict(duree=2.6, proche=(*B[3].to_2d(), 1.8), vides=[(L @ Vector((-0.7, -0.45, 0))).to_2d().to_tuple() + (0.6,)], jeu=jeu, cam=cam, ev=0.30)
 def p9():
-    m = Marche(3, 0.0, 1.2); C = sum(B, Vector()) / 4; a = B[3] + Vector((0.5, -0.4, 7.0)); b = Vector((C.x, C.y - 6.5, 47.0))
+    m = Marche(3, 0.0, 1.2); C = sum(B, Vector()) / 4; a = B[3] + Vector((0.35, -0.35, 4.8)); b = Vector((C.x, C.y - 6.5, 47.0))
     def cam(t):
-        u = doux(t / 3.9) ** 1.15; z = 7.0 * (47.0 / 7.0) ** u; w = (z - 7.0) / 40.0; P = Vector((mel(a.x, b.x, w), mel(a.y, b.y, w), z + 0.5 * max(0, t - 3.9))); return dict(pos=P + tremble(t, 9, 2.0), vise=None, cap=math.radians(-24 * (1 - doux(t / 4.4))), lens=24, f=None, net=None, roulis=0)
+        u = doux(t / 3.9) ** 1.15; z = 4.8 * (47.0 / 4.8) ** u; w = (z - 4.8) / 42.2; P = Vector((mel(a.x, b.x, w), mel(a.y, b.y, w), z + 0.5 * max(0, t - 3.9))); return dict(pos=P + tremble(t, 9, 2.0), vise=None, cap=math.radians(-24 * (1 - doux(t / 4.4))), lens=24, f=None, net=None, roulis=0)
     return dict(duree=5.8, proche=(*B[3].to_2d(), 3.0), vides=[], jeu=lambda A, f, t: m.image(A, f, 1.2 + t, tape=0), cam=cam, ev=-0.05)
 PLANS = dict(zip(range(1, 10), (p1, p2, p3, p4, p5, p6, p7, p8, p9)))
 
