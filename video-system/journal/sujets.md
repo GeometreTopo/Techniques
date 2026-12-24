@@ -2,6 +2,9 @@
 
 Classés par intérêt. Un sujet sort de la liste quand sa vidéo est programmée. **« À vérifier » se lit à la source avant d'écrire une ligne de script.**
 
+**Dates limites** : la 017 (fêtes) doit être en ligne sur les trois comptes avant le 31 décembre 2026 ; à contrôler la nuit du 25. Le sujet 6 aussi parle des fêtes : au plus
+tard le 31 décembre, sinon l'abandonner.
+
 ## Prêts à travailler
 1. **Le bornage coûte deux fois moins cher au-delà de 5 000 m² en ville** (loi de finances 2026, article 33). Exemple officiel : pour 3 hectares, le droit était passé de 150 000 à
    1 300 000 FCFA ; avec 2 500 FCFA l'are au lieu de 5 000, il retombe à 675 000 FCFA (notre calcul : 50 000 + 250 ares × 2 500).

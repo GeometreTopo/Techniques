@@ -57,6 +57,8 @@ Une vidéo refusée se corrige. Si la correction n'aboutit pas dans la nuit, on 
 ## 6. Programmer (10 min)
 - **Une vidéo par jour, le même jour sur les trois plateformes** : premier jour sans vidéo sur Facebook et Instagram. Un sujet d'actualité prend le jour le plus proche ; la vidéo qui
   s'y trouvait, si elle est de nous et intemporelle, recule d'autant.
+- **Un sujet de saison a une date limite** (le propriétaire, 24 décembre : la vidéo des fêtes « doit absolument partir avant janvier 2027 ») : il passe devant les autres et sort
+  avant la fin de la saison sur les trois comptes. Si un réseau échoue, la republier avant cette date. Date passée : abandonner le sujet.
 - **Heure** : 18 h (les sorties du soir font le plus de vues), 7 h le samedi. À revoir chaque mois avec `statistiques.py`.
 - Marche à suivre : `docs/PUBLICATION.md`, « Programmer une nouvelle vidéo ». Sur TikTok, la nouvelle vidéo prend la place de l'ancienne vidéo du jour, qui passe au premier jour
   libre après la dernière ; mettre `tiktok/calendrier.json` à jour.
