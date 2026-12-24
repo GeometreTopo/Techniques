@@ -113,12 +113,23 @@ class MoteurStudio:
         self._lire()
         x, sr = sf.read(f, dtype="float32"); os.remove(f)
         if x.ndim > 1: x = x.mean(axis=1)
-        return torch.from_numpy(x).unsqueeze(0)
+        return torch.from_numpy(nettoyer(x, sr)).unsqueeze(0)
 
     def fermer(self):
         if self.p.poll() is None: self.p.stdin.close(); self.p.wait(timeout=60)
         try: os.rmdir(self.dossier)                  # dossier des prises, vide à ce stade
         except OSError: pass
+
+
+def nettoyer(x, sr):
+    """Les moteurs de VoiceStudio laissent un ronflement sous 80 Hz (-46 dB, voix E) et jusqu'à 0,5 s de vide avant la phrase,
+    que la transcription compte dans le premier mot : on retire les deux."""
+    import numpy as np
+    from scipy.signal import butter, sosfiltfilt
+    x = sosfiltfilt(butter(4, 85, "highpass", fs=sr, output="sos"), x).astype(np.float32)
+    pas = int(0.01 * sr)
+    e = np.sqrt(np.mean(x[:len(x) // pas * pas].reshape(-1, pas) ** 2, axis=1))
+    return x[max(0, int(np.argmax(e > 0.05 * np.percentile(e, 95))) - 4) * pas:]
 
 
 def ouvrir(moteur, reference, texte_reference, a):

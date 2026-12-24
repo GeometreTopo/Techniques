@@ -1,5 +1,6 @@
 """014 · bande-son du film : voix, musique et bruitages posés sur l'image -> audio/mixage.mp3 (« mixage » du storyboard).
 
+  python3 projets/014-un-piege-ne-se-voit-pas/bande_son.py caler        après un changement de voix : les coupes tombent sur un temps
   python3 projets/014-un-piege-ne-se-voit-pas/bande_son.py chrono       instants des scènes et des mots (chrono.json)
   bash projets/014-un-piege-ne-se-voit-pas/sons.sh                      bruitages (earshot, calculés, sans enregistrement tiers)
   ~/lemo-opuscar/.venv/bin/python projets/014-…/bande_son.py mix        mixage (instruments CC0 : VCSL, FreePats, Karoryfer)
@@ -19,6 +20,23 @@ def chrono():
                                              "mots": [[rendu.normalise(m), round(s["_debut"] + a, 3), round(s["_debut"] + b, 3)] for m, a, b in s["_mots"] if rendu.normalise(m)]}
                                             for s in v.scenes]}, open(CHRONO, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     for i, s in enumerate(v.scenes): print(f"{i + 1:2d}  {s['_debut']:6.2f}  {s['_duree']:5.2f}")
+
+
+def caler():
+    """Refait les « pause » du storyboard : chaque scène commence sur un temps (0,6 s) ou un demi-temps de la musique."""
+    sys.path.insert(0, os.path.join(P, "..", "..", "moteur"))
+    import rendu
+    f = os.path.join(P, "storyboard.json"); sb = json.load(open(f, encoding="utf-8")); S = sb["scenes"]
+    mini = {1: 0.25, 4: 0.35, 7: 0.3, 8: 0.2, 9: 0.2, 10: 0.75, 12: 0.9}        # respiration voulue après la scène
+    mot = lambda v, i, m: next(v.scenes[i - 1]["_debut"] + a for w, a, _ in v.scenes[i - 1]["_mots"] if rendu.normalise(w) == m)
+    zero, droit = (lambda v: 0.0), (lambda v: mot(v, 8, "droit") + 0.12)        # d'où l'on compte les temps
+    regles = [(i, zero, 0.3) for i in range(1, 8)] + [(i, droit, 0.6) for i in (8, 9, 10)] + [
+        (11, lambda v: v.scenes[10]["_debut"], 0.3), (12, lambda v: mot(v, 12, "metier") - 0.42, 0.6), (13, lambda v: v.scenes[12]["_debut"] + 0.42, 0.3)]
+    for i, origine, temps in regles:
+        S[i - 1]["pause"] = mini.get(i, 0.0); json.dump(sb, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        v = rendu.Video(P); s = v.scenes[i - 1]; fin = s["_debut"] + s["_duree"] - origine(v)
+        S[i - 1]["pause"] = round(mini.get(i, 0.0) + math.ceil(fin / temps - 1e-6) * temps - fin, 3)
+    json.dump(sb, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 def mix():
@@ -145,4 +163,4 @@ def mix():
     o.finir([(os.path.join(P, s["voix"][0]), s["voix"][1]) for s in C["scenes"] if s["voix"]], [(s["debut"], s["duree"]) for s in C["scenes"]], os.path.join(P, "audio", "mixage.mp3"))
 
 
-if __name__ == "__main__": {"chrono": chrono, "mix": mix}[sys.argv[1]]()
+if __name__ == "__main__": {"caler": caler, "chrono": chrono, "mix": mix}[sys.argv[1]]()

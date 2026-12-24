@@ -1,0 +1,724 @@
+{
+"words": [
+{
+"text": "Un",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "terrain",
+"start": 0.1,
+"end": 0.3
+},
+{
+"text": "se",
+"start": 0.3,
+"end": 0.46
+},
+{
+"text": "voit.",
+"start": 0.46,
+"end": 0.7
+},
+{
+"text": "Un",
+"start": 1.12,
+"end": 1.6
+},
+{
+"text": "piège,",
+"start": 1.6,
+"end": 2.0
+},
+{
+"text": "non.",
+"start": 2.02,
+"end": 2.32
+},
+{
+"text": "L'argent",
+"start": 2.7,
+"end": 3.46
+},
+{
+"text": "ne",
+"start": 3.46,
+"end": 3.64
+},
+{
+"text": "suffit",
+"start": 3.64,
+"end": 4.04
+},
+{
+"text": "pas.",
+"start": 4.04,
+"end": 4.22
+},
+{
+"text": "La",
+"start": 4.46,
+"end": 4.94
+},
+{
+"text": "confiance,",
+"start": 4.94,
+"end": 5.3
+},
+{
+"text": "encore",
+"start": 5.6,
+"end": 6.08
+},
+{
+"text": "moins.",
+"start": 6.08,
+"end": 6.4
+},
+{
+"text": "Et",
+"start": 6.5,
+"end": 6.92
+},
+{
+"text": "quatre",
+"start": 6.92,
+"end": 7.2
+},
+{
+"text": "bornes",
+"start": 7.2,
+"end": 7.6
+},
+{
+"text": "ne",
+"start": 7.6,
+"end": 7.68
+},
+{
+"text": "font",
+"start": 7.68,
+"end": 7.82
+},
+{
+"text": "pas",
+"start": 7.82,
+"end": 8.02
+},
+{
+"text": "un",
+"start": 8.02,
+"end": 8.18
+},
+{
+"text": "propriétaire.",
+"start": 8.18,
+"end": 8.92
+},
+{
+"text": "Un",
+"start": 9.34,
+"end": 9.66
+},
+{
+"text": "même",
+"start": 9.66,
+"end": 9.9
+},
+{
+"text": "terrain",
+"start": 9.9,
+"end": 10.24
+},
+{
+"text": "peut",
+"start": 10.24,
+"end": 10.46
+},
+{
+"text": "être",
+"start": 10.46,
+"end": 10.68
+},
+{
+"text": "vendu",
+"start": 10.68,
+"end": 11.12
+},
+{
+"text": "trois",
+"start": 11.12,
+"end": 11.3
+},
+{
+"text": "fois.",
+"start": 11.3,
+"end": 11.54
+},
+{
+"text": "Un",
+"start": 11.88,
+"end": 12.36
+},
+{
+"text": "titre",
+"start": 12.36,
+"end": 12.64
+},
+{
+"text": "peut",
+"start": 12.64,
+"end": 12.86
+},
+{
+"text": "être",
+"start": 12.86,
+"end": 13.1
+},
+{
+"text": "retiré.",
+"start": 13.1,
+"end": 13.74
+},
+{
+"text": "Et",
+"start": 13.92,
+"end": 14.4
+},
+{
+"text": "la",
+"start": 14.4,
+"end": 14.48
+},
+{
+"text": "dette,",
+"start": 14.48,
+"end": 14.78
+},
+{
+"text": "elle,",
+"start": 14.84,
+"end": 15.12
+},
+{
+"text": "reste.",
+"start": 15.18,
+"end": 15.68
+},
+{
+"text": "On",
+"start": 16.08,
+"end": 16.56
+},
+{
+"text": "vous",
+"start": 16.56,
+"end": 16.66
+},
+{
+"text": "presse",
+"start": 16.66,
+"end": 17.14
+},
+{
+"text": "Le",
+"start": 17.2,
+"end": 17.74
+},
+{
+"text": "prix",
+"start": 17.74,
+"end": 17.96
+},
+{
+"text": "est",
+"start": 17.96,
+"end": 18.08
+},
+{
+"text": "trop",
+"start": 18.08,
+"end": 18.26
+},
+{
+"text": "beau",
+"start": 18.26,
+"end": 18.44
+},
+{
+"text": "On",
+"start": 18.56,
+"end": 19.0
+},
+{
+"text": "fera",
+"start": 19.0,
+"end": 19.2
+},
+{
+"text": "les",
+"start": 19.2,
+"end": 19.38
+},
+{
+"text": "papiers",
+"start": 19.38,
+"end": 19.72
+},
+{
+"text": "après",
+"start": 19.72,
+"end": 19.9
+},
+{
+"text": "Arrêtez",
+"start": 20.16,
+"end": 20.76
+},
+{
+"text": "tout",
+"start": 20.76,
+"end": 20.94
+},
+{
+"text": "Avant",
+"start": 21.6,
+"end": 21.84
+},
+{
+"text": "de",
+"start": 21.84,
+"end": 21.96
+},
+{
+"text": "payer,",
+"start": 21.96,
+"end": 22.1
+},
+{
+"text": "trois",
+"start": 22.28,
+"end": 22.46
+},
+{
+"text": "portes.",
+"start": 22.46,
+"end": 22.96
+},
+{
+"text": "Le",
+"start": 23.3,
+"end": 23.78
+},
+{
+"text": "cadastre",
+"start": 23.78,
+"end": 24.2
+},
+{
+"text": "dit",
+"start": 24.2,
+"end": 24.44
+},
+{
+"text": "où",
+"start": 24.44,
+"end": 24.72
+},
+{
+"text": "La",
+"start": 24.92,
+"end": 25.42
+},
+{
+"text": "conservation",
+"start": 25.42,
+"end": 25.84
+},
+{
+"text": "foncière",
+"start": 25.84,
+"end": 26.56
+},
+{
+"text": "dit",
+"start": 26.56,
+"end": 26.74
+},
+{
+"text": "à",
+"start": 26.74,
+"end": 26.88
+},
+{
+"text": "qui",
+"start": 26.88,
+"end": 27.14
+},
+{
+"text": "Et",
+"start": 27.24,
+"end": 27.5
+},
+{
+"text": "ce",
+"start": 27.5,
+"end": 27.54
+},
+{
+"text": "qu'on",
+"start": 27.54,
+"end": 27.78
+},
+{
+"text": "vous",
+"start": 27.78,
+"end": 27.9
+},
+{
+"text": "cache",
+"start": 27.9,
+"end": 28.14
+},
+{
+"text": "Le",
+"start": 28.42,
+"end": 29.08
+},
+{
+"text": "notaire",
+"start": 29.08,
+"end": 29.46
+},
+{
+"text": "dresse",
+"start": 29.46,
+"end": 29.72
+},
+{
+"text": "l'acte.",
+"start": 29.72,
+"end": 30.22
+},
+{
+"text": "Sans",
+"start": 30.52,
+"end": 31.02
+},
+{
+"text": "lui,",
+"start": 31.02,
+"end": 31.26
+},
+{
+"text": "la",
+"start": 31.36,
+"end": 31.62
+},
+{
+"text": "vente",
+"start": 31.62,
+"end": 31.84
+},
+{
+"text": "est",
+"start": 31.84,
+"end": 31.98
+},
+{
+"text": "nulle.",
+"start": 31.98,
+"end": 32.28
+},
+{
+"text": "Pas",
+"start": 32.5,
+"end": 33.0
+},
+{
+"text": "de",
+"start": 33.0,
+"end": 33.06
+},
+{
+"text": "titre,",
+"start": 33.06,
+"end": 33.42
+},
+{
+"text": "il",
+"start": 33.56,
+"end": 33.98
+},
+{
+"text": "s'obtient",
+"start": 33.98,
+"end": 34.48
+},
+{
+"text": "en",
+"start": 34.48,
+"end": 34.8
+},
+{
+"text": "six",
+"start": 34.8,
+"end": 35.02
+},
+{
+"text": "étapes.",
+"start": 35.02,
+"end": 35.54
+},
+{
+"text": "Inscrit",
+"start": 36.06,
+"end": 36.56
+},
+{
+"text": "au",
+"start": 36.56,
+"end": 36.64
+},
+{
+"text": "livre",
+"start": 36.64,
+"end": 36.82
+},
+{
+"text": "foncier,",
+"start": 36.82,
+"end": 37.28
+},
+{
+"text": "votre",
+"start": 37.48,
+"end": 38.08
+},
+{
+"text": "droit",
+"start": 38.08,
+"end": 38.42
+},
+{
+"text": "s'impose",
+"start": 38.42,
+"end": 38.92
+},
+{
+"text": "à",
+"start": 38.92,
+"end": 39.0
+},
+{
+"text": "tous.",
+"start": 39.0,
+"end": 39.18
+},
+{
+"text": "Ensuite,",
+"start": 39.78,
+"end": 40.28
+},
+{
+"text": "gardez",
+"start": 40.3,
+"end": 40.66
+},
+{
+"text": "l'œil.",
+"start": 40.66,
+"end": 40.92
+},
+{
+"text": "Une",
+"start": 40.94,
+"end": 41.24
+},
+{
+"text": "borne,",
+"start": 41.24,
+"end": 41.66
+},
+{
+"text": "ça",
+"start": 41.68,
+"end": 42.08
+},
+{
+"text": "se",
+"start": 42.08,
+"end": 42.18
+},
+{
+"text": "déplace.",
+"start": 42.18,
+"end": 42.58
+},
+{
+"text": "Puis",
+"start": 43.06,
+"end": 43.56
+},
+{
+"text": "bâtissez",
+"start": 43.56,
+"end": 43.94
+},
+{
+"text": "juste,",
+"start": 43.94,
+"end": 44.26
+},
+{
+"text": "au",
+"start": 44.44,
+"end": 44.68
+},
+{
+"text": "bon",
+"start": 44.68,
+"end": 44.84
+},
+{
+"text": "endroit,",
+"start": 44.84,
+"end": 45.12
+},
+{
+"text": "sur",
+"start": 45.3,
+"end": 45.62
+},
+{
+"text": "la",
+"start": 45.62,
+"end": 45.74
+},
+{
+"text": "vraie",
+"start": 45.74,
+"end": 45.96
+},
+{
+"text": "pente.",
+"start": 45.96,
+"end": 46.2
+},
+{
+"text": "Vous",
+"start": 46.6,
+"end": 47.1
+},
+{
+"text": "ne",
+"start": 47.1,
+"end": 47.22
+},
+{
+"text": "voyez",
+"start": 47.22,
+"end": 47.46
+},
+{
+"text": "pas",
+"start": 47.46,
+"end": 47.7
+},
+{
+"text": "le",
+"start": 47.7,
+"end": 47.82
+},
+{
+"text": "piège",
+"start": 47.82,
+"end": 48.22
+},
+{
+"text": "Le",
+"start": 48.28,
+"end": 48.78
+},
+{
+"text": "voir,",
+"start": 48.78,
+"end": 49.06
+},
+{
+"text": "c'est",
+"start": 49.28,
+"end": 50.22
+},
+{
+"text": "notre",
+"start": 50.22,
+"end": 50.34
+},
+{
+"text": "métier.",
+"start": 50.34,
+"end": 50.8
+},
+{
+"text": "Géomètre",
+"start": 51.52,
+"end": 52.02
+},
+{
+"text": "Topo",
+"start": 52.02,
+"end": 52.42
+},
+{
+"text": "vérifie",
+"start": 52.42,
+"end": 52.86
+},
+{
+"text": "votre",
+"start": 52.86,
+"end": 53.04
+},
+{
+"text": "terrain",
+"start": 53.04,
+"end": 53.48
+},
+{
+"text": "et",
+"start": 53.48,
+"end": 53.9
+},
+{
+"text": "suit",
+"start": 53.9,
+"end": 54.12
+},
+{
+"text": "votre",
+"start": 54.12,
+"end": 54.32
+},
+{
+"text": "projet.",
+"start": 54.32,
+"end": 54.7
+},
+{
+"text": "Contactez-nous",
+"start": 55.46,
+"end": 56.08
+},
+{
+"text": "sur",
+"start": 56.08,
+"end": 56.32
+},
+{
+"text": "WhatsApp.",
+"start": 56.32,
+"end": 56.6
+}
+]
+}

@@ -127,6 +127,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/illustrations.py`, `installer-agrandissement.sh` | Illustrations du propriétaire : découpe d'une planche, voile blanc retiré, agrandissement ×4 (Real-ESRGAN anime 6B, CPU, environnement à part), copies quadrillées pour relever les coordonnées |
 | `video-system/moteur/images_ia.py`, `installer-images-ia.sh` | Images générées (Qwen-Image, Apache 2.0, local, sur processeur) pour illustrer les détails des scènes : `docs/IMAGES-IA.md` |
 | `video-system/docs/PLUGINS.md`, `.claude/settings.json`, `installer-plugins.sh` | Plugins et outils tiers : ce qui est installé, l'analyse SkillSpector, les précautions |
+| `video-system/moteur/video_ia.py`, `docs/VIDEO-IA.md` | Vidéo générée par des modèles libres (NVIDIA Cosmos 3, LTX-2.5) sur les serveurs gratuits de Hugging Face : comparatif avec Kling, licences, quota, règles |
 | `video-system/moteur/medias.py` | Prépare les vidéos et photos du propriétaire (recette `medias/recette.json` : extraits, recadrage sans visage, stabilisation, étalonnage) et leurs planches de contrôle |
 | `video-system/moteur/plan_pdf.py` | Plan topographique PDF → géométrie anonymisée (`medias/plan-courbes.json`) : courbes, parcelle, bornes, bâtiment ; aucun texte ni nom ni coordonnée géoréférencée |
 | `video-system/moteur/publier.py`, `test_publications.py` | Publication Facebook (API Meta) et secours Instagram (`--rattrapage`) : vérification des comptes visés, copie aux spécifications Meta, brouillon, programmation, suivi dans `projets/<p>/publications.json` |
@@ -253,8 +254,12 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   blanc gras + italique jaune ; Fad Edits : mots un à un, mot qui s'ouvre sur des images, rectangle qui devient un mot).
   68 s. Effet signature : le mot TERRAIN debout au soleil, dont l'ombre dit PIÈGE. Chaque phrase porte un seul message, aucun
   n'est répété. Voix `pere-age` (celle de la 012, validée), musique et bruitages originaux (`bande_son.py`, `sons.sh`).
-  Il a aussi demandé le recensement des commandes « / » utiles : `docs/PLUGINS.md`. **En attente de son avis** : ne pas la
-  programmer avant qu'il le dise (prochaine place : samedi 9 janvier).
+  Il a aussi demandé le recensement des commandes « / » utiles : `docs/PLUGINS.md`.
+  Son avis du 24 décembre : **« 014 est mieux »** (que la 015), « utilise un peu la voix E pour voir ce que ça donne ». Essai complet dans
+  `014-un-piege-ne-se-voit-pas-voix-e/` : même film, voix E (`voxcpm-femme`), images et musique recalées (`bande_son.py caler`), 63 s.
+  La version grand-papa reste intacte. **En attente de son choix de voix** : ne pas la programmer avant qu'il le dise (prochaine
+  place : samedi 9 janvier). Si la voix grand-papa est choisie, réaligner d'abord la voix (`voix.py aligner`) et refaire le rendu : ses mots
+  dits après une pause arrivent à l'écran 0,2 à 0,5 s trop tôt (corrigé dans l'outil depuis).
 - `015-le-piege-bande-annonce` (23 décembre 2026) : « Connecte-toi à Kling AI et Fish Audio, Blender en ligne, fais des recherches
   pour les meilleures vidéos cinéma et mets en application », avec deux références (*The Triangle of Editing* ; *How does animation
   work?*). **Bande-annonce de 28 s en 24 i/s**, avec ses images de terrain (004 et vidéos 1080p de sa Page) et des sols en 3D
@@ -262,9 +267,14 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   ARRÊTEZ TOUT est marqué sur la route, la vraie borne glisse sous la canne, le chantier passe du croquis au réel, GÉOMÈTRE TOPO
   sort de terre. Montée par `film.py` et `bande_son.py` (calage commun `audio/calage.json`), pas par `rendu.py`.
   **Voix du Nord** à sa demande (« Utilise la nouvelle voix pour cette vidéo »), 50 mots sur 50. « Géomètre Topo » se dit mal en début
-  de phrase avec cette voix : faire dire « Chez Géomètre Topo : Géomètre Topo… » et couper. **En attente de son avis**, non programmée.
-  **Kling et Fish Audio** : un seul connecteur officiel (`https://api.fish.audio/mcp`), à relier avec son compte. Gratuit : usage
-  personnel, sans vidéo. Pour publier : 15 $ par mois. Kling en direct interdit l'usage commercial sans accord écrit. **Blender en
+  de phrase avec cette voix : faire dire « Chez Géomètre Topo : Géomètre Topo… » et couper. Il lui préfère la 014 (24 décembre) :
+  non programmée.
+  **Kling et Fish Audio** : un seul connecteur officiel (`https://api.fish.audio/mcp`), **relié par lui le 24 décembre 2026** (offre
+  gratuite : 8 000 crédits par mois, usage personnel ; un devis Kling est refusé sans l'offre Plus, 15 $ par mois). Kling en direct
+  interdit l'usage commercial sans accord écrit. À sa demande, trois voix de femme anglaise « très douce et percutante » lui ont été
+  envoyées (voix officielles Fish, `s3-pro`, 317 crédits chacune) : Rhona `3ddbbc599bc14f25b8e7430679737357`, Briony
+  `10b2254869cf4340bdb801928e2fc88e`, Margaret `22220edad3e748d386b68377ae0fe0f2`. Dans ce catalogue public, ne prendre que des voix
+  officielles ou sous licence : d'autres copient des célébrités. **Alternative libre à Kling et Higgsfield** : `docs/VIDEO-IA.md`. **Blender en
   ligne** : Higgsfield (`https://mcp.higgsfield.ai/mcp`), payant ; le nôtre tourne sur le serveur (`docs/CINEMA.md`).
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.

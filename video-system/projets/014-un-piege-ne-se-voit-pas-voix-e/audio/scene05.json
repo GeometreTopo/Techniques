@@ -1,0 +1,124 @@
+{
+ "mots": [
+  {
+   "mot": "Avant",
+   "debut": 0.06,
+   "fin": 0.195
+  },
+  {
+   "mot": "de",
+   "debut": 0.195,
+   "fin": 0.315
+  },
+  {
+   "mot": "payer,",
+   "debut": 0.315,
+   "fin": 0.455
+  },
+  {
+   "mot": "trois",
+   "debut": 0.635,
+   "fin": 0.815
+  },
+  {
+   "mot": "portes.",
+   "debut": 0.815,
+   "fin": 1.349
+  },
+  {
+   "mot": "Le",
+   "debut": 2.106,
+   "fin": 2.156
+  },
+  {
+   "mot": "cadastre",
+   "debut": 2.216,
+   "fin": 2.555
+  },
+  {
+   "mot": "dit",
+   "debut": 2.555,
+   "fin": 2.795
+  },
+  {
+   "mot": "où.",
+   "debut": 2.795,
+   "fin": 3.331
+  },
+  {
+   "mot": "La",
+   "debut": 3.662,
+   "fin": 3.775
+  },
+  {
+   "mot": "conservation",
+   "debut": 3.775,
+   "fin": 4.195
+  },
+  {
+   "mot": "foncière",
+   "debut": 4.195,
+   "fin": 4.915
+  },
+  {
+   "mot": "dit",
+   "debut": 4.915,
+   "fin": 5.095
+  },
+  {
+   "mot": "à",
+   "debut": 5.095,
+   "fin": 5.235
+  },
+  {
+   "mot": "qui,",
+   "debut": 5.235,
+   "fin": 5.613
+  },
+  {
+   "mot": "et",
+   "debut": 5.799,
+   "fin": 5.855
+  },
+  {
+   "mot": "ce",
+   "debut": 5.91,
+   "fin": 5.91
+  },
+  {
+   "mot": "qu'on",
+   "debut": 5.895,
+   "fin": 6.135
+  },
+  {
+   "mot": "vous",
+   "debut": 6.135,
+   "fin": 6.255
+  },
+  {
+   "mot": "cache.",
+   "debut": 6.255,
+   "fin": 6.752
+  },
+  {
+   "mot": "Le",
+   "debut": 7.432,
+   "fin": 7.482
+  },
+  {
+   "mot": "notaire",
+   "debut": 7.542,
+   "fin": 7.815
+  },
+  {
+   "mot": "dresse",
+   "debut": 7.815,
+   "fin": 8.075
+  },
+  {
+   "mot": "l'acte.",
+   "debut": 8.075,
+   "fin": 8.554
+  }
+ ]
+}

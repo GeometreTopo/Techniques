@@ -1,0 +1,49 @@
+{
+ "mots": [
+  {
+   "mot": "Pas",
+   "debut": 0.06,
+   "fin": 0.11
+  },
+  {
+   "mot": "de",
+   "debut": 0.17,
+   "fin": 0.17
+  },
+  {
+   "mot": "titre",
+   "debut": 0.164,
+   "fin": 0.759
+  },
+  {
+   "mot": "?",
+   "debut": 0.759,
+   "fin": 0.954
+  },
+  {
+   "mot": "Il",
+   "debut": 0.954,
+   "fin": 1.084
+  },
+  {
+   "mot": "s'obtient,",
+   "debut": 1.084,
+   "fin": 1.658
+  },
+  {
+   "mot": "en",
+   "debut": 1.782,
+   "fin": 1.832
+  },
+  {
+   "mot": "six",
+   "debut": 1.899,
+   "fin": 2.124
+  },
+  {
+   "mot": "étapes.",
+   "debut": 2.124,
+   "fin": 2.646
+  }
+ ]
+}

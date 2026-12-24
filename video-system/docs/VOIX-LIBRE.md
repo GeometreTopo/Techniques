@@ -235,6 +235,15 @@ en mode serveur, sur 4 cœurs, dans un dossier à part (la 012 programmée garde
   la 012, et 0,876 pour la copie Qwen de la voix D (phrase de 2 s). Pour comparaison, les voix D et E, deux femmes
   différentes, ne se ressemblent qu'à 0,76.
 
+**Film de 63 s avec la voix E (014, 24 décembre 2026)** : 14 phrases, 144 mots sur 144, une prise chacune en 13 min.
+- **Ronflement** : VoxCPM2 laisse un bruit grave (50 à 80 Hz, −46 dB) et jusqu'à 0,5 s de vide avant la phrase.
+  `voix_libre.py` les retire (`nettoyer`) : le fond passe de −29 à −49 dB sous la voix.
+- **Débit** : la voix E enchaîne les phrases d'une même scène avec 0,2 à 0,4 s de pause. Pour un film, porter les pauses entre
+  phrases à 0,45-0,75 s, sinon les titres n'ont pas le temps de se lire.
+- **Mot après une pause** : Whisper compte la pause dans le mot qui suit (jusqu'à 0,7 s d'avance à l'écran). `voix.py aligner`
+  recale ces mots sur la fin du silence mesuré (contrôle : `python3 moteur/test_voix.py`).
+- « Un même… » en début de phrase s'est entendu « U même » avec la graine 1 : refait avec la graine 3 (`--scenes 3 --graine 3`).
+
 Sources : github.com/debpalash/VoiceStudio (README, LICENSE-NOTICE.md, docs/licensing/model-inventory.md),
 huggingface.co/k2-fsa/OmniVoice, huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, huggingface.co/openbmb/VoxCPM2.
 

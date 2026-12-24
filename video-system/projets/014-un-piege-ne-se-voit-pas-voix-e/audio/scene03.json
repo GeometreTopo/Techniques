@@ -1,0 +1,94 @@
+{
+ "mots": [
+  {
+   "mot": "Un",
+   "debut": 0.06,
+   "fin": 0.11
+  },
+  {
+   "mot": "même",
+   "debut": 0.17,
+   "fin": 0.287
+  },
+  {
+   "mot": "terrain",
+   "debut": 0.287,
+   "fin": 0.627
+  },
+  {
+   "mot": "peut",
+   "debut": 0.627,
+   "fin": 0.847
+  },
+  {
+   "mot": "être",
+   "debut": 0.847,
+   "fin": 1.067
+  },
+  {
+   "mot": "vendu",
+   "debut": 1.067,
+   "fin": 1.507
+  },
+  {
+   "mot": "trois",
+   "debut": 1.507,
+   "fin": 1.687
+  },
+  {
+   "mot": "fois.",
+   "debut": 1.687,
+   "fin": 2.079
+  },
+  {
+   "mot": "Un",
+   "debut": 2.692,
+   "fin": 2.747
+  },
+  {
+   "mot": "titre",
+   "debut": 2.802,
+   "fin": 3.027
+  },
+  {
+   "mot": "peut",
+   "debut": 3.027,
+   "fin": 3.247
+  },
+  {
+   "mot": "être",
+   "debut": 3.247,
+   "fin": 3.487
+  },
+  {
+   "mot": "retiré.",
+   "debut": 3.487,
+   "fin": 4.176
+  },
+  {
+   "mot": "Et",
+   "debut": 4.763,
+   "fin": 4.813
+  },
+  {
+   "mot": "la",
+   "debut": 4.873,
+   "fin": 4.873
+  },
+  {
+   "mot": "dette,",
+   "debut": 4.867,
+   "fin": 5.167
+  },
+  {
+   "mot": "elle,",
+   "debut": 5.227,
+   "fin": 5.665
+  },
+  {
+   "mot": "reste.",
+   "debut": 5.849,
+   "fin": 6.244
+  }
+ ]
+}

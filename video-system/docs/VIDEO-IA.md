@@ -1,0 +1,44 @@
+# Vidéo générée par des modèles libres (alternative à Kling et Higgsfield)
+
+Demande du propriétaire (24 décembre 2026) : trouver sur GitHub une alternative à Kling et Higgsfield, comparer, installer la
+meilleure et l'essayer. Outil : `moteur/video_ia.py`.
+
+```bash
+python3 moteur/video_ia.py "Slow cinematic crane shot over the building site…" sortie.mp4 --image depart.jpg
+python3 moteur/video_ia.py "…" sortie.mp4 --image depart.jpg --modele ltx --duree 4      # avec le son, 832 × 1472
+```
+
+## Comparatif (vérifié le 24 décembre 2026)
+Notes du classement indépendant Artificial Analysis, image → vidéo (plus haut = préféré par les votants).
+
+| Modèle | Note | Licence | Décision |
+|---|---|---|---|
+| Kling 4.5 Preview, Kling 4.0 | 1246, 1134 (avec son) | fermé, payant | par Fish Audio, offre Plus (`docs/CINEMA.md`) |
+| MiniMax H3 (libre) | 1131 (avec son), 1er des libres sans son | interdit d'utiliser **ou de montrer** ses vidéos aux États-Unis, dans l'Union européenne, au Royaume-Uni et en Corée | **exclu** : nos vidéos sont vues partout |
+| **NVIDIA Cosmos 3 Super**, 4 étapes | 1275 sans son, 2e des libres après H3 | OpenMDW 1.1 : usage commercial, aucune limite sur les vidéos | **retenu** (`cosmos`), 480 × 832, 1 à 7,8 s |
+| **LTX-2.5** (Lightricks) | 912 (avec son) | gratuit sous 10 millions de dollars de revenus par an | **retenu** pour le son et la définition (`ltx`), 832 × 1472 |
+| Wan 2.2 14B (Alibaba) | plus classé | Apache 2.0 | secours (`wan`) |
+| SANA-Video 2.5 (NVIDIA) | pas encore classé | Apache 2.0 | n'anime pas une image : pas retenu |
+
+Les projets GitHub « Open Higgsfield » ne sont que des vitrines vers l'API payante MuAPI (`docs/IMAGES-IA.md`).
+
+## Où cela tourne
+Ces modèles demandent une carte graphique de 48 à 96 Go : notre serveur n'en a pas. Ils tournent sur les démonstrations
+gratuites de Hugging Face (ZeroGPU), que l'outil appelle directement.
+- **Sans compte** : 2 min de calcul par jour pour toute l'adresse réseau, partagée, donc presque toujours épuisées.
+- **Compte gratuit** : 5 min par jour. Un plan Cosmos de 4 s en consomme environ 1 min 30 : 3 plans par jour.
+- **PRO** (9 $ par mois) : 40 min par jour.
+
+Le jeton du compte (huggingface.co/settings/tokens, type « Read ») se donne seulement par le formulaire sécurisé
+(`request_credential`, un par serveur, en-tête `X-HF-Authorization`, préfixe `Bearer`). Hugging Face le lit pour compter le quota et ne
+le transmet pas à la démonstration. Jamais dans la conversation ni dans le dépôt.
+
+## Règles
+- L'image de départ part chez Hugging Face : aucun visage, aucun nom de client, aucun plan identifiable, aucune position GPS.
+- Ne pas animer la photo d'une personne réelle ; ne pas faire passer une vidéo générée pour un vrai chantier ou un vrai client.
+- Aucun texte dans la vidéo générée : titres, montants et logo se posent avec le moteur.
+- Ces démonstrations peuvent fermer ou changer : si une commande échoue, lire `https://<serveur>.hf.space/gradio_api/info`.
+
+Sources : artificialanalysis.ai/video/leaderboard/image-to-video, huggingface.co/MiniMaxAI/MiniMax-H3 (LICENSE),
+huggingface.co/nvidia/Cosmos3-Super, openmdw.ai/license/1-1, huggingface.co/Lightricks/LTX-2.5,
+huggingface.co/docs/hub/spaces-zerogpu, huggingface.co/docs/hub/spaces-agents.

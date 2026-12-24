@@ -1,0 +1,104 @@
+{
+ "mots": [
+  {
+   "mot": "On",
+   "debut": 0.06,
+   "fin": 0.11
+  },
+  {
+   "mot": "vous",
+   "debut": 0.17,
+   "fin": 0.17
+  },
+  {
+   "mot": "presse",
+   "debut": 0.16,
+   "fin": 0.693
+  },
+  {
+   "mot": "?",
+   "debut": 0.693,
+   "fin": 1.231
+  },
+  {
+   "mot": "Le",
+   "debut": 1.231,
+   "fin": 1.281
+  },
+  {
+   "mot": "prix",
+   "debut": 1.342,
+   "fin": 1.46
+  },
+  {
+   "mot": "est",
+   "debut": 1.46,
+   "fin": 1.58
+  },
+  {
+   "mot": "trop",
+   "debut": 1.58,
+   "fin": 1.76
+  },
+  {
+   "mot": "beau",
+   "debut": 1.76,
+   "fin": 2.039
+  },
+  {
+   "mot": "?",
+   "debut": 2.039,
+   "fin": 2.49
+  },
+  {
+   "mot": "«",
+   "debut": 2.49,
+   "fin": 2.49
+  },
+  {
+   "mot": "On",
+   "debut": 2.49,
+   "fin": 2.54
+  },
+  {
+   "mot": "fera",
+   "debut": 2.601,
+   "fin": 2.7
+  },
+  {
+   "mot": "les",
+   "debut": 2.7,
+   "fin": 2.88
+  },
+  {
+   "mot": "papiers",
+   "debut": 2.88,
+   "fin": 3.22
+  },
+  {
+   "mot": "après",
+   "debut": 3.22,
+   "fin": 3.597
+  },
+  {
+   "mot": "»",
+   "debut": 3.597,
+   "fin": 4.027
+  },
+  {
+   "mot": "?",
+   "debut": 4.027,
+   "fin": 4.027
+  },
+  {
+   "mot": "Arrêtez",
+   "debut": 4.027,
+   "fin": 4.26
+  },
+  {
+   "mot": "tout.",
+   "debut": 4.26,
+   "fin": 4.526
+  }
+ ]
+}

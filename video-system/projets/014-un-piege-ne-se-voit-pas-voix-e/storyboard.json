@@ -1,0 +1,1619 @@
+{
+ "couverture": {
+  "fond": "monde",
+  "lettres": [
+   {
+    "mot": "TERRAIN",
+    "ombre": "PIÈGE",
+    "hauteur": 8.4,
+    "etire": 1.45,
+    "ombre_larg": 1.14
+   }
+  ],
+  "soleil": {
+   "azimut": 260,
+   "hauteur": 24
+  },
+  "degrades": 0,
+  "camera": {
+   "cles": [
+    {
+     "t": 0,
+     "cible": [
+      0,
+      -3,
+      0
+     ],
+     "distance": 27,
+     "altitude": 35,
+     "cap": 270,
+     "zoom": 0.56,
+     "ecran": [
+      0,
+      -150
+     ]
+    }
+   ]
+  },
+  "elements": [
+   {
+    "type": "bandeau",
+    "texte": "UN TERRAIN SE VOIT.",
+    "largeur": 900,
+    "y": 400,
+    "fond": "blanc",
+    "couleur": "nuit",
+    "debut": -1,
+    "reste": true
+   },
+   {
+    "type": "bandeau",
+    "texte": "UN PIÈGE, NON.",
+    "largeur": 900,
+    "y": 612,
+    "fond": "rouge",
+    "debut": -1,
+    "reste": true
+   }
+  ]
+ },
+ "voix": {
+  "fournisseur": "VoxCPM2 (VoiceStudio, local)",
+  "modele_catalogue": "voxcpm-femme",
+  "reference": "marque/voix-libre/reference-voxcpm-femme.flac",
+  "cfg": 2.0,
+  "graine": "1 (scène 3 : 3)",
+  "fichier": "audio/voix-complete.mp3",
+  "note": "Essai demandé par le propriétaire le 24 décembre 2026 : voix E (voix de synthèse, n'appartient à personne). Ronflement grave retiré ; pauses entre les phrases portées à celles de la version grand-papa."
+ },
+ "intentions": {
+  "signature": "Le mot TERRAIN debout au soleil ; la caméra monte et son ombre dit PIÈGE. Repris à la fin : le relevé cerne le piège de jaune.",
+  "soutien": [
+   "Chaque mot géant joue son sens : l'argent est barré, le titre arraché, la dette s'allonge en barreaux, « presse » est écrasé, la borne quitte son mot, l'œil la suit, « pente » va chercher le sol",
+   "Trois portes en accordéon (cadastre, conservation foncière, notaire) qui s'ouvrent sur les illustrations des vidéos 005 et 007",
+   "Le livre foncier géant s'ouvre et DROIT en sort ; l'enseigne GÉOMÈTRE TOPO se lève, la maison derrière"
+  ],
+  "idees": [
+   "Apparition des textes d'après les deux Reels du propriétaire : bloc qui tombe et rebondit, italique jaune, mots un à un, rectangle qui devient un mot, mot qui s'ouvre sur des images",
+   "Synthèse sans répétition : une phrase par message des vidéos 002 à 012",
+   "Silence complet après « Arrêtez tout »"
+  ]
+ },
+ "titre": "Un terrain se voit. Un piège, non.",
+ "graine": 7,
+ "sous_titres": false,
+ "mixage": "audio/mixage.mp3",
+ "avant": 0.35,
+ "ecart": 0.1,
+ "fin": 2.6,
+ "monde": {
+  "style": "drone3d",
+  "drone": {
+   "altitude": 30,
+   "viseur": false,
+   "derive": 1.5,
+   "ombre_px": 3072
+  },
+  "site": {
+   "lettres": true
+  },
+  "soleil": {
+   "expo": 0.47,
+   "couleur": [
+    2.75,
+    2.6,
+    2.3
+   ],
+   "brume": 0.0025,
+   "rayon_ombre": 72
+  }
+ },
+ "scenes": [
+  {
+   "sous_titre": "Un terrain se voit. Un *piège*, non.",
+   "fond": "monde",
+   "pause": 0.258,
+   "lettres": [
+    {
+     "mot": "TERRAIN",
+     "ombre": "PIÈGE",
+     "hauteur": 8.4,
+     "etire": 1.45,
+     "ombre_larg": 1.14
+    }
+   ],
+   "soleil": {
+    "azimut": 258,
+    "hauteur": 30
+   },
+   "camera": {
+    "lance": true,
+    "cles": [
+     {
+      "cible": [
+       0,
+       -13,
+       5
+      ],
+      "distance": 39,
+      "altitude": 4,
+      "cap": 259,
+      "zoom": 0.6,
+      "ecran": [
+       0,
+       -140
+      ],
+      "t": 0
+     },
+     {
+      "cible": [
+       0,
+       -13,
+       5
+      ],
+      "distance": 31,
+      "altitude": 7,
+      "cap": 268,
+      "zoom": 0.6,
+      "ecran": [
+       0,
+       -140
+      ],
+      "t": "@voit.+0.25"
+     },
+     {
+      "cible": [
+       0,
+       -3,
+       0
+      ],
+      "distance": 12,
+      "altitude": 52,
+      "cap": 270,
+      "zoom": 0.72,
+      "ecran": [
+       0,
+       -120
+      ],
+      "t": "@piège+0.25"
+     },
+     {
+      "cible": [
+       0,
+       -3,
+       0
+      ],
+      "distance": 12,
+      "altitude": 46,
+      "cap": 274,
+      "zoom": 0.72,
+      "ecran": [
+       0,
+       -120
+      ],
+      "t": 9
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Un",
+     "y": 770,
+     "x": 64,
+     "aligne": "gauche",
+     "taille": 190,
+     "couleur": "blanc",
+     "debut": -0.6,
+     "cascade": 0,
+     "ombre": true,
+     "reste": true,
+     "fin": "@piège-0.4"
+    },
+    {
+     "type": "ligne",
+     "texte": "se voit.",
+     "y": 1390,
+     "x": 1016,
+     "aligne": "droite",
+     "taille": 190,
+     "couleur": "jaune",
+     "debut": -0.5,
+     "cascade": 0,
+     "ombre": true,
+     "reste": true,
+     "fin": "@piège-0.4"
+    },
+    {
+     "type": "ligne",
+     "texte": "Un",
+     "y": 560,
+     "x": 150,
+     "aligne": "gauche",
+     "taille": 170,
+     "couleur": "blanc",
+     "debut": "@piège-0.3",
+     "ombre": true,
+     "reste": true
+    },
+    {
+     "type": "ligne",
+     "texte": "non.",
+     "y": 1400,
+     "x": 1000,
+     "aligne": "droite",
+     "taille": 230,
+     "couleur": "jaune",
+     "debut": "@non.",
+     "ombre": true,
+     "reste": true
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0
+  },
+  {
+   "sous_titre": "L'*argent* ne suffit pas. La *confiance*, encore moins. Et quatre *bornes* ne font pas un propriétaire.",
+   "fond": "papier",
+   "elements": [
+    {
+     "type": "mot",
+     "texte": "L’ARGENT",
+     "y": 467,
+     "debut": "@l'argent-0.24",
+     "choc": 16,
+     "barre": {
+      "debut": "@pas."
+     }
+    },
+    {
+     "type": "ligne",
+     "texte": "ne suffit pas.",
+     "y": 555,
+     "x": 1034,
+     "aligne": "droite",
+     "taille": 122,
+     "couleur": "rouge",
+     "debut": "@ne"
+    },
+    {
+     "type": "ligne",
+     "texte": "La",
+     "y": 627,
+     "x": 50,
+     "aligne": "gauche",
+     "taille": 92,
+     "debut": "@la"
+    },
+    {
+     "type": "mot",
+     "texte": "CONFIANCE",
+     "y": 835,
+     "debut": "@confiance-0.24",
+     "choc": 16,
+     "barre": {
+      "debut": "@moins."
+     }
+    },
+    {
+     "type": "ligne",
+     "texte": "encore moins.",
+     "y": 923,
+     "x": 1034,
+     "aligne": "droite",
+     "taille": 122,
+     "couleur": "rouge",
+     "debut": "@encore"
+    },
+    {
+     "type": "ligne",
+     "texte": "Et quatre",
+     "y": 1001,
+     "x": 50,
+     "aligne": "gauche",
+     "taille": 92,
+     "debut": "@et"
+    },
+    {
+     "type": "mot",
+     "texte": "BORNES",
+     "y": 1285,
+     "debut": "@bornes-0.24",
+     "borne": 1,
+     "choc": 16
+    },
+    {
+     "type": "ligne",
+     "texte": "ne font pas un",
+     "y": 1353,
+     "x": 50,
+     "aligne": "gauche",
+     "taille": 88,
+     "couleur": "rouge",
+     "debut": "@font-0.12"
+    },
+    {
+     "type": "bandeau",
+     "texte": "PROPRIÉTAIRE",
+     "y": 1584,
+     "debut": "@propriétaire.-0.08",
+     "fond": "rouge"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "pause": 0.274
+  },
+  {
+   "sous_titre": "Un même terrain peut être *vendu* trois fois. Un *titre* peut être retiré. Et la *dette*, elle, reste.",
+   "fond": "jaune",
+   "fonds": [
+    {
+     "debut": "@titre-0.42",
+     "fond": "papier"
+    },
+    {
+     "debut": "@dette-0.40",
+     "fond": "nuit"
+    }
+   ],
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Un même terrain peut être",
+     "y": 310,
+     "taille": 112,
+     "debut": 0.02,
+     "cascade": 0.1,
+     "largeur": 900,
+     "x": 50,
+     "aligne": "gauche",
+     "fin": "@titre-0.42"
+    },
+    {
+     "type": "mot",
+     "texte": "VENDU",
+     "y": 800,
+     "hauteur": 285,
+     "debut": "@vendu-0.1",
+     "entree": "frappe",
+     "choc": 14,
+     "fin": "@titre-0.42"
+    },
+    {
+     "type": "mot",
+     "texte": "VENDU",
+     "y": 1115,
+     "hauteur": 285,
+     "debut": "@trois-0.06",
+     "entree": "frappe",
+     "choc": 14,
+     "couleur": "nuit",
+     "fin": "@titre-0.42"
+    },
+    {
+     "type": "mot",
+     "texte": "VENDU",
+     "y": 1430,
+     "hauteur": 285,
+     "debut": "@fois.-0.06",
+     "entree": "frappe",
+     "choc": 22,
+     "couleur": "rouge",
+     "fin": "@titre-0.42"
+    },
+    {
+     "type": "ligne",
+     "texte": "trois fois.",
+     "y": 1560,
+     "x": 1034,
+     "aligne": "droite",
+     "taille": 130,
+     "couleur": "nuit",
+     "debut": "@trois",
+     "fin": "@titre-0.42"
+    },
+    {
+     "type": "ligne",
+     "texte": "Un",
+     "y": 618,
+     "x": 50,
+     "aligne": "gauche",
+     "taille": 130,
+     "debut": "@titre-0.42",
+     "fin": "@dette-0.40"
+    },
+    {
+     "type": "mot",
+     "texte": "TITRE",
+     "y": 1010,
+     "hauteur": 360,
+     "debut": "@titre-0.24",
+     "choc": 16,
+     "sortie": {
+      "debut": "@retiré.",
+      "type": "haut",
+      "duree": 0.3
+     },
+     "fantome": "@retiré.",
+     "fin": "@dette-0.40"
+    },
+    {
+     "type": "ligne",
+     "texte": "peut être",
+     "y": 1130,
+     "x": 50,
+     "aligne": "gauche",
+     "taille": 130,
+     "debut": "@peut#2",
+     "fin": "@dette-0.40"
+    },
+    {
+     "type": "ligne",
+     "texte": "retiré.",
+     "y": 905,
+     "taille": 250,
+     "couleur": "rouge",
+     "debut": "@retiré.+0.12",
+     "angle": -6,
+     "fin": "@dette-0.40"
+    },
+    {
+     "type": "ligne",
+     "texte": "Et la",
+     "y": 420,
+     "x": 50,
+     "aligne": "gauche",
+     "taille": 140,
+     "couleur": "blanc",
+     "debut": "@dette-0.40"
+    },
+    {
+     "type": "mot",
+     "texte": "DETTE",
+     "y": 800,
+     "debut": "@dette-0.24",
+     "couleur": "blanc",
+     "choc": 34,
+     "etire": {
+      "debut": "@reste.-0.05",
+      "dy": 800,
+      "duree": 0.45
+     }
+    },
+    {
+     "type": "ligne",
+     "texte": "elle,",
+     "y": 960,
+     "x": 1010,
+     "aligne": "droite",
+     "taille": 190,
+     "couleur": "jaune",
+     "debut": "@elle,",
+     "ombre": true,
+     "fin": "@reste.-0.05"
+    },
+    {
+     "type": "ligne",
+     "texte": "reste.",
+     "y": 1300,
+     "taille": 340,
+     "couleur": "jaune",
+     "debut": "@reste.",
+     "ombre": true
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "pause": 0.166
+  },
+  {
+   "sous_titre": "On vous *presse* ? Le prix est trop *beau* ? « On fera les papiers *après* » ? *Arrêtez* tout.",
+   "fond": "papier",
+   "pause": 0.394,
+   "fonds": [
+    {
+     "debut": "@le-0.10",
+     "fond": "jaune"
+    },
+    {
+     "debut": "@fera-0.30",
+     "fond": "ciel"
+    },
+    {
+     "debut": "@arrêtez-0.12",
+     "fond": "rouge"
+    }
+   ],
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "On vous",
+     "y": 480,
+     "taille": 170,
+     "debut": 0.0,
+     "cascade": 0.08,
+     "fin": "@le-0.10"
+    },
+    {
+     "type": "mot",
+     "texte": "PRESSE",
+     "y": 1040,
+     "debut": "@presse-0.24",
+     "presse": {
+      "debut": "@presse+0.12",
+      "a": 400,
+      "hauteur": 640
+     },
+     "fin": "@le-0.10"
+    },
+    {
+     "type": "ligne",
+     "texte": "?",
+     "y": 1470,
+     "taille": 300,
+     "couleur": "rouge",
+     "debut": "@presse+0.35",
+     "fin": "@le-0.10"
+    },
+    {
+     "type": "prix",
+     "texte": "PRIX",
+     "y": 420,
+     "debut": "@le-0.10",
+     "fin": "@fera-0.30"
+    },
+    {
+     "type": "ligne",
+     "texte": "Le",
+     "y": 392,
+     "x": 80,
+     "aligne": "gauche",
+     "taille": 130,
+     "debut": "@le-0.10",
+     "fin": "@fera-0.30"
+    },
+    {
+     "type": "ligne",
+     "texte": "est trop",
+     "y": 1040,
+     "taille": 150,
+     "debut": "@est",
+     "fin": "@fera-0.30"
+    },
+    {
+     "type": "ligne",
+     "texte": "beau ?",
+     "y": 1390,
+     "taille": 312,
+     "largeur": 1000,
+     "couleur": "rouge",
+     "debut": "@beau",
+     "fin": "@fera-0.30"
+    },
+    {
+     "type": "bulle",
+     "rect": [
+      60,
+      430,
+      1020,
+      1210
+     ],
+     "debut": "@fera-0.30",
+     "fin": "@arrêtez-0.12"
+    },
+    {
+     "type": "ligne",
+     "texte": "« On fera les papiers",
+     "y": 640,
+     "taille": 138,
+     "largeur": 880,
+     "interligne": 1.08,
+     "debut": "@fera-0.25",
+     "fin": "@arrêtez-0.12"
+    },
+    {
+     "type": "ligne",
+     "texte": "après »",
+     "y": 1060,
+     "taille": 230,
+     "couleur": "rouge",
+     "debut": "@après",
+     "sortie": {
+      "debut": "@après+0.42",
+      "type": "droite",
+      "duree": 0.3
+     },
+     "fin": "@arrêtez-0.12"
+    },
+    {
+     "type": "mot",
+     "texte": "ARRÊTEZ",
+     "y": 860,
+     "debut": "@arrêtez-0.1",
+     "entree": "frappe",
+     "couleur": "blanc",
+     "choc": 40
+    },
+    {
+     "type": "mot",
+     "texte": "TOUT.",
+     "y": 1330,
+     "debut": "@tout.-0.1",
+     "entree": "frappe",
+     "couleur": "blanc",
+     "choc": 40
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0
+  },
+  {
+   "sous_titre": "Avant de payer, trois *portes*. Le cadastre dit *où*. La conservation foncière dit à *qui*, et ce qu'on vous *cache*. Le notaire dresse l'*acte*.",
+   "fond": "nuit",
+   "poussee": 0,
+   "elements": [
+    {
+     "type": "portes",
+     "debut": -0.14,
+     "portes": [
+      {
+       "fond": "jaune",
+       "image": "../007-etapes-morcellement/medias/04-plan-bornage.jpg",
+       "ouvre": "@cadastre"
+      },
+      {
+       "fond": "ciel",
+       "image": "../005-acheter-terrain-cadastre/medias/05-archives.jpg",
+       "ouvre": "@conservation"
+      },
+      {
+       "fond": "papier",
+       "image": "../007-etapes-morcellement/medias/10-notaire.jpg",
+       "ouvre": "@notaire"
+      }
+     ]
+    },
+    {
+     "type": "ligne",
+     "texte": "Avant de payer,",
+     "y": 300,
+     "taille": 128,
+     "debut": 0.12,
+     "cascade": 0.08,
+     "fin": "@le-0.04"
+    },
+    {
+     "type": "mot",
+     "texte": "TROIS PORTES",
+     "y": 500,
+     "debut": "@trois-0.24",
+     "fin": "@le-0.04"
+    },
+    {
+     "type": "ligne",
+     "texte": "Le cadastre dit",
+     "y": 296,
+     "taille": 128,
+     "debut": "@le",
+     "fin": "@conservation-0.2"
+    },
+    {
+     "type": "mot",
+     "texte": "OÙ",
+     "y": 1500,
+     "debut": "@où.-0.24",
+     "largeur": 640,
+     "choc": 16,
+     "sortie": {
+      "debut": "@conservation-0.2",
+      "type": "gauche"
+     }
+    },
+    {
+     "type": "ligne",
+     "texte": "La conservation foncière dit",
+     "y": 196,
+     "x": 470,
+     "taille": 104,
+     "largeur": 800,
+     "interligne": 0.98,
+     "debut": "@conservation-0.2",
+     "fin": "@et-0.0"
+    },
+    {
+     "type": "mot",
+     "texte": "À QUI",
+     "y": 1500,
+     "debut": "@à-0.2",
+     "largeur": 860,
+     "choc": 16,
+     "sortie": {
+      "debut": "@et",
+      "type": "gauche"
+     }
+    },
+    {
+     "type": "ligne",
+     "texte": "et ce qu’on vous",
+     "y": 300,
+     "taille": 128,
+     "debut": "@et",
+     "fin": "@notaire-0.2"
+    },
+    {
+     "type": "bandeau",
+     "texte": "HYPOTHÉQUÉ",
+     "largeur": 560,
+     "x": 120,
+     "y": 610,
+     "angle": -5,
+     "tampon": true,
+     "debut": "@ce",
+     "fond": "rouge",
+     "fin": "@notaire-0.2"
+    },
+    {
+     "type": "bandeau",
+     "texte": "INDIVIS",
+     "largeur": 440,
+     "x": 520,
+     "y": 800,
+     "angle": 4,
+     "tampon": true,
+     "debut": "@qu'on",
+     "fond": "rouge",
+     "fin": "@notaire-0.2"
+    },
+    {
+     "type": "bandeau",
+     "texte": "INALIÉNABLE",
+     "largeur": 600,
+     "x": 190,
+     "y": 985,
+     "angle": -3,
+     "tampon": true,
+     "debut": "@vous",
+     "fond": "rouge",
+     "fin": "@notaire-0.2"
+    },
+    {
+     "type": "bandeau",
+     "texte": "CACHE",
+     "y": 1480,
+     "debut": "@cache-0.08",
+     "fond": "nuit",
+     "fin": "@notaire-0.2"
+    },
+    {
+     "type": "ligne",
+     "texte": "Le notaire dresse l’",
+     "y": 296,
+     "taille": 108,
+     "debut": "@notaire-0.12"
+    },
+    {
+     "type": "mot",
+     "texte": "ACTE",
+     "y": 1500,
+     "debut": "@l'acte.",
+     "largeur": 860,
+     "entree": "leve",
+     "choc": 10
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "pause": 0.262
+  },
+  {
+   "sous_titre": "Sans lui, la vente est *nulle*.",
+   "fond": "papier",
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Sans lui,",
+     "y": 470,
+     "x": 50,
+     "aligne": "gauche",
+     "taille": 170,
+     "debut": 0.02,
+     "cascade": 0.12
+    },
+    {
+     "type": "ligne",
+     "texte": "la",
+     "y": 640,
+     "x": 50,
+     "aligne": "gauche",
+     "taille": 130,
+     "debut": "@la"
+    },
+    {
+     "type": "mot",
+     "texte": "VENTE",
+     "y": 960,
+     "x": 50,
+     "largeur": 750,
+     "debut": "@vente-0.24",
+     "choc": 14
+    },
+    {
+     "type": "ligne",
+     "texte": "est",
+     "y": 955,
+     "x": 1034,
+     "aligne": "droite",
+     "taille": 140,
+     "debut": "@est"
+    },
+    {
+     "type": "bandeau",
+     "texte": "NULLE",
+     "y": 1240,
+     "debut": "@nulle.-0.1",
+     "fond": "rouge",
+     "tampon": true,
+     "angle": 8,
+     "largeur": 900,
+     "choc": 36,
+     "entree": "frappe"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "pause": 0.19
+  },
+  {
+   "sous_titre": "Pas de *titre* ? Il s'obtient, en six *étapes*.",
+   "fond": "papier",
+   "pause": 0.466,
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Pas de",
+     "y": 560,
+     "x": 50,
+     "aligne": "gauche",
+     "taille": 170,
+     "debut": 0.02,
+     "cascade": 0.1
+    },
+    {
+     "type": "mot",
+     "texte": "TITRE",
+     "y": 1000,
+     "debut": "@titre-0.24",
+     "entree": "flou",
+     "couleur": "vert",
+     "remplit": [
+      "@s'obtient,",
+      "@s'obtient,+0.2",
+      "@s'obtient,+0.4",
+      "@s'obtient,+0.6",
+      "@s'obtient,+0.8",
+      "@s'obtient,+1.0"
+     ]
+    },
+    {
+     "type": "ligne",
+     "texte": "?",
+     "y": 600,
+     "x": 1030,
+     "aligne": "droite",
+     "taille": 260,
+     "couleur": "rouge",
+     "debut": "@titre+0.3",
+     "fin": "@s'obtient,"
+    },
+    {
+     "type": "ligne",
+     "texte": "Il s’obtient,",
+     "y": 1330,
+     "taille": 150,
+     "debut": "@il"
+    },
+    {
+     "type": "ligne",
+     "texte": "en six étapes.",
+     "y": 1470,
+     "taille": 150,
+     "couleur": "rouge",
+     "debut": "@en"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0
+  },
+  {
+   "sous_titre": "Inscrit au *livre* foncier, votre *droit* s'impose à tous.",
+   "fond": "monde",
+   "pause": 0.347,
+   "soleil": {
+    "azimut": 250,
+    "hauteur": 42
+   },
+   "livre": {
+    "ouvre": {
+     "debut": "@livre-0.2",
+     "duree": 0.9
+    }
+   },
+   "lettres": [
+    {
+     "mot": "DROIT",
+     "pos": [
+      0,
+      -3.5
+     ],
+     "pli": true,
+     "hauteur": 6.4,
+     "etire": 1.35,
+     "prof": 1.6,
+     "couleur": "#F7BE0B",
+     "flanc": "#D79A00",
+     "leve": {
+      "debut": "@droit-0.1",
+      "duree": 0.6
+     }
+    }
+   ],
+   "camera": {
+    "lance": true,
+    "cles": [
+     {
+      "t": 0,
+      "cible": [
+       0,
+       -4,
+       1
+      ],
+      "distance": 20,
+      "altitude": 34,
+      "cap": 255,
+      "zoom": 0.62,
+      "ecran": [
+       0,
+       -60
+      ]
+     },
+     {
+      "t": "@droit",
+      "cible": [
+       0,
+       -4,
+       4
+      ],
+      "distance": 27,
+      "altitude": 15,
+      "cap": 266,
+      "zoom": 0.62,
+      "ecran": [
+       0,
+       -100
+      ]
+     },
+     {
+      "t": 7,
+      "cible": [
+       0,
+       -4,
+       5
+      ],
+      "distance": 25,
+      "altitude": 9,
+      "cap": 280,
+      "zoom": 0.62,
+      "ecran": [
+       0,
+       -120
+      ]
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bandeau",
+     "texte": "INSCRIT AU",
+     "largeur": 600,
+     "x": 50,
+     "y": 345,
+     "debut": "@inscrit-0.05",
+     "fond": "blanc",
+     "couleur": "nuit",
+     "reste": true
+    },
+    {
+     "type": "bandeau",
+     "texte": "LIVRE FONCIER",
+     "largeur": 860,
+     "x": 50,
+     "y": 560,
+     "debut": "@livre-0.05",
+     "fond": "nuit",
+     "couleur": "blanc",
+     "reste": true
+    },
+    {
+     "type": "bandeau",
+     "texte": "VOTRE",
+     "largeur": 330,
+     "x": 50,
+     "y": 718,
+     "debut": "@votre-0.05",
+     "fond": "blanc",
+     "couleur": "nuit",
+     "reste": true
+    },
+    {
+     "type": "ligne",
+     "texte": "s’impose à tous.",
+     "y": 1400,
+     "taille": 134,
+     "largeur": 1020,
+     "couleur": "blanc",
+     "debut": "@s'impose",
+     "ombre": true,
+     "reste": true
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0
+  },
+  {
+   "sous_titre": "Ensuite, gardez l'*œil* : une *borne*, ça se déplace.",
+   "texte_voix": "Ensuite, gardez l'oeil : une borne, ça se déplace.",
+   "fond": "jaune",
+   "pause": 0.298,
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Ensuite, gardez l’",
+     "y": 272,
+     "x": 50,
+     "aligne": "gauche",
+     "taille": 100,
+     "debut": 0.02,
+     "cascade": 0.12
+    },
+    {
+     "type": "mot",
+     "texte": "OEIL",
+     "y": 850,
+     "debut": "@gardez-0.24",
+     "suite": "@l'œil-0.24",
+     "oeil": 0,
+     "regard": "@déplace.-0.35",
+     "choc": 16,
+     "serre": 0.02
+    },
+    {
+     "type": "ligne",
+     "texte": "une",
+     "y": 962,
+     "x": 50,
+     "aligne": "gauche",
+     "taille": 128,
+     "debut": "@une"
+    },
+    {
+     "type": "mot",
+     "texte": "BORNE",
+     "y": 1310,
+     "debut": "@borne-0.24",
+     "borne": 1,
+     "deplace": {
+      "debut": "@déplace.-0.35",
+      "dx": 590,
+      "dy": 290,
+      "duree": 0.75,
+      "rayon": 100
+     },
+     "choc": 16
+    },
+    {
+     "type": "ligne",
+     "texte": "ça se déplace.",
+     "y": 1440,
+     "x": 50,
+     "aligne": "gauche",
+     "taille": 126,
+     "couleur": "rouge",
+     "debut": "@ça"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0
+  },
+  {
+   "sous_titre": "Puis bâtissez *juste* : au bon endroit, sur la vraie *pente*.",
+   "fond": "ciel",
+   "pause": 0.778,
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Puis bâtissez",
+     "y": 290,
+     "x": 50,
+     "aligne": "gauche",
+     "taille": 128,
+     "debut": 0.02,
+     "cascade": 0.12
+    },
+    {
+     "type": "guides",
+     "rect": [
+      50,
+      350,
+      1030,
+      680
+     ],
+     "debut": "@juste-0.45",
+     "piquets": "@endroit,-0.1",
+     "haut": 200,
+     "bas": 780
+    },
+    {
+     "type": "mot",
+     "texte": "JUSTE",
+     "y": 680,
+     "hauteur": 330,
+     "debut": "@juste-0.24",
+     "lettre_a_lettre": 0.06
+    },
+    {
+     "type": "ligne",
+     "texte": "au bon endroit,",
+     "y": 800,
+     "taille": 122,
+     "couleur": "rouge",
+     "debut": "@au"
+    },
+    {
+     "type": "sol",
+     "gauche": 1330,
+     "droite": 1610,
+     "debut": "@vraie-0.3"
+    },
+    {
+     "type": "ligne",
+     "texte": "sur la vraie",
+     "y": 930,
+     "x": 50,
+     "aligne": "gauche",
+     "taille": 122,
+     "debut": "@sur"
+    },
+    {
+     "type": "mot",
+     "texte": "PENTE",
+     "y": 1290,
+     "debut": "@pente.-0.24",
+     "hauteur": 330,
+     "pente": {
+      "gauche": 70,
+      "droite": 330
+     },
+     "choc": 16,
+     "largeur": 960
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0
+  },
+  {
+   "sous_titre": "Vous ne voyez pas le *piège* ? Le voir,",
+   "fond": "monde",
+   "releve": {
+    "debut": "@voir,-0.45",
+    "duree": 0.8
+   },
+   "lettres": [
+    {
+     "mot": "TERRAIN",
+     "ombre": "PIÈGE",
+     "hauteur": 8.4,
+     "etire": 1.45,
+     "ombre_larg": 1.14
+    }
+   ],
+   "soleil": {
+    "azimut": 258,
+    "hauteur": 30
+   },
+   "camera": {
+    "lance": true,
+    "cles": [
+     {
+      "cible": [
+       0,
+       -13,
+       5
+      ],
+      "distance": 33,
+      "altitude": 6,
+      "cap": 272,
+      "zoom": 0.6,
+      "ecran": [
+       0,
+       -140
+      ],
+      "t": 0
+     },
+     {
+      "cible": [
+       0,
+       -3,
+       0
+      ],
+      "distance": 12,
+      "altitude": 52,
+      "cap": 270,
+      "zoom": 0.72,
+      "ecran": [
+       0,
+       -120
+      ],
+      "t": "@piège"
+     },
+     {
+      "cible": [
+       0,
+       -3,
+       0
+      ],
+      "distance": 12,
+      "altitude": 46,
+      "cap": 266,
+      "zoom": 0.72,
+      "ecran": [
+       0,
+       -120
+      ],
+      "t": 6
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bandeau",
+     "texte": "VOUS NE VOYEZ PAS LE",
+     "largeur": 980,
+     "x": 50,
+     "y": 430,
+     "debut": "@vous-0.05",
+     "fond": "blanc",
+     "couleur": "nuit",
+     "reste": true
+    },
+    {
+     "type": "ligne",
+     "texte": "?",
+     "y": 1400,
+     "taille": 300,
+     "couleur": "jaune",
+     "debut": "@piège+0.3",
+     "ombre": true,
+     "reste": true,
+     "fin": "@le#2-0.15"
+    },
+    {
+     "type": "bandeau",
+     "texte": "LE VOIR",
+     "largeur": 760,
+     "x": 160,
+     "y": 1420,
+     "debut": "@le#2-0.05",
+     "fond": "jaune",
+     "couleur": "nuit",
+     "reste": true
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "pause": 0.202
+  },
+  {
+   "sous_titre": "c'est notre *métier*.",
+   "fond": "papier",
+   "pause": 1.239,
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "c’est notre",
+     "y": 430,
+     "x": 50,
+     "aligne": "gauche",
+     "taille": 170,
+     "debut": 0.0,
+     "couleur": "rouge"
+    },
+    {
+     "type": "fenetre",
+     "texte": "MÉTIER",
+     "y": 1140,
+     "debut": "@métier.-0.24",
+     "ouvre": "@métier.+0.12",
+     "images": [
+      "../004-leve-bornes-courbes-niveau/medias/photo-borne.jpg",
+      "../005-acheter-terrain-cadastre/medias/03-geometre.jpg",
+      "../004-leve-bornes-courbes-niveau/medias/controleur-fixe.jpg",
+      "../007-etapes-morcellement/medias/02-bornes.jpg",
+      "../004-leve-bornes-courbes-niveau/medias/photo-canne.jpg",
+      "../007-etapes-morcellement/medias/12-accompagnement.jpg",
+      "../005-acheter-terrain-cadastre/medias/02-parcelle.jpg",
+      "../007-etapes-morcellement/medias/03-geometre.jpg"
+     ],
+     "rythme": 0.15,
+     "coupe": 3,
+     "largeur": 540
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0
+  },
+  {
+   "sous_titre": "*Géomètre Topo* vérifie votre terrain, et suit votre projet.",
+   "fond": "monde",
+   "soleil": {
+    "azimut": 250,
+    "hauteur": 46
+   },
+   "maison": {
+    "debut": "@projet-0.2",
+    "duree": 0.9
+   },
+   "lettres": [
+    {
+     "mot": "GÉOMÈTRE",
+     "pos": [
+      0,
+      -8
+     ],
+     "hauteur": 6.7,
+     "etire": 1.3,
+     "leve": {
+      "debut": 0.0,
+      "duree": 0.5
+     }
+    },
+    {
+     "mot": "TOPO",
+     "pos": [
+      0,
+      -17.5
+     ],
+     "hauteur": 4.6,
+     "etire": 1.0,
+     "wdth": 125,
+     "couleur": "#F7BE0B",
+     "flanc": "#D79A00",
+     "leve": {
+      "debut": 0.15,
+      "duree": 0.5
+     }
+    }
+   ],
+   "camera": {
+    "lance": true,
+    "cles": [
+     {
+      "t": 0,
+      "cible": [
+       0,
+       -14,
+       4
+      ],
+      "distance": 30,
+      "altitude": 7,
+      "cap": 258,
+      "zoom": 0.6,
+      "ecran": [
+       0,
+       -60
+      ]
+     },
+     {
+      "t": "@projet",
+      "cible": [
+       0,
+       -10,
+       4
+      ],
+      "distance": 34,
+      "altitude": 17,
+      "cap": 268,
+      "zoom": 0.6,
+      "ecran": [
+       0,
+       -40
+      ]
+     },
+     {
+      "t": 8,
+      "cible": [
+       0,
+       -9,
+       4
+      ],
+      "distance": 35,
+      "altitude": 22,
+      "cap": 277,
+      "zoom": 0.6,
+      "ecran": [
+       0,
+       -30
+      ]
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bandeau",
+     "texte": "VÉRIFIE",
+     "largeur": 520,
+     "x": 50,
+     "y": 350,
+     "debut": "@vérifie-0.05",
+     "fond": "jaune",
+     "couleur": "nuit",
+     "reste": true,
+     "fin": "@et-0.10"
+    },
+    {
+     "type": "bandeau",
+     "texte": "VOTRE TERRAIN",
+     "largeur": 830,
+     "x": 50,
+     "y": 545,
+     "debut": "@votre-0.05",
+     "fond": "blanc",
+     "couleur": "nuit",
+     "reste": true,
+     "fin": "@et-0.10"
+    },
+    {
+     "type": "bandeau",
+     "texte": "ET SUIT",
+     "largeur": 520,
+     "x": 50,
+     "y": 350,
+     "debut": "@et-0.08",
+     "fond": "jaune",
+     "couleur": "nuit",
+     "reste": true
+    },
+    {
+     "type": "bandeau",
+     "texte": "VOTRE PROJET",
+     "largeur": 830,
+     "x": 50,
+     "y": 545,
+     "debut": "@votre#2-0.05",
+     "fond": "blanc",
+     "couleur": "nuit",
+     "reste": true
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "pause": 0.166
+  },
+  {
+   "sous_titre": "Contactez-nous sur *WhatsApp*.",
+   "fond": "monde",
+   "soleil": {
+    "azimut": 250,
+    "hauteur": 46
+   },
+   "maison": {
+    "debut": -2,
+    "duree": 0.9
+   },
+   "sans_passants": false,
+   "lettres": [
+    {
+     "mot": "GÉOMÈTRE",
+     "pos": [
+      0,
+      -8
+     ],
+     "hauteur": 6.7,
+     "etire": 1.3
+    },
+    {
+     "mot": "TOPO",
+     "pos": [
+      0,
+      -17.5
+     ],
+     "hauteur": 4.6,
+     "etire": 1.0,
+     "wdth": 125,
+     "couleur": "#F7BE0B",
+     "flanc": "#D79A00"
+    }
+   ],
+   "camera": {
+    "cles": [
+     {
+      "t": 0,
+      "cible": [
+       0,
+       -9,
+       4
+      ],
+      "distance": 35,
+      "altitude": 21,
+      "cap": 276,
+      "zoom": 0.6,
+      "ecran": [
+       0,
+       200
+      ]
+     },
+     {
+      "t": 7,
+      "cible": [
+       0,
+       -9,
+       4
+      ],
+      "distance": 38,
+      "altitude": 19,
+      "cap": 268,
+      "zoom": 0.6,
+      "ecran": [
+       0,
+       200
+      ]
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "bandeau",
+     "texte": "CONTACTEZ-NOUS SUR",
+     "largeur": 700,
+     "x": 50,
+     "y": 1105,
+     "debut": "@contactez-nous-0.05",
+     "fond": "blanc",
+     "couleur": "nuit",
+     "reste": true
+    },
+    {
+     "type": "bandeau",
+     "texte": "WHATSAPP",
+     "y": 1330,
+     "debut": "@whatsapp.-0.08",
+     "fond": "vert",
+     "couleur": "blanc",
+     "reste": true
+    },
+    {
+     "type": "bandeau",
+     "texte": "+237 697 813 446",
+     "y": 1520,
+     "debut": "@whatsapp.+0.25",
+     "fond": "blanc",
+     "couleur": "nuit",
+     "reste": true
+    },
+    {
+     "type": "ligne",
+     "texte": "geometre-topo.vercel.app",
+     "y": 1625,
+     "taille": 64,
+     "style": "sans",
+     "couleur": "blanc",
+     "debut": "@whatsapp.+0.55",
+     "ombre": true,
+     "reste": true
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0
+  }
+ ]
+}

@@ -166,6 +166,19 @@ def _silences(fichier, seuil="-40dB", duree_min=0.2):
     return list(zip(debuts, fins))
 
 
+def _recaler(trans, silences):
+    """La transcription compte la pause dans le mot qui la suit : il arriverait à l'écran jusqu'à 0,7 s avant la voix. Un mot dit
+    après un silence commence à la fin de ce silence, et le mot d'avant finit où ce silence commence."""
+    mots = [list(m) for m in trans]; milieux = [(d + f) / 2 for _, d, f in trans]
+    for s0, s1 in silences:
+        k = next((i for i, c in enumerate(milieux) if c > (s0 + s1) / 2), None)
+        if k is None or s1 < mots[k][1] - 0.1: continue                          # silence d'avant un autre son (souffle, bruit)
+        if k + 1 < len(mots): mots[k + 1][1] = max(mots[k + 1][1], round(s1 + 0.11, 3))   # le temps de dire « un », « le »
+        mots[k][1:] = [s1, max(mots[k][2], s1 + 0.05)]
+        if k: mots[k - 1][2] = max(s0, mots[k - 1][1] + 0.05)
+    return [tuple(m) for m in mots]
+
+
 def aligner(projet, fichier, mots_json, marge_av=0.06, marge_ap=0.10):
     """Découpe une voix off complète en scènes d'après sa transcription horodatée.
     Les coupes tombent au milieu du vrai silence (mesuré) entre deux phrases ; chaque scène reçoit
@@ -176,7 +189,7 @@ def aligner(projet, fichier, mots_json, marge_av=0.06, marge_ap=0.10):
     import difflib
     fichier, mots_json = (f if os.path.exists(f) else os.path.join(projet, f) for f in (fichier, mots_json))   # relatif au projet
     sb, _ = charger(projet)
-    trans = _mots_transcription(mots_json)
+    trans = _recaler(_mots_transcription(mots_json), _silences(fichier, duree_min=0.11))
     tn = [_norm(t) for t, _, _ in trans]
     legendes = []                       # (scène, mot affiché) — même découpe que le moteur de rendu
     for i, sc in enumerate(sb["scenes"]):

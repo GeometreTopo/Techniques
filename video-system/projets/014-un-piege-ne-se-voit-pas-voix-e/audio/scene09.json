@@ -1,0 +1,49 @@
+{
+ "mots": [
+  {
+   "mot": "Ensuite,",
+   "debut": 0.06,
+   "fin": 0.264
+  },
+  {
+   "mot": "gardez",
+   "debut": 0.284,
+   "fin": 0.644
+  },
+  {
+   "mot": "l'œil",
+   "debut": 0.644,
+   "fin": 0.904
+  },
+  {
+   "mot": ":",
+   "debut": 0.904,
+   "fin": 0.924
+  },
+  {
+   "mot": "une",
+   "debut": 0.924,
+   "fin": 1.224
+  },
+  {
+   "mot": "borne,",
+   "debut": 1.224,
+   "fin": 1.644
+  },
+  {
+   "mot": "ça",
+   "debut": 1.664,
+   "fin": 1.762
+  },
+  {
+   "mot": "se",
+   "debut": 1.978,
+   "fin": 2.164
+  },
+  {
+   "mot": "déplace.",
+   "debut": 2.164,
+   "fin": 2.822
+  }
+ ]
+}
