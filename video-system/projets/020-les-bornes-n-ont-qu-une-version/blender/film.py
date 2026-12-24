@@ -1,5 +1,6 @@
 """020 · le film dans Blender, 24 i/s.
-blender -b --factory-startup -P film.py -- PLAN --sortie DOSSIER [--de A --a B --pas N] [--larg 720] [--ech 12] [--images 0,30,60] [--profondeur]
+blender -b --factory-startup -P film.py -- PLAN --sortie DOSSIER [--de A --a B --pas N] [--larg 720] [--ech 12] [--images 0,30,60] [--coins] [--fin HEURE_UNIX]
+Les images déjà calculées sont gardées : relancer la même commande reprend là où elle s'est arrêtée.
 Plans : 1 pointe sur la borne 1 ; 2 de dos en forêt ; 3 sentier ; 4 du récepteur à la borne 2 ; 5 l'écran ; 6 à travers le maïs ; 7 pointe sur la borne 3 ; 8 main sur la borne 4 ; 9 vue du ciel."""
 import argparse, json, math, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -26,11 +27,11 @@ class Marche:
     def lisse(s, t): P = [s.pose(t + d)[1] for d in np.linspace(-0.3, 0.3, 7)]; v = sum(P, Vector()) / 7; return Vector((v.x, v.y, 0))
     def gnss(s, t):
         L = s.R @ Matrix.Translation(s.lisse(t)); h = 0.115 + 0.012 * math.sin(t * 10.4); P = L @ Vector((-0.27, -0.45, h)); P.z += float(D.relief(P.x, P.y)) - B[s.k].z; F = sur(s.k); u = doux((t - s.T + s.A + 1.05) / 0.70); v = doux((t - s.T + 0.32) / 0.32) ** 1.4
-        H = F + Vector((0.006 * math.sin(t * 7), 0.005 * math.cos(t * 6), 0.075)); P = P.lerp(H, u).lerp(F, v); e = (1 - doux((t - s.T + 0.3) / 1.1)); g = e * (1.2 * math.sin(t * 3.1) + 0.6 * math.sin(t * 5.7)); return J.mat(P, CAPS[s.k] + 162, (0, 0)) @ Matrix.Rotation(math.radians(3.2 * e + g * 0.5), 4, "X") @ Matrix.Rotation(math.radians(g), 4, "Y")
-    def image(s, A, f, t, tape=0.0, reg=None, leve=None, appui=0.0):
+        H = F + Vector((0.006 * math.sin(t * 7), 0.005 * math.cos(t * 6), 0.075)); P = Vector((mel(P.x, H.x, u), mel(P.y, H.y, u), mel(P.z, H.z, doux((t - s.T + s.A + 1.30) / 0.65)))).lerp(F, v); e = (1 - doux((t - s.T + 0.3) / 1.1)); g = e * (1.2 * math.sin(t * 3.1) + 0.6 * math.sin(t * 5.7)); return J.mat(P, CAPS[s.k] + 162, (0, 0)) @ Matrix.Rotation(math.radians(3.2 * e + g * 0.5), 4, "X") @ Matrix.Rotation(math.radians(g), 4, "Y")
+    def image(s, A, f, t, tape=0.0, reg=None, leve=None, appui=0.0, vise=(0.024, -0.034)):          # vise : la touche jaune du contrôleur
         G = s.gnss(t)
         if leve is not None: G = Matrix.Translation((0, 0, 0.14 * doux(leve))) @ G
-        P = s.pose(t); R = s.R.copy(); p = R @ P[1]; R.translation.z += float(D.relief(p.x, p.y)) - B[s.k].z + 0.0; A.image(f, P, R, G, tape=tape, appui=appui, reg=doux((t - s.T + s.A + 0.7) / 0.8) * 0.9 if reg is None else reg)
+        P = s.pose(t); R = s.R.copy(); p = R @ P[1]; R.translation.z += float(D.relief(p.x, p.y)) - B[s.k].z + 0.0; A.image(f, P, R, G, tape=tape, appui=appui, vise=vise, reg=doux((t - s.T + s.A + 0.7) / 0.8) * 0.9 if reg is None else reg)
 
 
 class Chemin:
@@ -62,11 +63,11 @@ def p3():
 def p4():
     m = Marche(1, 2.25, 0.6, 2.4); L = rep(1)
     def cam(t):
-        u = doux((t - 0.25) / 1.75); z = mel(2.42, 0.36, u); return cadrer(t, L @ Vector((-1.18 + 0.12 * u, -0.30 - 0.12 * u, mel(2.02, 0.50, u))), L @ Vector((0.0, mel(-0.13, 0.05, doux((t - 1.0) / 1.2)), z)), 40, 2.8, L @ Vector((0, 0, z)), 4.0, 0.8)
-    return dict(duree=2.8, proche=(*B[1].to_2d(), 1.8), vides=[(L @ Vector((-1.1, -0.35, 0))).to_2d().to_tuple() + (0.75,), (L @ Vector((-0.6, -0.2, 0))).to_2d().to_tuple() + (0.45,)], jeu=lambda A, f, t: m.image(A, f, t), cam=cam, ev=0.30)
+        u = doux((t - 0.15) / 1.85); z = mel(2.13, 0.36, u); y = -0.02 - 0.24 * doux((t - 0.10) / 0.60) + 0.31 * doux((t - 1.10) / 0.85); return cadrer(t, L @ Vector((-1.02 - 0.04 * u, -0.34 - 0.10 * u, mel(1.98, 0.50, u))), L @ Vector((0.0, y, z)), 42, 2.8, L @ Vector((0, 0, z)), 4.0, 0.8)
+    return dict(duree=2.8, proche=(*B[1].to_2d(), 1.8), vides=[(L @ Vector((-1.1, -0.35, 0))).to_2d().to_tuple() + (1.15,), (L @ Vector((-0.5, -0.2, 0))).to_2d().to_tuple() + (0.7,)], jeu=lambda A, f, t: m.image(A, f, t), cam=cam, ev=0.30)
 def p5():
     m = Marche(1, 2.35, 1.2); L = rep(1)
-    def cam(t): u = t / 2.6; return cadrer(t, L @ Vector((-0.12 + 0.02 * u, 0.80 - 0.07 * u, 1.86 - 0.02 * u)), L @ Vector((0.0, 0.0, 1.44)), 52, 2.8, L @ Vector((0.0, 0.05, 1.46)), 5.0, 0.6)
+    def cam(t): u = t / 2.6; return cadrer(t, L @ Vector((-0.12 + 0.02 * u, 0.80 - 0.07 * u, 1.86 - 0.02 * u)), L @ Vector((0.0, 0.0, 1.452)), 86, 4.0, L @ Vector((0.0, 0.05, 1.46)), 5.0, 0.5)
     return dict(duree=2.4, proche=(*B[1].to_2d(), 1.6), vides=[], jeu=lambda A, f, t: m.image(A, f, 2.8 + t, tape=doux((t - 0.10) / 0.45) * (1 - doux((t - 1.80) / 0.5)), appui=doux((t - 0.72) / 0.14) * (1 - doux((t - 1.02) / 0.2))), cam=cam, ev=0.25, ecran=1)
 def p6():
     c = Chemin(1, 2, 12.0)
@@ -111,11 +112,12 @@ def poser(sc, p, A, cam, f):
 
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("plan", type=int); a.add_argument("--sortie", required=True); a.add_argument("--de", type=int, default=0); a.add_argument("--a", type=int); a.add_argument("--pas", type=int, default=1); a.add_argument("--larg", type=int, default=720); a.add_argument("--ech", type=int, default=12); a.add_argument("--images"); a.add_argument("--ecrans"); a.add_argument("--coins", action="store_true"); a.add_argument("--exr", action="store_true"); o = a.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    a = argparse.ArgumentParser(); a.add_argument("plan", type=int); a.add_argument("--sortie", required=True); a.add_argument("--de", type=int, default=0); a.add_argument("--a", type=int); a.add_argument("--pas", type=int, default=1); a.add_argument("--larg", type=int, default=720); a.add_argument("--ech", type=int, default=12); a.add_argument("--images"); a.add_argument("--ecrans"); a.add_argument("--coins", action="store_true"); a.add_argument("--exr", action="store_true"); a.add_argument("--fin", type=float, default=0); o = a.parse_args(sys.argv[sys.argv.index("--") + 1:])
     t0 = time.time(); sc, p, A, cam, N = scene(o.plan, o.larg, o.ech, o.ecrans); os.makedirs(o.sortie, exist_ok=True); print("v-scène", round(time.time() - t0, 1), "s", N, "images", flush=True); i = sc.render.image_settings; i.file_format = "OPEN_EXR" if o.exr else "PNG"; i.color_mode = "RGB"; i.color_depth = "16" if o.exr else "8"; (setattr(i, "exr_codec", "DWAA") if o.exr else None); L = [int(x) for x in o.images.split(",")] if o.images else range(o.de, min(N, o.a if o.a is not None else N), o.pas); coins = {}
     for f in L:
         x = f"{o.sortie}/p{o.plan}_{f:04d}." + ("exr" if o.exr else "png")
         if os.path.exists(x) and os.path.getsize(x) > 1000 and not o.images: continue
+        if o.fin and time.time() > o.fin: print("v-pause à l'image", f); sys.exit(0)
         poser(sc, p, A, cam, f)
         if o.coins:
             from bpy_extras.object_utils import world_to_camera_view as wcv

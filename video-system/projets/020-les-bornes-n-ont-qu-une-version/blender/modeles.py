@@ -151,10 +151,10 @@ def gilet(corps, arm):
 
 def casquette(arm, tete_haut=1.803):
     """Casquette noire : calotte à six panneaux, ouverture en arc derrière, sangle et boucle en laiton, visière."""
-    toile = matiere("casquette", (0.0115, 0.0115, 0.0145), 0.82); N, L = toile.node_tree.nodes, toile.node_tree.links; n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 900; b = N.new("ShaderNodeBump"); b.inputs["Strength"].default_value = 0.35; b.inputs["Distance"].default_value = 0.0006; L.new(n.outputs[0], b.inputs["Height"]); L.new(b.outputs[0], N["Principled BSDF"].inputs["Normal"])
+    toile = matiere("casquette", (0.0115, 0.0115, 0.0145), 0.82); N, L = toile.node_tree.nodes, toile.node_tree.links; n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 900; b = N.new("ShaderNodeBump"); b.inputs["Strength"].default_value = 0.7; b.inputs["Distance"].default_value = 0.0008; L.new(n.outputs[0], b.inputs["Height"]); L.new(b.outputs[0], N["Principled BSDF"].inputs["Normal"])
     a, bb, h, z0, cy = 0.0925, 0.1185, 0.108, tete_haut - 0.090, -0.009; nu, nv = 96, 20; V, F = [], []; P = lambda t, w: (a * math.cos(w) * math.sin(t), cy - bb * math.cos(w) * math.cos(t), z0 + h * math.sin(w) * (1 - 0.06 * math.cos(w)))                  # t = 0 devant (-Y)
     for i in range(nv + 1):
-        for j in range(nu): V.append(P(2 * math.pi * j / nu, math.pi / 2 * i / nv))
+        for j in range(nu): x, y, z = P(2 * math.pi * j / nu, math.pi / 2 * i / nv); g = 1 + 0.030 * (math.sin(math.pi * (j % 16) / 16) ** 0.55 - 0.7) * min(1, i / 3) * (1 - i / nv) ** 0.4; V.append((x * g, cy + (y - cy) * g, z))                  # six panneaux cousus, un peu bombés
     F = [(i * nu + j, i * nu + (j + 1) % nu, (i + 1) * nu + (j + 1) % nu, (i + 1) * nu + j) for i in range(nv) for j in range(nu)]; uv = [q for i in range(nv) for j in range(nu) for q in (((j / nu), i / nv), ((j + 1) / nu, i / nv), ((j + 1) / nu, (i + 1) / nv), (j / nu, (i + 1) / nv))]
     tc = toile.copy(); N, L = tc.node_tree.nodes, tc.node_tree.links; u = N.new("ShaderNodeUVMap"); m = N.new("ShaderNodeMapping"); m.inputs["Location"].default_value = (-0.5 / 0.080, 0, 0); m.inputs["Scale"].default_value = (1 / 0.080, 1 / 0.46, 0); l = N.new("ShaderNodeVectorMath"); l.operation = "LENGTH"; k = N.new("ShaderNodeMath"); k.operation = "GREATER_THAN"; k.inputs[1].default_value = 1.0
     L.new(u.outputs[0], m.inputs[0]); L.new(m.outputs[0], l.inputs[0]); L.new(l.outputs["Value"], k.inputs[0]); L.new(k.outputs[0], N["Principled BSDF"].inputs["Alpha"])                                     # l'arc de derrière, net
@@ -167,8 +167,10 @@ def casquette(arm, tete_haut=1.803):
     for i in range(nv):
         w = i / (nv - 1)
         for j in range(nu): u = j / (nu - 1) * 2 - 1; x, y, _ = P(u * 1.12, 0.0); V.append((x * (1 + 0.05 * w), y - 0.072 * w * (1 - 0.55 * abs(u) ** 2.6), z0 + 0.004 - 0.021 * w ** 1.3 - 0.013 * u * u * (0.35 + w)))
-    F = [(i * nu + j, (i + 1) * nu + j, (i + 1) * nu + j + 1, i * nu + j + 1) for i in range(nv - 1) for j in range(nu - 1)]; vi = objet("visiere", V, F, toile); s = vi.modifiers.new("epaisseur", "SOLIDIFY"); s.thickness = 0.0032; bt = tour("bouton", [(0.007, 0.0), (0.006, 0.003), (0.001, 0.005)], toile, 16); bt.location = (0, cy, z0 + h - 0.001)
-    return [peser(o, arm, "Bip01 Head") for o in (c, sg, vi, bt, *bk)]
+    F = [(i * nu + j, (i + 1) * nu + j, (i + 1) * nu + j + 1, i * nu + j + 1) for i in range(nv - 1) for j in range(nu - 1)]; vi = objet("visiere", V, F, toile); s = vi.modifiers.new("epaisseur", "SOLIDIFY"); s.thickness = 0.0032; bt = tour("bouton", [(0.007, 0.0), (0.006, 0.003), (0.001, 0.005)], toile, 16); bt.location = (0, cy, z0 + h - 0.001); oe = []
+    for k in range(6):                                                  # œillets, un par panneau
+        t, w = 2 * math.pi * (k + 0.5) / 6, 0.92; q = Vector(P(t, w)); e = 0.01; nr = (Vector(P(t + e, w)) - q).cross(Vector(P(t, w + e)) - q).normalized(); g = tour("oeillet", [(0.0018, 0.0), (0.0032, 0.0013), (0.0048, 0.0004)], toile, 16); g.data.transform(Matrix.Translation(q + nr * 0.0022 + Vector((0, 0, 0))) @ nr.to_track_quat("Z", "Y").to_matrix().to_4x4()); oe.append(g)
+    return [peser(o, arm, "Bip01 Head") for o in (c, sg, vi, bt, *bk, *oe)]
 
 
 def montre(arm):

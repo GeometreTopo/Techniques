@@ -14,7 +14,10 @@ pieds &= ~((u > 256) & (u < 446) & (v > 594) & (v < 680)); pieds = flou(cv2.morp
 o = teinter(b, chemise, (222, 204, 206), 0.42); o = teinter(o, peau, (44, 66, 104), 1.15); o = teinter(o, jean, (158, 100, 58), 0.8)
 sym = np.minimum(u, 700 - u); pieds = (((sym > 156) & (sym < 226) & (v > 486)) | ((sym > 156) & (sym < 272) & (v > 598))) & (peau < 0.4) & (chemise < 0.3); pieds = flou(pieds.astype(np.float32), 1.5); o = teinter(o, pieds, (58, 60, 62), 0.45)          # ses chaussures de cuir sombre
 cv2.imwrite(O + "corps.jpg", np.clip(o, 0, 255), [1, 94])
-h = lire(R + "Adults/Male_Adult_12/Textures/m007_head_color.tga"); cv2.imwrite(O + "tete.jpg", np.clip(h * (1 + 0.42 * np.clip((lum(h) - 34) / 26, 0, 1))[..., None], 0, 255), [1, 94])
+h = lire(R + "Adults/Male_Adult_12/Textures/m007_head_color.tga"); h = np.clip(h * (1 + 0.42 * np.clip((lum(h) - 34) / 26, 0, 1))[..., None], 0, 255)
+q = h.shape[0] / 1000; mb = np.zeros(h.shape[:2], np.uint8); g_ = [(305, 325), (324, 330), (334, 400), (356, 440), (398, 456), (436, 444), (446, 400), (452, 380), (484, 367), (500, 370)]; b_ = [(500, 532), (440, 527), (370, 507), (328, 472), (309, 420)]; bouche = [(452, 401), (500, 394), (548, 401), (545, 424), (528, 438), (500, 434), (472, 438), (455, 424)]          # barbe courte de sa planche : favoris, mâchoire, menton, moustache
+sy = lambda L: [(1000 - x, y) for x, y in L][::-1]; cv2.fillPoly(mb, [np.int32(np.float32(g_ + sy(g_) + sy(b_) + b_) * q)], 255); cv2.fillPoly(mb, [np.int32(np.float32(bouche) * q)], 0); rs = np.random.default_rng(5); gr = flou(rs.normal(0, 1, h.shape[:2]).astype(np.float32), 1.3); gr = np.clip(0.5 + 0.9 * gr / gr.std() * 0.35, 0, 1)
+mb = flou(mb.astype(np.float32) / 255, 7 * q / 2) * (0.58 + 0.34 * gr); h = h * (1 - mb[..., None]) + np.float32([17, 19, 25]) * mb[..., None]; cv2.imwrite(O + "tete.jpg", np.clip(h, 0, 255).astype(np.uint8), [1, 94])
 for s, d in (("Adults/Male_Adult_11/Textures/m001_body_normal.tga", "corps-n.png"), ("Adults/Male_Adult_12/Textures/m007_head_normal.tga", "tete-n.png")): cv2.imwrite(O + d, cv2.resize(lire(R + s), (1024, 1024), interpolation=cv2.INTER_AREA))
 # GNSS : le contrôleur redressé, les décalcomanies
 g = cv2.imread(M + "gnss/mat-planche.jpg"); r = cv2.imread(M + "gnss/recepteur-planche.jpg")
