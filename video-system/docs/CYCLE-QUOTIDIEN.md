@@ -91,8 +91,10 @@ Une vidéo refusée se corrige. Si la correction n'aboutit pas dans la nuit, on 
 2. `journal/historique.md` (ligne écrite par `noter.py`) et `journal/sujets.md` à jour. Dépôt public : aucun chiffre confidentiel, aucun nom.
 3. **Sa page du calendrier** : `python3 moteur/planning.py page`, puis mettre à jour l'artefact « Calendrier des vidéos » (`list_artifacts`, puis `publish_files` avec son `slug` et sa `base_version`, fichier `sortie/calendrier/calendrier.html`
    servi sous `index.html`). Il est privé : lui seul le voit. Un commentaire qu'il y laisse arrive dans cette session.
-4. **Le site** (dépôt privé `GeometreTopo/site-geometre-topo`, à relier par `add_repo` ; lire son `CLAUDE.md`) : mettre en tête de `src/data/videos.ts` la vidéo parue la veille, avec sa couverture (360 × 640) et son lien
-   Facebook, retirer la plus ancienne ; un fait nouveau du calendrier qui répond à une vraie question y devient une question. Puis `npm test`, `npm run build`, `npm run publier`, `npm run indexnow`.
+4. **Le site** (dépôt privé `GeometreTopo/site-geometre-topo`, à relier par `add_repo` ; lire son `CLAUDE.md`) : **rien que du réel** (sa correction du 25 décembre) : seule une vidéo qu'il a filmée entre dans
+   `src/data/videos.ts` (boucle faite par `scripts/plans-reels.sh`, lien Facebook, la plus ancienne sort) ; jamais un film dessiné, en Blender ou par IA. Ses nouvelles photos de terrain vont dans `photos/originals/`, visages floutés, sans position GPS.
+   Un fait nouveau du calendrier qui répond à une vraie question devient une question du site. S'il y a eu un changement : `npm test`, `npm run build`, commit, `npm run publier`, `npm run indexnow`. Vérifier que le bipeur est vert :
+   `gh api repos/GeometreTopo/site-geometre-topo/actions/runs?per_page=3 --jq '.workflow_runs[].conclusion'`.
 5. Commit, push, puis envoyer la vidéo et la couverture au propriétaire (SendUserFile) avec un message court. **Ne lui demander aucune autorisation ordinaire.**
 
 ## 8. Si quelque chose bloque
