@@ -11,6 +11,7 @@ def racine(o):
     while o.parent: o = o.parent
     return o.name
 O = [(o, k) for o in sc.objects if o.type == "MESH" for k, d in ((1, ("Homme",)), (2, ("GNSS", "contrôleur")), (3, ("borne",))) if racine(o).startswith(d)]
+O = [(o, 4 if k == 2 and o.name.startswith(("logo", "facade", "panneau")) else k) for o, k in O]          # 4 : inscriptions, écran, clavier
 T, C, V, M = [], [], [], []
 for f in range(N):
     F.poser(sc, p, A, cam, f); g = bpy.context.evaluated_depsgraph_get(); L = []; base = 0
