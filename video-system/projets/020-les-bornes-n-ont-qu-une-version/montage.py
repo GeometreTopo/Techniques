@@ -1,8 +1,8 @@
 """020 · montage : images de Blender (720 × 1280, 24 i/s) -> film 1080 × 1920 : flou de mouvement par flux optique, étalonnage, grain, trait de la parcelle, logo, numéro, bande-son.
 
   python3 montage.py [--images DOSSIER] [--sortie FICHIER] [--maquette] [--image T] [--plan N] [--couverture]
-« --maquette » : images d'une maquette (une sur deux, petite taille), sans finition. « --image T » : une seule image, à T secondes. « --plan N » : un seul plan, sans grain (Google Flow, comparatif)."""
-import argparse, json, math, os, subprocess, sys
+« --maquette » : images d'une maquette (une sur deux, petite taille), sans finition. « --image T » : une seule image, à T secondes. « --plan N » : un seul plan, sans grain (Google Flow, comparatif). « --matiere DOSSIER » : les images photographiques de matiere.py, à la place de celles de Blender quand elles existent."""
+import argparse, functools, json, math, os, subprocess, sys
 import cv2
 import numpy as np
 
@@ -47,6 +47,12 @@ def lire(d, p, f, pas=1):
     f = min(f // pas * pas, (N[p - 1] - 1) // pas * pas); x = cv2.imread(f"{d}/p{p}_{f:04d}.png"); return None if x is None else x[..., ::-1].copy()
 
 
+@functools.lru_cache(3)
+def prete(d, matiere, p, f, pas=1):
+    """L'image étalonnée : celle de matiere.py si elle existe, sinon celle de Blender."""
+    x = cv2.imread(f"{matiere}/p{p}_{f:04d}.png") if matiere else None; return x[..., ::-1].copy() if x is not None else (lambda b: None if b is None else etalonner(b))(lire(d, p, f, pas))
+
+
 def fin(im, t, coins):
     """Vue du ciel : le trait relie les bornes dans l'ordre de la marche, puis le logo et le numéro."""
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -72,7 +78,7 @@ def couverture(d, sortie, p=1, f=0):
     g = Image.open(os.path.join(R, "marque", "logo-transparent.png")).convert("RGBA"); g = g.crop(g.getbbox()); w = 300; g = g.resize((w, round(w * g.height / g.width)), Image.LANCZOS); o.paste(g, ((W - w) // 2, 1712), g); o.save(sortie, quality=93); print(sortie)
 
 
-def film(d, sortie, maquette=False, seule=None, son=None, plan=None):
+def film(d, sortie, maquette=False, seule=None, son=None, plan=None, matiere=None):
     import cinema as C
     pas = 2 if maquette else 1; coins = json.load(open(f"{d}/coins-p9.json")) if os.path.exists(f"{d}/coins-p9.json") else None; e = None
     if seule is None: e = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(IPS), "-i", "-", *(["-i", son, "-c:a", "aac", "-b:a", "192k"] if son else []), "-c:v", "libx264", "-crf", "24" if maquette else "16", "-preset", "fast" if maquette else "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-shortest", sortie], stdin=subprocess.PIPE)
@@ -82,10 +88,10 @@ def film(d, sortie, maquette=False, seule=None, son=None, plan=None):
         for f in range(k):
             t = n / IPS
             if seule is not None and abs(t - seule) > 0.5 / IPS: n += 1; continue
-            im = lire(d, p, f, pas)
+            im = prete(d, matiere, p, f, pas)
             if im is None: sys.exit(f"image absente : plan {p}, image {f}")
-            if not maquette: im = flou_mouvement(lire(d, p, f - 1) if f else None, im, lire(d, p, f + 1) if f < k - 1 else None)
-            im = etalonner(im); im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4 if not maquette else cv2.INTER_CUBIC)
+            if not maquette: im = flou_mouvement(prete(d, matiere, p, f - 1) if f else None, im, prete(d, matiere, p, f + 1) if f < k - 1 else None)
+            im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4 if not maquette else cv2.INTER_CUBIC)
             if not maquette: b = cv2.GaussianBlur(im, (0, 0), 1.4); im = cv2.addWeighted(im, 1.45, b, -0.45, 0); im = im if plan else C.finition(im, n, 0.16, 3.4, 0.22)
             if p == 9 and coins: im = fin(im, f / IPS, coins[str(f)])
             if seule is not None: cv2.imwrite(sortie, im[..., ::-1]); print(sortie); return
@@ -96,5 +102,5 @@ def film(d, sortie, maquette=False, seule=None, son=None, plan=None):
 
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("--images", default=os.path.join(P, "rendu")); a.add_argument("--sortie", default=os.path.join(R, "sortie", "020-les-bornes-n-ont-qu-une-version", "video.mp4")); a.add_argument("--maquette", action="store_true"); a.add_argument("--image", type=float); a.add_argument("--son"); a.add_argument("--plan", type=int); a.add_argument("--couverture", action="store_true"); o = a.parse_args(); os.makedirs(os.path.dirname(os.path.abspath(o.sortie)), exist_ok=True)
-    couverture(o.images, o.sortie) if o.couverture else film(o.images, o.sortie, o.maquette, o.image, o.son, o.plan)
+    a = argparse.ArgumentParser(); a.add_argument("--images", default=os.path.join(P, "rendu")); a.add_argument("--sortie", default=os.path.join(R, "sortie", "020-les-bornes-n-ont-qu-une-version", "video.mp4")); a.add_argument("--maquette", action="store_true"); a.add_argument("--image", type=float); a.add_argument("--son"); a.add_argument("--plan", type=int); a.add_argument("--couverture", action="store_true"); a.add_argument("--matiere"); o = a.parse_args(); os.makedirs(os.path.dirname(os.path.abspath(o.sortie)), exist_ok=True)
+    couverture(o.images, o.sortie) if o.couverture else film(o.images, o.sortie, o.maquette, o.image, o.son, o.plan, o.matiere)

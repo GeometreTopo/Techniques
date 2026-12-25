@@ -1,0 +1,91 @@
+"""020 · la matière photographique des images clés (photo.py) transportée sur toutes les images d'un plan : la géométrie, le geste et la caméra restent ceux de Blender, au pixel près.
+
+  blender -b --factory-startup -P blender/geometrie.py -- 3 GEO/p3.npz
+  python3 matiere.py 3 --images RENDU --photos DOSSIER --geo GEO --sortie MATIERE          photos : e3_36.png… (plan 3, image 36) ; une ou plusieurs par plan
+
+Pour chaque image : la photo de l'image clé est déplacée jusqu'ici, avec l'écart entre les deux images de Blender. L'homme, le GNSS et les bornes suivent leur position exacte (triangles de Blender), et ne prennent
+de cet écart que la lumière, adoucie ; le reste suit le flux optique et garde l'écart entier, qui rattrape les erreurs du flux. Là où l'image clé ne montre pas ce qu'il y a (caché, hors champ), l'image de Blender passe par une table de couleurs « Blender -> photo » apprise sur l'image clé."""
+import argparse, glob, os, re, sys
+import cv2
+import numpy as np
+sys.dont_write_bytecode = True; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import montage as M
+
+W, H = 720, 1280; Y, X = np.mgrid[0:H, 0:W].astype(np.float32); D = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); D.setFinestScale(1)
+gris = lambda x: cv2.cvtColor(x, cv2.COLOR_RGB2GRAY); seuil = lambda x, a, b: np.clip((x - a) / (b - a), 0, 1)
+def pris(im, F, mode=cv2.INTER_LINEAR, bord=cv2.BORDER_REFLECT): return cv2.remap(im, X + F[..., 0], Y + F[..., 1], mode, borderMode=bord)
+
+
+class Geometrie:
+    """Quel triangle, et quel point de ce triangle, se voit à chaque pixel : d'une image à l'autre, le même point se retrouve exactement."""
+    def __init__(s, fichier):
+        import moderngl
+        z = np.load(fichier); s.V, s.T, s.C, s.M = z["V"], z["T"], z["C"], z["M"]; s.vus = {}; c = s.ctx = moderngl.create_standalone_context(backend="egl")
+        s.p = c.program(vertex_shader="#version 330\nuniform mat4 m; in vec3 a; out vec2 b; void main(){int i=gl_VertexID%3; b=vec2(i==0,i==1); gl_Position=m*vec4(a,1.);}",
+                        fragment_shader="#version 330\nin vec2 b; out vec4 o; void main(){o=vec4(float(gl_PrimitiveID+1),b,1./gl_FragCoord.w);}")
+        s.b = c.buffer(reserve=len(s.T) * 36); s.v = c.vertex_array(s.p, s.b, "a"); s.t = c.texture((W, H), 4, dtype="f4"); s.f = c.framebuffer([s.t], c.depth_renderbuffer((W, H))); c.enable(moderngl.DEPTH_TEST)
+    def image(s, f):
+        if f not in s.vus:
+            s.b.write(s.V[f][s.T].astype(np.float32).tobytes()); s.p["m"].write(s.M[f].T.astype(np.float32).tobytes()); s.f.use(); s.f.clear(); s.v.render(); s.vus[f] = np.frombuffer(s.t.read(), np.float32).reshape(H, W, 4)[::-1].copy()
+            if len(s.vus) > 12: s.vus.pop(next(iter(s.vus)))
+        return s.vus[f]
+    def suivre(s, f, k):
+        """déplacement de chaque pixel de l'image f vers l'image k, masque des objets suivis, visible dans k ou non"""
+        a, b = s.image(f), s.image(k); m = a[..., 0] > 0; i = a[..., 0][m].astype(int) - 1; u, v = a[..., 1][m][:, None], a[..., 2][m][:, None]; q = s.V[k]; t = s.T[i]; w = q[t[:, 0]] * u + q[t[:, 1]] * v + q[t[:, 2]] * (1 - u - v)
+        c = np.c_[w, np.ones(len(w))] @ s.M[k].T; x, y, z = (c[:, 0] / c[:, 3] * 0.5 + 0.5) * W - 0.5, (0.5 - c[:, 1] / c[:, 3] * 0.5) * H - 0.5, c[:, 3]; F = np.zeros((H, W, 2), np.float32); F[m] = np.c_[x - X[m], y - Y[m]]
+        d = np.where(b[..., 0] > 0, b[..., 3], 1e6).astype(np.float32); d = cv2.dilate(np.where(d > 1e5, 0, d), np.ones((3, 3))); xi, yi = np.clip(np.rint(x), 0, W - 1).astype(int), np.clip(np.rint(y), 0, H - 1).astype(int); r = np.zeros((H, W), np.float32)
+        r[m] = (c[:, 3] > 0) & (x > 0) & (x < W - 1) & (y > 0) & (y < H - 1) & (z < d[yi, xi] * 1.004 + 0.012); return F, m, cv2.morphologyEx(r, cv2.MORPH_CLOSE, np.ones((5, 5)))
+
+
+def table(b, p, n=24):
+    """Couleur de Blender -> couleur de la photo au même endroit, en moyenne (table 3D lissée, du plus fin au plus large) : écart à ajouter."""
+    a = np.arange(n); g = gris(b).astype(np.float32); z = (1 / (1 + np.maximum(0, cv2.blur(g * g, (5, 5)) - cv2.blur(g, (5, 5)) ** 2) / 150)).ravel()          # les bords, jamais superposés au pixel près, comptent peu
+    e = p.astype(float) - b; i = (b.reshape(-1, 3) / 255 * (n - 1) + 0.5).astype(int); j = i @ (n * n, n, 1); o, r = np.zeros((n, n, n, 3)), np.ones((n, n, n)); c = [np.bincount(j, z * x, n ** 3).reshape(n, n, n) for x in (1, *(e[..., k].ravel() for k in range(3)))]
+    for s, assez in ((0.7, 25), (1.5, 12), (4, 1), (12, 1e-6)):
+        G = np.exp(-(a[:, None] - a) ** 2 / (2 * s * s)) / (s * 2.5066); L = [np.einsum("abc,ai,bj,ck->ijk", x, G, G, G, optimize=True) for x in c]; k = r * np.clip(L[0] / assez, 0, 1); o += np.stack(L[1:], -1) / (L[0][..., None] + 1e-12) * k[..., None]; r -= k
+    return o.astype(np.float32)
+
+
+def passer(b, T):
+    n = len(T); x = b.astype(np.float32) / 255 * (n - 1); i = np.minimum(x.astype(int), n - 2); f = x - i; o = b.astype(np.float32)
+    for q in range(8): d = [q >> k & 1 for k in range(3)]; o += (np.prod([f[..., k] if d[k] else 1 - f[..., k] for k in range(3)], axis=0))[..., None] * T[i[..., 0] + d[0], i[..., 1] + d[1], i[..., 2] + d[2]]
+    return o
+
+
+def cle(p, f, d, photo):
+    """la photo, recalée sur l'image de Blender ; la table ; l'image de Blender passée par la table"""
+    b = M.etalonner(M.lire(d, p, f)); P = cv2.imread(photo)[..., ::-1]; P = cv2.resize(P, (W, H), interpolation=cv2.INTER_LANCZOS4 if P.shape[1] <= W else cv2.INTER_AREA).copy(); a = np.float32([[1, 0, 0], [0, 1, 0]])
+    try: _, a = cv2.findTransformECC(gris(b), gris(P), a, cv2.MOTION_AFFINE, (3, 60, 1e-5), None, 5)
+    except cv2.error: print("recalage impossible", p, f)
+    P = cv2.warpAffine(P, a, (W, H), flags=cv2.INTER_LANCZOS4 | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT); T = table(b, P); print(f"clé {p}_{f} : recalage {a[0, 2]:+.1f} {a[1, 2]:+.1f} px"); return dict(f=f, b=b, T=T, P=P.astype(np.float32), S=passer(b, T))
+
+
+def plan(p, d, photos, geo, sortie, images=None):
+    n = M.N[p - 1]; K = [cle(p, int(re.search(r"_(\d+)\.", x).group(1)), d, x) for x in sorted(glob.glob(f"{photos}/e{p}_*.png"), key=lambda x: int(re.search(r"_(\d+)\.", x).group(1)))]; assert K, f"aucune image clé pour le plan {p}"
+    G = Geometrie(f"{geo}/p{p}.npz") if os.path.exists(f"{geo}/p{p}.npz") else None; os.makedirs(sortie, exist_ok=True); im = {}; B = lambda f: im[f] if f in im else im.setdefault(f, M.etalonner(M.lire(d, p, f))); F = {}
+    for i, k in enumerate(K):                                                 # flux de proche en proche depuis la clé, puis affiné directement contre elle
+        for sens in (1, -1):
+            Q = np.zeros((H, W, 2), np.float32); f = k["f"] + sens
+            while 0 <= f < n:
+                if (sens > 0 and i + 1 < len(K) and f > K[i + 1]["f"]) or (sens < 0 and i and f < K[i - 1]["f"]): break
+                e = D.calc(gris(B(f)), gris(B(f - sens)), None); Q = D.calc(gris(B(f)), gris(k["b"]), e + pris(Q, e)); F[i, f] = Q.astype(np.float16); f += sens
+    for f in range(n) if images is None else images:
+        b = B(f); som, tot, base = 0, 1e-6, 0; voisins = [i for i in range(len(K)) if K[i]["f"] == f or (i, f) in F]
+        if len(voisins) == 2: a, c = (K[i]["f"] for i in voisins); u = M.doux((f - a) / (c - a) * 1.6 - 0.3); poids = (1 - u, u)
+        else: poids = (1.0,)
+        for i, w in zip(voisins, poids):
+            k = K[i]; q = np.zeros((H, W, 2), np.float32) if k["f"] == f else F[i, f].astype(np.float32); v = np.ones((H, W), np.float32); s = m = np.zeros((H, W), bool)
+            if k["f"] != f:
+                if G:
+                    E, m, r = G.suivre(f, k["f"]); g = (~m).astype(np.uint8); z, l = cv2.distanceTransformWithLabels(g, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); t = np.zeros((l.max() + 1, 4), np.float32); t[l[m]] = np.c_[E[m], r[m], np.float32([0, 4, 1.5, 2])[G.C[G.image(f)[..., 0][m].astype(int) - 1]]]; N = t[l]      # l'objet emmène un liseré : 4 px pour l'homme (ses vêtements changent un peu de contour), moins pour le matériel
+                    s = z <= N[..., 3]; q = np.where(s[..., None], N[..., :2], q); v = np.where(s, N[..., 2], v); o = cv2.dilate((G.image(k["f"])[..., 0] > 0).astype(np.uint8), np.ones((5, 5))); x = pris(o.astype(np.float32), q, bord=cv2.BORDER_CONSTANT); v = np.where(s, v, v * (x < 0.5))
+                x, y = X + q[..., 0], Y + q[..., 1]; v = v * ((x > 0) & (x < W - 1) & (y > 0) & (y < H - 1)); e = np.abs(cv2.GaussianBlur(b.astype(np.float32) - pris(k["b"], q).astype(np.float32), (0, 0), 1.5)).mean(2); v = (v * (1 - np.where(s, seuil(e, 45, 90), seuil(e, 14, 40)))).astype(np.float32); fond = lambda x: cv2.GaussianBlur(cv2.erode(x, np.ones((3, 3))), (0, 0), 1.0)          # lumière changée : normal sur un membre qui bouge ; ailleurs, le flux s'est trompé
+                v = np.where(s, fond(np.where(s, v, 1.0)), fond(np.where(s, 1.0, v))).astype(np.float32)          # l'homme et le décor se fondent chacun de leur côté : pas de liseré mêlé
+            S, Z, P = passer(b, k["T"]), pris(k["S"], q), pris(k["P"], q, cv2.INTER_CUBIC); base = base + w * S; z = (v * m).astype(np.float32); L = lambda x: cv2.GaussianBlur(x.mean(2) * z, (0, 0), 5) + 0.5
+            o = np.where(s[..., None], P * np.clip(L(S) / L(Z), 0.6, 1.6)[..., None], P + S - Z); w = max(w, 0.02) * v; som = som + w[..., None] * o; tot = tot + w
+            if f % 12 == 0: print(f"p{p} {f} clé {k['f']} : {v.mean():.2f} suivi", flush=True)
+        c = seuil(tot / sum(max(w, 0.02) for w in poids), 0, 0.6)[..., None]; o = som / tot[..., None] * c + base * (1 - c); cv2.imwrite(f"{sortie}/p{p}_{f:04d}.png", np.clip(o + 0.5, 0, 255).astype(np.uint8)[..., ::-1])
+
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser(); a.add_argument("plans", type=int, nargs="+"); [a.add_argument("--" + x, required=True) for x in ("images", "photos", "geo", "sortie")]; a.add_argument("--choix"); o = a.parse_args()
+    for p in o.plans: plan(p, o.images, o.photos, o.geo, o.sortie, [int(x) for x in o.choix.split(",")] if o.choix else None)
