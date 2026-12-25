@@ -30,6 +30,20 @@ délavées, fond clair et vide, peu de détails. Autres styles, seulement sur de
 Un dessin prend 10 à 12 Go de mémoire sur 16 : **ne rien lancer de lourd en même temps** (ni voix, ni rendu), il serait tué. Le style commun (clair, Cameroun, sans texte)
 s'ajoute tout seul. Écrire les prompts en anglais (mieux compris).
 
+## Passe photographique (25 décembre 2026) : une image de synthèse devient une photo, sans que rien ne bouge
+```bash
+bash moteur/installer-images-ia.sh --retouche                                      # 11 Go de plus
+python3 -I moteur/images_ia.py retoucher image-blender.png photo.jpg "CONSIGNE"      # 27 min sur 4 cœurs, 576 × 1024
+```
+**Qwen-Image-Edit 2511** (Apache 2.0), sur notre machine, sans quota ni dépense. Mesuré sur la vidéo 020 (l'homme de dos sur le sentier, rendu Blender) : le cadrage, la pose et chaque feuille restent en place ; le jean, la peau,
+le gilet et la terre deviennent vrais. Le juge indépendant passe de 3 à 5 sur 10 en réalisme. Pour un film : retoucher la première et la dernière image de chaque plan, puis laisser Wan 2.2 ou LTX faire le mouvement entre les deux
+(`docs/VIDEO-IA.md`). Script complet : `projets/020-les-bornes-n-ont-qu-une-version/photo.py`.
+- **Décrire les matières, jamais les objets** : « il tient un mât » lui en a fait ajouter un second. Écrire « do not add, duplicate, move or remove any object ».
+- **Donner chaque couleur** : sans précision, la casquette noire est devenue beige et les chaussures marron clair.
+- Une trame fine reste visible de près (modèle allégé) : elle disparaît au passage en vidéo.
+- Avec Blender en même temps, suspendre l'un des deux (`kill -STOP`, puis `-CONT`) : la mémoire suffit (modèle lu directement sur le disque, `--mmap`), le processeur non.
+- Jamais sur la photo d'une vraie personne : seulement des personnages de synthèse.
+
 ## Limites de la machine
 4 processeurs, 15 Go de mémoire, pas de carte graphique : le modèle complet (40 Go) n'y tient pas. On prend la version
 allégée Q3_K_S (9 Go) et le lecteur de texte Q3_K_S (3,5 Go), 4 étapes, petit format 576 × 1024 agrandi en 1080 × 1920.

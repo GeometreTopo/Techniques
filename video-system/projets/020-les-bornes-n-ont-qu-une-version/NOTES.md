@@ -37,6 +37,7 @@ La musique suit : une note de piano par borne, l'accord complet quand le trait s
    main sur le mât, index sur la touche, regard), `film.py` (neuf plans), `nuit.sh SECONDES` (rendu HD par tranches, reprend où il s'est arrêté). 720 × 1280, 8 échantillons débruités, environ 35 s par image, 652 images.
    Sources libres : avatars Microsoft Rocketbox (MIT), textures et ciel Poly Haven (CC0).
 2. **Montage** : `montage.py` (flou de mouvement par flux optique, étalonnage, agrandissement, grain, trait de la parcelle, logo), `sons.sh`, `bande_son.py` (instruments CC0), voix E (`voix_libre.py`).
+   **Passe photographique** : `photo.py` (images clés de Blender rendues photographiques par Qwen-Image-Edit, local ; `docs/IMAGES-IA.md`), puis le mouvement entre deux images clés par Wan 2.2 ou LTX.
 3. **Comparatif** avec les outils de vidéo par IA gratuits de Hugging Face (5 min de calcul par jour ; remise à zéro le 25 décembre vers 18 h 30), par `dynamic_space` du connecteur « Huggingface_MCP » :
    `josetopi/previs-vace-2` (profondeur de Blender + 2 images de référence), `hugging-apps/wan2-2-animate-2-14b` (image de l'homme + vidéo de mouvement), `hugging-apps/ltx25-multi-subject-reference`
    (4 sujets + décor, 704 × 1280), Wan 2.2 14B et Cosmos 3 (outils `gr2`, `gr1`). Même plan (le 3), mêmes modèles, note sur la fidélité.
