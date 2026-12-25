@@ -21,12 +21,15 @@ SANS_FOND = {(4, 3)}                                                          # 
 
 MASQUES = {3: (45, 90)}                                                       # plans où une plante passe devant l'homme sans masque : on y rejette plus vite ce qui ne ressemble pas
 
+FLOUS = {1: 38}                                                               # plans où l'homme commence hors de la mise au point : jusqu'à cette image, il reste celui de Blender (le flou de l'objectif y est juste, la matière ne se voit pas)
+hors_net = lambda p, f: float(1 - seuil(f, FLOUS[p] - 6, FLOUS[p] + 6)) if p in FLOUS else 0.0
+
 
 class Geometrie:
     """Quel triangle, et quel point de ce triangle, se voit à chaque pixel : d'une image à l'autre, le même point se retrouve exactement."""
     def __init__(s, fichier):
         import moderngl
-        z = np.load(fichier); s.devant = os.path.join(os.path.dirname(fichier), "devant", os.path.basename(fichier)[:-4]); s.V, s.T, s.C, s.M = z["V"], z["T"], z["C"], z["M"]; s.vus = {}; c = s.ctx = moderngl.create_standalone_context(backend="egl")
+        z = np.load(fichier); s.devant = os.path.join(os.path.dirname(fichier), "devant", os.path.basename(fichier)[:-4]); s.V, s.T, s.C, s.M, s.P = z["V"], z["T"], z["C"], z["M"], z["P"]; s.vus = {}; c = s.ctx = moderngl.create_standalone_context(backend="egl")
         s.p = c.program(vertex_shader="#version 330\nuniform mat4 m; in vec3 a; out vec2 b; void main(){int i=gl_VertexID%3; b=vec2(i==0,i==1); gl_Position=m*vec4(a,1.);}",
                         fragment_shader="#version 330\nin vec2 b; out vec4 o; void main(){o=vec4(float(gl_PrimitiveID+1),b,1./gl_FragCoord.w);}")
         s.b = c.buffer(reserve=len(s.T) * 36); s.v = c.vertex_array(s.p, s.b, "a"); s.t = c.texture((W, H), 4, dtype="f4"); s.f = c.framebuffer([s.t], c.depth_renderbuffer((W, H))); c.enable(moderngl.DEPTH_TEST)
@@ -40,6 +43,7 @@ class Geometrie:
         """ce qui passe devant l'homme (le maïs du plan 6), d'après film.py --devant ; None si rien"""
         x = f"{s.devant}_{f:04d}.png"; x = cv2.imread(x, 0) if os.path.exists(x) else None; return None if x is None else cv2.GaussianBlur(cv2.resize(x, (W, H)), (0, 0), 0.8).astype(np.float32) / 255
     def classe(s, f): a = s.image(f)[..., 0].astype(int); x = s.feuilles(f); return np.where((a > 0) & (True if x is None else x < 0.5), s.C[np.maximum(a - 1, 0)], 0).astype(np.uint8)          # 0 décor, 1 homme, 2 matériel, 3 borne, 4 gardés tels quels (inscriptions, écran, fer de la borne), 5 jambes
+    def corps(s, f): return (s.classe(f) == 1) & (s.P[np.maximum(s.image(f)[..., 0].astype(int) - 1, 0)] == 2)          # chemise et bras
     def bords(s, f):
         """là où un objet passe devant un autre, ou devant le décor, à 3 px près"""
         d = s.image(f)[..., 3]; d = np.where(d > 0, d, 1e3).astype(np.float32); a, b = cv2.dilate(d, np.ones((3, 3))), cv2.erode(d, np.ones((3, 3))); return cv2.dilate((a - b > np.maximum(0.025, 0.01 * b)).astype(np.float32), np.ones((7, 7)))
@@ -70,7 +74,9 @@ def tables(N):
     return R
 
 
-def passer(b, T, c=None):
+def passer(b, T, c=None, doux=0):
+    if doux:                                                                  # homme flou : il garde ses couleurs de Blender, et la table du décor s'arrête aussi doucement que ses bords
+        w = [cv2.GaussianBlur((c == i).astype(np.float32), (0, 0), doux)[..., None] for i in range(6)]; return sum((passer(b, T[i]) if i in (0, 3) else b) * w[i] for i in range(6) if w[i].any()) / sum(w)
     if c is not None:
         o = passer(b, T[0])
         for i in (1, 2, 3, 4, 5):
@@ -106,7 +112,8 @@ def cle(p, f, d, photo, G, ailleurs=0):
     if not np.ndim(ailleurs): os.makedirs(os.path.dirname(photo) + "/comptes", exist_ok=True); np.save(os.path.dirname(photo) + f"/comptes/{p}_{f}.npy", apprend(P))
     P = P.astype(np.float32); S = passer(b, T, c)
     x = seuil(np.abs(cv2.GaussianBlur(P - S, (0, 0), 5)).mean(2), 26, 40) * (c == 0); x = cv2.GaussianBlur(cv2.dilate(x.astype(np.float32), np.ones((9, 9))), (0, 0), 3)
-    ab = lambda z: cv2.cvtColor(np.clip(z, 0, 255).astype(np.uint8), cv2.COLOR_RGB2LAB)[..., 1:].astype(np.float32); y = seuil(np.linalg.norm(cv2.GaussianBlur(ab(P) - ab(S), (0, 0), 1.5), axis=2), 14, 24) * np.isin(c, (2, 5)); y = cv2.GaussianBlur(cv2.dilate(y.astype(np.float32), np.ones((3, 3))), (0, 0), 1); x = np.where(np.isin(c, (2, 5)), y, x).astype(np.float32)          # sur les jambes et le matériel : la photo y montre un bout de terre ou de feuillage
+    ab = lambda z: cv2.cvtColor(np.clip(z, 0, 255).astype(np.uint8), cv2.COLOR_RGB2LAB)[..., 1:].astype(np.float32); y = seuil(np.linalg.norm(cv2.GaussianBlur(ab(P) - ab(S), (0, 0), 1.5), axis=2), 14, 24) * np.isin(c, (2, 5)); y = cv2.GaussianBlur(cv2.dilate(y.astype(np.float32), np.ones((3, 3))), (0, 0), 1); x = np.where(np.isin(c, (2, 5)), y, x)
+    m = G.corps(f); y = seuil(np.abs(cv2.GaussianBlur(P - S, (0, 0), 1.2)).mean(2), 26, 45) * m; x = np.where(m, cv2.GaussianBlur(cv2.dilate(y.astype(np.float32), np.ones((5, 5))), (0, 0), 1), np.where(c == 1, 0, x)).astype(np.float32)          # sur les jambes et le matériel : la photo y montre un bout de terre ou de feuillage
     return dict(f=f, b=b, G=G, flou=flou, T=T, P=P, S=S, inv=x)          # inv : ce qui n'est pas à sa place dans la photo (une feuille morte ajoutée par l'IA, un bout de terre sur la semelle) ne sert pas
 
 
@@ -121,6 +128,32 @@ def terre(o, c):
     r, g, b = (o[..., i].astype(np.float32) for i in range(3)); w = seuil(r - g, 8, 22) * (c == 0); o = o.copy(); g = g + w * np.maximum(0, 0.42 * r - g); o[..., 1] = g; o[..., 2] = b - w * np.maximum(0, b - 0.84 * g); return o
 
 
+MODELE = dict(jean=(107, 134.5, 87), chaussures=(87, 130, 129), chemise=(215, 131, 118), verdure=(155, 107, 168))          # moyennes (Lab d'OpenCV) relevées sur ses photos, marque/personnages/homme-casquette
+
+
+def fidele(p, sortie, geo):
+    """Dernière étape : les couleurs du plan rejoignent celles de ses photos (bleu franc du jean, chaussures anthracite, chemise à peine lavande, verdure claire). Même réglage pour toutes les images du plan : rien ne clignote."""
+    G = Geometrie(f"{geo}/p{p}.npz"); n = M.N[p - 1]; os.makedirs(f"{sortie}/final", exist_ok=True); lab = lambda x: cv2.cvtColor(x, cv2.COLOR_RGB2LAB).astype(np.float32); som = {k: np.zeros(4) for k in MODELE}
+    def lire(f):
+        c = G.classe(f); o = terre(cv2.imread(f"{sortie}/p{p}_{f:04d}.png")[..., ::-1].astype(np.float32), c).astype(np.uint8); l = lab(o); pied = G.P[np.maximum(G.image(f)[..., 0].astype(int) - 1, 0)] == 1
+        z = dict(jean=(c == 5) & ~pied, chaussures=(c == 5) & pied, chemise=(c == 1) * seuil(l[..., 0], 120, 165) * (1 - seuil(np.abs(l[..., 1:] - np.float32([131, 118])).max(2), 14, 24)), verdure=(c == 0) * seuil(l[..., 2] - l[..., 1], 10, 35)); return l, z
+    for f in np.linspace(0, n - 1, 9).astype(int):
+        l, z = lire(f)
+        for k, m in z.items():
+            if k in ("jean", "chaussures") and hors_net(p, f): continue          # flou, il est encore aux couleurs de Blender, déjà réglées
+            som[k] += [m.sum(), *(l * m[..., None]).sum((0, 1))]
+    r = {}
+    for k, x in som.items():
+        if x[0] < 9 * 600: continue
+        mu, t = x[1:] / x[0], np.array(MODELE[k]); d = (t - mu)[1:] * dict(verdure=0, jean=0.65).get(k, 0.9); g = {"jean": np.clip(1 + 0.7 * (t[0] / mu[0] - 1), 0.85, 1.45), "chaussures": np.clip(1 + 0.8 * (t[0] / mu[0] - 1), 0.6, 1.25)}.get(k, 1.0); r[k] = g, d, np.clip(1 + 0.5 * (np.log(t[0] / 255) / np.log(mu[0] / 255) - 1), 0.78, 1.0) if k == "verdure" else 1.0
+        print(f"plan {p}, {k} : {np.round(mu).astype(int).tolist()} -> lumière x{g:.2f}, teinte {np.round(d, 1).tolist()}, gamma {r[k][2]:.2f}", flush=True)
+    for f in range(n):
+        l, z = lire(f)
+        for k, (g, d, y) in r.items():
+            w = cv2.GaussianBlur(z[k].astype(np.float32), (0, 0), 1 + 5 * hors_net(p, f))[..., None] * (1 - hors_net(p, f) if k in ("jean", "chaussures") else 1); x = l.copy(); x[..., 0] = np.clip(255 * (l[..., 0] / 255) ** y * g, 0, 255); x[..., 1:] += np.float32(d) * (np.dstack([seuil(130 - l[..., 2], 2, 16), np.ones((H, W))]) if k == "jean" else 1); l = l * (1 - w) + x * w
+        cv2.imwrite(f"{sortie}/final/p{p}_{f:04d}.png", cv2.cvtColor(np.clip(l + 0.5, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR))
+
+
 def plan(p, d, photos, geo, sortie, images=None):
     n = M.N[p - 1]; K = cles(p, d, photos, geo); assert K, f"aucune image clé pour le plan {p}"
     G = K[0]["G"]
@@ -133,7 +166,7 @@ def plan(p, d, photos, geo, sortie, images=None):
                 if (sens > 0 and i + 1 < len(K) and f > K[i + 1]["f"]) or (sens < 0 and i and f < K[i - 1]["f"]): break
                 sain = lambda x: np.clip(np.nan_to_num(x), -2500, 2500); e = sain(D.calc(gris(B(f)), gris(B(f - sens)), None)); Q = sain(D.calc(gris(B(f)), gris(k["b"]), sain(e + pris(Q, e)))); F[i, f] = Q.astype(np.float16); f += sens
     for f in range(n) if images is None else images:
-        b = B(f); som, tot, base, vu = 0, 1e-6, 0, 0; voisins = [i for i in range(len(K)) if K[i]["f"] == f or (i, f) in F]
+        b = B(f); hn = hors_net(p, f); som, tot, base, vu = 0, 1e-6, 0, 0; voisins = [i for i in range(len(K)) if K[i]["f"] == f or (i, f) in F]
         if len(voisins) == 2: a, c = (K[i]["f"] for i in voisins); u = M.doux((f - a) / (c - a) * 1.6 - 0.3); poids = (1 - u, u)
         else: poids = (1.0,)
         for i, w in zip(voisins, poids):
@@ -147,16 +180,16 @@ def plan(p, d, photos, geo, sortie, images=None):
                 x, y = X + q[..., 0], Y + q[..., 1]; v = v * np.clip(np.minimum(np.minimum(x, W - 1 - x), np.minimum(y, H - 1 - y)) / 70, 0, 1) * np.where(s, 1, seuil(cv2.blur(echelle(q), (31, 31)), 0.12, 0.35)); e = np.abs(cv2.GaussianBlur(b.astype(np.float32) - pris(k["b"], q).astype(np.float32), (0, 0), 1.5)).mean(2); v = (v * (1 - np.where(s, seuil(e, *MASQUES.get(p, (90, 150))), seuil(e, 14, 40)))).astype(np.float32); v = v * (1 - np.where(s, 0, seuil(cv2.blur(np.linalg.norm(q - cv2.blur(q, (15, 15)), axis=2), (9, 9)), 0.8, 2.0) * seuil(np.linalg.norm(q, axis=2), 40, 120))).astype(np.float32)          # très loin de l'image clé, un flux chahuté dessine des traces
                 fond = lambda x: cv2.GaussianBlur(cv2.erode(x, np.ones((3, 3))), (0, 0), 1.0)          # lumière changée : normal sur un membre qui bouge ; ailleurs, le flux s'est trompé
                 v = np.where(s, fond(np.where(s, v, 1.0)), fond(np.where(s, 1.0, v))).astype(np.float32)          # l'homme et le décor se fondent chacun de leur côté : pas de liseré mêlé
-            v = v * (1 - np.where(np.isin(G.classe(f), (0, 2, 5)), pris(k["inv"], q), 0)).astype(np.float32)
+            v = v * (1 - np.where(np.isin(G.classe(f), (0, 2, 5)) | G.corps(f), pris(k["inv"], q), 0)).astype(np.float32)
             if (p, k["f"]) in SANS_FOND: v = v * cv2.GaussianBlur(cv2.erode((G.classe(f) > 0).astype(np.float32), np.ones((7, 7))), (0, 0), 1)
             v = v * (1 - cv2.GaussianBlur((G.classe(f) == 4).astype(np.float32), (0, 0), 0.7))          # la photo rend les inscriptions illisibles : celles de Blender restent
-            S, Z, P = passer(b, k["T"], G.classe(f)), pris(k["S"], q), pris(k["P"], q, cv2.INTER_CUBIC); base = base + w * S; z = (v * m).astype(np.float32); L = lambda x: cv2.GaussianBlur(x.mean(2) * z, (0, 0), 9) + 0.5          # large et borné : la lumière change, sans faire briller le tissu
+            S, Z, P = passer(b, k["T"], G.classe(f), 5 * hn), pris(k["S"], q), pris(k["P"], q, cv2.INTER_CUBIC); base = base + w * S; z = (v * m).astype(np.float32); L = lambda x: cv2.GaussianBlur(x.mean(2) * z, (0, 0), 9) + 0.5          # large et borné : la lumière change, sans faire briller le tissu
             o = np.where(s[..., None], P * np.clip(L(S) / L(Z), 0.75, 1.3)[..., None], P + S - Z); j = np.maximum(np.abs(np.diff(q, axis=0, append=q[-1:])).max(2), np.abs(np.diff(q, axis=1, append=q[:, -1:])).max(2)) > 1.0; j = cv2.GaussianBlur(cv2.dilate((j & (s | m)).astype(np.float32), np.ones((3, 3))), (0, 0), 0.7)[..., None]
-            o = o * (1 - j) + cv2.GaussianBlur(o.astype(np.float32), (0, 0), 0.8) * j; v = v * np.where(G.classe(f) == 0, min(1, w / 0.1), 1).astype(np.float32); vu = np.maximum(vu, v); w = max(w, 0.02) * v; som = som + w[..., None] * o; tot = tot + w          # j : bords entre deux membres, sans crénelage
+            o = o * (1 - j) + cv2.GaussianBlur(o.astype(np.float32), (0, 0), 0.8) * j; v = v * np.where(G.classe(f) == 0, min(1, w / 0.1), 1).astype(np.float32); v = v * (1 - hn * cv2.GaussianBlur(cv2.dilate(np.isin(G.classe(f), (1, 2, 5)).astype(np.float32), np.ones((21, 21))), (0, 0), 5)) if hn else v; vu = np.maximum(vu, v); w = max(w, 0.02) * v; som = som + w[..., None] * o; tot = tot + w          # j : bords entre deux membres, sans crénelage
             if f % 12 == 0: print(f"p{p} {f} clé {k['f']} : {v.mean():.2f} suivi", flush=True)
         c = seuil(vu, 0, 0.6)[..., None]; x = som / tot[..., None] - base
         for m in (G.classe(f) == 0, G.classe(f) > 0): z = (c[..., 0] * m).astype(np.float32); g = cv2.GaussianBlur(z, (0, 0), 30)[..., None]; base = np.where(m[..., None], base + np.clip(cv2.GaussianBlur(x * z[..., None], (0, 0), 30) / (g + 0.02), -25, 25), base)          # la table rejoint le ton de ses voisins
-        o = som / tot[..., None] * c + base * (1 - c); manque = (1 - c[..., 0]) * np.isin(G.classe(f), (1, 5))
+        o = som / tot[..., None] * c + base * (1 - c); manque = (1 - c[..., 0]) * np.isin(G.classe(f), (1, 5)) * (1 - hn)
         for k in autres:                                                      # ce que les images clés du plan ne montrent pas de lui (une manche, une semelle) vient d'un autre plan
             if manque.mean() < 0.0005: break
             E, m, v = G.suivre(f, k["f"], k["G"]); v = v * (echelle(E) > 0.3)
@@ -164,11 +197,13 @@ def plan(p, d, photos, geo, sortie, images=None):
             v = cv2.GaussianBlur(cv2.erode(z, np.ones((3, 3))), (0, 0), 1.0); a = (manque * v)[..., None]; o = o * (1 - a) + P * np.clip(L(base) / L(pris(k["S"], E)), 0.75, 1.3)[..., None] * a; manque = manque * (1 - v)
         x = G.feuilles(f)
         if x is not None: x = (x * cv2.dilate((G.image(f)[..., 0] > 0).astype(np.float32), np.ones((5, 5))))[..., None]; o = o * (1 - x) + passer(b, K[voisins[0]]["T"][0]) * x          # les feuilles repassent devant lui
-        cv2.imwrite(f"{sortie}/p{p}_{f:04d}.png", terre(np.clip(o + 0.5, 0, 255), G.classe(f)).astype(np.uint8)[..., ::-1])
+        cv2.imwrite(f"{sortie}/p{p}_{f:04d}.png", np.clip(o + 0.5, 0, 255).astype(np.uint8)[..., ::-1])
 
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("plans", type=int, nargs="*"); a.add_argument("--apprendre", action="store_true", help="d'abord, une fois pour toutes : les couleurs de chaque photo, pour tous les plans"); [a.add_argument("--" + x, required=True) for x in ("images", "photos", "geo", "sortie")]; a.add_argument("--choix"); o = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("plans", type=int, nargs="*"); a.add_argument("--apprendre", action="store_true", help="d'abord, une fois pour toutes : les couleurs de chaque photo, pour tous les plans"); [a.add_argument("--" + x, required=True) for x in ("images", "photos", "geo", "sortie")]; a.add_argument("--choix"); a.add_argument("--fidele", action="store_true", help="seulement la dernière étape : les couleurs de ses photos (SORTIE/final)"); o = a.parse_args()
     if o.apprendre:
         for x in glob.glob(f"{o.photos}/e*_*.png"): p, f = map(int, re.search(r"e(\d)_(\d+)\.", x).groups()); cle(p, f, o.images, x, Geometrie(f"{o.geo}/p{p}.npz"))
-    for p in o.plans: plan(p, o.images, o.photos, o.geo, o.sortie, [int(x) for x in o.choix.split(",")] if o.choix else None)
+    for p in o.plans:
+        if not o.fidele: plan(p, o.images, o.photos, o.geo, o.sortie, [int(x) for x in o.choix.split(",")] if o.choix else None)
+        if not o.choix: fidele(p, o.sortie, o.geo)

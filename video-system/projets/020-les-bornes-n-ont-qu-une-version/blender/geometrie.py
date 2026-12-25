@@ -12,7 +12,7 @@ def racine(o):
     return o.name
 O = [(o, k) for o in sc.objects if o.type == "MESH" for k, d in ((1, ("Homme",)), (2, ("GNSS", "contrôleur")), (3, ("borne",))) if racine(o).startswith(d)]
 O = [(o, 4 if o.name.startswith(("logo", "facade", "panneau", "fer")) else k) for o, k in O]          # 4 : gardés tels quels (inscriptions, écran, clavier, fer de la borne)
-T, C, V, M = [], [], [], []
+T, C, V, M, P = [], [], [], [], []          # P : 1 pour les chaussures, 2 pour le corps (chemise, bras)
 for f in range(N):
     F.poser(sc, p, A, cam, f); g = bpy.context.evaluated_depsgraph_get(); L = []; base = 0
     for o, k in O:
@@ -24,7 +24,7 @@ for f in range(N):
             if o.name == "corps":                                                 # 5 : les jambes (jean), pour ne pas mêler le jean au soleil et la chemise
                 bas = {g.index for g in o.vertex_groups if any(x in g.name for x in ("Thigh", "Calf", "Foot", "Toe", "Pelvis"))}; j = np.array([max(v.groups, key=lambda g: g.weight).group in bas if v.groups else False for v in o.data.vertices]); q[j[t].all(1)] = 5
             elif o.name.startswith(("tige", "semelle", "lacet", "bout", "talon")) and not o.name.startswith("bouton"): q[:] = 5
-            T.append(t + base); C.append(q)
+            T.append(t + base); C.append(q); P.append(np.full(len(t), 2 if o.name == "corps" else k == 1 and o.name.startswith(("tige", "semelle", "lacet", "bout", "talon")) and not o.name.startswith("bouton"), np.uint8))
         base += len(c); e.to_mesh_clear()
     V.append(np.concatenate(L)); M.append(np.array(cam.calc_matrix_camera(g, x=720, y=1280) @ cam.matrix_world.inverted(), np.float64))
-np.savez(sortie, V=np.stack(V), T=np.concatenate(T), C=np.concatenate(C), M=np.stack(M)); print("v-géométrie", n, np.stack(V).shape, len(np.concatenate(T)), "triangles")
+np.savez(sortie, V=np.stack(V), T=np.concatenate(T), C=np.concatenate(C), P=np.concatenate(P), M=np.stack(M)); print("v-géométrie", n, np.stack(V).shape, len(np.concatenate(T)), "triangles")

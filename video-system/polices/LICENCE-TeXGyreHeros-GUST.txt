@@ -1,0 +1,5 @@
+TeX Gyre Heros (Bold), B. Jackowski et J. M. Nowacki (GUST), d'après Nimbus Sans L (URW).
+Distribuée sous la GUST Font License (GFL), version juridique équivalente à la LaTeX Project Public License 1.3c ou ultérieure :
+usage, copie, incorporation et redistribution libres, y compris commerciaux ; une version modifiée doit changer de nom.
+Texte officiel : https://www.gust.org.pl/projects/e-foundry/licenses/GUST-FONT-LICENSE.txt
+Source : https://ctan.org/pkg/tex-gyre-heros

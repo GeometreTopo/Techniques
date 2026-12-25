@@ -1,14 +1,32 @@
 {
- "titre": "Les bornes n'ont qu'une version",
+ "titre": "Terrain pas clair ? Appelez le géomètre",
  "graine": 20,
- "note": "Film calculé dans Blender (blender/film.py) et monté par montage.py ; ce fichier ne sert qu'à la voix et à son contrôle.",
- "voix": {"fournisseur": "VoxCPM2 (local, Apache 2.0)", "modele": "voxcpm-femme"},
+ "note": "Film calculé dans Blender (blender/film.py), rendu photographique (photo.py, matiere.py) et monté par montage.py ; ce fichier ne sert qu'à la voix et à son contrôle. Texte du propriétaire (25 décembre) ; le premier texte est dans voix-v1/.",
+ "voix": {
+  "fournisseur": "VoxCPM2 (local, Apache 2.0)",
+  "modele": "voxcpm-femme"
+ },
  "scenes": [
-  {"sous_titre": "Sur ce terrain, le vendeur a *sa version*."},
-  {"sous_titre": "Le voisin a *la sienne*."},
-  {"sous_titre": "La famille *aussi*."},
-  {"sous_titre": "Les *bornes*, elles, n'en ont *qu'une*."},
-  {"sous_titre": "Avant de payer, *faites-les parler*."},
-  {"sous_titre": "*Géomètre Topo*."}
+  {
+   "sous_titre": "Vous avez un *terrain*."
+  },
+  {
+   "sous_titre": "Le voisinage n'est *pas clair*."
+  },
+  {
+   "sous_titre": "La superficie n'est *pas claire*."
+  },
+  {
+   "sous_titre": "Appelez le *géomètre*."
+  },
+  {
+   "sous_titre": "Même en *brousse*, il marche, il fait le *tour*."
+  },
+  {
+   "sous_titre": "Et en *quelques heures*, vous avez vos bornes au *bon endroit*, et une superficie *exacte*."
+  },
+  {
+   "sous_titre": "Contactez *Géomètre Topo*."
+  }
  ]
 }
