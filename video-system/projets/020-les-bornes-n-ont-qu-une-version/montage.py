@@ -1,6 +1,6 @@
 """020 · montage : images de Blender (720 × 1280, 24 i/s) -> film 1080 × 1920 : flou de mouvement par flux optique, étalonnage, grain, trait de la parcelle, logo, numéro, bande-son.
 
-  python3 montage.py [--images DOSSIER] [--sortie FICHIER] [--maquette] [--image T] [--plan N]
+  python3 montage.py [--images DOSSIER] [--sortie FICHIER] [--maquette] [--image T] [--plan N] [--couverture]
 « --maquette » : images d'une maquette (une sur deux, petite taille), sans finition. « --image T » : une seule image, à T secondes. « --plan N » : un seul plan, sans grain (Google Flow, comparatif)."""
 import argparse, json, math, os, subprocess, sys
 import cv2
@@ -34,11 +34,11 @@ def flou_mouvement(av, im, ap, obturateur=0.5, n=4):
 
 
 def etalonner(im):
-    """Réglé sur ses images, mesures à l'appui : verdure deux fois moins vive et ombres débouchées, jean un peu moins saturé, gilet fluorescent, lumières chaudes."""
+    """Réglé sur ses images, mesures à l'appui : verdure deux fois moins vive et ombres débouchées, jean un peu moins saturé et ramené au bleu de ses photos, gilet fluorescent, lumières chaudes."""
     f = im.astype(np.float32); g, vert = f[..., 0] / (f[..., 1] + 1), f[..., 2] / (f[..., 1] + 1)
     gilet = np.clip((g - 0.80) / 0.06, 0, 1) * np.clip((1.04 - g) / 0.04, 0, 1) * np.clip((0.74 - vert) / 0.10, 0, 1) * np.clip((f[..., 1] - 70) / 40, 0, 1); gilet = cv2.GaussianBlur(gilet, (0, 0), 0.8)          # rouge ≈ vert, peu de bleu : le gilet, pas les feuilles
     h = cv2.cvtColor(im, cv2.COLOR_RGB2HSV).astype(np.float32); v = np.clip(1.35 * (1 - np.abs(h[..., 0] - 52) / 24), 0, 1) * (1 - gilet); b = np.clip(1 - np.abs(h[..., 0] - 107) / 16, 0, 1)          # v : verdure, b : jean
-    h[..., 0] -= 4.5 * v; h[..., 1] *= (1 - 0.32 * v) * (1 - 0.08 * b); h[..., 2] = 255 * (h[..., 2] / 255) ** (1 - 0.14 * v); f = cv2.cvtColor(np.clip(h, 0, [179, 255, 255]).astype(np.uint8), cv2.COLOR_HSV2RGB).astype(np.float32) / 255
+    h[..., 0] += 2.0 * b - 4.5 * v; h[..., 1] *= (1 - 0.32 * v) * (1 - 0.08 * b); h[..., 2] = 255 * (h[..., 2] / 255) ** (1 - 0.14 * v); f = cv2.cvtColor(np.clip(h, 0, [179, 255, 255]).astype(np.uint8), cv2.COLOR_HSV2RGB).astype(np.float32) / 255
     f = f ** 0.80; f = f + 0.10 * (f - 0.5) * (1 - np.abs(2 * f - 1)) * 2; l = f.mean(2, keepdims=True); f *= 1 + (np.float32([1.03, 1.0, 0.965]) - 1) * np.clip(l * 1.5 - 0.25, 0, 1)
     k = gilet[..., None]; f = f * (1 - k) + f * np.float32([0.97, 1.03, 0.50]) * k; return np.clip(f * 255 + 0.5, 0, 255).astype(np.uint8)
 
@@ -61,6 +61,15 @@ def fin(im, t, coins):
         y = np.arange(H, dtype=np.float32); g = np.clip((y - 1130) / 260, 0, 1) * 0.62 * k; n = np.zeros((H, W, 4), np.uint8); n[..., 1] = 14; n[..., 3] = (g * 255).astype(np.uint8)[:, None]; o.alpha_composite(Image.fromarray(n)); e = Image.new("RGBA", (W, H)); m = ImageDraw.Draw(e)
         g = Image.open(os.path.join(R, "marque", "logo-transparent.png")).convert("RGBA"); g = g.crop(g.getbbox()); w = 420; g = g.resize((w, round(w * g.height / g.width)), Image.LANCZOS); dy = round(18 * (1 - k)); e.alpha_composite(g, ((W - w) // 2, 1455 - g.height + dy)); f = ImageFont.truetype(os.path.join(R, "polices", "Inter-SemiBold.otf"), 52); m.text((W / 2, 1512 + dy), "+237 697 813 446", font=f, fill="white", anchor="mm"); e.putalpha(e.getchannel("A").point(lambda v: int(v * k))); o.alpha_composite(e)
     return np.asarray(o.convert("RGB"))
+
+
+def couverture(d, sortie, p=1, f=0):
+    """Vignette (Facebook, grille Instagram) : la borne au premier plan, l'homme derrière ; le titre reste dans le recadrage 3:4 de la grille (y 240 à 1680)."""
+    from PIL import Image, ImageDraw, ImageFont
+    im = cv2.resize(etalonner(lire(d, p, f)), (W, H), interpolation=cv2.INTER_LANCZOS4); b = cv2.GaussianBlur(im, (0, 0), 1.4); im = cv2.addWeighted(im, 1.45, b, -0.45, 0)
+    v = (np.clip((np.arange(H, dtype=np.float32) - 1330) / 220, 0, 1) * 0.80)[:, None, None]; o = Image.fromarray((im * (1 - v) + np.float32([10, 22, 14]) * v).astype(np.uint8)); m = ImageDraw.Draw(o)
+    for t, y, c, z in (("LES BORNES", 1510, "white", 118), ("N’ONT QU’UNE VERSION", 1620, (255, 208, 0), 77)): m.text((W / 2, y), t, font=ImageFont.truetype(os.path.join(R, "polices", "Inter-Black.otf"), z), fill=c, anchor="mm")
+    g = Image.open(os.path.join(R, "marque", "logo-transparent.png")).convert("RGBA"); g = g.crop(g.getbbox()); w = 300; g = g.resize((w, round(w * g.height / g.width)), Image.LANCZOS); o.paste(g, ((W - w) // 2, 1712), g); o.save(sortie, quality=93); print(sortie)
 
 
 def film(d, sortie, maquette=False, seule=None, son=None, plan=None):
@@ -87,5 +96,5 @@ def film(d, sortie, maquette=False, seule=None, son=None, plan=None):
 
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("--images", default=os.path.join(P, "rendu")); a.add_argument("--sortie", default=os.path.join(R, "sortie", "020-les-bornes-n-ont-qu-une-version", "video.mp4")); a.add_argument("--maquette", action="store_true"); a.add_argument("--image", type=float); a.add_argument("--son"); a.add_argument("--plan", type=int); o = a.parse_args(); os.makedirs(os.path.dirname(os.path.abspath(o.sortie)), exist_ok=True)
-    film(o.images, o.sortie, o.maquette, o.image, o.son, o.plan)
+    a = argparse.ArgumentParser(); a.add_argument("--images", default=os.path.join(P, "rendu")); a.add_argument("--sortie", default=os.path.join(R, "sortie", "020-les-bornes-n-ont-qu-une-version", "video.mp4")); a.add_argument("--maquette", action="store_true"); a.add_argument("--image", type=float); a.add_argument("--son"); a.add_argument("--plan", type=int); a.add_argument("--couverture", action="store_true"); o = a.parse_args(); os.makedirs(os.path.dirname(os.path.abspath(o.sortie)), exist_ok=True)
+    couverture(o.images, o.sortie) if o.couverture else film(o.images, o.sortie, o.maquette, o.image, o.son, o.plan)
