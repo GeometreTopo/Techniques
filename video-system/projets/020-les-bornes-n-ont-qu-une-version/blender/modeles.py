@@ -60,15 +60,21 @@ def parenter(p, *enfants):
 
 
 # ---------- GNSS Hi-Target (planches marque/gnss) : origine à la pointe, 1,80 m jusqu'au sommet
+def arrondi(P, k=3):
+    """Profil adouci (coins coupés k fois) : pas de facettes en gros plan."""
+    for _ in range(k): P = [P[0], *(tuple(u * a[i] + (1 - u) * b[i] for i in (0, 1)) for a, b in zip(P, P[1:]) for u in (0.75, 0.25)), P[-1]]
+    return P
+
+
 def gnss(haut=1.80):
     blanc, jaune, gris = matiere("dome", (0.86, 0.87, 0.89), 0.32, vernis=0.4), matiere("bande", (0.90, 0.47, 0.012), 0.38, vernis=0.3), matiere("embase", (0.17, 0.18, 0.19), 0.55)
     alu, noir, carb, acier = matiere("alu", (0.72, 0.73, 0.75), 0.30, 1.0), matiere("noir", (0.012, 0.012, 0.013), 0.5), matiere("carbone", (0.013, 0.013, 0.014), 0.34, vernis=0.5), matiere("acier", (0.50, 0.47, 0.42), 0.35, 1.0)
     N, L = carb.node_tree.nodes, carb.node_tree.links; t, r = N.new("ShaderNodeTexChecker"), N.new("ShaderNodeMapping"); c = N.new("ShaderNodeTexCoord"); r.inputs["Scale"].default_value = (420, 420, 420); r.inputs["Rotation"].default_value = (0.5, 0.5, 0.78); t.inputs["Scale"].default_value = 1
     t.inputs["Color1"].default_value = (0.010, 0.010, 0.011, 1); t.inputs["Color2"].default_value = (0.032, 0.032, 0.035, 1); L.new(c.outputs["Object"], r.inputs["Vector"]); L.new(r.outputs["Vector"], t.inputs["Vector"]); L.new(t.outputs["Color"], N["Principled BSDF"].inputs["Base Color"])
     g = bpy.data.objects.new("GNSS", None); bpy.context.scene.collection.objects.link(g); z = haut - 0.102; R = 0.083; E = []                              # z : dessous du récepteur
-    E.append(tour("embase", [(0.018, z - 0.010), (0.021, z - 0.008), (0.023, z + 0.001), (0.040, z + 0.003), (0.060, z + 0.006), (0.069, z + 0.013), (0.0745, z + 0.026), (0.0785, z + 0.040), (0.0795, z + 0.0455)], gris))
-    E.append(tour("bande", [(0.0790, z + 0.0445), (0.0815, z + 0.0450), (R, z + 0.0475), (R, z + 0.0640), (0.0822, z + 0.0668), (0.0800, z + 0.0675)], jaune)); D = [(0.0812, z + 0.0668), (0.0815, z + 0.074), (0.0795, z + 0.082), (0.072, z + 0.0895), (0.060, z + 0.0948), (0.044, z + 0.0985), (0.024, z + 0.1010), (0.003, z + 0.1020)]
-    E.append(tour("dome", D, blanc)); E.append(panneau_courbe("panneau", 0.0775, z + 0.0125, z + 0.0365, -25, 25, matiere("temoins", tex="panneau.png", rug=0.25, emission=0.35), dr=0.0012, incline=0.0075))
+    E.append(tour("embase", arrondi([(0.018, z - 0.010), (0.021, z - 0.008), (0.023, z + 0.001), (0.040, z + 0.003), (0.060, z + 0.006), (0.069, z + 0.013), (0.0745, z + 0.026), (0.0785, z + 0.040), (0.0795, z + 0.0455)]), gris, 128))
+    E.append(tour("bande", [(0.0790, z + 0.0445), (0.0815, z + 0.0450), (R, z + 0.0475), (R, z + 0.0640), (0.0822, z + 0.0668), (0.0800, z + 0.0675)], jaune, 128)); D = [(0.0812, z + 0.0668), (0.0815, z + 0.074), (0.0795, z + 0.082), (0.072, z + 0.0895), (0.060, z + 0.0948), (0.044, z + 0.0985), (0.024, z + 0.1010), (0.003, z + 0.1020)]
+    E.append(tour("dome", arrondi(D), blanc, 128)); E.append(panneau_courbe("panneau", 0.0775, z + 0.0125, z + 0.0365, -25, 25, matiere("temoins", tex="panneau.png", rug=0.25, emission=0.35), dr=0.0012, incline=0.0075))
     E.append(panneau_courbe("logo", 0.0815, z + 0.0695, z + 0.0800, -19, 19, matiere("logo-bleu", tex="logo-bleu.png", alpha=True, rug=0.4)))
     E += [tour("tube", [(0.0135, haut - 0.33), (0.0135, z - 0.009)], alu, 40), tour("mat", [(0.0160, 0.135), (0.0160, haut - 0.31)], carb, 40), tour("bague", [(0.0185, haut - 0.345), (0.0185, haut - 0.305), (0.0165, haut - 0.303)], noir, 40), tour("bague-bas", [(0.0180, 0.100), (0.0185, 0.103), (0.0185, 0.138), (0.0165, 0.140)], noir, 40)]
     E.append(tour("pointe", [(0.0006, 0.0), (0.0030, 0.012), (0.0085, 0.060), (0.0110, 0.088), (0.0118, 0.102)], acier, 40)); E.append(panneau_courbe("logo-mat", 0.0160, 0.62, 0.80, -52, 52, matiere("logo-blanc", tex="logo-blanc.png", alpha=True, rug=0.5)))
