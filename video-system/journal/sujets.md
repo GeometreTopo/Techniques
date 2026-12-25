@@ -5,6 +5,9 @@ Classés par intérêt. Un sujet sort de la liste quand sa vidéo est programmé
 **Dates limites** : la 017 (fêtes) et la 018 (vendeur pressé) doivent être en ligne sur les trois comptes avant le 31 décembre 2026 ; à contrôler les nuits du 25 et du 28.
 
 ## Prêts à travailler
+**Pour le 1er janvier (premier jour libre) : une question du Nouvel An à la famille**, dans la veine de la 017 (6 287 vues Facebook en 8 h, `2026-12-25.md`). Piste : « Si vous disparaissez demain, qui sait où est le
+   papier du terrain ? » ou « 2027 : un seul papier à ranger au même endroit pour toute la famille ». Une question dès la première seconde, une émotion, un geste simple à faire le jour même. *À vérifier : ce que doivent produire les
+   héritiers pour muter un titre foncier (décret n° 76/165), si on le cite.* Style : Figé ou, pour varier après la 021, Maquette ou Dessin animé.
 **À faire en premier, avec ses images du 24 décembre au soir : « La borne dans le maïs ».** Il a envoyé sa borne au milieu du champ, et un homme de dos avec le récepteur GNSS
    (`marque/borne/borne-terre-rouge.jpg`, `marque/personnages/homme-casquette/`). Idée : une borne cachée par les cultures, on la cherche, on la trouve, on la mesure ; « ne la déplacez jamais ».
    *À lire à la source avant d'écrire : ce que dit le Code pénal (loi n° 2016/007 du 12 juillet 2016) de la destruction ou du déplacement de bornes ; à défaut, rester sur le conseil.*

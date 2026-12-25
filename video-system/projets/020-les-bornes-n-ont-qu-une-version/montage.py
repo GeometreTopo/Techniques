@@ -1,7 +1,7 @@
 """020 · montage : images de Blender (720 × 1280, 24 i/s) -> film 1080 × 1920 : flou de mouvement par flux optique, étalonnage, grain, trait de la parcelle, logo, numéro, bande-son.
 
-  python3 montage.py [--images DOSSIER] [--sortie FICHIER] [--maquette] [--image T]
-« --maquette » : images d'une maquette (une sur deux, petite taille), sans finition. « --image T » : une seule image, à T secondes."""
+  python3 montage.py [--images DOSSIER] [--sortie FICHIER] [--maquette] [--image T] [--plan N]
+« --maquette » : images d'une maquette (une sur deux, petite taille), sans finition. « --image T » : une seule image, à T secondes. « --plan N » : un seul plan, sans grain (Google Flow, comparatif)."""
 import argparse, json, math, os, subprocess, sys
 import cv2
 import numpy as np
@@ -63,12 +63,13 @@ def fin(im, t, coins):
     return np.asarray(o.convert("RGB"))
 
 
-def film(d, sortie, maquette=False, seule=None, son=None):
+def film(d, sortie, maquette=False, seule=None, son=None, plan=None):
     import cinema as C
     pas = 2 if maquette else 1; coins = json.load(open(f"{d}/coins-p9.json")) if os.path.exists(f"{d}/coins-p9.json") else None; e = None
     if seule is None: e = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(IPS), "-i", "-", *(["-i", son, "-c:a", "aac", "-b:a", "192k"] if son else []), "-c:v", "libx264", "-crf", "24" if maquette else "16", "-preset", "fast" if maquette else "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-shortest", sortie], stdin=subprocess.PIPE)
     n = 0
     for p, k in enumerate(N, 1):
+        if plan and p != plan: continue
         for f in range(k):
             t = n / IPS
             if seule is not None and abs(t - seule) > 0.5 / IPS: n += 1; continue
@@ -76,7 +77,7 @@ def film(d, sortie, maquette=False, seule=None, son=None):
             if im is None: sys.exit(f"image absente : plan {p}, image {f}")
             if not maquette: im = flou_mouvement(lire(d, p, f - 1) if f else None, im, lire(d, p, f + 1) if f < k - 1 else None)
             im = etalonner(im); im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4 if not maquette else cv2.INTER_CUBIC)
-            if not maquette: b = cv2.GaussianBlur(im, (0, 0), 1.4); im = cv2.addWeighted(im, 1.45, b, -0.45, 0); im = C.finition(im, n, 0.16, 3.4, 0.22)
+            if not maquette: b = cv2.GaussianBlur(im, (0, 0), 1.4); im = cv2.addWeighted(im, 1.45, b, -0.45, 0); im = im if plan else C.finition(im, n, 0.16, 3.4, 0.22)
             if p == 9 and coins: im = fin(im, f / IPS, coins[str(f)])
             if seule is not None: cv2.imwrite(sortie, im[..., ::-1]); print(sortie); return
             e.stdin.write(np.ascontiguousarray(im).tobytes()); n += 1
@@ -86,5 +87,5 @@ def film(d, sortie, maquette=False, seule=None, son=None):
 
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("--images", default=os.path.join(P, "rendu")); a.add_argument("--sortie", default=os.path.join(R, "sortie", "020-les-bornes-n-ont-qu-une-version", "video.mp4")); a.add_argument("--maquette", action="store_true"); a.add_argument("--image", type=float); a.add_argument("--son"); o = a.parse_args(); os.makedirs(os.path.dirname(os.path.abspath(o.sortie)), exist_ok=True)
-    film(o.images, o.sortie, o.maquette, o.image, o.son)
+    a = argparse.ArgumentParser(); a.add_argument("--images", default=os.path.join(P, "rendu")); a.add_argument("--sortie", default=os.path.join(R, "sortie", "020-les-bornes-n-ont-qu-une-version", "video.mp4")); a.add_argument("--maquette", action="store_true"); a.add_argument("--image", type=float); a.add_argument("--son"); a.add_argument("--plan", type=int); o = a.parse_args(); os.makedirs(os.path.dirname(os.path.abspath(o.sortie)), exist_ok=True)
+    film(o.images, o.sortie, o.maquette, o.image, o.son, o.plan)
