@@ -1,0 +1,34 @@
+{
+ "mots": [
+  {
+   "mot": "Respectez",
+   "debut": 0.06,
+   "fin": 0.609
+  },
+  {
+   "mot": "le",
+   "debut": 0.609,
+   "fin": 0.709
+  },
+  {
+   "mot": "chef.",
+   "debut": 0.709,
+   "fin": 1.176
+  },
+  {
+   "mot": "Demandez",
+   "debut": 1.474,
+   "fin": 1.849
+  },
+  {
+   "mot": "le",
+   "debut": 1.849,
+   "fin": 1.949
+  },
+  {
+   "mot": "titre.",
+   "debut": 1.949,
+   "fin": 2.399
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "mots": [
+  {
+   "mot": "Il",
+   "debut": 0.06,
+   "fin": 0.11
+  },
+  {
+   "mot": "est",
+   "debut": 0.17,
+   "fin": 0.203
+  },
+  {
+   "mot": "utile.",
+   "debut": 0.203,
+   "fin": 0.683
+  },
+  {
+   "mot": "Mais",
+   "debut": 0.683,
+   "fin": 1.008
+  },
+  {
+   "mot": "ce",
+   "debut": 1.123,
+   "fin": 1.323
+  },
+  {
+   "mot": "n'est",
+   "debut": 1.323,
+   "fin": 1.503
+  },
+  {
+   "mot": "pas",
+   "debut": 1.503,
+   "fin": 1.663
+  },
+  {
+   "mot": "un",
+   "debut": 1.663,
+   "fin": 1.823
+  },
+  {
+   "mot": "titre",
+   "debut": 1.823,
+   "fin": 2.043
+  },
+  {
+   "mot": "foncier.",
+   "debut": 2.043,
+   "fin": 2.693
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "mots": [
+  {
+   "mot": "Attendez.",
+   "debut": 0.06,
+   "fin": 0.444
+  },
+  {
+   "mot": "Ce",
+   "debut": 0.484,
+   "fin": 0.634
+  },
+  {
+   "mot": "papier",
+   "debut": 0.861,
+   "fin": 1.184
+  },
+  {
+   "mot": "constate",
+   "debut": 1.184,
+   "fin": 1.684
+  },
+  {
+   "mot": "que",
+   "debut": 1.684,
+   "fin": 1.804
+  },
+  {
+   "mot": "la",
+   "debut": 1.804,
+   "fin": 1.904
+  },
+  {
+   "mot": "terre",
+   "debut": 1.904,
+   "fin": 2.144
+  },
+  {
+   "mot": "est",
+   "debut": 2.144,
+   "fin": 2.284
+  },
+  {
+   "mot": "occupée,",
+   "debut": 2.284,
+   "fin": 2.784
+  },
+  {
+   "mot": "sans",
+   "debut": 2.784,
+   "fin": 2.984
+  },
+  {
+   "mot": "conflit.",
+   "debut": 2.984,
+   "fin": 3.55
+  }
+ ]
+}

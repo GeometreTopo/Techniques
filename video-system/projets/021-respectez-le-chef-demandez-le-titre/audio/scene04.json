@@ -1,0 +1,59 @@
+{
+ "mots": [
+  {
+   "mot": "Et",
+   "debut": 0.06,
+   "fin": 0.11
+  },
+  {
+   "mot": "le",
+   "debut": 0.17,
+   "fin": 0.204
+  },
+  {
+   "mot": "ministère",
+   "debut": 0.204,
+   "fin": 0.804
+  },
+  {
+   "mot": "l'a",
+   "debut": 0.804,
+   "fin": 0.924
+  },
+  {
+   "mot": "écrit",
+   "debut": 0.924,
+   "fin": 1.164
+  },
+  {
+   "mot": ":",
+   "debut": 1.164,
+   "fin": 1.364
+  },
+  {
+   "mot": "il",
+   "debut": 1.364,
+   "fin": 1.564
+  },
+  {
+   "mot": "ne",
+   "debut": 1.564,
+   "fin": 1.664
+  },
+  {
+   "mot": "permet",
+   "debut": 1.664,
+   "fin": 2.004
+  },
+  {
+   "mot": "aucune",
+   "debut": 2.004,
+   "fin": 2.424
+  },
+  {
+   "mot": "vente.",
+   "debut": 2.424,
+   "fin": 3.076
+  }
+ ]
+}

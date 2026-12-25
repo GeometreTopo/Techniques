@@ -17,6 +17,7 @@
 | 019 | (29 déc.) | Un tour de votre terrain, et le plan se dessine : quatre bornes, une surface | Pas à pas | aucune (musique et forêt) | **en attente** : à refaire, voir 020 |
 | 020 | 29 déc., **s'il la valide** | Le vendeur a sa version, les bornes n'en ont qu'une : « Avant de payer, faites-les parler » | Blender réaliste (sinon Figé) | E | **à valider par lui** |
 | 009 | 30 déc. | Un titre foncier peut être retiré | Dossier | la sienne | programmée |
+| 021 | 31 déc. | Le papier signé du chef est utile, mais il ne permet aucune vente : « Respectez le chef. Demandez le titre. » | Figé | E | programmée |
 | 010 | 2 janv. 2027 | La clause d'inaliénabilité : lire le certificat avant de payer | Dessin animé | la sienne | programmée |
 | 011 | 4 janv. | L'immatriculation directe, étape par étape | Guide | la sienne | programmée |
 | 012 | 6 janv. | L'argent ne suffit pas : il faut de bons conseils | Drone | grand-père | programmée |

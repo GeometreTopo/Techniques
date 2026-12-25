@@ -1,0 +1,34 @@
+{
+ "mots": [
+  {
+   "mot": "Géomètre",
+   "debut": 0.06,
+   "fin": 0.543
+  },
+  {
+   "mot": "Topo",
+   "debut": 0.543,
+   "fin": 1.003
+  },
+  {
+   "mot": ":",
+   "debut": 1.003,
+   "fin": 1.063
+  },
+  {
+   "mot": "écrivez-nous",
+   "debut": 1.063,
+   "fin": 1.683
+  },
+  {
+   "mot": "sur",
+   "debut": 1.683,
+   "fin": 1.883
+  },
+  {
+   "mot": "WhatsApp.",
+   "debut": 1.883,
+   "fin": 2.143
+  }
+ ]
+}

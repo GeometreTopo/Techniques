@@ -1,0 +1,44 @@
+{
+ "mots": [
+  {
+   "mot": "Et",
+   "debut": 0.06,
+   "fin": 0.124
+  },
+  {
+   "mot": "avant",
+   "debut": 0.17,
+   "fin": 0.464
+  },
+  {
+   "mot": "de",
+   "debut": 0.464,
+   "fin": 0.604
+  },
+  {
+   "mot": "payer,",
+   "debut": 0.604,
+   "fin": 1.036
+  },
+  {
+   "mot": "faites",
+   "debut": 1.242,
+   "fin": 1.404
+  },
+  {
+   "mot": "mesurer",
+   "debut": 1.404,
+   "fin": 1.904
+  },
+  {
+   "mot": "le",
+   "debut": 1.904,
+   "fin": 2.024
+  },
+  {
+   "mot": "terrain.",
+   "debut": 2.024,
+   "fin": 2.437
+  }
+ ]
+}

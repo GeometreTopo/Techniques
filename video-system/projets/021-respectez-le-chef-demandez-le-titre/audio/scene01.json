@@ -1,0 +1,74 @@
+{
+ "mots": [
+  {
+   "mot": "On",
+   "debut": 0.0,
+   "fin": 0.1
+  },
+  {
+   "mot": "vous",
+   "debut": 0.1,
+   "fin": 0.2
+  },
+  {
+   "mot": "vend",
+   "debut": 0.2,
+   "fin": 0.4
+  },
+  {
+   "mot": "un",
+   "debut": 0.4,
+   "fin": 0.52
+  },
+  {
+   "mot": "terrain",
+   "debut": 0.52,
+   "fin": 0.78
+  },
+  {
+   "mot": "avec",
+   "debut": 0.78,
+   "fin": 1.1
+  },
+  {
+   "mot": "un",
+   "debut": 1.1,
+   "fin": 1.26
+  },
+  {
+   "mot": "papier",
+   "debut": 1.26,
+   "fin": 1.54
+  },
+  {
+   "mot": "signé",
+   "debut": 1.54,
+   "fin": 1.94
+  },
+  {
+   "mot": "du",
+   "debut": 1.94,
+   "fin": 2.04
+  },
+  {
+   "mot": "chef.",
+   "debut": 2.04,
+   "fin": 2.546
+  },
+  {
+   "mot": "Vous",
+   "debut": 2.739,
+   "fin": 2.8
+  },
+  {
+   "mot": "payez",
+   "debut": 2.849,
+   "fin": 3.296
+  },
+  {
+   "mot": "?",
+   "debut": 3.296,
+   "fin": 3.296
+  }
+ ]
+}

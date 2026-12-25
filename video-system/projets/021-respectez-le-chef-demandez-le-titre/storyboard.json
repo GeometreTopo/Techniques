@@ -1,0 +1,786 @@
+{
+ "titre": "Respectez le chef, demandez le titre",
+ "graine": 21,
+ "sous_titres": false,
+ "vignettage": 0,
+ "degrades": 0,
+ "avant": 0.3,
+ "ecart": 0.1,
+ "fin": 2.2,
+ "intentions": {
+  "signature": "Deux papiers côte à côte, un ≠ géant entre les deux : l'attestation du chef et le titre foncier.",
+  "soutien": [
+   "Style « figé » : le chef signe puis salue, l'acheteuse interroge, le vendeur transpire",
+   "Le panneau « À vendre » reçoit le tampon AUCUNE VENTE",
+   "La citation exacte du point 9 de la lettre-circulaire"
+  ],
+  "idees": [
+   "Respect d'abord : le papier du chef est utile, le chef est salué",
+   "Une phrase à retenir : Respectez le chef. Demandez le titre."
+  ]
+ },
+ "voix": {
+  "fournisseur": "VoxCPM2 (local)",
+  "modele_catalogue": "voxcpm-femme",
+  "voix": "E",
+  "fichier": "audio/voix-complete.mp3"
+ },
+ "couverture": {
+  "fond": "village",
+  "degrades": 0,
+  "elements": [
+   {
+    "type": "fige",
+    "personnage": "decor",
+    "pose": "manguier",
+    "x": 165,
+    "y": 1345,
+    "hauteur": 610,
+    "entree": "fixe",
+    "debut": -1
+   },
+   {
+    "type": "fige",
+    "personnage": "chef",
+    "pose": "signe",
+    "x": 330,
+    "y": 1760,
+    "hauteur": 1080,
+    "entree": "fixe",
+    "debut": -1
+   },
+   {
+    "type": "document",
+    "titre": "TITRE\nFONCIER",
+    "icone": "document",
+    "sceau": "vert",
+    "x": 790,
+    "y": 1330,
+    "echelle": 0.6,
+    "angle": 6,
+    "debut": -1
+   },
+   {
+    "type": "ligne",
+    "texte": "Respectez le chef.",
+    "y": 262,
+    "taille": 96,
+    "debut": -2,
+    "cascade": 0
+   },
+   {
+    "type": "mot",
+    "texte": "DEMANDEZ",
+    "y": 470,
+    "hauteur": 130,
+    "debut": -2,
+    "entree": "fixe"
+   },
+   {
+    "type": "mot",
+    "texte": "LE TITRE",
+    "y": 650,
+    "hauteur": 130,
+    "debut": -2,
+    "entree": "fixe",
+    "couleur": "vert"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "sous_titre": "On vous vend un terrain avec un papier signé du chef. Vous payez ?",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "manguier",
+     "x": 165,
+     "y": 1345,
+     "hauteur": 610,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "maison",
+     "x": 905,
+     "y": 1335,
+     "hauteur": 560,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "chef",
+     "pose": "signe",
+     "x": 560,
+     "y": 1690,
+     "hauteur": 900,
+     "entree": "bond",
+     "debut": "@papier+0.1"
+    },
+    {
+     "type": "fige",
+     "personnage": "vendeur",
+     "pose": "demande",
+     "x": 235,
+     "y": 1735,
+     "hauteur": 960,
+     "entree": "fixe",
+     "debut": -1,
+     "parle": true
+    },
+    {
+     "type": "document",
+     "titre": "ATTESTATION\nDU CHEF",
+     "icone": "document",
+     "couleur": "accent",
+     "signature": true,
+     "x": 556,
+     "y": 1130,
+     "echelle": 0.42,
+     "angle": -5,
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "petite-fille",
+     "pose": "demande",
+     "x": 865,
+     "y": 1715,
+     "hauteur": 920,
+     "entree": "fixe",
+     "debut": -1,
+     "miroir": true
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "billets",
+     "x": 590,
+     "y": 1700,
+     "hauteur": 360,
+     "entree": "pop",
+     "debut": "@payez-0.05"
+    },
+    {
+     "type": "ligne",
+     "texte": "Un terrain, un papier",
+     "y": 262,
+     "taille": 92,
+     "debut": -1.2,
+     "cascade": 0
+    },
+    {
+     "type": "mot",
+     "texte": "SIGNÉ DU CHEF",
+     "y": 474,
+     "hauteur": 130,
+     "debut": -1.2,
+     "entree": "fixe"
+    },
+    {
+     "type": "mot",
+     "texte": "VOUS PAYEZ ?",
+     "y": 690,
+     "hauteur": 132,
+     "debut": "@vous#2-0.05",
+     "entree": "frappe",
+     "couleur": "rouge",
+     "choc": 12
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 0.35
+  },
+  {
+   "sous_titre": "Attendez. Ce papier constate que la terre est occupée, sans conflit.",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "maison",
+     "x": 905,
+     "y": 1335,
+     "hauteur": 560,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "limite",
+     "points": [
+      [
+       500,
+       1440
+      ],
+      [
+       1000,
+       1420
+      ],
+      [
+       1040,
+       1690
+      ],
+      [
+       440,
+       1720
+      ]
+     ],
+     "ferme": true,
+     "epaisseur": 11,
+     "debut": "@papier",
+     "duree": 0.8
+    },
+    {
+     "type": "fige",
+     "personnage": "geometre",
+     "pose": "stop",
+     "x": 280,
+     "y": 1735,
+     "hauteur": 1000,
+     "entree": "pop",
+     "debut": -0.18,
+     "parle": true,
+     "sortie": {
+      "debut": "@papier+0.05",
+      "type": "gauche"
+     }
+    },
+    {
+     "type": "fige",
+     "personnage": "chef",
+     "pose": "signe",
+     "x": 235,
+     "y": 1745,
+     "hauteur": 1000,
+     "entree": "gauche",
+     "debut": "@papier+0.2"
+    },
+    {
+     "type": "fige",
+     "personnage": "voisine",
+     "pose": "salue",
+     "x": 745,
+     "y": 1665,
+     "hauteur": 800,
+     "entree": "bond",
+     "debut": "@terre-0.1"
+    },
+    {
+     "type": "mot",
+     "texte": "ATTENDEZ.",
+     "y": 430,
+     "hauteur": 150,
+     "debut": -0.05,
+     "entree": "frappe",
+     "couleur": "rouge",
+     "choc": 12,
+     "sortie": {
+      "debut": "@constate-0.12",
+      "type": "haut"
+     }
+    },
+    {
+     "type": "ligne",
+     "texte": "Ce papier constate que",
+     "y": 262,
+     "taille": 84,
+     "debut": "@ce"
+    },
+    {
+     "type": "mot",
+     "texte": "LA TERRE",
+     "y": 432,
+     "hauteur": 122,
+     "debut": "@terre-0.12",
+     "entree": "frappe"
+    },
+    {
+     "type": "mot",
+     "texte": "EST OCCUPÉE,",
+     "y": 626,
+     "hauteur": 122,
+     "debut": "@occupee-0.1",
+     "entree": "frappe"
+    },
+    {
+     "type": "ligne",
+     "texte": "sans conflit.",
+     "y": 728,
+     "taille": 88,
+     "debut": "@sans"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 0.25
+  },
+  {
+   "sous_titre": "Il est utile. Mais ce n'est pas un titre foncier.",
+   "fond": "ciel",
+   "elements": [
+    {
+     "type": "document",
+     "titre": "ATTESTATION\nDU CHEF",
+     "icone": "document",
+     "couleur": "accent",
+     "signature": true,
+     "x": 290,
+     "y": 1235,
+     "echelle": 0.8,
+     "angle": -4,
+     "debut": -0.1
+    },
+    {
+     "type": "tampon",
+     "texte": "UTILE",
+     "x": 300,
+     "y": 1430,
+     "taille": 100,
+     "couleur": "vert",
+     "angle": -9,
+     "fond": "blanc",
+     "debut": "@utile-0.05"
+    },
+    {
+     "type": "document",
+     "titre": "TITRE\nFONCIER",
+     "icone": "document",
+     "sceau": "vert",
+     "x": 792,
+     "y": 1235,
+     "echelle": 0.8,
+     "angle": 4,
+     "debut": "@pas+0.1"
+    },
+    {
+     "type": "papier",
+     "points": [
+      [
+       455,
+       1148
+      ],
+      [
+       630,
+       1140
+      ],
+      [
+       632,
+       1180
+      ],
+      [
+       457,
+       1188
+      ]
+     ],
+     "couleur": "rouge",
+     "debut": "@pas"
+    },
+    {
+     "type": "papier",
+     "points": [
+      [
+       455,
+       1232
+      ],
+      [
+       630,
+       1224
+      ],
+      [
+       632,
+       1264
+      ],
+      [
+       457,
+       1272
+      ]
+     ],
+     "couleur": "rouge",
+     "debut": "@pas"
+    },
+    {
+     "type": "papier",
+     "points": [
+      [
+       584,
+       1090
+      ],
+      [
+       622,
+       1106
+      ],
+      [
+       506,
+       1322
+      ],
+      [
+       468,
+       1306
+      ]
+     ],
+     "couleur": "rouge",
+     "debut": "@pas"
+    },
+    {
+     "type": "ligne",
+     "texte": "Il est utile. Mais",
+     "y": 262,
+     "taille": 88,
+     "debut": 0.0
+    },
+    {
+     "type": "mot",
+     "texte": "CE N'EST PAS",
+     "y": 434,
+     "hauteur": 124,
+     "debut": "@ce-0.05",
+     "entree": "frappe",
+     "couleur": "rouge",
+     "choc": 10
+    },
+    {
+     "type": "ligne",
+     "texte": "un",
+     "y": 532,
+     "taille": 84,
+     "debut": "@un"
+    },
+    {
+     "type": "mot",
+     "texte": "TITRE FONCIER",
+     "y": 700,
+     "hauteur": 124,
+     "debut": "@titre-0.1",
+     "entree": "frappe"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 0.45
+  },
+  {
+   "sous_titre": "Et le ministère l'a écrit : il ne permet aucune vente.",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "manguier",
+     "x": 165,
+     "y": 1345,
+     "hauteur": 610,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "a-vendre",
+     "x": 420,
+     "y": 1640,
+     "hauteur": 760,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "vendeur",
+     "pose": "montre",
+     "x": 890,
+     "y": 1735,
+     "hauteur": 940,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "loi",
+     "y": 228,
+     "largeur": 960,
+     "taille": 45,
+     "reference": "Lettre-circulaire n° 0001/MINDCAF/CAB/LC du 20 février 2026",
+     "article": "Point 9",
+     "citation": "Il en découle que l'ARDFC et l'AJPTER *ne peuvent servir de base à aucune transaction foncière ou immobilière*.",
+     "note": "ARDFC et AJPTER : les deux attestations que signe le chef.",
+     "debut": "@ministere-0.15",
+     "surligne": "@aucune"
+    },
+    {
+     "type": "tampon",
+     "texte": "AUCUNE VENTE",
+     "x": 415,
+     "y": 1330,
+     "taille": 92,
+     "couleur": "rouge",
+     "angle": -9,
+     "fond": "blanc",
+     "debut": "@aucune+0.1"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 2.0
+  },
+  {
+   "sous_titre": "Respectez le chef. Demandez le titre.",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "manguier",
+     "x": 165,
+     "y": 1345,
+     "hauteur": 610,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "maison",
+     "x": 905,
+     "y": 1335,
+     "hauteur": 560,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "chef",
+     "pose": "salue",
+     "x": 265,
+     "y": 1745,
+     "hauteur": 1000,
+     "entree": "gauche",
+     "debut": 0.0
+    },
+    {
+     "type": "fige",
+     "personnage": "petite-fille",
+     "pose": "demande",
+     "x": 700,
+     "y": 1715,
+     "hauteur": 900,
+     "entree": "droite",
+     "debut": "@demandez-0.2"
+    },
+    {
+     "type": "document",
+     "titre": "TITRE\nFONCIER",
+     "icone": "document",
+     "sceau": "vert",
+     "x": 900,
+     "y": 1080,
+     "echelle": 0.4,
+     "angle": 7,
+     "debut": "@titre-0.05"
+    },
+    {
+     "type": "ligne",
+     "texte": "Respectez",
+     "y": 262,
+     "taille": 96,
+     "debut": 0.0
+    },
+    {
+     "type": "mot",
+     "texte": "LE CHEF.",
+     "y": 440,
+     "hauteur": 134,
+     "debut": "@chef-0.12",
+     "entree": "frappe",
+     "choc": 10
+    },
+    {
+     "type": "ligne",
+     "texte": "Demandez",
+     "y": 540,
+     "taille": 96,
+     "debut": "@demandez"
+    },
+    {
+     "type": "mot",
+     "texte": "LE TITRE.",
+     "y": 716,
+     "hauteur": 134,
+     "debut": "@titre-0.12",
+     "entree": "frappe",
+     "couleur": "vert",
+     "choc": 16
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 0.7
+  },
+  {
+   "sous_titre": "Et avant de payer, faites mesurer le terrain.",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "maison",
+     "x": 905,
+     "y": 1335,
+     "hauteur": 560,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "limite",
+     "points": [
+      [
+       560,
+       1410
+      ],
+      [
+       1000,
+       1400
+      ],
+      [
+       1030,
+       1700
+      ],
+      [
+       500,
+       1720
+      ]
+     ],
+     "ferme": true,
+     "plein": true,
+     "epaisseur": 12,
+     "bornes": 0.95,
+     "debut": "@mesurer-0.1",
+     "duree": 0.8
+    },
+    {
+     "type": "fige",
+     "personnage": "geometre",
+     "pose": "marche",
+     "x": -330,
+     "y": 1735,
+     "hauteur": 960,
+     "entree": "fixe",
+     "debut": 0.0,
+     "deplace": [
+      {
+       "debut": 0.0,
+       "x": 300,
+       "duree": 1.1
+      }
+     ],
+     "poses": [
+      {
+       "debut": "@mesurer-0.05",
+       "pose": "borne"
+      }
+     ]
+    },
+    {
+     "type": "ligne",
+     "texte": "Et avant de payer,",
+     "y": 262,
+     "taille": 92,
+     "debut": 0.0
+    },
+    {
+     "type": "mot",
+     "texte": "FAITES MESURER",
+     "y": 436,
+     "hauteur": 118,
+     "debut": "@faites-0.08",
+     "entree": "frappe"
+    },
+    {
+     "type": "mot",
+     "texte": "LE TERRAIN",
+     "y": 606,
+     "hauteur": 118,
+     "debut": "@terrain-0.12",
+     "entree": "frappe",
+     "couleur": "vert"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 0.5
+  },
+  {
+   "sous_titre": "Géomètre Topo : écrivez-nous sur WhatsApp.",
+   "fond": "jaune",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "geometre",
+     "pose": "pouce",
+     "x": 300,
+     "y": 1800,
+     "hauteur": 980,
+     "entree": "gauche",
+     "debut": 0.0,
+     "parle": true
+    },
+    {
+     "type": "document",
+     "titre": "TITRE\nFONCIER",
+     "icone": "document",
+     "sceau": "vert",
+     "x": 790,
+     "y": 1290,
+     "echelle": 0.56,
+     "angle": 5,
+     "debut": "@ecrivez-0.1"
+    },
+    {
+     "type": "mot",
+     "texte": "GÉOMÈTRE TOPO",
+     "y": 410,
+     "hauteur": 120,
+     "debut": "@geometre-0.09",
+     "entree": "frappe"
+    },
+    {
+     "type": "ligne",
+     "texte": "Écrivez-nous sur",
+     "y": 520,
+     "taille": 84,
+     "debut": "@ecrivez"
+    },
+    {
+     "type": "bandeau",
+     "texte": "WHATSAPP",
+     "y": 672,
+     "largeur": 620,
+     "fond": "vert",
+     "couleur": "blanc",
+     "debut": "@whatsapp-0.1"
+    },
+    {
+     "type": "bandeau",
+     "texte": "+237 697 813 446",
+     "y": 806,
+     "largeur": 780,
+     "fond": "nuit",
+     "couleur": "blanc",
+     "debut": "@whatsapp+0.35"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.0
+  }
+ ]
+}
