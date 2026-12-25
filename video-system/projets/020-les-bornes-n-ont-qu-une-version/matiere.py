@@ -5,7 +5,7 @@
 
 Pour chaque image : la photo de l'image clé est déplacée jusqu'ici, avec l'écart entre les deux images de Blender. L'homme, le GNSS et les bornes suivent leur position exacte (triangles de Blender), et ne prennent
 de cet écart que la lumière, adoucie ; le reste suit le flux optique et garde l'écart entier, qui rattrape les erreurs du flux. Là où l'image clé ne montre pas ce qu'il y a (caché, hors champ), l'image de Blender passe par une table de couleurs « Blender -> photo » apprise sur l'image clé."""
-import argparse, glob, os, re, sys
+import argparse, functools, glob, os, re, sys
 import cv2
 import numpy as np
 sys.dont_write_bytecode = True; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import montage as M
@@ -19,7 +19,7 @@ class Geometrie:
     """Quel triangle, et quel point de ce triangle, se voit à chaque pixel : d'une image à l'autre, le même point se retrouve exactement."""
     def __init__(s, fichier):
         import moderngl
-        z = np.load(fichier); s.V, s.T, s.C, s.M = z["V"], z["T"], z["C"], z["M"]; s.vus = {}; c = s.ctx = moderngl.create_standalone_context(backend="egl")
+        z = np.load(fichier); s.devant = os.path.join(os.path.dirname(fichier), "devant", os.path.basename(fichier)[:-4]); s.V, s.T, s.C, s.M = z["V"], z["T"], z["C"], z["M"]; s.vus = {}; c = s.ctx = moderngl.create_standalone_context(backend="egl")
         s.p = c.program(vertex_shader="#version 330\nuniform mat4 m; in vec3 a; out vec2 b; void main(){int i=gl_VertexID%3; b=vec2(i==0,i==1); gl_Position=m*vec4(a,1.);}",
                         fragment_shader="#version 330\nin vec2 b; out vec4 o; void main(){o=vec4(float(gl_PrimitiveID+1),b,1./gl_FragCoord.w);}")
         s.b = c.buffer(reserve=len(s.T) * 36); s.v = c.vertex_array(s.p, s.b, "a"); s.t = c.texture((W, H), 4, dtype="f4"); s.f = c.framebuffer([s.t], c.depth_renderbuffer((W, H))); c.enable(moderngl.DEPTH_TEST)
@@ -28,7 +28,11 @@ class Geometrie:
             s.b.write(s.V[f][s.T].astype(np.float32).tobytes()); s.p["m"].write(s.M[f].T.astype(np.float32).tobytes()); s.f.use(); s.f.clear(); s.v.render(); s.vus[f] = np.frombuffer(s.t.read(), np.float32).reshape(H, W, 4)[::-1].copy()
             if len(s.vus) > 12: s.vus.pop(next(iter(s.vus)))
         return s.vus[f]
-    def classe(s, f): a = s.image(f)[..., 0].astype(int); return np.where(a > 0, s.C[np.maximum(a - 1, 0)], 0).astype(np.uint8)          # 0 décor, 1 homme, 2 matériel, 3 borne, 4 gardés tels quels (inscriptions, écran, fer de la borne)
+    @functools.lru_cache(8)
+    def feuilles(s, f):
+        """ce qui passe devant l'homme (le maïs du plan 6), d'après film.py --devant ; None si rien"""
+        x = cv2.imread(f"{s.devant}_{f:04d}.png", 0); return None if x is None else cv2.GaussianBlur(cv2.resize(x, (W, H)), (0, 0), 0.8).astype(np.float32) / 255
+    def classe(s, f): a = s.image(f)[..., 0].astype(int); x = s.feuilles(f); return np.where((a > 0) & (True if x is None else x < 0.5), s.C[np.maximum(a - 1, 0)], 0).astype(np.uint8)          # 0 décor, 1 homme, 2 matériel, 3 borne, 4 gardés tels quels (inscriptions, écran, fer de la borne)
     def bords(s, f):
         """là où un objet passe devant un autre, ou devant le décor, à 3 px près"""
         d = s.image(f)[..., 3]; d = np.where(d > 0, d, 1e3).astype(np.float32); a, b = cv2.dilate(d, np.ones((3, 3))), cv2.erode(d, np.ones((3, 3))); return cv2.dilate((a - b > np.maximum(0.025, 0.01 * b)).astype(np.float32), np.ones((7, 7)))
@@ -37,7 +41,7 @@ class Geometrie:
         K = K or s; a, b = s.image(f), K.image(k); m = a[..., 0] > 0; i = a[..., 0][m].astype(int) - 1; u, v = a[..., 1][m][:, None], a[..., 2][m][:, None]; q = K.V[k]; t = s.T[i]; w = q[t[:, 0]] * u + q[t[:, 1]] * v + q[t[:, 2]] * (1 - u - v)
         c = np.c_[w, np.ones(len(w))] @ K.M[k].T; x, y, z = (c[:, 0] / c[:, 3] * 0.5 + 0.5) * W - 0.5, (0.5 - c[:, 1] / c[:, 3] * 0.5) * H - 0.5, c[:, 3]; F = np.zeros((H, W, 2), np.float32); F[m] = np.c_[x - X[m], y - Y[m]]
         d = np.where(b[..., 0] > 0, b[..., 3], 1e6).astype(np.float32); d = cv2.dilate(np.where(d > 1e5, 0, d), np.ones((3, 3))); xi, yi = np.clip(np.rint(x), 0, W - 1).astype(int), np.clip(np.rint(y), 0, H - 1).astype(int); r = np.zeros((H, W), np.float32)
-        r[m] = (c[:, 3] > 0) & (x > 0) & (x < W - 1) & (y > 0) & (y < H - 1) & (z < d[yi, xi] * 1.004 + 0.012); r = cv2.morphologyEx(r, cv2.MORPH_CLOSE, np.ones((5, 5))); return F, m, r * (1 - pris(K.bords(k), F) * (1 - s.bords(f)))          # le contour d'une main posée devant le jean ne reste pas dessiné sur le jean
+        r[m] = (c[:, 3] > 0) & (x > 0) & (x < W - 1) & (y > 0) & (y < H - 1) & (z < d[yi, xi] * 1.004 + 0.012); r = cv2.morphologyEx(r, cv2.MORPH_CLOSE, np.ones((5, 5))); x = K.feuilles(k); r = r if x is None else r * (1 - seuil(pris(cv2.dilate(x, np.ones((5, 5))), F), 0.02, 0.2)); return F, m, r * (1 - pris(K.bords(k), F) * (1 - s.bords(f)))          # le contour d'une main posée devant le jean ne reste pas dessiné sur le jean
 
 
 def table(b, p, masque, n=24):
@@ -102,7 +106,7 @@ def plan(p, d, photos, geo, sortie, images=None):
             Q = np.zeros((H, W, 2), np.float32); f = k["f"] + sens
             while 0 <= f < n:
                 if (sens > 0 and i + 1 < len(K) and f > K[i + 1]["f"]) or (sens < 0 and i and f < K[i - 1]["f"]): break
-                e = D.calc(gris(B(f)), gris(B(f - sens)), None); Q = D.calc(gris(B(f)), gris(k["b"]), e + pris(Q, e)); F[i, f] = Q.astype(np.float16); f += sens
+                sain = lambda x: np.clip(np.nan_to_num(x), -2500, 2500); e = sain(D.calc(gris(B(f)), gris(B(f - sens)), None)); Q = sain(D.calc(gris(B(f)), gris(k["b"]), sain(e + pris(Q, e)))); F[i, f] = Q.astype(np.float16); f += sens
     for f in range(n) if images is None else images:
         b = B(f); som, tot, base = 0, 1e-6, 0; voisins = [i for i in range(len(K)) if K[i]["f"] == f or (i, f) in F]
         if len(voisins) == 2: a, c = (K[i]["f"] for i in voisins); u = M.doux((f - a) / (c - a) * 1.6 - 0.3); poids = (1 - u, u)
@@ -130,6 +134,8 @@ def plan(p, d, photos, geo, sortie, images=None):
             E, m, v = G.suivre(f, k["f"], k["G"]); (a, x), (y, z) = (np.gradient(U + E[..., i]) for i, U in ((1, Y), (0, X))); v = v * (cv2.blur(np.abs(a * z - x * y).astype(np.float32), (7, 7)) > 0.3)          # vu d'assez près dans cet autre plan
             z, P = v * (G.classe(f) == 1), pris(k["P"], E, cv2.INTER_CUBIC); e = np.abs(cv2.GaussianBlur(b.astype(np.float32) - pris(k["b"], E).astype(np.float32), (0, 0), 1.5)).mean(2); z = (z * (1 - seuil(e, 45, 90))).astype(np.float32); L = lambda x: cv2.GaussianBlur(x.mean(2) * z, (0, 0), 5) + 0.5
             v = cv2.GaussianBlur(cv2.erode(z, np.ones((3, 3))), (0, 0), 1.0); a = (manque * v)[..., None]; o = o * (1 - a) + P * np.clip(L(base) / L(pris(k["S"], E)), 0.6, 1.6)[..., None] * a; manque = manque * (1 - v)
+        x = G.feuilles(f)
+        if x is not None: x = (x * cv2.dilate((G.image(f)[..., 0] > 0).astype(np.float32), np.ones((5, 5))))[..., None]; o = o * (1 - x) + passer(b, K[voisins[0]]["T"][0]) * x          # les feuilles repassent devant lui
         cv2.imwrite(f"{sortie}/p{p}_{f:04d}.png", np.clip(o + 0.5, 0, 255).astype(np.uint8)[..., ::-1])
 
 

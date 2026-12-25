@@ -1,5 +1,5 @@
 """020 · le film dans Blender, 24 i/s.
-blender -b --factory-startup -P film.py -- PLAN --sortie DOSSIER [--de A --a B --pas N] [--larg 720] [--ech 12] [--images 0,30,60] [--coins] [--profondeur 2.2,45] [--fin HEURE_UNIX]
+blender -b --factory-startup -P film.py -- PLAN --sortie DOSSIER [--de A --a B --pas N] [--larg 720] [--ech 12] [--images 0,30,60] [--coins] [--profondeur 2.2,45] [--devant 2.15] [--fin HEURE_UNIX]
 Les images déjà calculées sont gardées : relancer la même commande reprend là où elle s'est arrêtée.
 Plans : 1 pointe sur la borne 1 ; 2 de dos en forêt ; 3 sentier ; 4 du récepteur à la borne 2 ; 5 l'écran ; 6 à travers le maïs ; 7 pointe sur la borne 3 ; 8 main sur la borne 4 ; 9 vue du ciel."""
 import argparse, json, math, os, sys, time
@@ -110,6 +110,11 @@ def profondeur(sc, pres, loin):
     y = sc.cycles; y.samples = 4; y.use_denoising = y.use_fast_gi = False; y.max_bounces = 0; sc.view_settings.view_transform = "Raw"; sc.view_settings.look = "None"; sc.view_settings.exposure = 0.0
 
 
+def devant(sc, seuil):
+    """Blanc : ce qui passe entre la caméra et l'homme (plus près que « seuil » mètres), avec le flou de l'objectif ; pour matiere.py."""
+    profondeur(sc, 1, 2); sc.cycles.samples = 12; m = bpy.data.materials["profondeur"]; N, L = m.node_tree.nodes, m.node_tree.links; q = N.new("ShaderNodeMath"); q.operation = "LESS_THAN"; q.inputs[1].default_value = seuil; L.new(N["Camera Data"].outputs["View Z Depth"], q.inputs[0]); L.new(q.outputs[0], N["Emission"].inputs["Color"])
+
+
 def poser(sc, p, A, cam, f):
     sc.frame_set(f); t = f / IPS; p["jeu"](A, f, t); q = p["cam"](t); c = cam.data; cam.location = q["pos"]; c.lens = q["lens"]
     if q["vise"] is None: cam.rotation_euler = (0, 0, q["cap"])
@@ -120,8 +125,8 @@ def poser(sc, p, A, cam, f):
 
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("plan", type=int); a.add_argument("--sortie", required=True); a.add_argument("--de", type=int, default=0); a.add_argument("--a", type=int); a.add_argument("--pas", type=int, default=1); a.add_argument("--larg", type=int, default=720); a.add_argument("--ech", type=int, default=12); a.add_argument("--images"); a.add_argument("--ecrans"); a.add_argument("--coins", action="store_true"); a.add_argument("--exr", action="store_true"); a.add_argument("--fin", type=float, default=0); a.add_argument("--profondeur", help="PRES,LOIN en mètres : carte de profondeur au lieu de l'image"); o = a.parse_args(sys.argv[sys.argv.index("--") + 1:])
-    t0 = time.time(); sc, p, A, cam, N = scene(o.plan, o.larg, o.ech, o.ecrans); os.makedirs(o.sortie, exist_ok=True); print("v-scène", round(time.time() - t0, 1), "s", N, "images", flush=True); profondeur(sc, *map(float, o.profondeur.split(","))) if o.profondeur else None; i = sc.render.image_settings; i.file_format = "OPEN_EXR" if o.exr else "PNG"; i.color_mode = "RGB"; i.color_depth = "16" if o.exr else "8"; (setattr(i, "exr_codec", "DWAA") if o.exr else None); L = [int(x) for x in o.images.split(",")] if o.images else range(o.de, min(N, o.a if o.a is not None else N), o.pas); coins = {}
+    a = argparse.ArgumentParser(); a.add_argument("plan", type=int); a.add_argument("--sortie", required=True); a.add_argument("--de", type=int, default=0); a.add_argument("--a", type=int); a.add_argument("--pas", type=int, default=1); a.add_argument("--larg", type=int, default=720); a.add_argument("--ech", type=int, default=12); a.add_argument("--images"); a.add_argument("--ecrans"); a.add_argument("--coins", action="store_true"); a.add_argument("--exr", action="store_true"); a.add_argument("--fin", type=float, default=0); a.add_argument("--profondeur", help="PRES,LOIN en mètres : carte de profondeur au lieu de l'image"); a.add_argument("--devant", type=float, help="SEUIL en mètres : masque de ce qui passe plus près"); o = a.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    t0 = time.time(); sc, p, A, cam, N = scene(o.plan, o.larg, o.ech, o.ecrans); os.makedirs(o.sortie, exist_ok=True); print("v-scène", round(time.time() - t0, 1), "s", N, "images", flush=True); profondeur(sc, *map(float, o.profondeur.split(","))) if o.profondeur else devant(sc, o.devant) if o.devant else None; i = sc.render.image_settings; i.file_format = "OPEN_EXR" if o.exr else "PNG"; i.color_mode = "RGB"; i.color_depth = "16" if o.exr else "8"; (setattr(i, "exr_codec", "DWAA") if o.exr else None); L = [int(x) for x in o.images.split(",")] if o.images else range(o.de, min(N, o.a if o.a is not None else N), o.pas); coins = {}
     for f in L:
         x = f"{o.sortie}/p{o.plan}_{f:04d}." + ("exr" if o.exr else "png")
         if os.path.exists(x) and os.path.getsize(x) > 1000 and not o.images: continue
