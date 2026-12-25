@@ -20,7 +20,11 @@ for f in range(N):
         if f == 0:
             m.calc_loop_triangles(); t = np.empty(len(m.loop_triangles) * 3, np.int32); m.loop_triangles.foreach_get("vertices", t); t = t.reshape(-1, 3)
             if o.name.startswith("borne"): h = min(F.B, key=lambda b: float(np.hypot(*(L[-1][:, :2].mean(0) - b[:2])))).z; t = t[L[-1][t][:, :, 2].min(1) > h + 0.04]          # la partie enterrée ne se voit pas
-            T.append(t + base); C.append(np.full(len(t), k, np.uint8))
+            q = np.full(len(t), k, np.uint8)
+            if o.name == "corps":                                                 # 5 : les jambes (jean), pour ne pas mêler le jean au soleil et la chemise
+                bas = {g.index for g in o.vertex_groups if any(x in g.name for x in ("Thigh", "Calf", "Foot", "Toe", "Pelvis"))}; j = np.array([max(v.groups, key=lambda g: g.weight).group in bas if v.groups else False for v in o.data.vertices]); q[j[t].all(1)] = 5
+            elif o.name.startswith(("tige", "semelle", "lacet", "bout", "talon")) and not o.name.startswith("bouton"): q[:] = 5
+            T.append(t + base); C.append(q)
         base += len(c); e.to_mesh_clear()
     V.append(np.concatenate(L)); M.append(np.array(cam.calc_matrix_camera(g, x=720, y=1280) @ cam.matrix_world.inverted(), np.float64))
 np.savez(sortie, V=np.stack(V), T=np.concatenate(T), C=np.concatenate(C), M=np.stack(M)); print("v-géométrie", n, np.stack(V).shape, len(np.concatenate(T)), "triangles")
