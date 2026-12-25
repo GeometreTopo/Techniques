@@ -51,17 +51,20 @@ def passer(b, T):
     return o
 
 
-def cle(p, f, d, photo):
+def cle(p, f, d, photo, G=None):
     """la photo, recalée sur l'image de Blender ; la table ; l'image de Blender passée par la table"""
     b = M.etalonner(M.lire(d, p, f)); P = cv2.imread(photo)[..., ::-1]; P = cv2.resize(P, (W, H), interpolation=cv2.INTER_LANCZOS4 if P.shape[1] <= W else cv2.INTER_AREA).copy(); a = np.float32([[1, 0, 0], [0, 1, 0]])
     try: _, a = cv2.findTransformECC(gris(b), gris(P), a, cv2.MOTION_AFFINE, (3, 60, 1e-5), None, 5)
     except cv2.error: print("recalage impossible", p, f)
-    P = cv2.warpAffine(P, a, (W, H), flags=cv2.INTER_LANCZOS4 | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT); T = table(b, P); print(f"clé {p}_{f} : recalage {a[0, 2]:+.1f} {a[1, 2]:+.1f} px"); return dict(f=f, b=b, T=T, P=P.astype(np.float32), S=passer(b, T))
+    P = cv2.warpAffine(P, a, (W, H), flags=cv2.INTER_LANCZOS4 | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT); T = table(b, P); m = (G.image(f)[..., 0] > 0).astype(np.uint8) if G else np.zeros((H, W), np.uint8); z = cv2.distanceTransform(m, cv2.DIST_L2, 5) + cv2.distanceTransform(1 - m, cv2.DIST_L2, 5)
+    for _ in range(2 if G else 0):                                            # puis finement, le long des silhouettes seulement : les contours de la photo (jean, chaussures) reviennent sur ceux de Blender
+        F = D.calc(gris(np.clip(passer(b, T), 0, 255).astype(np.uint8)), gris(P), None); F = cv2.GaussianBlur(F, (0, 0), 3); F *= np.minimum(1, 10 / (np.linalg.norm(F, axis=2, keepdims=True) + 1e-3)) * np.exp(-(z / 11) ** 2)[..., None]; P = pris(P, F, cv2.INTER_CUBIC); T = table(b, P)
+    print(f"clé {p}_{f} : recalage {a[0, 2]:+.1f} {a[1, 2]:+.1f} px"); return dict(f=f, b=b, T=T, P=P.astype(np.float32), S=passer(b, T))
 
 
 def plan(p, d, photos, geo, sortie, images=None):
-    n = M.N[p - 1]; K = [cle(p, int(re.search(r"_(\d+)\.", x).group(1)), d, x) for x in sorted(glob.glob(f"{photos}/e{p}_*.png"), key=lambda x: int(re.search(r"_(\d+)\.", x).group(1)))]; assert K, f"aucune image clé pour le plan {p}"
-    G = Geometrie(f"{geo}/p{p}.npz") if os.path.exists(f"{geo}/p{p}.npz") else None; os.makedirs(sortie, exist_ok=True); im = {}; B = lambda f: im[f] if f in im else im.setdefault(f, M.etalonner(M.lire(d, p, f))); F = {}
+    G = Geometrie(f"{geo}/p{p}.npz") if os.path.exists(f"{geo}/p{p}.npz") else None; n = M.N[p - 1]; K = [cle(p, int(re.search(r"_(\d+)\.", x).group(1)), d, x, G) for x in sorted(glob.glob(f"{photos}/e{p}_*.png"), key=lambda x: int(re.search(r"_(\d+)\.", x).group(1)))]; assert K, f"aucune image clé pour le plan {p}"
+    os.makedirs(sortie, exist_ok=True); im = {}; B = lambda f: im[f] if f in im else im.setdefault(f, M.etalonner(M.lire(d, p, f))); F = {}
     for i, k in enumerate(K):                                                 # flux de proche en proche depuis la clé, puis affiné directement contre elle
         for sens in (1, -1):
             Q = np.zeros((H, W, 2), np.float32); f = k["f"] + sens
@@ -76,12 +79,15 @@ def plan(p, d, photos, geo, sortie, images=None):
             k = K[i]; q = np.zeros((H, W, 2), np.float32) if k["f"] == f else F[i, f].astype(np.float32); v = np.ones((H, W), np.float32); s = m = np.zeros((H, W), bool)
             if k["f"] != f:
                 if G:
-                    E, m, r = G.suivre(f, k["f"]); g = (~m).astype(np.uint8); z, l = cv2.distanceTransformWithLabels(g, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); t = np.zeros((l.max() + 1, 4), np.float32); t[l[m]] = np.c_[E[m], r[m], np.float32([0, 4, 1.5, 2])[G.C[G.image(f)[..., 0][m].astype(int) - 1]]]; N = t[l]      # l'objet emmène un liseré : 4 px pour l'homme (ses vêtements changent un peu de contour), moins pour le matériel
-                    s = z <= N[..., 3]; q = np.where(s[..., None], N[..., :2], q); v = np.where(s, N[..., 2], v); o = cv2.dilate((G.image(k["f"])[..., 0] > 0).astype(np.uint8), np.ones((5, 5))); x = pris(o.astype(np.float32), q, bord=cv2.BORDER_CONSTANT); v = np.where(s, v, v * (x < 0.5))
+                    E, m, r = G.suivre(f, k["f"]); z, l = cv2.distanceTransformWithLabels((~m).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); t = np.zeros(l.max() + 1, np.float32); t[l[m]] = np.float32([0, 4, 1.5, 2])[G.C[G.image(f)[..., 0][m].astype(int) - 1]]
+                    s = z <= t[l]; c = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 2) + 1e-6; dehors = lambda x: cv2.GaussianBlur(x * m, (0, 0), 2) / c          # l'objet emmène un liseré : 4 px pour l'homme (ses vêtements changent un peu de contour), moins pour le matériel
+                    q = np.dstack([np.where(m, E[..., a], np.where(s, dehors(E[..., a]), q[..., a])) for a in (0, 1)]).astype(np.float32); v = np.where(m, r, np.where(s, dehors(r), v))
+                    o = cv2.dilate((G.image(k["f"])[..., 0] > 0).astype(np.uint8), np.ones((5, 5))); x = pris(o.astype(np.float32), q, bord=cv2.BORDER_CONSTANT); v = np.where(s, v, v * (x < 0.5))
                 x, y = X + q[..., 0], Y + q[..., 1]; v = v * ((x > 0) & (x < W - 1) & (y > 0) & (y < H - 1)); e = np.abs(cv2.GaussianBlur(b.astype(np.float32) - pris(k["b"], q).astype(np.float32), (0, 0), 1.5)).mean(2); v = (v * (1 - np.where(s, seuil(e, 45, 90), seuil(e, 14, 40)))).astype(np.float32); fond = lambda x: cv2.GaussianBlur(cv2.erode(x, np.ones((3, 3))), (0, 0), 1.0)          # lumière changée : normal sur un membre qui bouge ; ailleurs, le flux s'est trompé
                 v = np.where(s, fond(np.where(s, v, 1.0)), fond(np.where(s, 1.0, v))).astype(np.float32)          # l'homme et le décor se fondent chacun de leur côté : pas de liseré mêlé
             S, Z, P = passer(b, k["T"]), pris(k["S"], q), pris(k["P"], q, cv2.INTER_CUBIC); base = base + w * S; z = (v * m).astype(np.float32); L = lambda x: cv2.GaussianBlur(x.mean(2) * z, (0, 0), 5) + 0.5
-            o = np.where(s[..., None], P * np.clip(L(S) / L(Z), 0.6, 1.6)[..., None], P + S - Z); w = max(w, 0.02) * v; som = som + w[..., None] * o; tot = tot + w
+            o = np.where(s[..., None], P * np.clip(L(S) / L(Z), 0.6, 1.6)[..., None], P + S - Z); j = np.maximum(np.abs(np.diff(q, axis=0, append=q[-1:])).max(2), np.abs(np.diff(q, axis=1, append=q[:, -1:])).max(2)) > 1.0; j = cv2.GaussianBlur(cv2.dilate((j & (s | m)).astype(np.float32), np.ones((3, 3))), (0, 0), 0.7)[..., None]
+            o = o * (1 - j) + cv2.GaussianBlur(o.astype(np.float32), (0, 0), 0.8) * j; w = max(w, 0.02) * v; som = som + w[..., None] * o; tot = tot + w          # j : bords entre deux membres, sans crénelage
             if f % 12 == 0: print(f"p{p} {f} clé {k['f']} : {v.mean():.2f} suivi", flush=True)
         c = seuil(tot / sum(max(w, 0.02) for w in poids), 0, 0.6)[..., None]; o = som / tot[..., None] * c + base * (1 - c); cv2.imwrite(f"{sortie}/p{p}_{f:04d}.png", np.clip(o + 0.5, 0, 255).astype(np.uint8)[..., ::-1])
 
