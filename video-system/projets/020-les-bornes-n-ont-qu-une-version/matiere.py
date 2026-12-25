@@ -12,6 +12,9 @@ sys.dont_write_bytecode = True; sys.path.insert(0, os.path.dirname(os.path.abspa
 
 W, H = 720, 1280; Y, X = np.mgrid[0:H, 0:W].astype(np.float32); D = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); D.setFinestScale(1)
 gris = lambda x: cv2.cvtColor(x, cv2.COLOR_RGB2GRAY); seuil = lambda x, a, b: np.clip((x - a) / (b - a), 0, 1)
+def echelle(F):
+    """combien de pixels de la source pour un pixel de l'image : sous 0,3, l'endroit y était filmé de trop loin"""
+    (a, x), (y, z) = (np.gradient(U + F[..., i]) for i, U in ((1, Y), (0, X))); return cv2.blur(np.abs(a * z - x * y).astype(np.float32), (7, 7))
 def pris(im, F, mode=cv2.INTER_LINEAR, bord=cv2.BORDER_REFLECT): return cv2.remap(im, X + F[..., 0], Y + F[..., 1], mode, borderMode=bord)
 
 SANS_FOND = {(4, 3)}                                                          # images clés dont l'IA a réinventé le décor : seuls l'homme et le matériel servent
@@ -111,6 +114,11 @@ def cles(p, d, photos, geo):
     return [cle(p, f, d, x, G, 0.03 * sum((v for k, v in tout.items() if k != f"{p}_{f}"), np.zeros((6, 4, 24, 24, 24), np.float32))) for f, x in L]
 
 
+def terre(o, c):
+    """La latérite est orangée, jamais mauve : dans le décor, un rouge ne garde pas plus de bleu que de vert."""
+    r, g, b = (o[..., i].astype(np.float32) for i in range(3)); w = seuil(r - g, 8, 22) * (c == 0); o = o.copy(); o[..., 2] = b - w * np.maximum(0, b - 0.84 * g); return o
+
+
 def plan(p, d, photos, geo, sortie, images=None):
     n = M.N[p - 1]; K = cles(p, d, photos, geo); assert K, f"aucune image clé pour le plan {p}"
     G = K[0]["G"]
@@ -134,26 +142,26 @@ def plan(p, d, photos, geo, sortie, images=None):
                 s = z <= t[l]; c = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 2) + 1e-6; dehors = lambda x: cv2.GaussianBlur(x * m, (0, 0), 2) / c          # l'objet emmène un mince liseré : son bord adouci dans la photo
                 q = np.dstack([np.where(m, E[..., a], np.where(s, dehors(E[..., a]), q[..., a])) for a in (0, 1)]).astype(np.float32); v = np.where(m, r, np.where(s, dehors(r), v))
                 o = cv2.dilate((G.image(k["f"])[..., 0] > 0).astype(np.uint8), np.ones((17, 17))); x = pris(o.astype(np.float32), q, bord=cv2.BORDER_CONSTANT); v = np.where(s, v, v * (x < 0.5))
-                x, y = X + q[..., 0], Y + q[..., 1]; v = v * np.clip(np.minimum(np.minimum(x, W - 1 - x), np.minimum(y, H - 1 - y)) / 36, 0, 1); e = np.abs(cv2.GaussianBlur(b.astype(np.float32) - pris(k["b"], q).astype(np.float32), (0, 0), 1.5)).mean(2); v = (v * (1 - np.where(s, seuil(e, *MASQUES.get(p, (90, 150))), seuil(e, 14, 40)))).astype(np.float32); fond = lambda x: cv2.GaussianBlur(cv2.erode(x, np.ones((3, 3))), (0, 0), 1.0)          # lumière changée : normal sur un membre qui bouge ; ailleurs, le flux s'est trompé
+                x, y = X + q[..., 0], Y + q[..., 1]; v = v * np.clip(np.minimum(np.minimum(x, W - 1 - x), np.minimum(y, H - 1 - y)) / 70, 0, 1) * np.where(s, 1, seuil(cv2.blur(echelle(q), (31, 31)), 0.12, 0.35)); e = np.abs(cv2.GaussianBlur(b.astype(np.float32) - pris(k["b"], q).astype(np.float32), (0, 0), 1.5)).mean(2); v = (v * (1 - np.where(s, seuil(e, *MASQUES.get(p, (90, 150))), seuil(e, 14, 40)))).astype(np.float32); fond = lambda x: cv2.GaussianBlur(cv2.erode(x, np.ones((3, 3))), (0, 0), 1.0)          # lumière changée : normal sur un membre qui bouge ; ailleurs, le flux s'est trompé
                 v = np.where(s, fond(np.where(s, v, 1.0)), fond(np.where(s, 1.0, v))).astype(np.float32)          # l'homme et le décor se fondent chacun de leur côté : pas de liseré mêlé
             v = v * (1 - np.where(G.classe(f) == 0, pris(k["inv"], q), 0)).astype(np.float32)
             if (p, k["f"]) in SANS_FOND: v = v * cv2.GaussianBlur(cv2.erode((G.classe(f) > 0).astype(np.float32), np.ones((7, 7))), (0, 0), 1)
             v = v * (1 - cv2.GaussianBlur((G.classe(f) == 4).astype(np.float32), (0, 0), 0.7))          # la photo rend les inscriptions illisibles : celles de Blender restent
             S, Z, P = passer(b, k["T"], G.classe(f)), pris(k["S"], q), pris(k["P"], q, cv2.INTER_CUBIC); base = base + w * S; z = (v * m).astype(np.float32); L = lambda x: cv2.GaussianBlur(x.mean(2) * z, (0, 0), 9) + 0.5          # large et borné : la lumière change, sans faire briller le tissu
             o = np.where(s[..., None], P * np.clip(L(S) / L(Z), 0.75, 1.3)[..., None], P + S - Z); j = np.maximum(np.abs(np.diff(q, axis=0, append=q[-1:])).max(2), np.abs(np.diff(q, axis=1, append=q[:, -1:])).max(2)) > 1.0; j = cv2.GaussianBlur(cv2.dilate((j & (s | m)).astype(np.float32), np.ones((3, 3))), (0, 0), 0.7)[..., None]
-            o = o * (1 - j) + cv2.GaussianBlur(o.astype(np.float32), (0, 0), 0.8) * j; vu = np.maximum(vu, v); w = max(w, 0.02) * v; som = som + w[..., None] * o; tot = tot + w          # j : bords entre deux membres, sans crénelage
+            o = o * (1 - j) + cv2.GaussianBlur(o.astype(np.float32), (0, 0), 0.8) * j; v = v * np.where(G.classe(f) == 0, min(1, w / 0.1), 1).astype(np.float32); vu = np.maximum(vu, v); w = max(w, 0.02) * v; som = som + w[..., None] * o; tot = tot + w          # j : bords entre deux membres, sans crénelage
             if f % 12 == 0: print(f"p{p} {f} clé {k['f']} : {v.mean():.2f} suivi", flush=True)
         c = seuil(vu, 0, 0.6)[..., None]; x = som / tot[..., None] - base
         for m in (G.classe(f) == 0, G.classe(f) > 0): z = (c[..., 0] * m).astype(np.float32); g = cv2.GaussianBlur(z, (0, 0), 30)[..., None]; base = np.where(m[..., None], base + np.clip(cv2.GaussianBlur(x * z[..., None], (0, 0), 30) / (g + 0.02), -25, 25), base)          # la table rejoint le ton de ses voisins
         o = som / tot[..., None] * c + base * (1 - c); manque = (1 - c[..., 0]) * np.isin(G.classe(f), (1, 5))
         for k in autres:                                                      # ce que les images clés du plan ne montrent pas de lui (une manche, une semelle) vient d'un autre plan
             if manque.mean() < 0.0005: break
-            E, m, v = G.suivre(f, k["f"], k["G"]); (a, x), (y, z) = (np.gradient(U + E[..., i]) for i, U in ((1, Y), (0, X))); v = v * (cv2.blur(np.abs(a * z - x * y).astype(np.float32), (7, 7)) > 0.3)          # vu d'assez près dans cet autre plan
+            E, m, v = G.suivre(f, k["f"], k["G"]); v = v * (echelle(E) > 0.3)
             z, P = v * np.isin(G.classe(f), (1, 5)), pris(k["P"], E, cv2.INTER_CUBIC); e = np.abs(cv2.GaussianBlur(b.astype(np.float32) - pris(k["b"], E).astype(np.float32), (0, 0), 1.5)).mean(2); z = (z * (1 - seuil(e, *MASQUES.get(p, (90, 150))))).astype(np.float32); L = lambda x: cv2.GaussianBlur(x.mean(2) * z, (0, 0), 9) + 0.5
             v = cv2.GaussianBlur(cv2.erode(z, np.ones((3, 3))), (0, 0), 1.0); a = (manque * v)[..., None]; o = o * (1 - a) + P * np.clip(L(base) / L(pris(k["S"], E)), 0.75, 1.3)[..., None] * a; manque = manque * (1 - v)
         x = G.feuilles(f)
         if x is not None: x = (x * cv2.dilate((G.image(f)[..., 0] > 0).astype(np.float32), np.ones((5, 5))))[..., None]; o = o * (1 - x) + passer(b, K[voisins[0]]["T"][0]) * x          # les feuilles repassent devant lui
-        cv2.imwrite(f"{sortie}/p{p}_{f:04d}.png", np.clip(o + 0.5, 0, 255).astype(np.uint8)[..., ::-1])
+        cv2.imwrite(f"{sortie}/p{p}_{f:04d}.png", terre(np.clip(o + 0.5, 0, 255), G.classe(f)).astype(np.uint8)[..., ::-1])
 
 
 if __name__ == "__main__":
