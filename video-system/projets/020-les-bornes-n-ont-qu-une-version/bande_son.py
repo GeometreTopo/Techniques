@@ -9,7 +9,7 @@ import json, math, os, sys
 P = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(P, "..", "..", "moteur")); B = 60 / 84
 DUREES = (3.4, 2.7, 3.1, 2.8, 2.4, 2.8, 1.6, 2.6, 5.8); N = [round(d * 24) for d in DUREES]; D = [sum(N[:i]) / 24 for i in range(len(N) + 1)]; TOT = D[-1]          # comme montage.py
 PAS = {1: (0.208, 0.750, 1.417, 1.750), 3: (0.250, 0.792, 1.458, 2.000, 2.667), 6: (0.250, 0.792, 1.458, 2.000, 2.667)}                                             # talon posé, mesuré sur l'animation
-VOIX = (0.45, 4.55, 7.20, 16.90, 18.98, 25.55)                                       # début de chaque phrase
+VOIX = (0.45, 4.55, 7.20, 16.90, 18.98, 25.80)                                       # début de chaque phrase ; la dernière attend que l'attaque de l'accord (25,48) soit passée
 BORNES = (D[0] + 2.65, D[3] + 2.25, D[6] + 0.95, D[8] + 0.10)                        # pointe posée sur le fer (1, 2, 3) ; homme debout à la borne 4
 COINS = [D[8] + t for t in (2.36, 2.92, 3.225, 3.53, 4.10)]                          # le trait part, passe chaque borne, se ferme
 

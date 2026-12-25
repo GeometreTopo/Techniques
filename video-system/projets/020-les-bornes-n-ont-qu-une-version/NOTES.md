@@ -47,4 +47,8 @@ La musique suit : une note de piano par borne, l'accord complet quand le trait s
 ## Pièges rencontrés
 - Un clip de mouvement peut avoir une autre pose de repos que l'avatar (`crouch_idle`) : toujours calculer les rotations par rapport au squelette de l'homme (`jeu.Clip`).
 - Remettre position et échelle de chaque os à zéro à chaque image : sinon la déformation s'accumule et Cycles se bloque dans Embree après une dizaine d'images.
+- Whisper saute « Géomètre Topo », dit seul après cinq secondes de musique : `controle_voix.py` réécoute désormais ces trous à part. La phrase attend aussi que l'attaque de l'accord soit passée.
 - Trois calculs à la fois (deux Blender et la voix) dépassent les 15 Go de mémoire : la voix seule avec un rendu, pas plus.
+
+## État
+**Version 1 (Blender) montée le 25 décembre à 6 h** : 27,2 s, 1080 × 1920, 29 mots sur 29 entendus, −15,0 LUFS, crête −2,3 dBTP. Envoyée au propriétaire pour validation ; rien ne part le 29 décembre sans son accord. La passe photographique suit.

@@ -91,7 +91,7 @@ def orchestre(total, sons, graine):
             if not w.any(): continue
             print(f"scène {i + 1:2d} : voix {rms(v[q][w]):6.1f}  fond sous la voix {rms(fond[q][w]):6.1f}  fond seul {rms(fond[q][~w]) if (~w).any() else 0:6.1f}")
         for k in bus: print(f"{k:9s} {rms(bus[k]):6.1f} dB efficace, crête {20 * np.log10(np.abs(bus[k]).max() + 1e-9):5.1f}")
-        k = int(1.4 * SR); x[-k:] *= np.linspace(1, 0, k)[:, None] ** 1.2; x = x[:int(total * SR)]
+        k = int(1.4 * SR); x[-k:] -= fond[-k:] * (1 - np.linspace(1, 0, k)[:, None] ** 1.2); x = x[:int(total * SR)]          # le fond s'éteint, la voix garde son niveau
         brut = sortie + ".wav"; sf.write(brut, np.clip(x * 0.5, -1, 1), SR, subtype="PCM_24")
         # niveau final : gain fixe (pas de pompage) puis limiteur, −15 LUFS et −1,5 dBTP au plus, une fois la vidéo encodée en AAC (elle ajoute environ 0,6 dB)
         mes = lambda f_: json.loads(subprocess.run(["ffmpeg", "-hide_banner", "-i", f_, "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr.rsplit("{", 1)[1].join(["{", ""]))

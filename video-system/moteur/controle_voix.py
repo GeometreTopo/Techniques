@@ -23,18 +23,28 @@ def entendre(video):
     brut = subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
                           capture_output=True, check=True).stdout
     w = WhisperModel("large-v3", device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 2)
-    segs, _ = w.transcribe(np.frombuffer(brut, dtype=np.float32), language="fr", word_timestamps=True,
-                           condition_on_previous_text=False, beam_size=5)
-    mots = []
-    for s in segs:
-        for m in s.words or []:
-            t = m.word.strip()
-            if not t: continue
-            if mots and (t[0] in "'’-" or mots[-1][2][-1] in "'’"):
-                mots[-1] = (mots[-1][0], float(m.end), mots[-1][2] + t)
-            else:
-                mots.append((float(m.start), float(m.end), t))
-    return mots
+    son = np.frombuffer(brut, dtype=np.float32)
+
+    def passe(debut, fin, sur=False):
+        segs, _ = w.transcribe(son[int(debut * 16000):int(fin * 16000)], language="fr", word_timestamps=True,
+                               condition_on_previous_text=False, beam_size=5)
+        mots = []
+        for s in segs:
+            if sur and (s.no_speech_prob > 0.4 or s.avg_logprob < -0.6): continue        # musique prise pour de la parole
+            for m in s.words or []:
+                t = m.word.strip()
+                if not t: continue
+                if mots and (t[0] in "'’-" or mots[-1][2][-1] in "'’"):
+                    mots[-1] = (mots[-1][0], debut + float(m.end), mots[-1][2] + t)
+                else:
+                    mots.append((debut + float(m.start), debut + float(m.end), t))
+        return mots
+
+    fin = len(son) / 16000
+    mots = passe(0, fin)
+    # une phrase courte, seule après plusieurs secondes de musique, est parfois sautée (vidéo 020) : ces trous sont réécoutés à part
+    trous = [(a, b) for a, b in zip([0.0] + [m[1] for m in mots], [m[0] for m in mots] + [fin]) if b - a > 2.5]
+    return sorted(mots + [m for a, b in trous for m in passe(a, b, True)])
 
 
 def main():
