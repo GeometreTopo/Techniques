@@ -173,7 +173,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/docs/STORYBOARD.md` | Format du storyboard et liste de tous les éléments animés |
 | `video-system/docs/VOIX.md`, `docs/METHODE.md` | Méthode voix, charte éditoriale, contrôle |
 | `video-system/docs/VOIX-LIBRE.md` | Voix gratuite Chatterbox (installation, voix de référence) et évaluation d'Open Higgsfield |
-| `video-system/references/` | Catalogues du propriétaire (1000 idées, 10 000 effets), sélection retenue, skill v1, exemples à dépasser, **`banque-images.md`** (inventaire de son Google Drive) |
+| `video-system/references/` | Catalogues du propriétaire (1000 idées, 10 000 effets), sélection retenue, skill v1, exemples à dépasser, **`banque-images.md`** (inventaire de son Google Drive), `liens-24-decembre.md` (les pages qu'il a envoyées : ce qui marche, ce que l'on garde) |
 | `video-system/marque/` | Logo, palette, contact, réglages voix et audio (`marque.json`), présentation de l'entreprise |
 | `video-system/projets/NNN-titre/` | Une vidéo par dossier : `storyboard.json`, `script-voix.txt`, `publication.txt`, `audio/`, `medias/` (images réelles préparées) |
 

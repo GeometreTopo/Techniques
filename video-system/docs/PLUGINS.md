@@ -33,6 +33,7 @@ avec `claude plugin list`). Les programmes hors plugin s'installent à chaque se
 | `/earshot:make`, `/earshot:make-set`, `/earshot:real-sound` | impacts, souffles, montées de tension, ambiances | bande-son (014) |
 | `/lemo-opuscar:lemo-opuscar` | 99 styles, dont ceux fondés sur la lettre : Swiss Motion Graphics, 60s Spy Title Sequence, Dark Tech Keynote | en observation : seulement s'il le redemande |
 | `/motionmaxxing`, `/cinetic-studio`, `/reanimate` | films de graphisme animé calculés dans un navigateur | textes et interfaces en mouvement ; **pas d'images réalistes** : pour cela, Blender (`projets/020-…/blender/`) |
+| **3D blocking** (demandé le 24 décembre) | une méthode, pas un logiciel : maquette 3D simple, trajet de la caméra et durées réglés d'abord, l'IA n'ajoute que matière et lumière | appliquée à la 020 (`blender/film.py`, puis `photo.py`) ; page d'origine dans `references/liens-24-decembre.md` |
 | `/blender-skills:camera-cinematography`, `lighting`, `lookdev`, `rendering`, `compositing`, `animation`, `vfx-fx`, `geometry-nodes`, `scene-assembly` | règles de cadrage, de lumière et de rendu pour Blender | conseils de mise en scène ; un film réaliste de 27 s demande environ 10 h de calcul sur ce serveur (020) |
 
 ## Précautions qui restent

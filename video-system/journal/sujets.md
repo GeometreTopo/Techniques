@@ -31,6 +31,10 @@ Classés par intérêt. Un sujet sort de la liste quand sa vidéo est programmé
 4. **Taxe foncière progressive en 2027** : 0,1 % jusqu'à 500 millions, 0,2 % puis 0,3 % (Koaci, 7 déc. 2026). *Attendre la loi promulguée.* Style : Classique.
 5. **« Aucun bornage ne peut être fait par le géomètre seul »** : le décret l'interdit à peine de nullité (n° 76/165 modifié en 2005, art. 13, al. 8). Qui doit être présent ? Style : Figé.
 
+6. **« Suivez le dossier » (plan-séquence)** : la caméra ne quitte jamais le dossier, du bureau du chef au cadastre, au notaire, à la conservation, jusqu'à la borne. Procédé relevé sur une page qu'il a envoyée
+   (`references/liens-24-decembre.md`). Style : Maquette ou Blender. *À vérifier : l'ordre des étapes (vidéo 007).*
+7. **Un papier contre une borne (« Métaphore »)** : une idée, un objet réel. Le vent emporte le papier de vente ; la borne ne bouge pas. Aucun texte, une phrase à la fin. 15 à 20 s. Style : Blender, avec la borne et la terre de la 020.
+
 ## Réserve : vidéos faites, à programmer si un cycle échoue
 - 016 « Montrez-nous vos limites » (25 s) : redire le texte avec la voix E, recaler (`bande_son.py caler`), refaire le rendu.
 - 014 avec la voix E (`014-un-piege-ne-se-voit-pas-voix-e`) : seulement si la version grand-père n'est pas parue.
