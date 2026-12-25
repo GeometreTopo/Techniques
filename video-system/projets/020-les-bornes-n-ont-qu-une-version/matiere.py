@@ -31,14 +31,14 @@ class Geometrie:
     @functools.lru_cache(8)
     def feuilles(s, f):
         """ce qui passe devant l'homme (le maïs du plan 6), d'après film.py --devant ; None si rien"""
-        x = cv2.imread(f"{s.devant}_{f:04d}.png", 0); return None if x is None else cv2.GaussianBlur(cv2.resize(x, (W, H)), (0, 0), 0.8).astype(np.float32) / 255
+        x = f"{s.devant}_{f:04d}.png"; x = cv2.imread(x, 0) if os.path.exists(x) else None; return None if x is None else cv2.GaussianBlur(cv2.resize(x, (W, H)), (0, 0), 0.8).astype(np.float32) / 255
     def classe(s, f): a = s.image(f)[..., 0].astype(int); x = s.feuilles(f); return np.where((a > 0) & (True if x is None else x < 0.5), s.C[np.maximum(a - 1, 0)], 0).astype(np.uint8)          # 0 décor, 1 homme, 2 matériel, 3 borne, 4 gardés tels quels (inscriptions, écran, fer de la borne)
     def bords(s, f):
         """là où un objet passe devant un autre, ou devant le décor, à 3 px près"""
         d = s.image(f)[..., 3]; d = np.where(d > 0, d, 1e3).astype(np.float32); a, b = cv2.dilate(d, np.ones((3, 3))), cv2.erode(d, np.ones((3, 3))); return cv2.dilate((a - b > np.maximum(0.025, 0.01 * b)).astype(np.float32), np.ones((7, 7)))
     def suivre(s, f, k, K=None):
         """déplacement de chaque pixel de l'image f vers l'image k (de ce plan, ou d'un autre : K), masque des objets suivis, visible dans k ou non"""
-        K = K or s; a, b = s.image(f), K.image(k); m = a[..., 0] > 0; i = a[..., 0][m].astype(int) - 1; u, v = a[..., 1][m][:, None], a[..., 2][m][:, None]; q = K.V[k]; t = s.T[i]; w = q[t[:, 0]] * u + q[t[:, 1]] * v + q[t[:, 2]] * (1 - u - v)
+        K = K or s; a, b = s.image(f), K.image(k); m = s.classe(f) > 0; i = a[..., 0][m].astype(int) - 1; u, v = a[..., 1][m][:, None], a[..., 2][m][:, None]; q = K.V[k]; t = s.T[i]; w = q[t[:, 0]] * u + q[t[:, 1]] * v + q[t[:, 2]] * (1 - u - v)
         c = np.c_[w, np.ones(len(w))] @ K.M[k].T; x, y, z = (c[:, 0] / c[:, 3] * 0.5 + 0.5) * W - 0.5, (0.5 - c[:, 1] / c[:, 3] * 0.5) * H - 0.5, c[:, 3]; F = np.zeros((H, W, 2), np.float32); F[m] = np.c_[x - X[m], y - Y[m]]
         d = np.where(b[..., 0] > 0, b[..., 3], 1e6).astype(np.float32); d = cv2.dilate(np.where(d > 1e5, 0, d), np.ones((3, 3))); xi, yi = np.clip(np.rint(x), 0, W - 1).astype(int), np.clip(np.rint(y), 0, H - 1).astype(int); r = np.zeros((H, W), np.float32)
         r[m] = (c[:, 3] > 0) & (x > 0) & (x < W - 1) & (y > 0) & (y < H - 1) & (z < d[yi, xi] * 1.004 + 0.012); r = cv2.morphologyEx(r, cv2.MORPH_CLOSE, np.ones((5, 5))); x = K.feuilles(k); r = r if x is None else r * (1 - seuil(pris(cv2.dilate(x, np.ones((5, 5))), F), 0.02, 0.2)); return F, m, r * (1 - pris(K.bords(k), F) * (1 - s.bords(f)))          # le contour d'une main posée devant le jean ne reste pas dessiné sur le jean
@@ -127,7 +127,7 @@ def plan(p, d, photos, geo, sortie, images=None):
             o = o * (1 - j) + cv2.GaussianBlur(o.astype(np.float32), (0, 0), 0.8) * j; w = max(w, 0.02) * v; som = som + w[..., None] * o; tot = tot + w          # j : bords entre deux membres, sans crénelage
             if f % 12 == 0: print(f"p{p} {f} clé {k['f']} : {v.mean():.2f} suivi", flush=True)
         c = seuil(tot / sum(max(w, 0.02) for w in poids), 0, 0.6)[..., None]; x = som / tot[..., None] - base
-        for m in (G.classe(f) == 0, G.classe(f) > 0): z = (c[..., 0] * m).astype(np.float32); g = cv2.GaussianBlur(z, (0, 0), 30)[..., None]; base = np.where(m[..., None], base + cv2.GaussianBlur(x * z[..., None], (0, 0), 30) / (g + 0.02), base)          # la table rejoint le ton de ses voisins
+        for m in (G.classe(f) == 0, G.classe(f) > 0): z = (c[..., 0] * m).astype(np.float32); g = cv2.GaussianBlur(z, (0, 0), 30)[..., None]; base = np.where(m[..., None], base + np.clip(cv2.GaussianBlur(x * z[..., None], (0, 0), 30) / (g + 0.02), -25, 25), base)          # la table rejoint le ton de ses voisins
         o = som / tot[..., None] * c + base * (1 - c); manque = (1 - c[..., 0]) * (G.classe(f) == 1)
         for k in autres:                                                      # ce que les images clés du plan ne montrent pas de lui (une manche, une semelle) vient d'un autre plan
             if manque.mean() < 0.0005: break
