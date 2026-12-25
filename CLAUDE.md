@@ -325,10 +325,13 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   marche pendant que le plan se dessine). 20 s, **sans voix**, style « Pas à pas » : son avatar au casque jaune (`marque/personnages/homme-gnss/`), plans animés par Cosmos 3 et Wan 2.2, nouvel élément `carnet`
   (le plan se trace, 936 m² à la fin, « Exemple »). Ses corrections : « Il tient un GNSS » (jamais de canne rouge et blanche dans ses mains), « Le modèle de borne » (gros plan : la pointe se pose sur le
   fer, puis la caméra recule ; `borne.py`). Ses vues de dos d'un homme à la casquette noire (`marque/personnages/homme-casquette/`) sont gardées pour un film à part. Programmée le 29 décembre.
-- `020-les-bornes-n-ont-qu-une-version` (24 décembre 2026) : « Nous allons tout recommencer cette vidéo […] toute la scène grâce à Blender […] le personnage doit être le même durant toute la vidéo, le géomètre lève les
+- `020-les-bornes-n-ont-qu-une-version` (24 et 25 décembre 2026) : « Nous allons tout recommencer cette vidéo […] toute la scène grâce à Blender […] le personnage doit être le même durant toute la vidéo, le géomètre lève les
   bornes l'une après l'autre […] éviter les textes inutiles, ça étouffe […] pas besoin de dire ce que fait le géomètre […] je compte sur toi pour la fidélité, c'est la consigne pour noter les différents résultats ». Scène
-  entière dans Blender 5.2 d'après ses planches (homme à la casquette noire, GNSS Hi-Target, borne, forêt et maïs) : neuf plans, 27 s, aucun texte sauf le logo et le numéro, voix E qui parle d'autre chose. Tout se refait
-  avec `blender/` et `montage.py` (`NOTES.md` : méthode, pièges, prix de Happy Wan). Comparatif avec les outils d'IA gratuits à noter sur la **fidélité** ; second avis possible par `juge.py` (Gemini, clé Google).
+  entière dans Blender 5.2 d'après ses planches (homme à la casquette noire, GNSS Hi-Target, borne, forêt et maïs) : neuf plans. Le 25 décembre, il donne son texte (« faisons simple […] vous avez un terrain avec un voisinage
+  pas clair […] même en brousse il marche, il fait le tour et en quelques heures vous avez vos bornes au bon endroit et une superficie exacte ») et **sa police** (Reel de Kienobi : grotesque grasse très serrée + italique à fort
+  contraste, puis les mots de la voix un par un, `texte.py`). **Version 2, « Terrain pas clair ? Appelez le géomètre »**, 28 s : des photographies transportées sur les images de Blender (`photo.py`, `matiere.py`), sans outil de
+  vidéo par IA, donc sans rien qui change en route. Envoyée le 25 décembre à 15 h 50, **en attente de son accord** ; s'il refuse, la refaire en Figé et la montrer. Méthode, pièges et durées : `NOTES.md` ; second avis par
+  `juge.py` (Gemini, clé Google).
 - **014 programmée le 25 décembre** par le cycle, voix de grand-père : c'est la version qu'il a aimée (« 014 est mieux ») ; la voix a été réalignée avant.
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,
   cartes, mots surlignés, CTA en boutons. Leurs défauts : effet diaporama, styles disparates, sous-titres coupés, mises en page répétées.

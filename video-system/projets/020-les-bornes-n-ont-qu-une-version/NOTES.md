@@ -52,7 +52,9 @@ coup, les lettres de l'italique arrivent de la droite et se resserrent avec leur
    - plan 6 : `film.py --devant 2.25` donne le masque du maïs qui passe devant l'homme (`GEO/devant/`) ;
    - `bande_son.py` découpe la voix, la pose sur les plans et écrit `audio/calage.json` ;
    - `montage.py --matiere MATIERE/final --mots audio/calage.json --son audio/mixage.mp3 --sortie …`.
-   Durées sur 4 cœurs : 25 min par image clé (12 images, 4 refusées et refaites), 4 à 9 min par plan pour le transport, 6 min de montage. Duel à l'aveugle (`juge.py REF A B`, dans les deux ordres) : la version photographique
+   - les 13 images clés retenues sont gardées dans `photos/` (WebP, 1,9 Mo). Les remettre en PNG avant `matiere.py` :
+     `for x in photos/*.webp; do ffmpeg -v error -i $x DOSSIER/$(basename $x .webp).png; done`.
+   Durées sur 4 cœurs : 25 min par image clé (13 images, plusieurs refusées et refaites), 4 à 9 min par plan pour le transport, 6 min de montage. Duel à l'aveugle (`juge.py REF A B`, dans les deux ordres) : la version photographique
    gagne 5 fois sur 6 contre Blender seul.
 3. **Comparatif** avec les outils de vidéo par IA gratuits de Hugging Face (5 min de calcul par jour ; remise à zéro le 25 décembre vers 18 h 30), par `dynamic_space` du connecteur « Huggingface_MCP » :
    `josetopi/previs-vace-2` (profondeur de Blender + 2 images de référence), `hugging-apps/wan2-2-animate-2-14b` (image de l'homme + vidéo de mouvement), `hugging-apps/ltx25-multi-subject-reference`
