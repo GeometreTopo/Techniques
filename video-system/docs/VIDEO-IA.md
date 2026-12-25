@@ -43,16 +43,27 @@ zéro 24 h après la première utilisation.
 - Sans connecteur, `video_ia.py` appelle les mêmes serveurs : 2 min par jour pour toute l'adresse réseau, presque toujours épuisées, sauf avec le jeton du compte donné par le formulaire sécurisé
   (en-tête `X-HF-Authorization`, préfixe `Bearer`). Jamais dans la conversation ni dans le dépôt.
 
-### Autres démonstrations gratuites, repérées le 24 décembre 2026 (pas encore essayées)
+### Un plan « GTA » en une minute (comparatif du 25 décembre 2026)
+Sur le plan 3 de la 020, avec nos photographies comme première et dernière images, Wan 2.2 garde la casquette, le gilet et le récepteur (8 sur 10, contre 9 pour notre transport de matière, qui demande dix fois plus de calcul).
+1. Blender : les plans, puis **deux images par plan** seulement, la première et la dernière.
+2. `photo.py` : ces deux images deviennent des photographies (projet 020).
+3. Les déposer sur le serveur qui va les lire (les fichiers d'un autre serveur sont refusés, HTTP 403) : `curl -F "files=@depart.jpg" https://upsampler-wan-2-2-14b-image-to-video.hf.space/gradio_api/upload`, puis donner
+   `https://upsampler-wan-2-2-14b-image-to-video.hf.space/gradio_api/file=<chemin reçu>` à `input_image` et `end_image`. Rien n'est versionné.
+4. `gr2_wan…` : 6 étapes, durée du plan. Pour un plan de marche difficile, Cosmos 3 (première image seulement), 2 par jour.
+5. `cinema.py` : 30 i/s et agrandissement. L'image sort en 480 × 832 : la borne en gros plan, l'écran du contrôleur et tout ce qui porte un texte restent à notre méthode, plus nette.
+
+### Autres démonstrations gratuites, repérées le 24 décembre 2026
+Le connecteur coupe au bout de 60 s : `dynamic_space` ne convient qu'aux calculs courts (LTX a consommé 100 s de quota sans rendre sa vidéo).
+
 Appel : `dynamic_space`, `operation: invoke`, `space_name`, `tool_name`, `parameters` (texte JSON). Images et vidéos données par leur adresse publique.
 
 | Serveur | Ce qu'il fait | Outil |
 |---|---|---|
-| `josetopi/previs-vace-2` | suit la **profondeur d'une scène Blender** (`blender/film.py … --profondeur`), avec deux images de référence | `previs_vace_2_generate` |
-| `hugging-apps/ltx25-multi-subject-reference` | jusqu'à 4 sujets et un décor donnés en images, 704 × 1280 | `ltx25_multi_subject_reference_generate` |
+| `hugging-apps/ltx25-multi-subject-reference` | jusqu'à 4 sujets et un décor donnés en images, 704 × 1280 ; **trop long pour le connecteur** | `ltx25_multi_subject_reference_generate` |
 | `hugging-apps/wan2-2-animate-2-14b` | un personnage (image) joue le mouvement d'une vidéo | `wan2_2_animate_2_14b_animate` |
 | `linoyts/Qwen-Image-Edit-2511-Fast` | retouche d'une image d'après d'autres | `Qwen_Image_Edit_2511_Fast_infer` |
 | `nguyenthanhkhiemvn/seedvr2-restoration-demo`, `hugging-apps/swift-vr` | agrandissement de vidéos | |
+| `inclusionAI/invoker-render` | rend en photo un film Blender à partir de sa première image : **interdit** (repose sur MiniMax H3, licence non commerciale) | |
 
 ### Google Flow (demandé par le propriétaire le 24 décembre 2026) : gratuit, mais à la main
 Pages officielles lues le 24 décembre (support.google.com/flow : 16526234, 16352836, 16353333, 16353544). **Aucun connecteur ni API officiels.** Les connecteurs trouvés ailleurs pilotent sa session Google ouverte

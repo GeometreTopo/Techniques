@@ -59,6 +59,18 @@ coup, les lettres de l'italique arrivent de la droite et se resserrent avec leur
 3. **Comparatif** avec les outils de vidéo par IA gratuits de Hugging Face (5 min de calcul par jour ; remise à zéro le 25 décembre vers 18 h 30), par `dynamic_space` du connecteur « Huggingface_MCP » :
    `josetopi/previs-vace-2` (profondeur de Blender + 2 images de référence), `hugging-apps/wan2-2-animate-2-14b` (image de l'homme + vidéo de mouvement), `hugging-apps/ltx25-multi-subject-reference`
    (4 sujets + décor, 704 × 1280), Wan 2.2 14B et Cosmos 3 (outils `gr2`, `gr1`). Même plan (le 3), mêmes modèles, note sur la fidélité.
+   **Fait le 25 décembre à 18 h 40** (`sortie/comparatif/020-comparatif-outils.mp4`, envoyé au propriétaire). Image de départ, et de fin pour Wan : nos deux photographies du plan 3.
+
+   | Version du plan 3 | Définition | Finesse mesurée | Fidélité (sur 10, jugée à l'œil) | Ce qui la distingue | Calcul |
+   |---|---|---|---|---|---|
+   | **Notre film** (Blender + photo) | 720 × 1280, 24 i/s | 284 | **9** | tout est exact, jusqu'au nom écrit sur le mât et à la montre ; bord des manches un peu dentelé | 25 min par image clé, puis 4 à 9 min |
+   | **Cosmos 3** | 480 × 832, 24 i/s | 132 | 8,5 | la marche la plus naturelle, contours propres ; le contrôleur disparaît par moments, plus de montre, nom du mât illisible | 1 min, 2 plans par jour |
+   | **Wan 2.2** (départ et fin) | 480 × 832, 16 i/s | 97 | 8 | casquette, boucle, gilet et récepteur gardés, arrive exactement sur notre dernière image ; décor plus mou, nom du mât illisible | 1 min, environ 45 plans par jour |
+   | Blender seul | 720 × 1280, 24 i/s | 222 | 7 | objets exacts, mais l'œil voit de la 3D | 35 s par image |
+
+   Non jugés : LTX-2.5 (704 × 1280) calcule plus de 60 s, et le connecteur coupe avant la réponse (100 s de quota perdues) ; Wan Animate 2, faute de quota ; le serveur VACE n'existe plus. `inclusionAI/invoker-render` fait exactement ce
+   qu'il faudrait (rendu Blender + première image → film), mais il repose sur MiniMax H3 et une licence non commerciale : interdit pour nous.
+   **Conclusion** : notre méthode reste la plus fidèle et la plus nette, donc le film validé ne change pas. Pour le prochain film « GTA » : `docs/VIDEO-IA.md`, « Un plan GTA en une minute ».
 4. **Happy Wan** : payant partout (vérifié le 24 décembre). Vercel AI Gateway : 0,05 $ la seconde en 480p, 0,10 $ en 720p, 0,20 $ en 1080p, 10 $ de crédit d'avance. Fish Audio : offre Plus (15 $ par mois),
    17 250 crédits les 5 s. Site officiel : gratuit avec filigrane et 720p, à la main. Higgsfield : 2 essais offerts, filigrane.
 
