@@ -11,7 +11,7 @@ def racine(o):
     while o.parent: o = o.parent
     return o.name
 O = [(o, k) for o in sc.objects if o.type == "MESH" for k, d in ((1, ("Homme",)), (2, ("GNSS", "contrôleur")), (3, ("borne",))) if racine(o).startswith(d)]
-O = [(o, 4 if k == 2 and o.name.startswith(("logo", "facade", "panneau")) else k) for o, k in O]          # 4 : inscriptions, écran, clavier
+O = [(o, 4 if o.name.startswith(("logo", "facade", "panneau", "fer")) else k) for o, k in O]          # 4 : gardés tels quels (inscriptions, écran, clavier, fer de la borne)
 T, C, V, M = [], [], [], []
 for f in range(N):
     F.poser(sc, p, A, cam, f); g = bpy.context.evaluated_depsgraph_get(); L = []; base = 0
@@ -19,7 +19,7 @@ for f in range(N):
         e = o.evaluated_get(g); m = e.to_mesh(); c = np.empty(len(m.vertices) * 3, np.float32); m.vertices.foreach_get("co", c); c = c.reshape(-1, 3); w = np.array(e.matrix_world, np.float32); L.append(c @ w[:3, :3].T + w[:3, 3])
         if f == 0:
             m.calc_loop_triangles(); t = np.empty(len(m.loop_triangles) * 3, np.int32); m.loop_triangles.foreach_get("vertices", t); t = t.reshape(-1, 3)
-            if k == 3: h = min(F.B, key=lambda b: float(np.hypot(*(L[-1][:, :2].mean(0) - b[:2])))).z; t = t[L[-1][t][:, :, 2].min(1) > h + 0.04]          # la partie enterrée ne se voit pas
+            if o.name.startswith("borne"): h = min(F.B, key=lambda b: float(np.hypot(*(L[-1][:, :2].mean(0) - b[:2])))).z; t = t[L[-1][t][:, :, 2].min(1) > h + 0.04]          # la partie enterrée ne se voit pas
             T.append(t + base); C.append(np.full(len(t), k, np.uint8))
         base += len(c); e.to_mesh_clear()
     V.append(np.concatenate(L)); M.append(np.array(cam.calc_matrix_camera(g, x=720, y=1280) @ cam.matrix_world.inverted(), np.float64))
