@@ -17,7 +17,8 @@ T = {1: (C, M, L), 2: (C, H, L), 3: (C, H, "Real maize leaves.", L), 4: (C, L), 
      7: (C, "Real rough grey-white cast concrete with small pores, real rusty iron rod, real brushed steel point, real black plastic ring. Strongly blurred green and brown background.", "Natural morning daylight, realistic texture, subtle film grain. No text."),
      8: (C, "Same tight crop on the hands, the knee and the concrete marker.", "Real dark brown hands and forearms with fine skin texture, real pale lavender cotton shirt, real fluorescent yellow-green polyester safety vest.", M, "Blurred background.", L),
      5: (C, "Real dark brown hands with fine skin texture and fingernails, real rugged grey plastic, real glass screen showing the same map.", L),
-     9: (C, "A real aerial drone photograph looking straight down: real maize rows, real red laterite path, real dense tropical forest canopy.", "Natural morning daylight. No text.")}
+     9: (C, "A real aerial drone photograph looking straight down: real maize rows, real red laterite path, real dense tropical forest canopy.", "Natural morning daylight. No text."),
+     "9_10": (C, "Aerial photograph looking straight down. Real dry fallen brown leaves scattered on bare red laterite soil, real young tropical plants, exactly where they are.", "Natural morning daylight, realistic texture. No text.")}
 consigne = lambda k: " ".join(T.get(k) or T[int(k.split("_")[0])])          # une image peut avoir sa propre consigne
 CLES = "3_0 3_73 2_0 2_64 8_0 8_61 1_0 1_81 6_0 6_66 4_0 4_66 5_0 5_57 7_0 7_37 9_0 9_138 1_43 4_24 8_20 6_33 9_60".split()
 

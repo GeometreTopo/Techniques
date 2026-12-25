@@ -108,7 +108,7 @@ def plan(p, d, photos, geo, sortie, images=None):
                 if (sens > 0 and i + 1 < len(K) and f > K[i + 1]["f"]) or (sens < 0 and i and f < K[i - 1]["f"]): break
                 sain = lambda x: np.clip(np.nan_to_num(x), -2500, 2500); e = sain(D.calc(gris(B(f)), gris(B(f - sens)), None)); Q = sain(D.calc(gris(B(f)), gris(k["b"]), sain(e + pris(Q, e)))); F[i, f] = Q.astype(np.float16); f += sens
     for f in range(n) if images is None else images:
-        b = B(f); som, tot, base = 0, 1e-6, 0; voisins = [i for i in range(len(K)) if K[i]["f"] == f or (i, f) in F]
+        b = B(f); som, tot, base, vu = 0, 1e-6, 0, 0; voisins = [i for i in range(len(K)) if K[i]["f"] == f or (i, f) in F]
         if len(voisins) == 2: a, c = (K[i]["f"] for i in voisins); u = M.doux((f - a) / (c - a) * 1.6 - 0.3); poids = (1 - u, u)
         else: poids = (1.0,)
         for i, w in zip(voisins, poids):
@@ -124,9 +124,9 @@ def plan(p, d, photos, geo, sortie, images=None):
             v = v * (1 - cv2.GaussianBlur((G.classe(f) == 4).astype(np.float32), (0, 0), 0.7))          # la photo rend les inscriptions illisibles : celles de Blender restent
             S, Z, P = passer(b, k["T"], G.classe(f)), pris(k["S"], q), pris(k["P"], q, cv2.INTER_CUBIC); base = base + w * S; z = (v * m).astype(np.float32); L = lambda x: cv2.GaussianBlur(x.mean(2) * z, (0, 0), 5) + 0.5
             o = np.where(s[..., None], P * np.clip(L(S) / L(Z), 0.6, 1.6)[..., None], P + S - Z); j = np.maximum(np.abs(np.diff(q, axis=0, append=q[-1:])).max(2), np.abs(np.diff(q, axis=1, append=q[:, -1:])).max(2)) > 1.0; j = cv2.GaussianBlur(cv2.dilate((j & (s | m)).astype(np.float32), np.ones((3, 3))), (0, 0), 0.7)[..., None]
-            o = o * (1 - j) + cv2.GaussianBlur(o.astype(np.float32), (0, 0), 0.8) * j; w = max(w, 0.02) * v; som = som + w[..., None] * o; tot = tot + w          # j : bords entre deux membres, sans crénelage
+            o = o * (1 - j) + cv2.GaussianBlur(o.astype(np.float32), (0, 0), 0.8) * j; vu = np.maximum(vu, v); w = max(w, 0.02) * v; som = som + w[..., None] * o; tot = tot + w          # j : bords entre deux membres, sans crénelage
             if f % 12 == 0: print(f"p{p} {f} clé {k['f']} : {v.mean():.2f} suivi", flush=True)
-        c = seuil(tot / sum(max(w, 0.02) for w in poids), 0, 0.6)[..., None]; x = som / tot[..., None] - base
+        c = seuil(vu, 0, 0.6)[..., None]; x = som / tot[..., None] - base
         for m in (G.classe(f) == 0, G.classe(f) > 0): z = (c[..., 0] * m).astype(np.float32); g = cv2.GaussianBlur(z, (0, 0), 30)[..., None]; base = np.where(m[..., None], base + np.clip(cv2.GaussianBlur(x * z[..., None], (0, 0), 30) / (g + 0.02), -25, 25), base)          # la table rejoint le ton de ses voisins
         o = som / tot[..., None] * c + base * (1 - c); manque = (1 - c[..., 0]) * (G.classe(f) == 1)
         for k in autres:                                                      # ce que les images clés du plan ne montrent pas de lui (une manche, une semelle) vient d'un autre plan
