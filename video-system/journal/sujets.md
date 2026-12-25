@@ -16,10 +16,12 @@ Classés par intérêt. Un sujet sort de la liste quand sa vidéo est programmé
    ou par un autre moyen électronique : 6 % au lieu de 10 % (immeuble urbain bâti), 3 % au lieu de 5 % (terrain urbain nu, immeuble rural bâti), 1,5 % au lieu de 2 % (terrain rural nu).
    Sinon, les anciens taux restent (exposé des motifs, § 272). Notre calcul, à signaler comme exemple : un terrain urbain nu de 10 millions, 300 000 FCFA au lieu de 500 000.
    Sources lues : projet de loi de finances 2027, version finale (dgb.cm, déc. 2026) et exposé des motifs (plateformeparlementaire.cm). Voté le 9 décembre 2026.
-   *Attendre la loi promulguée (prc.cm), introuvable au 24 décembre ; relire l'article 543 avant d'écrire.* **À sortir dès la promulgation, début janvier.** Suite naturelle de la 018. Style : Illustrepolice.
+   *Attendre la loi promulguée (prc.cm), aucune trace au 25 décembre (celle de 2026 l'avait été un 18 décembre) ; relire l'article 543 avant d'écrire.* **À sortir dès la promulgation, début janvier.** Suite naturelle de la 018. Style : Illustrepolice.
 1. **Le bornage coûte deux fois moins cher au-delà de 5 000 m² en ville** (loi de finances 2026, article 33). Exemple officiel : pour 3 hectares, le droit était passé de 150 000 à
    1 300 000 FCFA ; avec 2 500 FCFA l'are au lieu de 5 000, il retombe à 675 000 FCFA (notre calcul : 50 000 + 250 ares × 2 500).
    Source : exposé des motifs du projet de loi de finances 2026, dgb.cm, pages 80 à 82. *À vérifier : le texte promulgué (loi n° 2025/012 du 17 décembre 2025, article 33), et si la loi de finances 2027 y touche.*
+   **Ancien tarif lu à la source le 25 décembre 2026** : loi de finances 2024 promulguée (prc.cm/files/40/d5/ae/14d7d3fa6294f8db24d2cc562793aadf.pdf, article 21, « V. Travaux topographiques et cadastraux ») : dans le
+   périmètre urbain, 50 000 francs jusqu'à 5 000 m², puis 5 000 francs par are supplémentaire. Ce sont les droits versés à l'administration, pas les honoraires du géomètre : le dire.
    Style : Carte ou Illustrepolice (chiffres géants).
 2. **Près de 700 titres fonciers annulés à Japoma (Douala 3e)** : un titre peut tomber si le titre d'origine tombe. La leçon : vérifier la « mère » du titre avant d'acheter.
    Sources : Cameroon Tribune (nov. 2026), camer.be, Koaci (9 nov. 2026) ; arrêt du 4 juin 2025, avis du conservateur du 27 octobre 2026. *À vérifier : le communiqué officiel ; ne citer
