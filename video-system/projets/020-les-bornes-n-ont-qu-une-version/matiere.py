@@ -105,7 +105,9 @@ def cle(p, f, d, photo, G, ailleurs=0):
     print(f"clé {p}_{f} : recalage {a[0, 2]:+.1f} {a[1, 2]:+.1f} px")
     if not np.ndim(ailleurs): os.makedirs(os.path.dirname(photo) + "/comptes", exist_ok=True); np.save(os.path.dirname(photo) + f"/comptes/{p}_{f}.npy", apprend(P))
     P = P.astype(np.float32); S = passer(b, T, c)
-    x = seuil(np.abs(cv2.GaussianBlur(P - S, (0, 0), 5)).mean(2), 26, 40) * (c == 0); x = cv2.GaussianBlur(cv2.dilate(x.astype(np.float32), np.ones((9, 9))), (0, 0), 3); return dict(f=f, b=b, G=G, flou=flou, T=T, P=P, S=S, inv=x)          # inv : ce que l'IA a ajouté au décor (une feuille morte) ne sert pas
+    x = seuil(np.abs(cv2.GaussianBlur(P - S, (0, 0), 5)).mean(2), 26, 40) * (c == 0); x = cv2.GaussianBlur(cv2.dilate(x.astype(np.float32), np.ones((9, 9))), (0, 0), 3)
+    ab = lambda z: cv2.cvtColor(np.clip(z, 0, 255).astype(np.uint8), cv2.COLOR_RGB2LAB)[..., 1:].astype(np.float32); y = seuil(np.linalg.norm(cv2.GaussianBlur(ab(P) - ab(S), (0, 0), 1.5), axis=2), 14, 24) * np.isin(c, (2, 5)); y = cv2.GaussianBlur(cv2.dilate(y.astype(np.float32), np.ones((3, 3))), (0, 0), 1); x = np.where(np.isin(c, (2, 5)), y, x).astype(np.float32)          # sur les jambes et le matériel : la photo y montre un bout de terre ou de feuillage
+    return dict(f=f, b=b, G=G, flou=flou, T=T, P=P, S=S, inv=x)          # inv : ce qui n'est pas à sa place dans la photo (une feuille morte ajoutée par l'IA, un bout de terre sur la semelle) ne sert pas
 
 
 def cles(p, d, photos, geo):
@@ -116,7 +118,7 @@ def cles(p, d, photos, geo):
 
 def terre(o, c):
     """La latérite est orangée, jamais mauve : dans le décor, un rouge ne garde pas plus de bleu que de vert."""
-    r, g, b = (o[..., i].astype(np.float32) for i in range(3)); w = seuil(r - g, 8, 22) * (c == 0); o = o.copy(); o[..., 2] = b - w * np.maximum(0, b - 0.84 * g); return o
+    r, g, b = (o[..., i].astype(np.float32) for i in range(3)); w = seuil(r - g, 8, 22) * (c == 0); o = o.copy(); g = g + w * np.maximum(0, 0.42 * r - g); o[..., 1] = g; o[..., 2] = b - w * np.maximum(0, b - 0.84 * g); return o
 
 
 def plan(p, d, photos, geo, sortie, images=None):
@@ -142,9 +144,10 @@ def plan(p, d, photos, geo, sortie, images=None):
                 s = z <= t[l]; c = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 2) + 1e-6; dehors = lambda x: cv2.GaussianBlur(x * m, (0, 0), 2) / c          # l'objet emmène un mince liseré : son bord adouci dans la photo
                 q = np.dstack([np.where(m, E[..., a], np.where(s, dehors(E[..., a]), q[..., a])) for a in (0, 1)]).astype(np.float32); v = np.where(m, r, np.where(s, dehors(r), v))
                 o = cv2.dilate((G.image(k["f"])[..., 0] > 0).astype(np.uint8), np.ones((17, 17))); x = pris(o.astype(np.float32), q, bord=cv2.BORDER_CONSTANT); v = np.where(s, v, v * (x < 0.5))
-                x, y = X + q[..., 0], Y + q[..., 1]; v = v * np.clip(np.minimum(np.minimum(x, W - 1 - x), np.minimum(y, H - 1 - y)) / 70, 0, 1) * np.where(s, 1, seuil(cv2.blur(echelle(q), (31, 31)), 0.12, 0.35)); e = np.abs(cv2.GaussianBlur(b.astype(np.float32) - pris(k["b"], q).astype(np.float32), (0, 0), 1.5)).mean(2); v = (v * (1 - np.where(s, seuil(e, *MASQUES.get(p, (90, 150))), seuil(e, 14, 40)))).astype(np.float32); fond = lambda x: cv2.GaussianBlur(cv2.erode(x, np.ones((3, 3))), (0, 0), 1.0)          # lumière changée : normal sur un membre qui bouge ; ailleurs, le flux s'est trompé
+                x, y = X + q[..., 0], Y + q[..., 1]; v = v * np.clip(np.minimum(np.minimum(x, W - 1 - x), np.minimum(y, H - 1 - y)) / 70, 0, 1) * np.where(s, 1, seuil(cv2.blur(echelle(q), (31, 31)), 0.12, 0.35)); e = np.abs(cv2.GaussianBlur(b.astype(np.float32) - pris(k["b"], q).astype(np.float32), (0, 0), 1.5)).mean(2); v = (v * (1 - np.where(s, seuil(e, *MASQUES.get(p, (90, 150))), seuil(e, 14, 40)))).astype(np.float32); v = v * (1 - np.where(s, 0, seuil(cv2.blur(np.linalg.norm(q - cv2.blur(q, (15, 15)), axis=2), (9, 9)), 0.8, 2.0) * seuil(np.linalg.norm(q, axis=2), 40, 120))).astype(np.float32)          # très loin de l'image clé, un flux chahuté dessine des traces
+                fond = lambda x: cv2.GaussianBlur(cv2.erode(x, np.ones((3, 3))), (0, 0), 1.0)          # lumière changée : normal sur un membre qui bouge ; ailleurs, le flux s'est trompé
                 v = np.where(s, fond(np.where(s, v, 1.0)), fond(np.where(s, 1.0, v))).astype(np.float32)          # l'homme et le décor se fondent chacun de leur côté : pas de liseré mêlé
-            v = v * (1 - np.where(G.classe(f) == 0, pris(k["inv"], q), 0)).astype(np.float32)
+            v = v * (1 - np.where(np.isin(G.classe(f), (0, 2, 5)), pris(k["inv"], q), 0)).astype(np.float32)
             if (p, k["f"]) in SANS_FOND: v = v * cv2.GaussianBlur(cv2.erode((G.classe(f) > 0).astype(np.float32), np.ones((7, 7))), (0, 0), 1)
             v = v * (1 - cv2.GaussianBlur((G.classe(f) == 4).astype(np.float32), (0, 0), 0.7))          # la photo rend les inscriptions illisibles : celles de Blender restent
             S, Z, P = passer(b, k["T"], G.classe(f)), pris(k["S"], q), pris(k["P"], q, cv2.INTER_CUBIC); base = base + w * S; z = (v * m).astype(np.float32); L = lambda x: cv2.GaussianBlur(x.mean(2) * z, (0, 0), 9) + 0.5          # large et borné : la lumière change, sans faire briller le tissu
