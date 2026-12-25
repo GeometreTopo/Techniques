@@ -9,22 +9,22 @@
   "heure": "2027-01-20T18:00:00+01:00",
   "empreinte": "d026476e937aa12b",
   "fichier": "sortie/019-le-tour-du-terrain-en-foret/publication-meta.mp4",
-  "attente": "repoussée le 24 décembre : le propriétaire valide d'abord"
+  "attente": "remplacée par la 020 le 25 décembre ; garée chez Meta au 20 janvier 2027 (30 jours au plus) : à supprimer avec l'accord du propriétaire, sinon à repousser avant cette date"
  },
  {
   "date": "2026-12-24T19:07:08+01:00",
   "reseau": "instagram",
-  "etat": "BROUILLON_BUFFER",
+  "etat": "REMPLACE_PAR_020",
   "buffer": "6b2d5f3d780f48bf2a758269",
   "heure": "2026-12-29T18:00:00+01:00",
-  "attente": "mise en brouillon le 24 décembre : le propriétaire valide d'abord"
+  "attente": "la publication Buffer porte la 020 depuis le 25 décembre"
  },
  {
   "date": "2026-12-24T19:07:08+01:00",
   "reseau": "tiktok",
-  "etat": "BROUILLON_BUFFER",
+  "etat": "REMPLACE_PAR_020",
   "buffer": "6b2d5f3e61e424a9f8ac5386",
   "heure": "2026-12-29T18:00:00+01:00",
-  "attente": "mise en brouillon le 24 décembre : le propriétaire valide d'abord"
+  "attente": "la publication Buffer porte la 020 depuis le 25 décembre"
  }
 ]

@@ -58,12 +58,32 @@
       "texte_reference": "Bonjour, nous sommes Géomètre Topo. Avant d'acheter un terrain, faites-le vérifier par un géomètre. Nous vous accompagnons à chaque étape, du bornage de votre parcelle jusqu'à la construction de votre maison.",
       "cfg": 2.0,
       "graine": 1,
-      "videos": ["013-lemo-iso-argent-conseils", "014-un-piege-ne-se-voit-pas-voix-e (essai)", "017-la-question-a-grand-pere"],
+      "videos": [
+        "013-lemo-iso-argent-conseils",
+        "014-un-piege-ne-se-voit-pas-voix-e (essai)",
+        "017-la-question-a-grand-pere"
+      ],
       "choix": "Préférée du propriétaire parmi les nouvelles voix (20 décembre 2026) : la 012 garde pere-age ; à essayer pour les prochaines vidéos",
       "description": "A woman in her thirties with a warm, clear voice speaks French at a natural pace, with a friendly, confident and reassuring tone, like a professional narrator. Clear, close-up studio recording.",
       "accord": "Voix de synthèse qui n'appartient à personne : VoxCPM2 (Apache 2.0), voix décrite par un texte, sans locuteur nommé (SOURCE.md)",
       "extrait": "extraits/voxcpm-femme.mp3",
       "texte_complet": "extraits/texte-complet/voix-E.mp3"
+    },
+    "voxcpm-femme-percutante": {
+      "lettre": "F",
+      "voix": "Femme, voix percutante : assurée, nette, énergique (voix de synthèse)",
+      "moteur": "voxcpm",
+      "reference": "reference-voxcpm-femme-percutante.flac",
+      "texte_reference": "Vous avez un terrain ? Le voisinage n'est pas clair ? Appelez le géomètre ! Vos bornes au bon endroit, une superficie exacte : c'est notre métier. Géomètre Topo.",
+      "cfg": 2.0,
+      "graine": 1,
+      "videos": [
+        "020-les-bornes-n-ont-qu-une-version"
+      ],
+      "choix": "Créée le 25 décembre 2026 : le propriétaire demande « la voix percutante » (c'est ainsi que Manon, de Fish Audio, lui avait été présentée) ; l'offre gratuite de Fish ne permet pas de publier Manon. Retenue parmi 11 essais : hauteur et relief les plus proches de Manon (216 Hz, 14,6 demi-tons), première à l'écoute de Gemini",
+      "description": "A self-assured woman with a rich, slightly low and powerful voice speaks French with impact and authority, dynamic and striking, with crisp articulation, like a premium TV commercial. Clear, close-up studio recording. (création : graine 2)",
+      "accord": "Voix de synthèse qui n'appartient à personne : VoxCPM2 (Apache 2.0), voix décrite par un texte, sans locuteur nommé ni copie de Manon (SOURCE.md)",
+      "extrait": "extraits/voxcpm-femme-percutante.mp3"
     },
     "voxcpm-femme-chatterbox": {
       "voix": "La voix E (voxcpm-femme) dite par Chatterbox, d'après la même référence",
@@ -135,7 +155,9 @@
       "texte_reference": "Cela est un travail soutenu par des ingénieurs, spécialement les ingénieurs de structures et les ingénieurs de géotechnique.",
       "cfg": 2.0,
       "graine": 1,
-      "videos": ["015-le-piege-bande-annonce"],
+      "videos": [
+        "015-le-piege-bande-annonce"
+      ],
       "accord": "Personne réelle, d'accord : « Il est au courant, il a enregistré l'audio exprès pour qu'on puisse en faire une synthèse vocale » (le propriétaire, 22 décembre 2026). Dans ce dépôt public à la demande du propriétaire, prévenu que l'enregistrement y est téléchargeable (SOURCE.md)",
       "extrait": "extraits/voix-du-nord.mp3",
       "texte_complet": "extraits/texte-complet/voix-du-nord.mp3"
@@ -176,11 +198,50 @@
   "fish_modele": "s3-pro",
   "fish_offre": "gratuite : usage personnel seulement, 8 000 crédits par mois (1 crédit par octet de texte) ; publier demande l'offre Plus, 15 $ par mois",
   "fish": [
-    {"nom": "Manon", "voice_id": "10a3a20742114a4ea6dd441e7591850f", "langue": "fr", "voix": "Femme jeune, claire, sûre d'elle, vive", "videos": ["016-montrez-nous-vos-limites"], "choix": "Choisie par le propriétaire le 24 décembre 2026 (« Utilisez Manon ») pour les vidéos en français"},
-    {"nom": "Clémence", "voice_id": "bdfbdcb27253419ba7e0746af7a154f8", "langue": "fr", "voix": "Femme jeune, douce, chaleureuse, intime", "videos": []},
-    {"nom": "Thérèse", "voice_id": "94702e20bb3e44d39c64ba74bb480dfc", "langue": "fr", "voix": "Femme posée, professionnelle, pauses nettes", "videos": []},
-    {"nom": "Rhona", "voice_id": "3ddbbc599bc14f25b8e7430679737357", "langue": "en", "voix": "Femme anglaise jeune, douce, calme", "videos": []},
-    {"nom": "Briony", "voice_id": "10b2254869cf4340bdb801928e2fc88e", "langue": "en", "voix": "Femme anglaise, conteuse", "videos": []},
-    {"nom": "Margaret", "voice_id": "22220edad3e748d386b68377ae0fe0f2", "langue": "en", "voix": "Femme anglaise mûre, expressive, dramatique", "videos": []}
+    {
+      "nom": "Manon",
+      "voice_id": "10a3a20742114a4ea6dd441e7591850f",
+      "langue": "fr",
+      "voix": "Femme jeune, claire, sûre d'elle, vive",
+      "videos": [
+        "016-montrez-nous-vos-limites"
+      ],
+      "choix": "Choisie par le propriétaire le 24 décembre 2026 (« Utilisez Manon ») pour les vidéos en français"
+    },
+    {
+      "nom": "Clémence",
+      "voice_id": "bdfbdcb27253419ba7e0746af7a154f8",
+      "langue": "fr",
+      "voix": "Femme jeune, douce, chaleureuse, intime",
+      "videos": []
+    },
+    {
+      "nom": "Thérèse",
+      "voice_id": "94702e20bb3e44d39c64ba74bb480dfc",
+      "langue": "fr",
+      "voix": "Femme posée, professionnelle, pauses nettes",
+      "videos": []
+    },
+    {
+      "nom": "Rhona",
+      "voice_id": "3ddbbc599bc14f25b8e7430679737357",
+      "langue": "en",
+      "voix": "Femme anglaise jeune, douce, calme",
+      "videos": []
+    },
+    {
+      "nom": "Briony",
+      "voice_id": "10b2254869cf4340bdb801928e2fc88e",
+      "langue": "en",
+      "voix": "Femme anglaise, conteuse",
+      "videos": []
+    },
+    {
+      "nom": "Margaret",
+      "voice_id": "22220edad3e748d386b68377ae0fe0f2",
+      "langue": "en",
+      "voix": "Femme anglaise mûre, expressive, dramatique",
+      "videos": []
+    }
   ]
 }

@@ -48,6 +48,18 @@
   "moteur": "`geant.py`, `lettres.py`, `lettres3d.py` ; modèle : projets/014-un-piege-ne-se-voit-pas/storyboard.json"
  },
  {
+  "cle": "gta",
+  "nom": "GTA",
+  "modele": "020",
+  "image": 0.6,
+  "accroche": "On marche derrière lui, comme dans le jeu",
+  "description": "Un seul homme, vu de dos, parcourt un lieu en 3D rendu comme une photographie. La caméra le suit, descend sur la borne, puis monte au-dessus du terrain. Les mots de la voix arrivent un par un, en grosses lettres serrées.",
+  "pourquoi": "On est sur le terrain avec lui : le travail se comprend sans qu'on l'explique, et c'est notre image la plus proche du réel sans tournage.",
+  "pour": "Le métier sur le terrain : levé, bornage, implantation, visite d'une parcelle, terrain pas clair.",
+  "a_savoir": "Le plus long à fabriquer : environ une nuit de calcul. L'homme, le récepteur GNSS, la borne, la forêt et le maïs sont prêts ; un nouveau lieu se construit une seule fois. Jamais de visage de face.",
+  "moteur": "Blender, puis photographies transportées image par image ; modèle et méthode : projets/020-les-bornes-n-ont-qu-une-version/NOTES.md"
+ },
+ {
   "cle": "drone",
   "nom": "Drone",
   "modele": "003, 012",

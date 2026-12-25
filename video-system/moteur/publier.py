@@ -139,6 +139,11 @@ def morceaux(f):
     return n
 
 
+def cadence(src):
+    """24 i/s reste à 24 (films « GTA » et « Bande-annonce ») : passer à 30 doublerait une image sur quatre, et la marche saccaderait."""
+    ips = round(sonde(src)["ips"]); return ips if 23 <= ips <= 60 else 30
+
+
 def preparer(projet, source=None, rendre=False):
     """Copie de la vidéo aux spécifications Meta : H.264 sans images B, GOP fermé de 2 s, AAC 128 kbit/s 48 kHz stéréo,
     son et image regroupés par seconde, moov en tête, sans liste d'édition ni vignette intégrée (la miniature est posée à part)."""
@@ -160,9 +165,10 @@ def preparer(projet, source=None, rendre=False):
     dest = os.path.join(os.path.dirname(src), "publication-meta.mp4")
     if not (os.path.exists(dest) and os.path.getmtime(dest) > os.path.getmtime(src)):
         print(f"préparation de {os.path.relpath(dest, RACINE)} (quelques minutes)…", flush=True)
+        ips = cadence(src)
         subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", src, "-map", "0:v:0", "-map", "0:a:0", "-map_metadata", "-1",
-                               "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-profile:v", "high", "-pix_fmt", "yuv420p",
-                               "-r", "30", "-g", "60", "-keyint_min", "60", "-sc_threshold", "0", "-bf", "0",
+                               "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-maxrate", "24M", "-bufsize", "48M",          # 25 Mbit/s au plus chez Instagram
+                               "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", str(ips), "-g", str(2 * ips), "-keyint_min", str(2 * ips), "-sc_threshold", "0", "-bf", "0",
                                "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
                                "-chunk_duration", str(MORCEAU_US), "-movflags", "+faststart", "-use_editlist", "0", dest])
     elif morceaux(dest) > MORCEAUX_MAX:                             # copie faite avant le 14 déc. 2026 : regroupée sans réencoder
@@ -201,7 +207,7 @@ def copie_instagram(projet, source=None, max_mo=42):
     print(f"copie Instagram {os.path.relpath(dest, RACINE)} ({kbit} kbit/s au plus)…", flush=True)
     subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", src, "-map", "0:v:0", "-map", "0:a:0", "-map_metadata", "-1",
                            "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-maxrate", f"{kbit}k", "-bufsize", f"{2 * kbit}k",
-                           "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30", "-g", "60", "-keyint_min", "60",
+                           "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", str(cadence(src)), "-g", str(2 * cadence(src)), "-keyint_min", str(2 * cadence(src)),
                            "-sc_threshold", "0", "-bf", "0", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
                            "-chunk_duration", str(MORCEAU_US), "-movflags", "+faststart", "-use_editlist", "0", dest])
     s = controler(dest)

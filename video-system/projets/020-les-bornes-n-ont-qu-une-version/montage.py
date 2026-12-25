@@ -92,22 +92,27 @@ def plan9(k):
     a = N[8] - 1 - 33; q = k - a; n = 33 + FIN; return k if q <= 0 else a + q - q * q * FIN / n ** 2
 
 
-def film(d, sortie, maquette=False, seule=None, son=None, plan=None, matiere=None, mots=None):
+def film(d, sortie, maquette=False, seule=None, son=None, plan=None, matiere=None, mots=None, nu=None, tranche=(0, 1 << 30)):
+    """« nu » : le film fini, sans aucun texte. Absent, il est écrit (6 min) ; présent, on ne pose que le trait et les mots (1 min) : pour changer de voix."""
     import cinema as C, texte as T
-    pas = 2 if maquette else 1; coins = json.load(open(f"{d}/coins-p9.json")) if os.path.exists(f"{d}/coins-p9.json") else None; e = None; mots = json.load(open(mots, encoding="utf-8"))["mots"] if mots else []
-    if seule is None: e = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(IPS), "-i", "-", *(["-i", son, "-c:a", "aac", "-b:a", "192k"] if son else []), "-c:v", "libx264", "-crf", "24" if maquette else "16", "-preset", "fast" if maquette else "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-shortest", sortie], stdin=subprocess.PIPE)
+    pas = 2 if maquette else 1; coins = json.load(open(f"{d}/coins-p9.json")) if os.path.exists(f"{d}/coins-p9.json") else None; e = lu = None; fait = nu and os.path.exists(nu); coins = None if nu and not fait else coins; mots = json.load(open(mots, encoding="utf-8"))["mots"] if mots else []
+    if fait: lu = subprocess.Popen(["ffmpeg", "-v", "error", "-i", nu, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    elif nu: sortie, son, mots = nu, None, []
+    if seule is None: e = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(IPS), "-i", "-", *(["-i", son, "-c:a", "aac", "-b:a", "192k"] if son else []), "-c:v", "libx264", "-crf", "24" if maquette else "8" if nu and not fait else "16", "-preset", "fast" if maquette or nu and not fait else "slow", "-pix_fmt", "yuv444p" if nu and not fait else "yuv420p", "-movflags", "+faststart", "-shortest", sortie], stdin=subprocess.PIPE)
     n = 0
     for p, k in enumerate(N, 1):
         if plan and p != plan: continue
         for i in range(k + (FIN if p == 9 else 0)):
             t = n / IPS
-            if seule is not None and abs(t - seule) > 0.5 / IPS: n += 1; continue
-            g = plan9(i) if p == 9 else i; f = min(int(g), k - 1); w = g - f; im = prete(d, matiere, p, f, pas)
+            brut = lu.stdout.read(W * H * 3) if lu else None
+            if seule is not None and abs(t - seule) > 0.5 / IPS or not tranche[0] <= n < tranche[1]: n += 1; continue
+            g = plan9(i) if p == 9 else i; f = min(int(g), k - 1); w = g - f; im = np.frombuffer(brut, np.uint8).reshape(H, W, 3).copy() if lu else prete(d, matiere, p, f, pas)
             if im is None: sys.exit(f"image absente : plan {p}, image {f}")
-            if w > 0.02 and f < k - 1: im = cv2.addWeighted(im, 1 - w, prete(d, matiere, p, f + 1), w, 0)          # moins d'un demi-pixel d'écart entre les deux
+            if lu: pass
+            elif w > 0.02 and f < k - 1: im = cv2.addWeighted(im, 1 - w, prete(d, matiere, p, f + 1), w, 0)          # moins d'un demi-pixel d'écart entre les deux
             elif not maquette: im = flou_mouvement(prete(d, matiere, p, f - 1) if f else None, im, prete(d, matiere, p, f + 1) if f < k - 1 else None)
-            im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4 if not maquette else cv2.INTER_CUBIC)
-            if not maquette: b = cv2.GaussianBlur(im, (0, 0), 1.4); im = cv2.addWeighted(im, 1.45, b, -0.45, 0); im = im if plan else C.finition(im, n, 0.16, 3.4, 0.22)
+            im = im if lu else cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4 if not maquette else cv2.INTER_CUBIC)
+            if not maquette and not lu: b = cv2.GaussianBlur(im, (0, 0), 1.4); im = cv2.addWeighted(im, 1.45, b, -0.45, 0); im = im if plan else C.finition(im, n, 0.16, 3.4, 0.22)
             if p == 9 and coins: a, b = (np.float64(coins[str(min(q, k - 1))]) for q in (f, f + 1)); im = fin(im, i / IPS, a + (b - a) * w, next((m for d1, d2, m in mots if d1 <= t < d2), None))
             if mots:
                 im = T.titre(im, t) if p == 1 else im
@@ -120,5 +125,5 @@ def film(d, sortie, maquette=False, seule=None, son=None, plan=None, matiere=Non
 
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("--images", default=os.path.join(P, "rendu")); a.add_argument("--sortie", default=os.path.join(R, "sortie", "020-les-bornes-n-ont-qu-une-version", "video.mp4")); a.add_argument("--maquette", action="store_true"); a.add_argument("--image", type=float); a.add_argument("--son"); a.add_argument("--plan", type=int); a.add_argument("--couverture", action="store_true"); a.add_argument("--matiere"); a.add_argument("--mots", help="audio/calage.json : le titre et les mots de la voix, dans le style du Reel"); o = a.parse_args(); os.makedirs(os.path.dirname(os.path.abspath(o.sortie)), exist_ok=True)
-    couverture(o.images, o.sortie, o.matiere) if o.couverture else film(o.images, o.sortie, o.maquette, o.image, o.son, o.plan, o.matiere, o.mots)
+    a = argparse.ArgumentParser(); a.add_argument("--images", default=os.path.join(P, "rendu")); a.add_argument("--sortie", default=os.path.join(R, "sortie", "020-les-bornes-n-ont-qu-une-version", "video.mp4")); a.add_argument("--maquette", action="store_true"); a.add_argument("--image", type=float); a.add_argument("--son"); a.add_argument("--plan", type=int); a.add_argument("--couverture", action="store_true"); a.add_argument("--matiere"); a.add_argument("--nu", help="film sans texte, écrit s'il n'existe pas, réemployé sinon"); a.add_argument("--tranche", type=int, nargs=2, default=(0, 1 << 30), help="de telle image à telle autre : pour écrire « nu » en plusieurs morceaux à la fois"); a.add_argument("--mots", help="audio/calage.json : le titre et les mots de la voix, dans le style du Reel"); o = a.parse_args(); os.makedirs(os.path.dirname(os.path.abspath(o.sortie)), exist_ok=True)
+    couverture(o.images, o.sortie, o.matiere) if o.couverture else film(o.images, o.sortie, o.maquette, o.image, o.son, o.plan, o.matiere, o.mots, o.nu, o.tranche)

@@ -17,14 +17,16 @@ Une seule tâche planifiée lance le cycle, chaque nuit à 2 h 58 (`CRON_TZ=Afri
 1. `git fetch` puis fusion simple ; `bash installer.sh`, `installer-voix-libre.sh`, `installer-voix-studio.sh`, `installer-plugins.sh` (rien à faire si le conteneur est le même).
 2. Buffer, `list_posts` (`scheduled`, `draft`, `error`) : traiter toute erreur ; `python3 moteur/publier.py --rattrapage` (Reels Instagram manqués) ; noter les liens des vidéos
    parues dans `projets/<p>/publications.json`.
-3. **Ne jamais basculer un brouillon marqué « attente » dans `tiktok/calendrier.json`** (il attend l'accord du propriétaire ; au 24 décembre : celui du 29).
+3. **Ne jamais basculer un brouillon marqué « attente » dans `tiktok/calendrier.json`** (il attend l'accord du propriétaire ; aucun depuis le 25 décembre).
+   **Garée chez Meta** : la 019 (`1155288013794641`, remplacée par la 020), au 20 janvier 2027. La supprimer s'il le demande ; sinon la repousser de 25 jours avant cette date (Meta refuse plus de 30 jours).
    TikTok : dès qu'une place se libère (10 publications programmées au plus), basculer le brouillon le plus proche : `edit_post`, `saveToDraft: false`,
    `mode: customScheduled`, même date, `metadata.tiktok.isBrandOrganic: true`.
 4. `python3 moteur/statistiques.py --jours 14`, et `TIKTOK_LIST_VIDEOS` (Composio) : vues, durée regardée, part des gens encore là à 3 s et à 10 s, partages, commentaires.
    Écrire **une leçon** dans le compte rendu : pourquoi cela a marché, ou non, et ce qu'on change. Ne pas recopier une vidéo qui a marché.
 5. `moteur/veille-h3.sh` : l'alerte que le propriétaire a demandée sur la licence de MiniMax H3. S'il répond « ALERTE », le lui dire en premier dans le message du jour (`docs/VIDEO-IA.md`).
 
-## 2. Chercher (30 à 45 min)
+## 2. Chercher (15 à 30 min)
+Le sujet du jour est déjà au calendrier : on cherche ce qui a **changé** et ce qui **monte**.
 Dans l'ordre, avec la recherche de Claude (gratuite), jamais les recherches payantes de Composio :
 - **Textes** : prc.cm (lois, décrets, ordonnances), dgb.cm et minfi.gov.cm (lois de finances et exposés des motifs), MINDCAF, FAOLEX, Journal officiel OHADA, coursupreme.cm.
 - **Actualité** : Cameroon Tribune, allAfrica (Cameroun), Investir au Cameroun, EcoMatin, Journal du Cameroun, camer.be, 237online. La presse donne l'idée, **le texte officiel donne la preuve**.
@@ -32,24 +34,32 @@ Dans l'ordre, avec la recherche de Claude (gratuite), jamais les recherches paya
   l'inventaire à jour), les commentaires reçus, les questions qui reviennent. Les images de terrain sont ce que le public regarde le plus.
 - **Publications semblables** : YouTube (`uvx yt-dlp --flat-playlist … "ytsearch10:…"`, qui refuse parfois), TikTok et Facebook par la recherche du Web : ce qui est déjà dit, ce qui manque.
 
+- **Pages de confrères** (Le Notaire, Wilev Surveys) : quelles questions reviennent (`references/liens-24-decembre.md`) ; jamais leur texte ni leurs images.
+
 Tout sujet intéressant va dans `journal/sujets.md`, avec sa source et ce qui reste à vérifier.
 
-## 3. Choisir (5 min)
-- Lire `journal/conseils-facebook.md` (les conseils de l'assistant Facebook, transmis par le propriétaire) : appliquer ceux qui sont retenus et noter le résultat.
-- Lire `journal/historique.md` : jamais un message déjà donné. Un même thème peut revenir avec un autre angle après 30 jours.
-- Préférer, dans l'ordre : ce qui touche les gens cette semaine (saison, loi nouvelle, affaire publique) ; ce qui est utile tout de suite ; ce qui émeut. Le sujet doit tenir en une phrase.
-- **Style** : le mieux adapté dans `marque/styles/CATALOGUE.md`, jamais le même deux jours de suite.
-- Affaires en justice et personnes nommées : rester sur le fait public et la leçon utile, sans accuser personne.
+## 3. Suivre le calendrier de trois mois (10 min)
+Demande du propriétaire, 25 décembre 2026 : « tout ce qui sera planifié doit être méticuleusement vérifié », « aujourd'hui, on a fait ceci, demain, on fait un autre genre ». Le calendrier va du 25 décembre 2026 au 31 mars 2027 :
+`calendrier/calendrier.json` (un jour par ligne), `calendrier/faits.json` (ce qu'on a le droit de dire, avec la citation), `calendrier/textes/` (les textes officiels, à chercher avec `grep`).
+1. `python3 moteur/planning.py` : le contrôle doit dire « Calendrier bon ». Puis `planning.py jour` : la fiche de la première vidéo prévue et pas encore programmée. Prendre les jours dans l'ordre et garder 5 à 7 jours d'avance.
+2. **Relire chaque fait de la fiche** dans son texte, et chercher si une loi l'a changé depuis le 25 décembre. Un fait douteux : on retire la phrase, ou la vidéo. Un fait nouveau entre d'abord dans `faits.json`, avec son texte dans `textes/`.
+3. **Vidéos filmées** (`"film"`) : chercher les plans dans son Drive. Rien deux jours avant la sortie : employer `"repli"`, sans le relancer plus d'une fois. Ses images arrivent après ? Elles servent à une autre vidéo.
+4. **Style GTA** (20 janvier, 6 et 22 février, 13 mars ; en partie les 31 janvier, 28 février et 21 mars) : commencer trois nuits avant, à côté des vidéos courtes. Décor, homme, récepteur et borne de la 020 sont prêts (`projets/020-…/NOTES.md`).
+5. **L'actualité passe devant** : loi promulguée, affaire publique, question qui monte. Échanger les dates dans `calendrier.json`, puis relancer le contrôle ; un jour qui porte un `"fort"` (fête, journée mondiale) ne bouge pas. En attente : la loi de
+   finances 2027 (`journal/sujets.md`, sujet 0) ; dès qu'elle est promulguée, relire aussi `F1` à `F5`.
+6. Lire `journal/conseils-facebook.md` et la leçon de la veille : elles changent la manière de faire, pas le message. Deux vidéos d'un même style très mal regardées : essayer un autre style au jour suivant, et le noter.
+7. Le 15 mars au plus tard : préparer le trimestre suivant de la même façon (questions vues chez les autres, faits vérifiés, styles alternés).
+Affaires en justice et personnes nommées : rester sur le fait public et la leçon utile, sans accuser personne.
 
 ## 4. Produire (1 h à 1 h 30)
 Skill `video-motion-geometre-topo`. En plus :
 - **20 à 35 s.** Mesuré sur la Page : les vidéos de 15 à 30 s sont les plus vues, et la moitié du public part entre 4 et 9 s. **L'essentiel se montre dans les 8 premières secondes.**
 - Titre lisible dès la première image, sans couverture en ouverture.
-- Voix **E** (`voxcpm-femme`), gratuite et publiable. Les voix Fish et ElevenLabs restent interdites de publication tant que leur offre est gratuite.
+- Voix **E** (`voxcpm-femme`) pour expliquer, voix **F** (`voxcpm-femme-percutante`) pour frapper (GTA, Bande-annonce, Illustrepolice) : gratuites et publiables. **VoxCPM2 tourne seul** (10,8 Go de mémoire). Les voix Fish et ElevenLabs restent interdites de publication tant que leur offre est gratuite.
 - Un nouveau personnage ou décor se garde dans `marque/personnages/` : il servira encore.
 
 ## 5. Contrôler (15 min) : un seul « non » et la vidéo n'est pas programmée
-- [ ] Chaque affirmation de droit, de prix ou de délai a son texte officiel, lu à la source ; la référence affichée est exacte.
+- [ ] Chaque affirmation de droit, de prix ou de délai a son texte officiel, relu cette nuit ; la référence affichée est exacte ; `planning.py` dit « Calendrier bon ».
 - [ ] Aucun nom, visage réel, position ni document de client.
 - [ ] Planche de contrôle regardée : rien de coupé ni superposé, pas deux scènes semblables de suite, logo net, marque « Géomètre Topo ».
 - [ ] `controle_voix.py` : tous les mots entendus. Son entre −16 et −14 LUFS, crête à −1,5 dBTP au plus.
@@ -66,7 +76,7 @@ Une vidéo refusée se corrige. Si la correction n'aboutit pas dans la nuit, on 
 - **Heure** : 18 h (les sorties du soir font le plus de vues), 7 h le samedi. À revoir chaque mois avec `statistiques.py`.
 - Marche à suivre : `docs/PUBLICATION.md`, « Programmer une nouvelle vidéo ». Sur TikTok, la nouvelle vidéo prend la place de l'ancienne vidéo du jour, qui passe au premier jour
   libre après la dernière : `python3 moteur/noter.py projets/<p> "AAAA-MM-JJ HH:MM" --ancienne` donne la publication à déplacer et sa nouvelle date.
-  Une fois tout programmé, `noter.py` avec les identifiants de Buffer remplit `publications.json`, `tiktok/calendrier.json` et la ligne de `journal/historique.md`.
+  Une fois tout programmé, `noter.py` avec les identifiants de Buffer remplit `publications.json`, `tiktok/calendrier.json`, la ligne de `journal/historique.md` et le jour du calendrier.
 - **Étiquette « contenu IA » sur chaque vidéo** (décision du propriétaire, 24 décembre) : Facebook la reçoit par défaut ; dans Buffer, toujours `isAiGenerated: true` pour Instagram et TikTok.
   Seule exception : une vidéo de terrain brute, sans voix ni image créée par IA (`docs/PUBLICATION.md`, « Étiquette IA »). Images réalistes générées (comme la 019) : le dire aussi à l'écran et dans le texte.
 - Pas de copie `instagram.mp4` dans le dépôt : à une vidéo par jour, il deviendrait trop lourd. Buffer garde la vidéo ; le storyboard et la voix permettent de la refaire.
@@ -75,7 +85,9 @@ Une vidéo refusée se corrige. Si la correction n'aboutit pas dans la nuit, on 
 ## 7. Rendre compte (5 min)
 1. `journal/AAAA-MM-JJ.md` : 1. sujet retenu · 2. recherches · 3. sources · 4. vidéo · 5. plateformes · 6. date et heure · 7. **statut réel** · 8. difficultés · leçon des statistiques.
 2. `journal/historique.md` (ligne écrite par `noter.py`) et `journal/sujets.md` à jour. Dépôt public : aucun chiffre confidentiel, aucun nom.
-3. Commit, push, puis envoyer la vidéo et la couverture au propriétaire (SendUserFile) avec un message court. **Ne lui demander aucune autorisation ordinaire.**
+3. **Sa page du calendrier** : `python3 moteur/planning.py page`, puis mettre à jour l'artefact « Calendrier des vidéos » (`list_artifacts`, puis `publish_files` avec son `slug` et sa `base_version`, fichier `sortie/calendrier/calendrier.html`
+   servi sous `index.html`). Il est privé : lui seul le voit. Un commentaire qu'il y laisse arrive dans cette session.
+4. Commit, push, puis envoyer la vidéo et la couverture au propriétaire (SendUserFile) avec un message court. **Ne lui demander aucune autorisation ordinaire.**
 
 ## 8. Si quelque chose bloque
 | Blocage | Réaction |

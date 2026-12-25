@@ -71,6 +71,11 @@ l'encodeur de locuteur de Chatterbox.
 | `reference-qwen-homme-age.flac` (`qwen-homme-age`) | C | Qwen3-TTS VoiceDesign, description « homme », graine 2 ; 110 Hz | 7,8 s, 24 kHz | `58809a43e838fb05a4f9f1672d7abe77c0252a76aa3ada5d6ba8b81221ae47ec` |
 | `reference-qwen-femme.flac` (`qwen-femme`) | D | Qwen3-TTS VoiceDesign, description « femme », graine 1 ; 280 Hz | 5,4 s, 24 kHz | `746e8b2e542143d9f0229cfd83dde35949de2c2c5f7aaea98c6b139196002081` |
 
+| `reference-voxcpm-femme-percutante.flac` (`voxcpm-femme-percutante`) | F | VoxCPM2, description « femme percutante » ci-dessous, création en graine 2 (25 décembre 2026) ; 216 Hz, relief de 14,6 demi-tons | 11,5 s, 48 kHz | `4c1f7a37dcfe8dd9d5bef3e44e8d751de300898c3ece308f5a5d2a4c87ad8d17` |
+
+- **La voix F** répond à « utilisez la voix percutante » (25 décembre 2026). Description : « A self-assured woman with a rich, slightly low and powerful voice speaks French with impact and authority, dynamic
+  and striking, with crisp articulation, like a premium TV commercial. Clear, close-up studio recording. » Onze créations comparées ; celle-ci a la hauteur et le relief les plus proches de Manon
+  (205 Hz, 13,8 demi-tons) sans être une copie : aucun son de Manon n'a servi. Première aussi à l'écoute de Gemini.
 - L'extrait A (`voxcpm-pere-age`) n'a pas de fichier à lui : c'est `reference-pere-age.flac` dite par VoxCPM2. Sa
   ressemblance avec la référence est de 0,95, comme pour Chatterbox (0,95).
 - Une voix décrite par un texte change à chaque génération. La prise retenue devient donc la référence, et chaque vidéo

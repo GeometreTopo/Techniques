@@ -190,6 +190,9 @@ Sources : github.com/avabbbb/Open-Higgsfield-AI, mintlify.com/Anil-matcha/Open-H
   la **E** (`voxcpm-femme`). La 012 garde `pere-age`. Pour les prochaines vidéos, on essaie la voix E. Les cinq voix sont
   entrées au catalogue, avec leurs références (`SOURCE.md`).
 
+- **Voix F, « percutante »** (`voxcpm-femme-percutante`, 25 décembre 2026) : pour les films qui doivent frapper (style GTA, Bande-annonce, Illustrepolice). Première vidéo : la 020. Des « ! » dans `texte_voix`
+  relèvent la fin des phrases sans changer l'écran. **VoxCPM2 prend 10,8 Go de mémoire : le lancer seul**, jamais à côté d'un montage ou d'un encodage (deux arrêts le 25 décembre).
+
 ## Chatterbox et VoiceStudio : méthode de travail
 Le propriétaire a demandé que Chatterbox travaille avec VoiceStudio. Les deux partagent donc **un seul circuit** :
 1. **Créer une voix**, une seule fois, avec un moteur de VoiceStudio qui la décrit par un texte

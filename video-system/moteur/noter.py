@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Après une programmation : note la vidéo partout d'un seul coup (projet, calendrier TikTok, historique).
+"""Après une programmation : note la vidéo partout d'un seul coup (projet, calendrier TikTok, historique, calendrier de trois mois).
 
     python3 moteur/noter.py projets/019-le-tour-du-terrain-en-foret "2026-12-29 18:00" --video ID --instagram ID --tiktok ID \\
         --texte texte-tiktok.txt --couverture 3000 --message "Le message en une phrase" --style Figé --voix E
@@ -50,7 +50,8 @@ def main(a):
     if vieille: vieille["date"] = libre
     texte = lire(a.texte).strip(); cal.append({"date": date, "heure": f"{quand:%H:%M}", "source": "projet", "projet": nom, "nom": nom, "titre": texte.split("\n")[0], "texte": texte, "video_buffer": a.video, "couverture_ms": a.couverture, "buffer": a.tiktok})
     for p, v in ((pp, pub), (pc, sorted(cal, key=lambda e: (e["date"], e["heure"])))): ecrire(p, json.dumps(v, ensure_ascii=False, indent=1))
-    ecrire(ph, page); print(f"{nom} : notée (projet, calendrier TikTok, historique) ; {len(cal)} vidéos TikTok, dernière le {max(e['date'] for e in cal)}")
+    from planning import noter
+    ecrire(ph, page); print("Calendrier de trois mois :", "jour noté" if noter(date, numero) else "ce jour n'y est pas"); print(f"{nom} : notée (projet, calendrier TikTok, historique) ; {len(cal)} vidéos TikTok, dernière le {max(e['date'] for e in cal)}")
 
 
 if __name__ == "__main__" and len(sys.argv) > 1:

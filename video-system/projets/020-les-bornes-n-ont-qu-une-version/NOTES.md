@@ -72,4 +72,8 @@ coup, les lettres de l'italique arrivent de la droite et se resserrent avec leur
 - Trois calculs à la fois (deux Blender et la voix) dépassent les 15 Go de mémoire : la voix seule avec un rendu, pas plus.
 
 ## État
-**Version 1** (Blender seul, premier texte) envoyée le 25 décembre à 6 h. **Version 2** (photographique, son texte, police de son Reel) montée le 25 décembre après-midi : 28,4 s. Rien ne part le 29 décembre sans son accord.
+**Version 1** (Blender seul, premier texte) envoyée le 25 décembre à 6 h. **Version 2** (photographique, son texte, police de son Reel) montée le 25 décembre après-midi : 28,4 s.
+**Version 3, validée et programmée** (25 décembre) : « Je valide cette vidéo pour le 29 après le changement à la voix percutante, on va appeler ce style "GTA" ». Voix F (`audio/`), 44 mots sur 44. La même vidéo dite par Manon (Fish Audio, 458 crédits)
+lui a été envoyée pour comparer ; cette prise n'est pas dans le dépôt, public, car l'offre gratuite est réservée à l'usage personnel. S'il prend l'offre Plus : redire le texte, puis `bande_son.py DOSSIER` et `montage.py`.
+
+**Changer de voix sans tout recalculer** : `montage.py --nu FILM.mp4` écrit le film fini sans aucun texte (3 min 30 en trois `--tranche` parallèles), puis le relit : une nouvelle voix se monte ensuite en 3 à 5 min.

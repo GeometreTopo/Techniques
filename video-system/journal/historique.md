@@ -14,8 +14,8 @@
 | 007 | 26 déc. | Avoir l'argent ne suffit pas : les étapes du morcellement | Carte | la sienne, copiée | programmée |
 | 018 | 27 déc. | Au vendeur trop pressé, une phrase : « Rendez-vous chez le notaire » ; le faux disparaît, le vrai vient | Figé | E | programmée |
 | 008 | 28 déc. | Terrain perdu, dette maintenue : vérifier avant d'emprunter | Dossier | la sienne | programmée |
-| 019 | (29 déc.) | Un tour de votre terrain, et le plan se dessine : quatre bornes, une surface | Pas à pas | aucune (musique et forêt) | **en attente** : à refaire, voir 020 |
-| 020 | 29 déc., **s'il la valide** | Le vendeur a sa version, les bornes n'en ont qu'une : « Avant de payer, faites-les parler » | Blender réaliste (sinon Figé) | E | **à valider par lui** |
+| 019 | non parue | Un tour de votre terrain, et le plan se dessine : quatre bornes, une surface | Pas à pas | aucune (musique et forêt) | remplacée par la 020 |
+| 020 | 29 déc. | Terrain pas clair ? Appelez le géomètre : même en brousse, il fait le tour, bornes au bon endroit et superficie exacte | GTA | F (percutante) | programmée, **validée par lui** le 25 décembre |
 | 009 | 30 déc. | Un titre foncier peut être retiré | Dossier | la sienne | programmée |
 | 021 | 31 déc. | Le papier signé du chef est utile, mais il ne permet aucune vente : « Respectez le chef. Demandez le titre. » | Figé | E | programmée |
 | 010 | 2 janv. 2027 | La clause d'inaliénabilité : lire le certificat avant de payer | Dessin animé | la sienne | programmée |

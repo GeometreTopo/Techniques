@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendrier des vidéos</title>
+<meta name="claude:search" content="Calendrier éditorial de trois mois : une vidéo par jour, chaque jour représenté par l'image de son style. On touche un jour pour lire son message, sa mise en scène, ce qu'il faut filmer et la citation du texte officiel qui le prouve. Mosaïque ou liste, filtre par thème, par style ou par jour de tournage, liste de tournage à copier. Autres noms : planning de publication, content calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@1&family=Inter+Tight:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16110d);--ink:light-dark(#1b1510,#f5f0ea);--mut:light-dark(#665b52,#b9ada2);--soft:light-dark(#f2efeb,#251d17);--line:light-dark(#dcd5ce,#40362e);--terre:light-dark(#a33c1b,#7d2c12);--lien:light-dark(#97340f,#f19a78);--gilet:#dff13a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--lien);text-underline-offset:3px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.bande{padding:clamp(28px,5vw,60px) max(16px,calc((100vw - 1208px)/2))}
+h1,.titre{font-weight:800;letter-spacing:-.035em;line-height:1}
+h1 i,h2 i{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h1{font-size:clamp(40px,9vw,64px)}h1 i{display:inline-block}
+h2{font-size:clamp(30px,6vw,42px);line-height:1.05;font-weight:800;letter-spacing:-.03em}
+.terre{background:var(--terre);color:#fff;padding-block:clamp(22px,4vw,44px)}
+.terre :focus-visible{outline-color:#fff}
+.tete{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:end}
+.tete p{max-width:44ch;margin-top:10px}
+.compte{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:26px;margin-top:16px}
+.compte dd{font-size:15px;line-height:1.2}
+.compte dt{font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.img{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:hidden;border-radius:4px;background:var(--soft)}
+.img i{background-size:cover;background-position:50% 30%}
+.suite{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;width:100%;padding:0;border:0;background:none;color:#fff;text-align:start}
+.suite .img{aspect-ratio:9/16;border-radius:8px}
+.suite b{display:block;font-size:23px;line-height:1.12;letter-spacing:-.02em;margin:4px 0 8px}
+.suite u{display:inline-block;margin-top:8px;text-underline-offset:3px}
+.outils{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.groupe{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.groupe button,.outils select,.simple{min-height:44px;padding:0 14px;border:0;background:none}
+.outils select,.simple{border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.groupe button+button{border-inline-start:1px solid var(--line)}
+[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)}
+.cle{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:22px;color:var(--mut);font-size:15px}
+.cle>span{display:inline-flex;align-items:center;gap:7px}
+.cle .img{width:26px;height:20px}
+.cle .img i:nth-child(1){background:#a33c1b}.cle .img i:nth-child(2){background:#2f6b3a}.cle .img i:nth-child(3){background:#f0b429}
+.rond{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gilet);color:#1b1510;flex:none}
+.rond svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fait{background:#fff}
+#nombre button{padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+#nombre{color:var(--ink);font-weight:600}
+#mois{display:grid;gap:44px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:start}
+#mois h2{margin-bottom:10px}
+.sem,.jours{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.sem{color:var(--mut);font-size:14px;text-align:center;margin-bottom:4px}
+.jour{position:relative;display:block;width:100%;padding:0;border:0;background:none;text-align:start}
+.jour .img{aspect-ratio:3/4}
+.jour .num{position:absolute;top:3px;inset-inline-start:3px;min-width:21px;padding:0 4px;border-radius:3px;background:#fff;color:#1b1510;font-weight:800;font-size:14px;line-height:20px;text-align:center}
+.jour .rond{position:absolute;bottom:3px;inset-inline-end:3px}
+.jour .fait{inset-inline:3px auto}
+.jour .texte{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.jour.non{opacity:.13}
+.jour.ici .img{outline:4px solid var(--gilet);outline-offset:-4px}
+.jour.ici .num{background:var(--gilet)}
+.liste .sem,.liste .vide,.liste .non{display:none}
+.liste .jours{display:block}
+.liste .jour{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.liste .jour .num{display:none}
+.liste .jour .rond{inset:auto auto 14px 31px}
+.liste .jour .fait{inset-inline-start:3px}
+.liste .jour .texte{position:static;width:auto;height:auto;clip-path:none}
+.texte small{display:block;color:var(--mut);font-size:15px}
+.texte b{display:block;font-size:18px;line-height:1.25;letter-spacing:-.01em}
+.doux{background:var(--soft)}
+.bande>header{max-width:64ch;margin-bottom:22px}
+.bande>header p{margin-top:8px}
+.colonnes{columns:2 330px;column-gap:44px}
+.colonnes>li{break-inside:avoid;padding:14px 0;border-top:1px solid var(--line)}
+.prise{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;width:100%;padding:0;border:0;background:none;text-align:start}
+.prise strong{font-size:30px;line-height:1;letter-spacing:-.04em}
+.prise small{display:block;color:var(--mut);font-size:14px;line-height:1.3}
+.prise b{display:block;line-height:1.3}
+.style{display:grid;grid-template-columns:46px minmax(0,1fr) 34px;gap:14px;align-items:center;width:100%;padding:0;border:0;background:none;text-align:start}
+.style .img{aspect-ratio:3/4}
+.style small{display:block;color:var(--mut);font-size:15px;line-height:1.35}
+.style s{display:block;height:8px;margin-top:7px;background:var(--terre);border-radius:2px}
+.style strong{font-size:24px;letter-spacing:-.03em;text-align:end}
+dialog{width:100%;max-width:none;max-height:94vh;max-height:94dvh;margin:auto 0 0;padding:0;border:0;border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(20 10 5/.6)}
+.haut{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+.haut b{flex:1}
+.haut button{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:none;font-size:20px;line-height:1}
+.corps{padding:18px 18px 34px;display:grid;gap:20px}
+.entete{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:start}
+.entete .img{aspect-ratio:9/16;border-radius:8px}
+.entete .titre{font-size:25px;line-height:1.08}
+.entete p{margin-top:10px;color:var(--mut);font-size:15px;line-height:1.4}
+.message{font-size:20px;line-height:1.35;letter-spacing:-.01em}
+.corps h3{font-size:16px;margin-bottom:4px}
+.filmer{padding:14px 16px;border-radius:10px;background:var(--gilet);color:#1b1510}
+.filmer p+p{margin-top:8px}
+.preuve{padding-top:14px;border-top:1px solid var(--line)}
+.preuve+.preuve{margin-top:14px}
+.preuve blockquote{margin:6px 0;font-family:"DM Serif Display",Georgia,serif;font-style:italic;font-size:19px;line-height:1.3}
+.preuve small{display:block;color:var(--mut);font-size:15px;line-height:1.4}
+@media(min-width:760px){dialog{width:480px;height:100vh;height:100dvh;max-height:none;margin:0 0 0 auto;border-radius:0}}
+@media(max-width:380px){.suite,.entete{grid-template-columns:88px minmax(0,1fr)}.groupe button{padding:0 10px}.outils{gap:8px}}
+@media(max-width:600px){.outils select{flex:1}}
+/*IMAGES*/
+</style>
+</head>
+<body>
+<div class="bande terre">
+  <div class="tete">
+    <div>
+      <h1>Calendrier <i>des vidéos</i></h1>
+      <p>Une vidéo par jour, du 25 décembre au 31 mars, à 18&nbsp;h, heure du Cameroun (7&nbsp;h le samedi). Touchez un jour pour voir sa fiche.</p>
+      <dl class="compte" id="compte"></dl>
+    </div>
+    <button class="suite" id="suite" type="button"></button>
+  </div>
+</div>
+
+<main class="bande" id="plan">
+  <div class="outils">
+    <div class="groupe" id="vue"><button type="button" data-v="mosaique">Mosaïque</button><button type="button" data-v="liste">Liste</button></div>
+    <select id="choix" aria-label="Quels jours montrer"></select>
+  </div>
+  <p class="cle"><span><span class="rond"><svg viewBox="0 0 24 24"><path d="M3 7h11v10H3zM14 11l7-4v10l-7-4"/></svg></span>vos images</span><span><span class="rond fait"><svg viewBox="0 0 24 24"><path d="M5 13l5 5L20 6"/></svg></span>déjà programmée</span><span><span class="img"><i></i><i></i><i></i></span>plusieurs styles dans la même vidéo</span><span id="nombre" role="status"></span></p>
+  <div id="mois"></div>
+</main>
+
+<section class="bande doux" id="tournage">
+  <header>
+    <h2>Ce que <i>vous filmez</i></h2>
+    <p>Des plans courts, au téléphone tenu droit : appareil, mains, borne, sol, jamais de visage ni de document de client. Déposez-les dans votre Drive, dossier «&nbsp;Geometre topo&nbsp;», deux jours avant la sortie. Rien n'est arrivé&nbsp;? La vidéo sort quand même, avec la solution prévue dans sa fiche.</p>
+    <p><button class="simple" id="copier" type="button">Copier la liste de tournage</button></p>
+  </header>
+  <ul class="colonnes" id="prises"></ul>
+</section>
+
+<section class="bande" id="styles">
+  <header>
+    <h2>Quatorze styles, <i>un autre chaque jour</i></h2>
+    <p>Le style principal n'est jamais celui de la veille. Le nombre dit combien de vidéos emploient ce style d'ici au 31 mars. Touchez un style pour voir ses jours.</p>
+  </header>
+  <ul class="colonnes" id="barres"></ul>
+</section>
+
+<section class="bande doux" id="textes">
+  <header>
+    <h2>Rien n'est dit <i>sans son texte</i></h2>
+    <p id="preuves"></p>
+  </header>
+  <ul class="colonnes" id="sources"></ul>
+</section>
+
+<section class="bande" id="suivi">
+  <header>
+    <h2>Comment le calendrier <i>se suit</i></h2>
+  </header>
+  <ol class="colonnes">
+    <li><b>Chaque nuit à 3&nbsp;h.</b> La fiche du prochain jour libre est ouverte, le texte officiel est relu, la vidéo est produite, contrôlée, puis programmée sur Facebook, Instagram et TikTok.</li>
+    <li><b>L'actualité passe devant.</b> Une loi nouvelle ou une affaire publique peut prendre un jour. La vidéo prévue recule, elle n'est pas perdue.</li>
+    <li><b>Les pages que vous suivez donnent la question.</b> Le Notaire et Wilev Surveys montrent ce que les gens demandent. La réponse vient du texte, avec notre regard de géomètre.</li>
+    <li><b>Le style GTA commence trois jours avant.</b> C'est le plus long à calculer. Les autres se font dans la nuit.</li>
+  </ol>
+</section>
+
+<dialog id="fiche" aria-labelledby="quand">
+  <div class="haut"><b id="quand"></b><button type="button" id="avant" aria-label="Jour précédent">←</button><button type="button" id="apres" aria-label="Jour suivant">→</button><button type="button" id="fermer" aria-label="Fermer">×</button></div>
+  <div class="corps" id="corps"></div>
+</dialog>
+
+<script type="application/json" id="donnees">/*DONNEES*/</script>
+<script>
+{
+const D = JSON.parse(document.getElementById("donnees").textContent), J = D.jours, $ = s => document.querySelector(s);
+const fine = s => String(s ?? "").replace(/ (?=[:;?!»])/g, "\u00a0").replace(/« /g, "«\u00a0").replace(/(\d) (?=\d{3}\b|(?:m²|m|cm|h|s|F|%|mètres?|heures|jours|ans)(?![a-zà-ÿ]))/g, "$1\u00a0");   // rien ne se coupe avant « ? » ou une unité
+const esc = s => fine(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const date = s => { const [a, m, j] = s.split("-").map(Number); return new Date(a, m - 1, j) };
+const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"], SEM = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+const THEMES = {acheter: "Acheter", titre: "Titre foncier", bornage: "Bornage", voisins: "Voisins", construire: "Construire", interdit: "Zones interdites", famille: "Famille et héritage", metier: "Le métier", argent: "Impôts et frais"};
+const FORMATS = {motion: "Motion design", filmee: "Filmée à la caméra", mixte: "Vos images et du motion design"};
+const premier = d => d.getDate() === 1 ? "1er" : d.getDate(), dire = (d, sem = true) => `${sem ? SEM[d.getDay()] + " " : ""}${premier(d)} ${MOIS[d.getMonth()]}`, maj = s => s[0].toUpperCase() + s.slice(1);
+const heure = d => d.getDay() === 6 ? 7 : 18, image = e => `<span class="img">${e.image.map(c => `<i class="${c}"></i>`).join("")}</span>`;
+const aFilmer = e => e.format !== "motion" && !/^Rien de nouveau/.test(e.film || ""), svg = p => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`, CAMERA = svg("M3 7h11v10H3zM14 11l7-4v10l-7-4"), COCHE = svg("M5 13l5 5L20 6");
+const memoire = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v) } catch { return null } };
+J.forEach((e, i) => { e.d = date(e.date); e.i = i });
+const maintenant = new Date(), prochaine = J.find(e => new Date(e.d.getFullYear(), e.d.getMonth(), e.d.getDate(), heure(e.d) + 1) > maintenant) || J[J.length - 1], nouvelles = J.filter(e => !e.projet || e.statut === "prevue");
+
+// en-tête
+$("#compte").innerHTML = [[J.length, "jours remplis"], [J.filter(aFilmer).length, "avec vos images"], [Object.keys(D.faits).length, "faits vérifiés"]].map(([n, t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join("");
+$("#suite").innerHTML = `${image(prochaine)}<span>Prochaine sortie : ${dire(prochaine.d)}, ${heure(prochaine.d)}&nbsp;h<b>${esc(prochaine.titre)}</b>${esc(prochaine.message)}<br><u>Voir la fiche</u></span>`;
+$("#suite").onclick = () => ouvrir(prochaine.i);
+
+// mosaïque et liste : les derniers jours de décembre ouvrent la page de janvier
+const pages = new Map(); for (const e of J) { const m = Math.max(e.d.getFullYear() * 12 + e.d.getMonth(), 2027 * 12); pages.has(m) || pages.set(m, []); pages.get(m).push(e) }
+$("#mois").innerHTML = [...pages].map(([m, L]) => `<section><h2><i>${maj(MOIS[m % 12])}</i></h2><div class="sem" aria-hidden="true">${"LMMJVSD".split("").map(l => `<span>${l}</span>`).join("")}</div><div class="jours">${"<span class=vide></span>".repeat((L[0].d.getDay() + 6) % 7)}${L.map(e =>
+  `<button type="button" class="jour${e === prochaine ? " ici" : ""}" data-i="${e.i}">${image(e)}<span class="num">${e.d.getDate()}</span>${aFilmer(e) ? `<span class="rond">${CAMERA}</span>` : ""}${e.statut === "programmee" ? `<span class="rond fait">${COCHE}</span>` : ""}<span class="texte"><small>${maj(dire(e.d))}${e.fort ? " · " + esc(e.fort) : ""}</small><b>${esc(e.titre)}</b><small>${e.styles.map(esc).join(" + ")} · ${FORMATS[e.format].toLowerCase()}</small></span></button>`).join("")}</div></section>`).join("");
+$("#mois").onclick = ev => { const b = ev.target.closest(".jour"); b && ouvrir(+b.dataset.i) };
+
+// filtre : « theme:voisins », « style:Figé », « film:1 »
+const F = {vue: memoire("vue") || "mosaique", choix: ""}, option = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
+$("#choix").innerHTML = option("", "Tous les jours") + option("film:1", "À filmer par vous") + option("film:", "Motion design") + `<optgroup label="Thème">${Object.entries(THEMES).map(([k, v]) => option("theme:" + k, v)).join("")}</optgroup><optgroup label="Style">${D.styles.map(s => option("style:" + s.nom, s.nom)).join("")}</optgroup>`;
+function filtrer() {
+  const [k, v] = F.choix.split(":"); let n = 0;
+  $("#mois").className = F.vue === "liste" ? "liste" : ""; $("#choix").value = F.choix;
+  for (const b of $("#vue").children) b.setAttribute("aria-pressed", b.dataset.v === F.vue);
+  for (const b of document.querySelectorAll(".jour")) { const e = J[b.dataset.i], oui = !k || (k === "film" ? aFilmer(e) === !!v : k === "theme" ? e.theme === v : e.styles.includes(v)); b.classList.toggle("non", !oui); n += oui }
+  $("#nombre").innerHTML = k ? `${n} jours sur ${J.length}.&nbsp;<button type="button">Tout revoir</button>` : "";
+}
+$("#vue").onclick = ev => { const b = ev.target.closest("button"); if (b) { F.vue = b.dataset.v; memoire("vue", F.vue); filtrer() } };
+$("#choix").onchange = ev => { F.choix = ev.target.value; filtrer() };
+$("#nombre").onclick = ev => { if (ev.target.closest("button")) { F.choix = ""; filtrer() } };
+filtrer();
+
+// fiche d'un jour
+let ouvert = 0; const bloc = (t, v, c = "") => v ? `<div class="${c}"><h3>${t}</h3><p>${esc(v)}</p></div>` : "";
+function preuve(i) { const f = D.faits[i], nom = `${esc(f.source)}, ${esc(f.article)}`; return `<div class="preuve"><p>${esc(f.dit)}</p><blockquote>« ${esc(f.citation)} »</blockquote><small>${f.lien ? `<a href="${esc(f.lien)}" target="_blank" rel="noopener">${nom}</a>` : nom}</small></div>` }
+function ouvrir(i) {
+  const e = J[ouvert = i], veille = new Date(e.d); veille.setDate(veille.getDate() - 2);
+  $("#quand").textContent = `${maj(dire(e.d))}, ${heure(e.d)}\u00a0h`; $("#avant").disabled = !i; $("#apres").disabled = i === J.length - 1;
+  $("#corps").innerHTML = `<div class="entete">${image(e)}<div><h2 class="titre">${esc(e.titre)}</h2><p>${e.styles.map(esc).join(" + ")}<br>${FORMATS[e.format]}<br>${THEMES[e.theme]}${e.fort ? "<br>" + esc(e.fort) : ""}</p></div></div>
+    <p class="message">${esc(e.message)}</p>
+    ${e.statut === "programmee" ? `<p>Vidéo prête, programmée sur Facebook, Instagram et TikTok.</p>` : ""}
+    ${bloc("Mise en scène", e.scene)}
+    ${aFilmer(e) ? `<div class="filmer"><h3>À filmer, à déposer avant le ${dire(veille, false)}</h3><p>${esc(e.film)}</p>${e.repli ? `<p>Si rien n'est arrivé : ${esc(e.repli)}</p>` : ""}</div>` : bloc("Images", e.film)}
+    ${bloc("Pourquoi ce sujet", e.vu)}
+    ${e.faits.length ? `<div><h3>Vérifié à la source</h3>${e.faits.map(preuve).join("")}</div>` : ""}`;
+  $("#fiche").open || $("#fiche").showModal(); $("#fiche").scrollTop = 0;
+}
+$("#avant").onclick = () => ouvrir(ouvert - 1); $("#apres").onclick = () => ouvrir(ouvert + 1); $("#fermer").onclick = () => $("#fiche").close();
+$("#fiche").addEventListener("click", ev => { if (ev.target === $("#fiche")) $("#fiche").close() });
+$("#fiche").addEventListener("keydown", ev => { if (ev.key === "ArrowLeft" && ouvert) ouvrir(ouvert - 1); if (ev.key === "ArrowRight" && ouvert < J.length - 1) ouvrir(ouvert + 1) });
+
+// tournage
+const T = J.filter(e => aFilmer(e) && e.statut === "prevue" && e.d >= new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate()));
+$("#prises").innerHTML = T.map(e => `<li><button type="button" class="prise" data-i="${e.i}"><span><strong>${e.d.getDate()}</strong><small>${MOIS[e.d.getMonth()]}</small></span><span><b>${esc(e.titre)}</b>${esc(e.film)}</span></button></li>`).join("");
+$("#prises").onclick = ev => { const b = ev.target.closest(".prise"); b && ouvrir(+b.dataset.i) };
+$("#copier").onclick = async ev => { const b = ev.currentTarget; try { await navigator.clipboard.writeText(T.map(e => `${maj(dire(e.d))} : ${e.titre}\n${e.film}`).join("\n\n")); b.textContent = "Liste copiée" } catch { b.textContent = "Copie refusée par l'appareil" } setTimeout(() => b.textContent = "Copier la liste de tournage", 2500) };
+
+// styles
+const N = Object.fromEntries(D.styles.map(s => [s.nom, J.filter(e => e.styles.includes(s.nom)).length])), max = Math.max(...Object.values(N));
+$("#barres").innerHTML = [...D.styles].sort((a, b) => N[b.nom] - N[a.nom]).map(s => `<li><button type="button" class="style" data-s="${esc(s.nom)}"><span class="img"><i class="s-${s.cle}"></i></span><span><b>${esc(s.nom)}</b><small>${esc(s.accroche)}</small><s style="width:${100 * N[s.nom] / max}%"></s></span><strong>${N[s.nom]}</strong></button></li>`).join("");
+$("#barres").onclick = ev => { const b = ev.target.closest(".style"); if (!b) return; F.choix = "style:" + b.dataset.s; filtrer(); $("#plan").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}) };
+
+// textes
+const S = new Map(); for (const f of Object.values(D.faits)) { const k = f.source.startsWith("Calcul") ? "Calculs de géomètre" : f.source; S.has(k) || S.set(k, {n: 0, lien: f.lien}); S.get(k).n++ }
+$("#preuves").textContent = `Les ${Object.keys(D.faits).length} faits employés sont prouvés un par un : chaque citation de loi a été retrouvée dans son texte officiel le 25 décembre 2026, et sera relue la nuit de la production.`;
+$("#sources").innerHTML = [...S].sort((a, b) => b[1].n - a[1].n).map(([k, v]) => `<li>${v.lien ? `<a href="${esc(v.lien)}" target="_blank" rel="noopener">${esc(k)}</a>` : esc(k)}&nbsp;: ${v.n}&nbsp;fait${v.n > 1 ? "s" : ""}</li>`).join("");
+}
+</script>
+</body>
+</html>

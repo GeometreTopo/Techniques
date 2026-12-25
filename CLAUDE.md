@@ -12,10 +12,12 @@ Claude lit ce fichier au début de chaque session. Il contient le protocole de t
 - **Cycle quotidien autonome (son mandat du 24 décembre 2026)** : chaque nuit à 3 h, heure du Cameroun, chercher, choisir, produire, contrôler et **programmer
   une vidéo originale par jour**, sans rien lui faire valider : « Ne me demande pas mon avis avant de programmer une vidéo. » Protocole à suivre à la lettre :
   `video-system/docs/CYCLE-QUOTIDIEN.md`. Mémoire du cycle : `video-system/journal/` (`historique.md`, `sujets.md`, un compte rendu par jour).
-  **Exception du 24 décembre 2026** : la vidéo du **29 décembre** ne part qu'avec son accord (« je dois d'abord la valider, sinon la faire plutôt avec le style « figé » »). La 019 est en attente partout ; la 020 lui est
-  envoyée pour validation ; s'il la refuse, la refaire en style **Figé**. Un brouillon marqué « attente » dans `tiktok/calendrier.json` ne se bascule jamais.
+  Un brouillon marqué « attente » dans `tiktok/calendrier.json` ne se bascule jamais (aucun depuis le 25 décembre : il a validé la 020).
+- **Calendrier de trois mois (sa demande du 25 décembre 2026)** : le sujet de chaque jour, du 25 décembre 2026 au 31 mars 2027, est dans `video-system/calendrier/`. Vidéos **filmées par lui** (28 jours), motion design, ou les
+  deux ; un à cinq styles par vidéo, jamais le même genre deux jours de suite ; « tout ce qui sera planifié doit être méticuleusement vérifié » : chaque fait a sa citation dans un texte officiel gardé dans le dépôt.
+  `python3 video-system/moteur/planning.py` contrôle tout, `… jour` donne la fiche à produire, `… page` refait sa page (artefact privé « Calendrier des vidéos », à mettre à jour après chaque programmation).
 - **« Le catalogue de styles »** : quand il le demande, `python3 video-system/moteur/styles.py`, puis lui envoyer la planche, le film (`sortie/styles/`) et la liste
-  avec le « pourquoi » de chacun (`marque/styles/CATALOGUE.md`). Il a nommé **Figé**, **Carte**, **Classique** et **Illustrepolice** (lettres géantes, vidéo 014) ; nous avons
+  avec le « pourquoi » de chacun (`marque/styles/CATALOGUE.md`). Il a nommé **Figé**, **Carte**, **Classique**, **Illustrepolice** (lettres géantes, vidéo 014) et **GTA** (Blender réaliste, vidéo 020) ; nous avons
   nommé Drone, Terrain, Bande-annonce, Maquette, Épuré, Dossier, Dessin animé, Guide et Pas à pas. S'il cite un style avec son texte, la vidéo se fait dans ce style.
 - Quand une version lui plaît, ne changer que ce qu'il demande.
 - Quand il corrige un mot (par exemple « éléments » au lieu de « documents »), appliquer la correction partout : voix, sous-titres,
@@ -87,10 +89,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   sous licence Apache 2.0, Qwen3-TTS et VoxCPM2, servent (`moteur/voix_studio.py`). Son moteur par défaut, OmniVoice,
   est non commercial. Cinq voix de synthèse (A à E) lui ont été envoyées le 20 décembre. Elles sont toutes au catalogue,
   avec leur moteur (`voxcpm`, `qwen`).
-  **Voix des prochaines vidéos** : depuis le 24 décembre 2026, **Manon** (Fish Audio, plus bas) ; la **E** reste la voix gratuite que l'on peut
-  publier. Avant cela, sa préférée était la **E** (`voxcpm-femme`, VoxCPM2). Il a dit « les prochaines on
-  essaiera la voix E ». On la prend donc, sauf autre demande de sa part, avec `voix_libre.py projets/<p> --modele
-  voxcpm-femme`. S'il ne l'aime pas sur une vraie vidéo, on revient à `pere-age`.
+  **Voix des prochaines vidéos** : sa préférée est **Manon** (Fish Audio, plus bas), « la voix percutante » (25 décembre 2026), interdite de publication tant que l'offre est gratuite. On publie donc avec la **F**
+  (`voxcpm-femme-percutante`, voix de synthèse libre, créée ce jour-là, la plus proche de Manon) quand il faut frapper, et avec la **E** (`voxcpm-femme`) pour expliquer : `voix_libre.py projets/<p> --modele NOM`.
+  VoxCPM2 tourne seul (10,8 Go de mémoire). S'il n'aime ni l'une ni l'autre sur une vraie vidéo, on revient à `pere-age`.
   **Voix du Nord** (`voix-du-nord`, moteur `qwen`), ajoutée au catalogue à sa demande le 22 décembre 2026 : une personne réelle
   qui a donné son accord et enregistré exprès. Gardée dans ce dépôt à la demande du propriétaire (« Enregistre ces voix dans le
   repo actuel »), sans le nom de la personne (`SOURCE.md`). Les essais A à E et Nord sur le texte de la 012 sont dans
@@ -117,6 +118,8 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   s'ajoute donc à la main dans l'environnement, « Secrets réseau » (`docs/VOIX.md`). **H3** : interdit d'utiliser ou de montrer ses vidéos dans l'Union européenne, au Royaume-Uni, en Corée du Sud et aux États-Unis, où se trouve notre serveur ; il fait
   l'essai depuis son téléphone ; jamais de H3 sur Instagram ni TikTok ; `moteur/veille-h3.sh` relit la licence chaque nuit et **l'alerter le jour où c'est permis partout**
   (`docs/VIDEO-IA.md`). **Google** : son offre gratuite donne des voix (Gemini TTS, usage professionnel permis), pas d'images ni de vidéo (`docs/OUTILS.md`).
+  **Antigravity (`agy`) et Gemini en ligne de commande** : installés le 25 décembre à sa demande, ils attendent le même en-tête ; jamais son compte Google dans Antigravity. **Anijam** : aucun accès par programme, offre gratuite avec
+  filigrane et non commerciale. **Astra 6.3** (OpenAI) : payant, ne produit pas de vidéo.
 - **Plugins** (20 décembre 2026, `video-system/docs/PLUGINS.md`) : installés à la demande du propriétaire (« j'ai déjà
   vérifié, aucun souci ») : **Lemo-Opuscar**, **Ponytail**, **Earshot** et **Blender Skills** (plugins déclarés dans
   `.claude/settings.json`) ; **Agent Reach**, **FreeLLMAPI**, **SkillSpector** et Blender 4.0 (programmes :
@@ -153,7 +156,8 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/images_ia.py`, `installer-images-ia.sh` | Images générées (Qwen-Image, Apache 2.0, local, sur processeur) pour illustrer les détails des scènes : `docs/IMAGES-IA.md` |
 | `video-system/docs/CYCLE-QUOTIDIEN.md`, `journal/` | Le cycle autonome de 3 h : protocole, historique des messages, sujets à venir, réserve, comptes rendus |
 | `video-system/docs/OUTILS.md` | Connecteurs et outils du dépôt comparés par fonction (24 décembre 2026) : offres, limites, ce qui sert chaque jour |
-| `video-system/moteur/styles.py`, `marque/styles/` | Catalogue des 13 styles : `styles.json` (textes), un extrait de 3 s par style, planche et fiche |
+| `video-system/moteur/planning.py`, `calendrier/` | Calendrier éditorial : `calendrier.json` (un jour par ligne), `faits.json` (citations), `textes/` (seize textes officiels en texte brut, à chercher avec `grep`), `modele.html` (sa page) |
+| `video-system/moteur/styles.py`, `marque/styles/` | Catalogue des 14 styles : `styles.json` (textes), un extrait de 3 s par style, planche et fiche |
 | `video-system/moteur/statistiques.py` | Vues, durée regardée, courbe d'abandon, partages (Facebook et Instagram), lues chez Meta sans rien enregistrer |
 | `video-system/docs/PLUGINS.md`, `.claude/settings.json`, `installer-plugins.sh` | Plugins et outils tiers : ce qui est installé, l'analyse SkillSpector, les précautions |
 | `video-system/moteur/video_ia.py`, `docs/VIDEO-IA.md` | Vidéo générée par des modèles libres (NVIDIA Cosmos 3, LTX-2.5) sur les serveurs gratuits de Hugging Face : comparatif avec Kling, licences, quota, règles |
@@ -161,7 +165,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/medias.py` | Prépare les vidéos et photos du propriétaire (recette `medias/recette.json` : extraits, recadrage sans visage, stabilisation, étalonnage) et leurs planches de contrôle |
 | `video-system/moteur/plan_pdf.py` | Plan topographique PDF → géométrie anonymisée (`medias/plan-courbes.json`) : courbes, parcelle, bornes, bâtiment ; aucun texte ni nom ni coordonnée géoréférencée |
 | `video-system/moteur/publier.py`, `test_publications.py` | Publication Facebook (API Meta) et secours Instagram (`--rattrapage`) : vérification des comptes visés, copie aux spécifications Meta, brouillon, programmation, suivi dans `projets/<p>/publications.json` |
-| `video-system/moteur/noter.py` | Après une programmation : note la vidéo dans le projet, le calendrier TikTok et l'historique ; dit quelle ancienne vidéo TikTok déplacer |
+| `video-system/moteur/noter.py` | Après une programmation : note la vidéo dans le projet, le calendrier TikTok, l'historique et le calendrier de trois mois ; dit quelle ancienne vidéo TikTok déplacer |
 | `video-system/tiktok/calendrier.json` | Calendrier TikTok jusqu'au 15 janvier 2027, une vidéo par jour : date, texte d'origine, vidéo et publication Buffer |
 | `video-system/moteur/voix.py` | Voix : script, découpage, alignement mot à mot (`aligner`) |
 | `video-system/moteur/voix_libre.py`, `installer-voix-libre.sh` | Voix libre Chatterbox (gratuite, locale, contrôlée par transcription) : `docs/VOIX-LIBRE.md` ; `--modele`, `--catalogue`, `--extrait` |
@@ -324,13 +328,14 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 - `019-le-tour-du-terrain-en-foret` (24 décembre 2026) : « voici une vidéo que tu vas devoir reproduire, changer l'avatar et l'environnement, il est en forêt, reproduire simplement » (Reel d'un homme de dos qui
   marche pendant que le plan se dessine). 20 s, **sans voix**, style « Pas à pas » : son avatar au casque jaune (`marque/personnages/homme-gnss/`), plans animés par Cosmos 3 et Wan 2.2, nouvel élément `carnet`
   (le plan se trace, 936 m² à la fin, « Exemple »). Ses corrections : « Il tient un GNSS » (jamais de canne rouge et blanche dans ses mains), « Le modèle de borne » (gros plan : la pointe se pose sur le
-  fer, puis la caméra recule ; `borne.py`). Ses vues de dos d'un homme à la casquette noire (`marque/personnages/homme-casquette/`) sont gardées pour un film à part. Programmée le 29 décembre.
+  fer, puis la caméra recule ; `borne.py`). Ses vues de dos d'un homme à la casquette noire (`marque/personnages/homme-casquette/`) sont gardées pour un film à part. Remplacée par la 020.
 - `020-les-bornes-n-ont-qu-une-version` (24 et 25 décembre 2026) : « Nous allons tout recommencer cette vidéo […] toute la scène grâce à Blender […] le personnage doit être le même durant toute la vidéo, le géomètre lève les
   bornes l'une après l'autre […] éviter les textes inutiles, ça étouffe […] pas besoin de dire ce que fait le géomètre […] je compte sur toi pour la fidélité, c'est la consigne pour noter les différents résultats ». Scène
   entière dans Blender 5.2 d'après ses planches (homme à la casquette noire, GNSS Hi-Target, borne, forêt et maïs) : neuf plans. Le 25 décembre, il donne son texte (« faisons simple […] vous avez un terrain avec un voisinage
   pas clair […] même en brousse il marche, il fait le tour et en quelques heures vous avez vos bornes au bon endroit et une superficie exacte ») et **sa police** (Reel de Kienobi : grotesque grasse très serrée + italique à fort
   contraste, puis les mots de la voix un par un, `texte.py`). **Version 2, « Terrain pas clair ? Appelez le géomètre »**, 28 s : des photographies transportées sur les images de Blender (`photo.py`, `matiere.py`), sans outil de
-  vidéo par IA, donc sans rien qui change en route. Envoyée le 25 décembre à 15 h 50, **en attente de son accord** ; s'il refuse, la refaire en Figé et la montrer. Méthode, pièges et durées : `NOTES.md` ; second avis par
+  vidéo par IA, donc sans rien qui change en route. Le 25 décembre, « Je valide cette vidéo pour le 29 après le
+  changement à la voix percutante, on va appeler ce style "GTA" » : **voix F, programmée le 29 décembre à 18 h partout** ; la version dite par Manon lui est envoyée pour comparer. Méthode, pièges et durées : `NOTES.md` ; second avis par
   `juge.py` (Gemini, clé Google).
 - **014 programmée le 25 décembre** par le cycle, voix de grand-père : c'est la version qu'il a aimée (« 014 est mieux ») ; la voix a été réalignée avant.
 - Les exemples du propriétaire (`video-system/references/exemples/`) sont la barre à dépasser. Leurs points forts : personnages,

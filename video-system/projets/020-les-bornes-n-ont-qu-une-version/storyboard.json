@@ -4,7 +4,7 @@
  "note": "Film calculé dans Blender (blender/film.py), rendu photographique (photo.py, matiere.py) et monté par montage.py ; ce fichier ne sert qu'à la voix et à son contrôle. Texte du propriétaire (25 décembre) ; le premier texte est dans voix-v1/.",
  "voix": {
   "fournisseur": "VoxCPM2 (local, Apache 2.0)",
-  "modele": "voxcpm-femme"
+  "modele": "voxcpm-femme-percutante"
  },
  "scenes": [
   {
@@ -17,7 +17,8 @@
    "sous_titre": "La superficie n'est *pas claire*."
   },
   {
-   "sous_titre": "Appelez le *géomètre*."
+   "sous_titre": "Appelez le *géomètre*.",
+   "texte_voix": "Appelez le géomètre !"
   },
   {
    "sous_titre": "Même en *brousse*, il marche, il fait le *tour*."
@@ -26,7 +27,8 @@
    "sous_titre": "Et en *quelques heures*, vous avez vos bornes au *bon endroit*, et une superficie *exacte*."
   },
   {
-   "sous_titre": "Contactez *Géomètre Topo*."
+   "sous_titre": "Contactez *Géomètre Topo*.",
+   "texte_voix": "Contactez Géomètre Topo !"
   }
  ]
 }

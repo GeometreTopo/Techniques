@@ -1,12 +1,12 @@
 """020 · bande-son : forêt, pas, pointe sur le fer, contrôleur ; une note par borne, et l'accord complet quand le trait ferme la parcelle.
 
   bash projets/020-…/sons.sh                                                   bruitages (Earshot)
-  ~/lemo-opuscar/.venv/bin/python projets/020-…/bande_son.py [--sans-voix]      -> audio/mixage.mp3
+  ~/lemo-opuscar/.venv/bin/python projets/020-…/bande_son.py [audio] [--sans-voix]   -> DOSSIER/calage.json et DOSSIER/mixage.mp3 (audio-manon : la voix de Manon)
 
 Mi mineur (chacun sa version) qui s'ouvre en sol majeur (les bornes n'en ont qu'une) ; 84 à la minute."""
 import json, math, os, sys
 
-P = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(P, "..", "..", "moteur")); B = 60 / 84
+P = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(P, "..", "..", "moteur")); B = 60 / 84; AUDIO = next((a for a in sys.argv[1:] if a[0] != "-"), "audio")          # une voix par dossier
 DUREES = (3.4, 2.7, 3.1, 2.8, 2.4, 2.8, 1.6, 2.6, 5.8); N = [round(d * 24) for d in DUREES]; N[8] += 30; D = [sum(N[:i]) / 24 for i in range(len(N) + 1)]; TOT = D[-1]          # comme montage.py
 PAS = {1: (0.208, 0.750, 1.417, 1.750), 3: (0.250, 0.792, 1.458, 2.000, 2.667), 6: (0.250, 0.792, 1.458, 2.000, 2.667)}                                             # talon posé, mesuré sur l'animation
 # voix : (instant dans le film, premier mot, dernier mot) dans la voix enregistrée ; la longue phrase est dite en trois fois, sur les images qu'elle décrit
@@ -18,12 +18,13 @@ COINS = [D[8] + t for t in (2.36, 2.92, 3.225, 3.53, 4.10)]                     
 def caler():
     """Découpe la voix enregistrée selon VOIX, au point le plus calme entre deux mots, et écrit audio/calage.json : les mots à l'écran, un par un (montage.py --mots) ; un mot trop bref s'affiche avec le suivant."""
     import subprocess, numpy as np
-    src = os.path.join(P, "audio", "voix-complete.mp3"); M = [(m["start"], m["end"]) for m in json.load(open(os.path.join(P, "audio", "voix-complete.mots.json"), encoding="utf-8"))["words"]]; T = open(os.path.join(P, "script-voix.txt"), encoding="utf-8").read().split(); assert len(M) == len(T), (len(M), len(T))
+    src = os.path.join(P, AUDIO, "voix-complete.mp3"); M = [(m["start"], m["end"]) for m in json.load(open(os.path.join(P, AUDIO, "voix-complete.mots.json"), encoding="utf-8"))["words"]]; T = open(os.path.join(P, "script-voix.txt"), encoding="utf-8").read().split(); assert len(M) == len(T), (len(M), len(T))
     x = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", src, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"]), np.float32); e = np.convolve(x ** 2, np.ones(480) / 480, "same"); calme = lambda a, b: a + float(np.argmin(e[int(a * 16000):max(int(a * 16000) + 1, int(b * 16000))])) / 16000
     nu = lambda t: t.strip(".,?! ").replace("'", "’"); V, L, k = [], [], 0
     o = np.r_[0, np.sqrt(np.convolve(x ** 2, np.ones(320) / 320, "same")) > 0.008, 0].astype(int); B = (np.flatnonzero(np.diff(o)) / 16000).reshape(-1, 2).tolist(); R = [B[0]]          # quand elle parle vraiment : Whisper fait commencer trop tôt un mot dit après une pause
     for a, b in B[1:]: R[-1:] = [[R[-1][0], b]] if a - R[-1][1] < 0.09 else [R[-1], [a, b]]
-    M = [(next((c for c, d in R if a < c < b + 0.12), a), next((d for c, d in reversed(R) if a < d < b), b)) for a, b in M]
+    dans = lambda t: any(c <= t < d for c, d in R)                               # un bord déjà dans le son ne bouge pas (un mot peut avoir un creux en son milieu)
+    M = [(a if dans(a) else next((c for c, d in R if a < c < b + 0.12), a), b if dans(b) else next((d for c, d in reversed(R) if a < d < b), b)) for a, b in M]
     for q in range(1, len(M)): a = max(M[q][0], M[q - 1][0] + 0.08); M[q] = (a, max(M[q][1], a + 0.08))
     for t, d, f in VOIX:
         i = next(q for q in range(k, len(T)) if nu(T[q]) == d); j = next(q for q in range(i, len(T)) if nu(T[q]) == f); k = j + 1
@@ -31,7 +32,7 @@ def caler():
         t -= M[i][0] - a; V.append((src, t, a, b)); print(f"voix {t:5.2f} -> {t + b - a:5.2f} : {' '.join(T[i:j + 1])}"); g = [[t + M[q][0] - a, t + (M[q + 1][0] if q < j else M[q][1] + 0.28) - a, nu(T[q])] for q in range(i, j + 1)]
         while (q := next((q for q, w in enumerate(g[:-1]) if w[1] - w[0] < 0.17), None)) is not None: g[q:q + 2] = [[g[q][0], g[q + 1][1], g[q][2] + " " + g[q + 1][2]]]
         L += g if f != VOIX[-1][2] else []                                          # la dernière phrase se lit déjà : logo et numéro
-    json.dump({"mots": [[round(a, 3), round(b, 3), m] for a, b, m in L]}, open(os.path.join(P, "audio", "calage.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1); return V
+    json.dump({"mots": [[round(a, 3), round(b, 3), m] for a, b, m in L]}, open(os.path.join(P, AUDIO, "calage.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1); return V
 
 
 def mix(voix=True):
@@ -69,7 +70,7 @@ def mix(voix=True):
     for i, p, q, g in (("contrabass", "G1", -0.2, 0.42), ("cellos", "G2", 0.2, 0.38), ("cellos", "D3", 0.1, 0.30), ("violas", "B3", 0.35, 0.28), ("violins", "D4", -0.3, 0.26), ("violins", "G4", 0.25, 0.24), ("violins", "B4", -0.1, 0.16)): corde(i, p, f, TOT - f + 0.4, 0.5, g, q, 0.05)
     for b, g in (("musique", 1.75), ("salle", 1.75), ("sons", 1.7), ("ambiance", 2.6)): o.bus[b] *= g          # la forêt et la musique restent présentes entre les phrases
     V = caler() if voix else []
-    o.finir(V, [(D[i], D[i + 1] - D[i]) for i in range(9)], os.path.join(P, "audio", "mixage.mp3"))
+    o.finir(V, [(D[i], D[i + 1] - D[i]) for i in range(9)], os.path.join(P, AUDIO, "mixage.mp3"))
 
 
 if __name__ == "__main__": mix("--sans-voix" not in sys.argv)

@@ -17,5 +17,11 @@ hors sujet (café, British Council, boisson) ne donnent rien. On reprend des **p
 
 **Constante** : l'image montre quelque chose dans la première seconde, avec trois mots au plus. Les textes longs sont partout absents, comme il le demande (« ça étouffe »).
 
+**Deux pages de confrères, envoyées le 25 décembre** (« les message pourrait réorienter »), lues sans connexion. On prend la **question**, jamais le texte ni l'image ; la réponse vient du texte officiel (`calendrier/faits.json`).
+- **Le Notaire** (128 000 abonnés) : une question par vidéo, une réponse en 20 à 30 s, face caméra. Régime matrimonial : 737 000 vues en 21 s ; « faut-il vraiment acheter devant notaire ? » : 298 000 en 28 s ; étranger ou double
+  nationalité : 190 000 ; terrain sans titre : 101 000 ; « à quel âge un titre foncier ? » : 11 700. Le champ « vu » du calendrier dit quelle vidéo part de quelle question.
+- **Wilev Surveys & Geomatics** (14 000 abonnés) : cas vécus de terrain. « Cette brousse sera la ville de demain » : 12 600 ; prête-nom, emprise de la route, bord de mer, taxe sur un terrain « vendu », faux titre.
+- **À ne pas reprendre sans vérifier** : l'affaire de Japoma. D'après la presse et la page du notaire, une lettre du ministère du 17 novembre 2026 rétablit les titres en cause ; notre sujet « 700 titres annulés » est retiré.
+
 **À filmer par le propriétaire (15 s, téléphone posé au sol, sans parler)** : la borne nette au premier plan, l'équipe qui range ou installe l'appareil derrière. Ses vidéos brutes de 12 à 23 s sont déjà ses
 meilleures (5 000 à 10 000 vues).

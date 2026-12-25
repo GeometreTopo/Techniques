@@ -45,4 +45,10 @@ skill NiazMorshed2007/reanimate 3f7a55a2986a84ca2173e86ee9127eefe31d046d skills/
 # reanimate a besoin de Bun ; Chromium et ffmpeg sont déjà sur la machine : pas de « playwright install »
 command -v bun >/dev/null || npm install -g --silent bun
 
-echo "Prêt : skillspector, earshot, agent-reach, motionmaxxing, cinetic-studio, reanimate, FreeLLMAPI (~/freellmapi, arrêté), blender $(blender --version 2>/dev/null | head -1 | cut -d' ' -f2)"
+# Antigravity CLI et Gemini CLI (Google, sa demande du 25 décembre 2026) : avec une clé Gemini, que le proxy ajoute lui-même, jamais avec le compte Google du propriétaire (docs/OUTILS.md)
+# Usage : GEMINI_API_KEY=proxy agy -p "…" ; GEMINI_API_KEY=proxy gemini --skip-trust -p "…"
+command -v agy >/dev/null || [ -x "$HOME/.local/bin/agy" ] || curl -fsSL https://antigravity.google/cli/install.sh | bash >/dev/null
+[ -f "$HOME/.gemini/antigravity-cli/settings.json" ] || { mkdir -p "$HOME/.gemini/antigravity-cli"; echo '{ "modelProvider": "gemini" }' > "$HOME/.gemini/antigravity-cli/settings.json"; }
+command -v gemini >/dev/null || npm install -g --silent @google/gemini-cli
+
+echo "Prêt : skillspector, earshot, agent-reach, motionmaxxing, cinetic-studio, reanimate, agy, gemini, FreeLLMAPI (~/freellmapi, arrêté), blender $(blender --version 2>/dev/null | head -1 | cut -d' ' -f2)"

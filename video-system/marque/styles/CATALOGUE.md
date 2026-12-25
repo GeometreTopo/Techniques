@@ -43,7 +43,17 @@ Des lettres géantes qui jouent leur sens : l'ombre de TERRAIN dit PIÈGE, l'Œ 
 - **À savoir** : Phrases courtes obligatoires. Trop de texte tue l'effet.
 - Moteur : `geant.py`, `lettres.py`, `lettres3d.py` ; modèle : projets/014-un-piege-ne-se-voit-pas/storyboard.json
 
-## 5. Drone
+## 5. GTA
+*Modèle : 020*
+
+Un seul homme, vu de dos, parcourt un lieu en 3D rendu comme une photographie. La caméra le suit, descend sur la borne, puis monte au-dessus du terrain. Les mots de la voix arrivent un par un, en grosses lettres serrées.
+
+- **Pourquoi le choisir** : On est sur le terrain avec lui : le travail se comprend sans qu'on l'explique, et c'est notre image la plus proche du réel sans tournage.
+- **Pour quels sujets** : Le métier sur le terrain : levé, bornage, implantation, visite d'une parcelle, terrain pas clair.
+- **À savoir** : Le plus long à fabriquer : environ une nuit de calcul. L'homme, le récepteur GNSS, la borne, la forêt et le maïs sont prêts ; un nouveau lieu se construit une seule fois. Jamais de visage de face.
+- Moteur : Blender, puis photographies transportées image par image ; modèle et méthode : projets/020-les-bornes-n-ont-qu-une-version/NOTES.md
+
+## 6. Drone
 *Modèle : 003, 012*
 
 Un vol au-dessus d'un quartier et d'un chantier en 3D, en plein soleil, avec les étapes nommées au sol.
@@ -53,7 +63,7 @@ Un vol au-dessus d'un quartier et d'un chantier en 3D, en plein soleil, avec les
 - **À savoir** : Aucune image à fournir : tout est calculé.
 - Moteur : `"monde": {"style": "drone3d"}` ; modèles : projets 003 et 012
 
-## 6. Terrain
+## 7. Terrain
 *Modèle : 004, 016*
 
 Vos vidéos et photos de mission, avec des repères dessinés sur le sol et le vrai plan qui se trace.
@@ -63,7 +73,7 @@ Vos vidéos et photos de mission, avec des repères dessinés sur le sol et le v
 - **À savoir** : Il faut vos images. Jamais votre visage, ni le nom d'un client, ni une position GPS.
 - Moteur : `reel.py`, `medias.py` ; modèle : projets/004-leve-bornes-courbes-niveau/storyboard.json
 
-## 7. Bande-annonce
+## 8. Bande-annonce
 *Modèle : 015*
 
 Vos images traitées comme au cinéma : ralentis, mots peints sur un mur ou plantés dans la terre, musique de film.
@@ -73,7 +83,7 @@ Vos images traitées comme au cinéma : ralentis, mots peints sur un mur ou plan
 - **À savoir** : Le plus long à fabriquer : à garder pour les grandes occasions.
 - Moteur : `cinema.py`, `detourage.py`, Blender ; docs/CINEMA.md, projets/015-le-piege-bande-annonce/film.py
 
-## 8. Maquette
+## 9. Maquette
 *Modèle : 013*
 
 Un plateau en 3D aux couleurs pâles, où les pièces se posent et se relient toutes seules.
@@ -83,7 +93,7 @@ Un plateau en 3D aux couleurs pâles, où les pièces se posent et se relient to
 - **À savoir** : En observation : vous avez dit que ce n'était « pas encore ça ».
 - Moteur : plugin Lemo-Opuscar (Isometric Infographic), seulement à sa demande ; projets/013-lemo-iso-argent-conseils/film
 
-## 9. Épuré
+## 10. Épuré
 *Modèle : 006 (votre montage)*
 
 Un fond crème, une phrase, un petit dessin. Le vide autour laisse toute la place aux mots.
@@ -93,7 +103,7 @@ Un fond crème, une phrase, un petit dessin. Le vide autour laisse toute la plac
 - **À savoir** : Monté hors de notre moteur ; à refaire chez nous avec les cartes, les boutons et le fond clair.
 - Moteur : à recréer : `texte`, `bouton`, `carte` sur fond clair ; référence : projets/006-on-fera-les-papiers-apres/video.mp4
 
-## 10. Dossier
+## 11. Dossier
 *Modèle : 008, 009 (vos montages)*
 
 Un dossier d'enquête : image encadrée, tampons rouges, loupe, papiers épinglés, bandeau d'alerte.
@@ -103,7 +113,7 @@ Un dossier d'enquête : image encadrée, tampons rouges, loupe, papiers épingl�
 - **À savoir** : Monté hors de notre moteur ; à refaire chez nous avec les tampons, les documents et les images encadrées.
 - Moteur : à recréer : `document`, `tampon`, `image`, `liste` ; références : projets 008 et 009
 
-## 11. Dessin animé
+## 12. Dessin animé
 *Modèle : 010 (votre montage)*
 
 Un décor de dessin animé (ciel, herbe, parcelle) avec de petits personnages et des objets qui parlent d'eux-mêmes : cadenas, balance, panneau.
@@ -113,7 +123,7 @@ Un décor de dessin animé (ciel, herbe, parcelle) avec de petits personnages et
 - **À savoir** : Monté hors de notre moteur. Le style Figé joue ce rôle avec de plus beaux personnages.
 - Moteur : à recréer avec `fige` et un décor de papier ; référence : projets/010-clause-inalienabilite/video.mp4
 
-## 12. Guide
+## 13. Guide
 *Modèle : 011 (votre montage)*
 
 Un pas-à-pas : étapes numérotées, formulaires, délais, pièces à fournir.
@@ -123,7 +133,7 @@ Un pas-à-pas : étapes numérotées, formulaires, délais, pièces à fournir.
 - **À savoir** : Plus long (2 min 40 pour la 011), donc rarement regardé jusqu'au bout : à couper en épisodes.
 - Moteur : à recréer : `document`, `liste`, `progression` ; référence : projets/011-immatriculation-directe/video.mp4
 
-## 13. Pas à pas
+## 14. Pas à pas
 *Modèle : 019*
 
 Un homme de dos fait le tour du terrain ; dans un coin, le carnet trace le plan à chaque borne. Gros plan sur la borne, puis la caméra recule.

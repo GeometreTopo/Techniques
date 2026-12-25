@@ -16,6 +16,8 @@ python3 moteur/nouveau.py "titre court du sujet"     # crée projets/NNN-titre-c
 ```
 
 ## 1. Comprendre et vérifier le texte
+- **Vidéo du calendrier** : `python3 moteur/planning.py jour AAAA-MM-JJ` donne le message, la mise en scène et les faits, avec leur citation à relire dans `calendrier/textes/` (seize textes officiels en texte brut,
+  code civil et code pénal compris : y chercher avant d'aller sur le Web). Dire ce que le fait permet de dire, rien de plus.
 - Repérer l'angle : danger concret, conseil, histoire vécue, pédagogie.
 - **Ne rien inventer** (lois, prix, délais, cas clients). Garder les affirmations du propriétaire. Noter pour le rapport final ce qui
   mérite une vérification (ex. un article de loi cité sans référence), sans bloquer la production.
@@ -45,7 +47,7 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
   Modèle : `projets/005-acheter-terrain-cadastre/publication.txt`.
 
 ## 3. Choisir la mise en scène
-0. **Le style d'abord** (`marque/styles/CATALOGUE.md`, 13 styles, avec un projet modèle pour chacun) : celui que le propriétaire nomme, sinon celui qui sert le mieux le sujet,
+0. **Le style d'abord** (`marque/styles/CATALOGUE.md`, 14 styles, avec un projet modèle pour chacun) : celui que le propriétaire nomme, sinon celui qui sert le mieux le sujet,
    jamais le même que la vidéo de la veille. Style Figé : partir de `projets/017-la-question-a-grand-pere/storyboard.json`.
 1. Lire `references/selection-geometre-topo.md` : les idées et effets retenus, avec l'élément du moteur qui les réalise.
 2. Chercher dans les catalogues par mots-clés du sujet (ils sont longs, ne pas tout lire) :
