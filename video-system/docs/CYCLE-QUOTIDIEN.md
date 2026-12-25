@@ -25,6 +25,9 @@ Une seule tâche planifiée lance le cycle, chaque nuit à 2 h 58 (`CRON_TZ=Afri
    Écrire **une leçon** dans le compte rendu : pourquoi cela a marché, ou non, et ce qu'on change. Ne pas recopier une vidéo qui a marché.
 5. `moteur/veille-h3.sh` : l'alerte que le propriétaire a demandée sur la licence de MiniMax H3. S'il répond « ALERTE », le lui dire en premier dans le message du jour (`docs/VIDEO-IA.md`).
 
+6. **La voix de Manon** (il a dit le 25 décembre « Manon pour le 29 ») : `get_credit_balance` (Fish Audio). Dès que l'offre n'est plus `free`, le son enregistré **après** ce moment se publie, même
+   une fois l'offre arrêtée : redire la 020 avec Manon et la remplacer sur les trois réseaux avant le 29 décembre à 18 h (`projets/020-…/NOTES.md`), puis enregistrer d'avance les textes du calendrier.
+
 ## 2. Chercher (15 à 30 min)
 Le sujet du jour est déjà au calendrier : on cherche ce qui a **changé** et ce qui **monte**.
 Dans l'ordre, avec la recherche de Claude (gratuite), jamais les recherches payantes de Composio :
@@ -43,7 +46,8 @@ Demande du propriétaire, 25 décembre 2026 : « tout ce qui sera planifié doit
 `calendrier/calendrier.json` (un jour par ligne), `calendrier/faits.json` (ce qu'on a le droit de dire, avec la citation), `calendrier/textes/` (les textes officiels, à chercher avec `grep`).
 1. `python3 moteur/planning.py` : le contrôle doit dire « Calendrier bon ». Puis `planning.py jour` : la fiche de la première vidéo prévue et pas encore programmée. Prendre les jours dans l'ordre et garder 5 à 7 jours d'avance.
 2. **Relire chaque fait de la fiche** dans son texte, et chercher si une loi l'a changé depuis le 25 décembre. Un fait douteux : on retire la phrase, ou la vidéo. Un fait nouveau entre d'abord dans `faits.json`, avec son texte dans `textes/`.
-3. **Vidéos filmées** (`"film"`) : chercher les plans dans son Drive. Rien deux jours avant la sortie : employer `"repli"`, sans le relancer plus d'une fois. Ses images arrivent après ? Elles servent à une autre vidéo.
+3. **Vidéos filmées** (`"film"`) : « je t'enverrai souvent des vidéos filmées à partir de caméras ou pas » (25 décembre). Ses vidéos arrivent dans la conversation ou dans son Drive, quand il veut : les regarder, choisir le jour du
+   calendrier qui leur va le mieux et l'avancer s'il le faut, sans le lui demander. Rien deux jours avant une sortie : employer `"repli"`, sans le relancer plus d'une fois.
 4. **Style GTA** (20 janvier, 6 et 22 février, 13 mars ; en partie les 31 janvier, 28 février et 21 mars) : commencer trois nuits avant, à côté des vidéos courtes. Décor, homme, récepteur et borne de la 020 sont prêts (`projets/020-…/NOTES.md`).
 5. **L'actualité passe devant** : loi promulguée, affaire publique, question qui monte. Échanger les dates dans `calendrier.json`, puis relancer le contrôle ; un jour qui porte un `"fort"` (fête, journée mondiale) ne bouge pas. En attente : la loi de
    finances 2027 (`journal/sujets.md`, sujet 0) ; dès qu'elle est promulguée, relire aussi `F1` à `F5`.
@@ -87,7 +91,9 @@ Une vidéo refusée se corrige. Si la correction n'aboutit pas dans la nuit, on 
 2. `journal/historique.md` (ligne écrite par `noter.py`) et `journal/sujets.md` à jour. Dépôt public : aucun chiffre confidentiel, aucun nom.
 3. **Sa page du calendrier** : `python3 moteur/planning.py page`, puis mettre à jour l'artefact « Calendrier des vidéos » (`list_artifacts`, puis `publish_files` avec son `slug` et sa `base_version`, fichier `sortie/calendrier/calendrier.html`
    servi sous `index.html`). Il est privé : lui seul le voit. Un commentaire qu'il y laisse arrive dans cette session.
-4. Commit, push, puis envoyer la vidéo et la couverture au propriétaire (SendUserFile) avec un message court. **Ne lui demander aucune autorisation ordinaire.**
+4. **Le site** (dépôt privé `GeometreTopo/site-geometre-topo`, à relier par `add_repo` ; lire son `CLAUDE.md`) : mettre en tête de `src/data/videos.ts` la vidéo parue la veille, avec sa couverture (360 × 640) et son lien
+   Facebook, retirer la plus ancienne ; un fait nouveau du calendrier qui répond à une vraie question y devient une question. Puis `npm test`, `npm run build`, `npm run publier`, `npm run indexnow`.
+5. Commit, push, puis envoyer la vidéo et la couverture au propriétaire (SendUserFile) avec un message court. **Ne lui demander aucune autorisation ordinaire.**
 
 ## 8. Si quelque chose bloque
 | Blocage | Réaction |

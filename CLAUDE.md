@@ -16,6 +16,10 @@ Claude lit ce fichier au début de chaque session. Il contient le protocole de t
 - **Calendrier de trois mois (sa demande du 25 décembre 2026)** : le sujet de chaque jour, du 25 décembre 2026 au 31 mars 2027, est dans `video-system/calendrier/`. Vidéos **filmées par lui** (28 jours), motion design, ou les
   deux ; un à cinq styles par vidéo, jamais le même genre deux jours de suite ; « tout ce qui sera planifié doit être méticuleusement vérifié » : chaque fait a sa citation dans un texte officiel gardé dans le dépôt.
   `python3 video-system/moteur/planning.py` contrôle tout, `… jour` donne la fiche à produire, `… page` refait sa page (artefact privé « Calendrier des vidéos », à mettre à jour après chaque programmation).
+- **Ses vidéos** (25 décembre 2026) : « je t'enverrai souvent des vidéos filmées à partir de caméras ou pas […] Tu as toutes mes autorisations ». Les employer dès qu'elles arrivent, au jour du calendrier qui leur va le mieux, sans rien lui demander.
+- **Le site** (25 décembre 2026) : https://geometre-topo.vercel.app, refait en « style motion » avec 85 réponses foncières sourcées pour les recherches par IA. Code : dépôt **privé** `GeometreTopo/site-geometre-topo` (`add_repo`, puis lire son
+  `CLAUDE.md` : règles permanentes, mise en ligne par `npm run publier`) ; l'ancien, `academieaora-cpu/Geometre_Topo`, refuse nos envois. Règles qui valent aussi pour les vidéos : jamais le mot « cabinet » (statut réglementé que la jeune
+  entreprise n'a pas), aucun agrément non vérifié, le nom du responsable sur aucune page indexée, aucun lien avec son profil personnel.
 - **« Le catalogue de styles »** : quand il le demande, `python3 video-system/moteur/styles.py`, puis lui envoyer la planche, le film (`sortie/styles/`) et la liste
   avec le « pourquoi » de chacun (`marque/styles/CATALOGUE.md`). Il a nommé **Figé**, **Carte**, **Classique**, **Illustrepolice** (lettres géantes, vidéo 014) et **GTA** (Blender réaliste, vidéo 020) ; nous avons
   nommé Drone, Terrain, Bande-annonce, Maquette, Épuré, Dossier, Dessin animé, Guide et Pas à pas. S'il cite un style avec son texte, la vidéo se fait dans ce style.
@@ -103,7 +107,8 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   `s3-pro`, `timestamps: true` (les mots servent directement à `voix.py aligner`), indications de jeu entre crochets en anglais ; 1 crédit
   par octet, 500 octets par appel, 8 000 crédits par mois. Six voix officielles au catalogue (`fish` : Manon, Clémence, Thérèse ; anglaises
   Rhona, Briony, Margaret, gardées à sa demande). **L'offre gratuite est réservée à l'usage personnel** : ne programmer aucune vidéo dite
-  par Fish tant que `get_credit_balance` donne `free` (offre Plus : 15 $ par mois). Dans leur catalogue public, ne prendre que des voix
+  par Fish tant que `get_credit_balance` donne `free`. **« Manon pour le 29 »** (25 décembre) : offre Plus, 15 $ le mois, 250 000 crédits ; le son créé pendant le mois payé reste publiable après l'arrêt
+  (fish.audio/plan, lu le 25 décembre) : un seul mois suffit pour enregistrer tout le calendrier. Lui seul peut la prendre ; d'ici là, la voix F reste programmée le 29. Dans leur catalogue public, ne prendre que des voix
   officielles ou sous licence : d'autres copient des célébrités.
 - **Images générées** (demande du 20 décembre 2026) : pour **garnir les montages** et illustrer les détails des scènes
   (argent, bureau, documents, terrain…), générer des images avec **Qwen-Image** (`moteur/images_ia.py`, `docs/IMAGES-IA.md`),
