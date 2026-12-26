@@ -1,0 +1,49 @@
+{
+ "mots": [
+  {
+   "mot": "Et",
+   "debut": 0.06,
+   "fin": 0.11
+  },
+  {
+   "mot": "vos",
+   "debut": 0.17,
+   "fin": 0.214
+  },
+  {
+   "mot": "bornes,",
+   "debut": 0.214,
+   "fin": 0.574
+  },
+  {
+   "mot": "vous",
+   "debut": 0.574,
+   "fin": 0.634
+  },
+  {
+   "mot": "savez",
+   "debut": 0.634,
+   "fin": 0.874
+  },
+  {
+   "mot": "où",
+   "debut": 0.874,
+   "fin": 1.014
+  },
+  {
+   "mot": "elles",
+   "debut": 1.014,
+   "fin": 1.134
+  },
+  {
+   "mot": "sont",
+   "debut": 1.134,
+   "fin": 1.421
+  },
+  {
+   "mot": "?",
+   "debut": 1.421,
+   "fin": 1.421
+  }
+ ]
+}

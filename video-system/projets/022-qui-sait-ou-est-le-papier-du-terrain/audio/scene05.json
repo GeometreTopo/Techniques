@@ -1,0 +1,74 @@
+{
+ "mots": [
+  {
+   "mot": "Pour",
+   "debut": 0.06,
+   "fin": 0.11
+  },
+  {
+   "mot": "un",
+   "debut": 0.17,
+   "fin": 0.224
+  },
+  {
+   "mot": "titre",
+   "debut": 0.224,
+   "fin": 0.444
+  },
+  {
+   "mot": "foncier,",
+   "debut": 0.444,
+   "fin": 0.904
+  },
+  {
+   "mot": "il",
+   "debut": 1.044,
+   "fin": 1.164
+  },
+  {
+   "mot": "n'existe",
+   "debut": 1.164,
+   "fin": 1.644
+  },
+  {
+   "mot": "qu'un",
+   "debut": 1.644,
+   "fin": 1.924
+  },
+  {
+   "mot": "duplicatum.",
+   "debut": 1.924,
+   "fin": 2.846
+  },
+  {
+   "mot": "Un",
+   "debut": 3.02,
+   "fin": 3.464
+  },
+  {
+   "mot": "seul,",
+   "debut": 3.464,
+   "fin": 3.744
+  },
+  {
+   "mot": "au",
+   "debut": 3.744,
+   "fin": 4.024
+  },
+  {
+   "mot": "nom",
+   "debut": 4.024,
+   "fin": 4.204
+  },
+  {
+   "mot": "du",
+   "debut": 4.204,
+   "fin": 4.384
+  },
+  {
+   "mot": "propriétaire.",
+   "debut": 4.384,
+   "fin": 5.18
+  }
+ ]
+}

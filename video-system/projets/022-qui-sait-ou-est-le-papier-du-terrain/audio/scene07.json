@@ -1,0 +1,44 @@
+{
+ "mots": [
+  {
+   "mot": "Alors,",
+   "debut": 0.06,
+   "fin": 0.464
+  },
+  {
+   "mot": "commencez",
+   "debut": 0.464,
+   "fin": 0.844
+  },
+  {
+   "mot": "bien",
+   "debut": 0.844,
+   "fin": 0.984
+  },
+  {
+   "mot": "l'année",
+   "debut": 0.984,
+   "fin": 1.204
+  },
+  {
+   "mot": ":",
+   "debut": 1.204,
+   "fin": 1.344
+  },
+  {
+   "mot": "donnez-lui",
+   "debut": 1.344,
+   "fin": 1.984
+  },
+  {
+   "mot": "une",
+   "debut": 1.984,
+   "fin": 2.084
+  },
+  {
+   "mot": "place,",
+   "debut": 2.084,
+   "fin": 2.324
+  }
+ ]
+}

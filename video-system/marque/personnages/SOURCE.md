@@ -5,6 +5,7 @@
 | `geometre` | l'avatar du géomètre : bras-croises, montre, marche, dos, borne, plan, stop, pouce (`geometre/SOURCE.md`) |
 | `grand-pere` | assis, montre, pense, marche |
 | `petite-fille` | demande, photo, note, marche (valise) |
+| `grand-mere` | sait (le doigt levé), chemise (dossier rouge), pense, joie (bras ouverts) |
 | `voisine` | salue, signe |
 | `chef` | chef du village : salue, signe |
 | `vendeur` | le vendeur pressé : montre, demande, fuit |
@@ -31,3 +32,7 @@ Le quota gratuit de Canva a ensuite refusé la planche du vendeur : il est dessi
 `python3 -I moteur/images_ia.py generer "<description et poses>" planche.jpg --style fige --largeur 1216 --hauteur 768 --graine N`, 10 à 14 min sur processeur, puis agrandissement et découpe comme les autres.
 
 Éviter les vêtements blancs ou gris clair : ils se confondent avec le fond à la découpe.
+
+**Pour la 022** (26 décembre 2026) : la grand-mère vient de Canva (`GENERATE_IMAGE`, la famille en référence ; planche : média `MAHey_xBc6Q`), visage inventé, agrandie et découpée comme les autres.
+Quand le quota de Canva refuse `CREATE_DESIGN`, l'image s'exporte quand même : la poser dans une page de travail à nous déjà ouverte (`READ_DESIGN` avec `open_transaction`, `EDIT_DESIGN` avec `update_fill`, valider,
+puis `EXPORT_DESIGN` en PNG). Qwen-Image avait mis 33 min pour une planche dont les poses ne se ressemblaient pas : Canva d'abord.

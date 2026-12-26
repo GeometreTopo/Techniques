@@ -179,6 +179,13 @@ def _recaler(trans, silences):
     return [tuple(m) for m in mots]
 
 
+def _silence_entre(sil, f, d, debut, fin):
+    """Où couper entre une phrase (dite de « debut » à f) et la suivante (de d à « fin ») : le plus long silence situé entre les deux, sinon le plus proche ; pas une pause plus longue à l'intérieur
+    de l'une d'elles (« … se voit. Un piège, non. »), ni celui qui précède une phrase courte (« Sous le matelas ? Dans la valise ? »)."""
+    fen = [(s0, s1) for s0, s1 in sil if s1 > f - 1.0 and s0 < d + 0.5 and s0 > debut and s1 < fin]
+    return max([v for v in fen if v[1] > f and v[0] < d] or fen, key=lambda x: x[1] - x[0], default=None)
+
+
 def aligner(projet, fichier, mots_json, marge_av=0.06, marge_ap=0.10):
     """Découpe une voix off complète en scènes d'après sa transcription horodatée.
     Les coupes tombent au milieu du vrai silence (mesuré) entre deux phrases ; chaque scène reçoit
@@ -234,11 +241,9 @@ def aligner(projet, fichier, mots_json, marge_av=0.06, marge_ap=0.10):
     for n in range(len(scenes) - 1):
         i, j = scenes[n], scenes[n + 1]
         f, d = fin_parole[i], debut_parole[j]
-        fen = [(s0, s1) for s0, s1 in sil if s1 > f - 1.0 and s0 < d + 0.5]
-        fen = [v for v in fen if v[1] > f and v[0] < d] or fen      # d'abord un silence situé entre les deux phrases, pas une pause plus
-                                                                    # longue à l'intérieur de l'une d'elles (« … se voit. Un piège, non. »)
-        if fen:
-            s0, s1 = max(fen, key=lambda x: x[1] - x[0])
+        sel = _silence_entre(sil, f, d, debut_parole[i], fin_parole[j])
+        if sel:
+            s0, s1 = sel
             entre = [(t0, t1) for t0, t1 in orphelins if t0 >= f - 0.01 and t1 <= d + 0.01]
             f = max([f] + [t1 for t0, t1 in entre if t1 <= s0 + 0.05])           # mot entendu avant le silence
             d = min([d] + [t0 for t0, t1 in entre if t0 >= s1 - 0.05])           # mot entendu après le silence

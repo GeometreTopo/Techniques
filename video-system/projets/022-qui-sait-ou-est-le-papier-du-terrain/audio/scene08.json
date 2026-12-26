@@ -1,0 +1,54 @@
+{
+ "mots": [
+  {
+   "mot": "et",
+   "debut": 0.0,
+   "fin": 0.275
+  },
+  {
+   "mot": "dites",
+   "debut": 0.471,
+   "fin": 0.8
+  },
+  {
+   "mot": "à",
+   "debut": 0.8,
+   "fin": 0.94
+  },
+  {
+   "mot": "ceux",
+   "debut": 0.94,
+   "fin": 1.14
+  },
+  {
+   "mot": "que",
+   "debut": 1.14,
+   "fin": 1.26
+  },
+  {
+   "mot": "vous",
+   "debut": 1.26,
+   "fin": 1.38
+  },
+  {
+   "mot": "aimez",
+   "debut": 1.38,
+   "fin": 1.72
+  },
+  {
+   "mot": "où",
+   "debut": 1.72,
+   "fin": 1.8
+  },
+  {
+   "mot": "il",
+   "debut": 1.8,
+   "fin": 1.92
+  },
+  {
+   "mot": "est.",
+   "debut": 1.92,
+   "fin": 2.135
+  }
+ ]
+}

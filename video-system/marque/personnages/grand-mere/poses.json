@@ -1,0 +1,26 @@
+{
+ "reference": 1960,
+ "contour": 22,
+ "poses": {
+  "sait": {
+   "largeur": 839,
+   "hauteur": 1959,
+   "pied": 422
+  },
+  "chemise": {
+   "largeur": 658,
+   "hauteur": 1954,
+   "pied": 344
+  },
+  "pense": {
+   "largeur": 587,
+   "hauteur": 1960,
+   "pied": 334
+  },
+  "joie": {
+   "largeur": 1453,
+   "hauteur": 1944,
+   "pied": 781
+  }
+ }
+}

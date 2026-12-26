@@ -1,0 +1,79 @@
+{
+ "mots": [
+  {
+   "mot": "Perdu",
+   "debut": 0.06,
+   "fin": 0.576
+  },
+  {
+   "mot": "?",
+   "debut": 0.576,
+   "fin": 0.951
+  },
+  {
+   "mot": "Pour",
+   "debut": 0.951,
+   "fin": 1.001
+  },
+  {
+   "mot": "en",
+   "debut": 1.21,
+   "fin": 1.334
+  },
+  {
+   "mot": "avoir",
+   "debut": 1.334,
+   "fin": 1.574
+  },
+  {
+   "mot": "un",
+   "debut": 1.574,
+   "fin": 1.754
+  },
+  {
+   "mot": "autre,",
+   "debut": 1.754,
+   "fin": 2.135
+  },
+  {
+   "mot": "il",
+   "debut": 2.3,
+   "fin": 2.35
+  },
+  {
+   "mot": "faut",
+   "debut": 2.41,
+   "fin": 2.554
+  },
+  {
+   "mot": "une",
+   "debut": 2.554,
+   "fin": 2.714
+  },
+  {
+   "mot": "ordonnance",
+   "debut": 2.714,
+   "fin": 3.254
+  },
+  {
+   "mot": "du",
+   "debut": 3.254,
+   "fin": 3.374
+  },
+  {
+   "mot": "président",
+   "debut": 3.374,
+   "fin": 3.694
+  },
+  {
+   "mot": "du",
+   "debut": 3.694,
+   "fin": 3.934
+  },
+  {
+   "mot": "tribunal.",
+   "debut": 3.934,
+   "fin": 4.533
+  }
+ ]
+}

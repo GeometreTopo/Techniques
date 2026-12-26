@@ -1,0 +1,59 @@
+{
+ "mots": [
+  {
+   "mot": "Qui,",
+   "debut": 0.0,
+   "fin": 0.16
+  },
+  {
+   "mot": "chez",
+   "debut": 0.18,
+   "fin": 0.52
+  },
+  {
+   "mot": "vous,",
+   "debut": 0.52,
+   "fin": 0.939
+  },
+  {
+   "mot": "sait",
+   "debut": 1.23,
+   "fin": 1.36
+  },
+  {
+   "mot": "où",
+   "debut": 1.36,
+   "fin": 1.52
+  },
+  {
+   "mot": "est",
+   "debut": 1.52,
+   "fin": 1.64
+  },
+  {
+   "mot": "le",
+   "debut": 1.64,
+   "fin": 1.66
+  },
+  {
+   "mot": "papier",
+   "debut": 1.66,
+   "fin": 1.94
+  },
+  {
+   "mot": "du",
+   "debut": 1.94,
+   "fin": 2.1
+  },
+  {
+   "mot": "terrain",
+   "debut": 2.1,
+   "fin": 2.527
+  },
+  {
+   "mot": "?",
+   "debut": 2.527,
+   "fin": 2.527
+  }
+ ]
+}

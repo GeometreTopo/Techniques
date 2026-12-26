@@ -1,0 +1,24 @@
+{
+ "mots": [
+  {
+   "mot": "Au-dessus",
+   "debut": 0.06,
+   "fin": 0.449
+  },
+  {
+   "mot": "de",
+   "debut": 0.449,
+   "fin": 0.589
+  },
+  {
+   "mot": "l'armoire",
+   "debut": 0.589,
+   "fin": 1.071
+  },
+  {
+   "mot": "?",
+   "debut": 1.071,
+   "fin": 1.071
+  }
+ ]
+}

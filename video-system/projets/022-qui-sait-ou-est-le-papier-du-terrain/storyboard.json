@@ -1,0 +1,519 @@
+{
+ "titre": "Qui, chez vous, sait où est le papier du terrain ?",
+ "graine": 22,
+ "fps": 24,
+ "sous_titres": false,
+ "vignettage": 0,
+ "degrades": 0,
+ "avant": 0.3,
+ "ecart": 0.12,
+ "fin": 2.3,
+ "mixage": "audio/mixage.mp3",
+ "intentions": {
+  "signature": "Une maison de poupée, filmée d'une seule prise : le toit s'ouvre comme un couvercle, on cherche de pièce en pièce, le toit se referme.",
+  "soutien": [
+   "Style « figé » posé dans une maquette en 3D (Blender) : la famille en papier, debout sur ses socles",
+   "Les jouets bougent douze fois par seconde, comme en image par image ; la caméra, elle, glisse",
+   "Le soir jusqu'au tribunal, puis le soleil de la nouvelle année"
+  ],
+  "idees": [
+   "La grand-mère savait : le papier est dans la boîte de biscuits",
+   "« Perdu ? » : la maison s'éteint, le vent emporte le papier jusqu'au tribunal",
+   "Et vos bornes, vous savez où elles sont ?"
+  ]
+ },
+ "voix": {
+  "fournisseur": "VoxCPM2 (local)",
+  "modele_catalogue": "voxcpm-femme",
+  "voix": "E",
+  "fichier": "audio/voix-complete.mp3"
+ },
+ "couverture": {
+  "fond": "image",
+  "image": "medias/couverture.jpg",
+  "degrades": 0,
+  "elements": [
+   {
+    "type": "ligne",
+    "texte": "Qui, chez vous, sait où est",
+    "y": 262,
+    "taille": 80,
+    "couleur": "blanc",
+    "ombre": true,
+    "debut": -2,
+    "cascade": 0,
+    "largeur": 1010
+   },
+   {
+    "type": "mot",
+    "texte": "LE PAPIER",
+    "y": 420,
+    "hauteur": 136,
+    "couleur": "jaune",
+    "ombre": true,
+    "debut": -2,
+    "entree": "fixe"
+   },
+   {
+    "type": "mot",
+    "texte": "DU TERRAIN ?",
+    "y": 588,
+    "hauteur": 126,
+    "couleur": "blanc",
+    "ombre": true,
+    "debut": -2,
+    "entree": "fixe"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "sous_titre": "Qui, chez vous, sait où est le papier du terrain ?",
+   "fond": "video",
+   "plans": [
+    {
+     "fichier": "medias/maquette.mp4",
+     "depart": 0.0,
+     "zoom": [
+      1,
+      1
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Qui, chez vous, sait où est",
+     "y": 258,
+     "taille": 80,
+     "couleur": "blanc",
+     "ombre": true,
+     "debut": -1.2,
+     "cascade": 0,
+     "largeur": 1010
+    },
+    {
+     "type": "mot",
+     "texte": "LE PAPIER",
+     "y": 440,
+     "hauteur": 136,
+     "couleur": "jaune",
+     "ombre": true,
+     "debut": -1.2,
+     "entree": "fixe"
+    },
+    {
+     "type": "mot",
+     "texte": "DU TERRAIN ?",
+     "y": 618,
+     "hauteur": 126,
+     "couleur": "blanc",
+     "ombre": true,
+     "debut": -1.2,
+     "entree": "fixe"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "sans_habillage": true
+  },
+  {
+   "sous_titre": "Sous le matelas ?",
+   "fond": "video",
+   "plans": [
+    {
+     "fichier": "medias/maquette.mp4",
+     "depart": 3.084,
+     "zoom": [
+      1,
+      1
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Sous",
+     "y": 258,
+     "taille": 92,
+     "couleur": "blanc",
+     "ombre": true,
+     "debut": "@sous"
+    },
+    {
+     "type": "mot",
+     "texte": "LE MATELAS ?",
+     "y": 440,
+     "hauteur": 130,
+     "couleur": "jaune",
+     "ombre": true,
+     "debut": "@matelas-0.1",
+     "entree": "frappe"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "sans_habillage": true
+  },
+  {
+   "sous_titre": "Dans la valise ?",
+   "fond": "video",
+   "plans": [
+    {
+     "fichier": "medias/maquette.mp4",
+     "depart": 4.342,
+     "zoom": [
+      1,
+      1
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Dans",
+     "y": 258,
+     "taille": 92,
+     "couleur": "blanc",
+     "ombre": true,
+     "debut": "@dans"
+    },
+    {
+     "type": "mot",
+     "texte": "LA VALISE ?",
+     "y": 440,
+     "hauteur": 130,
+     "couleur": "jaune",
+     "ombre": true,
+     "debut": "@valise-0.1",
+     "entree": "frappe"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "sans_habillage": true,
+   "pause": 0.2
+  },
+  {
+   "sous_titre": "Au-dessus de l'armoire ?",
+   "fond": "video",
+   "plans": [
+    {
+     "fichier": "medias/maquette.mp4",
+     "depart": 6.088,
+     "zoom": [
+      1,
+      1
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Au-dessus de",
+     "y": 258,
+     "taille": 92,
+     "couleur": "blanc",
+     "ombre": true,
+     "debut": "@audessus"
+    },
+    {
+     "type": "mot",
+     "texte": "L'ARMOIRE ?",
+     "y": 440,
+     "hauteur": 130,
+     "couleur": "jaune",
+     "ombre": true,
+     "debut": "@l'armoire-0.1",
+     "entree": "frappe"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "sans_habillage": true,
+   "pause": 0.2
+  },
+  {
+   "sous_titre": "Pour un titre foncier, il n'existe qu'un duplicatum. Un seul, au nom du propriétaire.",
+   "fond": "video",
+   "plans": [
+    {
+     "fichier": "medias/maquette.mp4",
+     "depart": 7.858,
+     "zoom": [
+      1,
+      1
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Il n'existe qu'un duplicatum.",
+     "y": 258,
+     "taille": 78,
+     "couleur": "blanc",
+     "ombre": true,
+     "debut": "@il",
+     "largeur": 1010
+    },
+    {
+     "type": "mot",
+     "texte": "UN SEUL.",
+     "y": 450,
+     "hauteur": 150,
+     "couleur": "jaune",
+     "ombre": true,
+     "debut": "@seul-0.12",
+     "entree": "frappe",
+     "choc": 10
+    },
+    {
+     "type": "loi",
+     "y": 1372,
+     "largeur": 900,
+     "taille": 42,
+     "reference": "Décret n° 76/165 du 27 avril 1976",
+     "article": "Art. 38",
+     "citation": "Ce *duplicatum unique*, est nominatif",
+     "note": "Nominatif : au nom du propriétaire.",
+     "debut": "@seul+0.35",
+     "surligne": "@nom"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "sans_habillage": true,
+   "pause": 0.25
+  },
+  {
+   "sous_titre": "Perdu ? Pour en avoir un autre, il faut une ordonnance du président du tribunal.",
+   "fond": "video",
+   "plans": [
+    {
+     "fichier": "medias/maquette.mp4",
+     "depart": 13.782,
+     "zoom": [
+      1,
+      1
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "mot",
+     "texte": "PERDU ?",
+     "y": 440,
+     "hauteur": 170,
+     "couleur": "rouge",
+     "ombre": true,
+     "debut": "@perdu-0.06",
+     "entree": "frappe",
+     "choc": 14,
+     "sortie": {
+      "debut": "@il-0.1",
+      "type": "haut"
+     }
+    },
+    {
+     "type": "loi",
+     "y": 226,
+     "largeur": 960,
+     "taille": 43,
+     "reference": "Décret n° 76/165, modifié en 2005",
+     "article": "Art. 43",
+     "citation": "En cas de perte du duplicatum […], le Conservateur Foncier ne peut en délivrer un nouveau qu'*au vu d'une ordonnance du président du tribunal civil* […]",
+     "debut": "@il-0.02",
+     "surligne": "@ordonnance"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "sans_habillage": true
+  },
+  {
+   "sous_titre": "Alors, commencez bien l'année : donnez-lui une place,",
+   "fond": "video",
+   "plans": [
+    {
+     "fichier": "medias/maquette.mp4",
+     "depart": 18.832,
+     "zoom": [
+      1,
+      1
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Commencez bien l'année :",
+     "y": 258,
+     "taille": 86,
+     "couleur": "blanc",
+     "ombre": true,
+     "debut": "@commencez",
+     "largeur": 1010
+    },
+    {
+     "type": "mot",
+     "texte": "UNE PLACE.",
+     "y": 440,
+     "hauteur": 140,
+     "couleur": "jaune",
+     "ombre": true,
+     "debut": "@place-0.12",
+     "entree": "frappe"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "sans_habillage": true
+  },
+  {
+   "sous_titre": "et dites à ceux que vous aimez où il est.",
+   "fond": "video",
+   "plans": [
+    {
+     "fichier": "medias/maquette.mp4",
+     "depart": 21.554,
+     "zoom": [
+      1,
+      1
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Et dites à ceux que vous aimez",
+     "y": 258,
+     "taille": 74,
+     "couleur": "blanc",
+     "ombre": true,
+     "debut": "@et",
+     "largeur": 1010
+    },
+    {
+     "type": "mot",
+     "texte": "OÙ IL EST.",
+     "y": 440,
+     "hauteur": 140,
+     "couleur": "jaune",
+     "ombre": true,
+     "debut": "@ou-0.12",
+     "entree": "frappe"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "sans_habillage": true,
+   "pause": 0.15
+  },
+  {
+   "sous_titre": "Et vos bornes, vous savez où elles sont ?",
+   "fond": "video",
+   "plans": [
+    {
+     "fichier": "medias/maquette.mp4",
+     "depart": 24.354,
+     "zoom": [
+      1,
+      1
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "ligne",
+     "texte": "Et vos bornes,",
+     "y": 258,
+     "taille": 96,
+     "couleur": "blanc",
+     "ombre": true,
+     "debut": "@et",
+     "largeur": 1010
+    },
+    {
+     "type": "mot",
+     "texte": "OÙ SONT-ELLES ?",
+     "y": 440,
+     "hauteur": 124,
+     "couleur": "jaune",
+     "ombre": true,
+     "debut": "@savez-0.1",
+     "entree": "frappe"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "sans_habillage": true,
+   "pause": 0.2
+  },
+  {
+   "sous_titre": "Géomètre Topo : écrivez-nous sur WhatsApp.",
+   "fond": "video",
+   "plans": [
+    {
+     "fichier": "medias/maquette.mp4",
+     "depart": 26.46,
+     "zoom": [
+      1,
+      1
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "mot",
+     "texte": "GÉOMÈTRE TOPO",
+     "y": 356,
+     "hauteur": 116,
+     "couleur": "blanc",
+     "ombre": true,
+     "debut": "@geometre-0.09",
+     "entree": "frappe"
+    },
+    {
+     "type": "bandeau",
+     "texte": "WHATSAPP",
+     "y": 530,
+     "largeur": 620,
+     "fond": "vert",
+     "couleur": "blanc",
+     "debut": "@whatsapp-0.1"
+    },
+    {
+     "type": "bandeau",
+     "texte": "+237 697 813 446",
+     "y": 676,
+     "largeur": 780,
+     "fond": "jaune",
+     "couleur": "nuit",
+     "debut": "@whatsapp+0.3"
+    },
+    {
+     "type": "logo",
+     "y": 1660,
+     "largeur": 330,
+     "fond": "blanc",
+     "debut": "@topo"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "sans_habillage": true,
+   "pause": 0.25
+  }
+ ]
+}
