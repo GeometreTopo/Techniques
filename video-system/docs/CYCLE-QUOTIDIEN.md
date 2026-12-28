@@ -102,7 +102,8 @@ Une vidéo refusée se corrige. Si la correction n'aboutit pas dans la nuit, on 
 |---|---|
 | Limite d'usage de Claude atteinte | Le cycle s'arrête là et reprend au suivant. L'avance du calendrier (viser 7 jours) évite les jours vides |
 | Voix trop longue ou modèle absent | `pere-age` (Chatterbox), puis la réserve |
-| Canva refuse (quota gratuit de dessins atteint le 24 décembre 2026) | Qwen-Image, `--style fige` (`docs/IMAGES-IA.md`, 10 à 14 min par planche, sans quota), les personnages déjà faits, ou un style sans personnage |
+| Canva refuse | Le 26 décembre, le dessin passait et seule la création de page était refusée : poser l'image dans notre page de travail puis l'exporter (`marque/personnages/SOURCE.md`, « Pour la 022 »). Si le dessin lui-même est refusé : les personnages déjà faits, ou Qwen-Image, `--style fige` (10 à 35 min par planche, poses parfois différentes) |
+| Calcul Blender long (Maquette, GTA) | Le lancer d'abord, image par image, puis travailler à côté : il reprend où il s'est arrêté (`projets/022-…/NOTES.md`) |
 | Buffer ou Meta refuse | Envoyer au propriétaire la vidéo, la couverture et le texte, avec l'heure à laquelle publier à la main ; le dire clairement |
 | Jeton Meta mort (code 190), compte Buffer déconnecté | Le signaler tout de suite : lui seul peut le refaire |
 

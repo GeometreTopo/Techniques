@@ -18,6 +18,7 @@
 | 020 | 29 déc. | Terrain pas clair ? Appelez le géomètre : même en brousse, il fait le tour, bornes au bon endroit et superficie exacte | GTA | F (percutante) | programmée, **validée par lui** le 25 décembre |
 | 009 | 30 déc. | Un titre foncier peut être retiré | Dossier | la sienne | programmée |
 | 021 | 31 déc. | Le papier signé du chef est utile, mais il ne permet aucune vente : « Respectez le chef. Demandez le titre. » | Figé | E | programmée |
+| 022 | 1er janv. 2027 | Le jour de l'An, une famille range un seul papier et dit à tous où il est. | Maquette + Figé | E | programmée |
 | 010 | 2 janv. 2027 | La clause d'inaliénabilité : lire le certificat avant de payer | Dessin animé | la sienne | programmée |
 | 011 | 4 janv. | L'immatriculation directe, étape par étape | Guide | la sienne | programmée |
 | 012 | 6 janv. | L'argent ne suffit pas : il faut de bons conseils | Drone | grand-père | programmée |

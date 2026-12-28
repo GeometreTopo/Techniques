@@ -1,0 +1,27 @@
+[
+ {
+  "date": "2026-12-28T15:14:26+01:00",
+  "reseau": "facebook",
+  "type": "reel",
+  "etat": "SCHEDULED",
+  "video_id": "1243661181347073",
+  "lien": "https://www.facebook.com/reel/1243661181347073/",
+  "heure": "2027-01-01T18:00:00+01:00",
+  "empreinte": "9b46991a23a4bda2",
+  "fichier": "sortie/022-qui-sait-ou-est-le-papier-du-terrain/publication-meta.mp4"
+ },
+ {
+  "date": "2026-12-28T15:16:20+01:00",
+  "reseau": "instagram",
+  "etat": "PROGRAMME_BUFFER",
+  "buffer": "6b326eed9805f48aad2c838c",
+  "heure": "2027-01-01T18:00:00+01:00"
+ },
+ {
+  "date": "2026-12-28T15:16:20+01:00",
+  "reseau": "tiktok",
+  "etat": "PROGRAMME_BUFFER",
+  "buffer": "6b326f17b92eeac1a489a995",
+  "heure": "2027-01-01T18:00:00+01:00"
+ }
+]

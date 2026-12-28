@@ -35,7 +35,7 @@ class Film:
         s.table = M.vide("table basse", (-1.2, 1.35, M.SOL)); [M.bloc(d, q, c, 0.03, parent=s.table) for d, q, c in (((1.12, 0.74, 0.07), (0, 0, 0.32), "#B8743C"), *(((0.07, 0.07, 0.32), (x, y, 0), "#8A522D") for x in (-0.46, 0.46) for y in (-0.28, 0.28)))]
         s.cof = M.vide("coffret", (0, 0, 0.39)); s.cof.parent = s.table; L, l, h, e = 0.86, 0.5, 0.26, 0.04
         [M.bloc(d, q, "#D9A066", 0.008, parent=s.cof) for d, q in (((L, l, e), (0, 0, 0)), ((L, e, h), (0, -l / 2, 0)), ((L, e, h), (0, l / 2, 0)), ((e, l, h), (-L / 2, 0, 0)), ((e, l, h), (L / 2, 0, 0)))]
-        s.cofcouv = M.vide("couvercle du coffret", (0, l / 2, h)); s.cofcouv.parent = s.cof; M.bloc((L + 0.05, l + 0.05, 0.05), (0, -l / 2, 0), "#C88C50", 0.012, parent=s.cofcouv); M.bloc((0.34, 0.14, 0.012), (0, -l / 2, 0.05), "#FFC93C", 0.004, parent=s.cofcouv); s.chemise = M.bloc((0.72, 0.05, 0.40), (0, 0.02, 0.05), "#D7263D", 0.01, parent=s.cof); M.bloc((0.52, 0.02, 0.15), (0, -l / 2 - 0.025, 0.055), "#FFC93C", 0.006, parent=s.cof); M.mot("PAPIERS", 0.105, (0, -l / 2 - 0.045, 0.13), s.cof, "#16315F")
+        s.cofcouv = M.vide("couvercle du coffret", (0, l / 2, h)); s.cofcouv.parent = s.cof; M.bloc((L + 0.05, l + 0.05, 0.05), (0, -l / 2, 0), "#C88C50", 0.012, parent=s.cofcouv); M.bloc((0.34, 0.14, 0.012), (0, -l / 2, 0.05), "#FFC93C", 0.004, parent=s.cofcouv); s.chemise = M.bloc((0.72, 0.05, 0.40), (0, 0.02, 0.05), "#D7263D", 0.01, parent=s.cof); q = M.feuille_image(os.path.join(P, "medias", "etiquette.png"), 0.74, 0.214, "étiquette", 0.0, 0.12); q.parent = s.cof; q.location = (0, -l / 2 - 0.024, 0.03)
 
     def coeur(s, coul):
         V = [(0.017 * 16 * math.sin(a) ** 3, 0.017 * (13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a))) for a in np.linspace(0, 2 * math.pi, 44, endpoint=False)]
@@ -52,7 +52,7 @@ class Film:
         """(arrivée, position, visée, focale, ouverture, durée du vol, hauteur ajoutée au milieu) ; entre deux vols, elle avance encore un peu."""
         p, v, a = W(2, "matelas"), W(3, "valise"), W(4, "l'armoire"); d, q = W(5, "duplicatum"), W(6, "perdu"); m = W(7, "place")
         s.st = [(0.0, (-0.55, -9.3, 8.1), (-0.8, 1.6, 0.8), 42, 0.5, 0, 0), (1.25, (-0.75, -6.7, 5.9), (-0.92, 1.5, 0.92), 42, 0.42, 1.25, 0), (T(2) - 0.2, (-0.92, -5.0, 4.6), (-1.02, 1.4, 0.98), 42, 0.35, T(2) - 1.2, 0), (p + 0.05, (0.35, -0.6, 4.5), (-1.35, 5.15, 0.85), 40, 0.32, 0.85, 0.5), (v + 0.05, (0.75, -0.9, 4.1), (1.02, 4.95, 0.75), 42, 0.32, 0.75, 0.25), (a - 0.05, (0.9, -0.3, 4.3), (1.62, 6.2, 1.75), 40, 0.32, 0.8, 0.1),
-                (W(5, "foncier"), (1.40, -4.3, 3.9), (1.45, 1.5, 1.25), 46, 0.32, 1.25, 1.6), (d + 1.2, (1.45, -4.0, 3.2), (1.45, 0.56, 1.71), 43, 0.40, 1.6, 0), (q + 1.75, (11.6, -11.0, 4.7), (12.5, 1.4, 2.25), 42, 0.45, 1.65, 3.2), (T(7) - 0.15, (12.4, -9.6, 4.3), (12.5, 1.4, 2.35), 42, 0.45, T(7) - q - 1.9, 0),
+                (W(5, "foncier"), (1.40, -4.3, 3.9), (1.45, 1.5, 1.25), 46, 0.32, 1.25, 1.6), (d + 1.2, (1.45, -4.0, 3.2), (1.45, 0.56, 1.36), 43, 0.40, 1.6, 0), (q + 1.75, (11.6, -11.0, 4.7), (12.5, 1.4, 2.25), 42, 0.45, 1.65, 3.2), (T(7) - 0.15, (12.4, -9.6, 4.3), (12.5, 1.4, 2.35), 42, 0.45, T(7) - q - 1.9, 0),
                 (T(7) + 1.55, (-0.75, -6.4, 5.0), (-0.98, 1.5, 1.0), 40, 0.4, 1.7, 3.6), (T(9) - 0.2, (-0.80, -4.7, 3.95), (-0.95, 1.5, 1.02), 40, 0.35, T(9) - T(7) - 1.75, 0), (T(9) + 1.7, (1.2, -21.2, 19.8), (0.0, 1.3, 0.0), 41, 0.8, 1.9, 0.5), (K["total"] + 0.2, (0.2, -22.2, 20.8), (0.0, 1.3, 0.0), 41, 0.8, K["total"] - T(9) - 1.5, 0)]
 
     def camera(s, t):
@@ -81,8 +81,8 @@ class Film:
     def objets(s, t):
         S, D = s.S, s.D; q = W(6, "perdu"); fin = T(9)
         # le toit s'ouvre comme le couvercle d'une boîte, puis se referme à la fin
-        u = part(t, -0.75, 1.75); f = part(t, W(10, "whatsapp") - 0.55, 0.95); a, h = (mel(24, 78, sort(u)), 15 * u ** 3) if f == 0 else (0, 9 * (1 - f) ** 2.2); r = S["toit"]; charn = Vector((0, 7.45, 1.98)); b = Vector((0, 2.85, 1.98)) - charn; w = math.radians(-a)
-        r.location = charn + Vector((0, b.y * math.cos(w) - 0.0, b.y * math.sin(w))) + Vector((0, 2.5 * u ** 3 if f == 0 else 0, h)); r.rotation_euler = (w, 0, 0); cacher(r, 1.2 < t < W(10, "whatsapp") - 0.55)
+        u = part(t, -0.42, 1.75); f = part(t, W(10, "whatsapp") - 0.55, 0.95); a, h = (mel(24, 78, sort(u)), 15 * u ** 3) if f == 0 else (0, 9 * (1 - f) ** 2.2); r = S["toit"]; charn = Vector((0, 7.45, 1.98)); b = Vector((0, 2.85, 1.98)) - charn; w = math.radians(-a)
+        r.location = charn + Vector((0, b.y * math.cos(w) - 0.0, b.y * math.sin(w))) + Vector((0, 2.5 * u ** 3 if f == 0 else 0, h)); r.rotation_euler = (w, 0, 0); cacher(r, 1.36 < t < W(10, "whatsapp") - 0.55)
         # le matelas, la valise, les cartons
         m = W(2, "matelas"); u = rebond(part(t, m - 0.12, 0.42)) - sort(part(t, m + 1.15, 0.35)); S["matelas"].rotation_euler = (0, math.radians(-40 * u), 0); v = W(3, "valise"); u = rebond(part(t, v - 0.08, 0.40), 2.4); S["rabat"].rotation_euler = (math.radians(-112 * u), 0, 0)
         for i, o in enumerate(S["habits"]):

@@ -168,7 +168,7 @@ class Reel:
             L = self.lecteur(p["fichier"]); w0, h0 = L.w0, L.h0
             tc = max(0.0, p.get("depart", 0.0) + tp * p.get("vitesse", 1.0))      # tp < 0 : avant le début de la scène (fondu)
             if p.get("gel") is not None: tc = min(tc, p["gel"])
-            pos = min(tc * L.fps, L.n - 1); i0 = int(pos); fr = pos - i0
+            pos = min(tc * L.fps, L.n - 1); i0 = int(pos + 0.02); fr = pos - i0            # + 0,02 : un instant arrondi ne retombe pas sur l'image d'avant (saccade)
             ims = [(L.image(i0), 1.0)]
             if fr > 0.08 and p.get("vitesse", 1.0) < 0.95 and i0 + 1 < L.n: ims.append((L.image(i0 + 1), fr))   # fondu d'images (ralenti)
         else:

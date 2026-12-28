@@ -47,7 +47,7 @@
    {
     "type": "mot",
     "texte": "LE PAPIER",
-    "y": 420,
+    "y": 434,
     "hauteur": 136,
     "couleur": "jaune",
     "ombre": true,
@@ -57,7 +57,7 @@
    {
     "type": "mot",
     "texte": "DU TERRAIN ?",
-    "y": 588,
+    "y": 604,
     "hauteur": 126,
     "couleur": "blanc",
     "ombre": true,
@@ -256,7 +256,7 @@
      "type": "ligne",
      "texte": "Il n'existe qu'un duplicatum.",
      "y": 258,
-     "taille": 78,
+     "taille": 70,
      "couleur": "blanc",
      "ombre": true,
      "debut": "@il",
@@ -275,13 +275,12 @@
     },
     {
      "type": "loi",
-     "y": 1372,
+     "y": 1300,
      "largeur": 900,
      "taille": 42,
      "reference": "Décret n° 76/165 du 27 avril 1976",
      "article": "Art. 38",
      "citation": "Ce *duplicatum unique*, est nominatif",
-     "note": "Nominatif : au nom du propriétaire.",
      "debut": "@seul+0.35",
      "surligne": "@nom"
     }
@@ -317,7 +316,7 @@
      "entree": "frappe",
      "choc": 14,
      "sortie": {
-      "debut": "@il-0.1",
+      "debut": "@un-0.2",
       "type": "haut"
      }
     },
@@ -328,8 +327,8 @@
      "taille": 43,
      "reference": "Décret n° 76/165, modifié en 2005",
      "article": "Art. 43",
-     "citation": "En cas de perte du duplicatum […], le Conservateur Foncier ne peut en délivrer un nouveau qu'*au vu d'une ordonnance du président du tribunal civil* […]",
-     "debut": "@il-0.02",
+     "citation": "En cas de perte du duplicatum […], le Conservateur Foncier ne peut en délivrer un nouveau *qu'au vu d'une ordonnance du président du tribunal civil* […]",
+     "debut": "@un-0.1",
      "surligne": "@ordonnance"
     }
    ],
@@ -356,11 +355,12 @@
      "type": "ligne",
      "texte": "Commencez bien l'année :",
      "y": 258,
-     "taille": 86,
+     "taille": 76,
      "couleur": "blanc",
      "ombre": true,
      "debut": "@commencez",
-     "largeur": 1010
+     "largeur": 1010,
+     "reste": true
     },
     {
      "type": "mot",
@@ -369,8 +369,9 @@
      "hauteur": 140,
      "couleur": "jaune",
      "ombre": true,
-     "debut": "@place-0.12",
-     "entree": "frappe"
+     "debut": "@donnezlui+0.12",
+     "entree": "frappe",
+     "reste": true
     }
    ],
    "transition": "coupe",
@@ -396,11 +397,12 @@
      "type": "ligne",
      "texte": "Et dites à ceux que vous aimez",
      "y": 258,
-     "taille": 74,
+     "taille": 58,
      "couleur": "blanc",
      "ombre": true,
      "debut": "@et",
-     "largeur": 1010
+     "largeur": 1030,
+     "reste": true
     },
     {
      "type": "mot",
@@ -410,7 +412,8 @@
      "couleur": "jaune",
      "ombre": true,
      "debut": "@ou-0.12",
-     "entree": "frappe"
+     "entree": "frappe",
+     "reste": true
     }
    ],
    "transition": "coupe",

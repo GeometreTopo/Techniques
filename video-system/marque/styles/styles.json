@@ -8,7 +8,7 @@
   "description": "Des personnages découpés, avec un contour blanc. Ils sont immobiles, mais on les déplace, on change leur pose, ils entrent, marchent et se parlent.",
   "pourquoi": "Un visage attire l'œil avant tout le reste, et la situation se comprend même sans le son.",
   "pour": "Scènes de vie, dialogues, erreurs à éviter, humour : vendeur, notaire, famille, voisin…",
-  "a_savoir": "Chaque nouveau personnage se dessine une seule fois. Prêts : le géomètre (8 poses), le grand-père, la petite-fille, la voisine, le chef du village.",
+  "a_savoir": "Chaque nouveau personnage se dessine une seule fois. Prêts : le géomètre (8 poses), le grand-père, la grand-mère, la petite-fille, la voisine, le chef du village, le vendeur, le notaire.",
   "moteur": "élément `fige`, dossiers `marque/personnages/` ; docs/STORYBOARD.md, « Personnages figés »"
  },
  {
@@ -98,14 +98,14 @@
  {
   "cle": "maquette",
   "nom": "Maquette",
-  "modele": "013",
+  "modele": "022",
   "image": 1.6,
-  "accroche": "Tout s'emboîte sous les yeux",
-  "description": "Un plateau en 3D aux couleurs pâles, où les pièces se posent et se relient toutes seules.",
-  "pourquoi": "Il montre comment les choses dépendent les unes des autres.",
-  "pour": "Expliquer un système, les étapes d'un projet, un partage de terrain.",
-  "a_savoir": "En observation : vous avez dit que ce n'était « pas encore ça ».",
-  "moteur": "plugin Lemo-Opuscar (Isometric Infographic), seulement à sa demande ; projets/013-lemo-iso-argent-conseils/film"
+  "accroche": "Une maison de poupée s'ouvre sous les yeux",
+  "description": "Une maison, un tribunal, un terrain en modèle réduit, filmés d'une seule prise. Le toit s'ouvre comme un couvercle, les personnages de papier y vivent la scène, la caméra passe d'une pièce à l'autre.",
+  "pourquoi": "On regarde dedans par curiosité, puis on suit un objet d'une pièce à l'autre : toute une histoire sans une seule coupe.",
+  "pour": "Histoires de famille, papiers, succession, voisinage ; montrer un lieu, un trajet, les étapes d'une démarche.",
+  "a_savoir": "Environ une heure et demie de calcul pour 30 secondes. La maison meublée, le tribunal, la famille et les quatre bornes sont prêts. Le plateau de la 013, « pas encore ça », est abandonné.",
+  "moteur": "Blender, textes posés par notre moteur ; modèle et méthode : projets/022-qui-sait-ou-est-le-papier-du-terrain/NOTES.md"
  },
  {
   "cle": "epure",

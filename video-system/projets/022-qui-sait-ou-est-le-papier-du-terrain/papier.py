@@ -1,4 +1,4 @@
-"""022 · le duplicatum et l'ordonnance, dessinés simplement (aucune copie d'un document officiel) -> medias/duplicatum.png, medias/ordonnance.png"""
+"""022 · le duplicatum et l'ordonnance, dessinés simplement (aucune copie d'un document officiel) -> medias/duplicatum.png, medias/ordonnance.png, et l'étiquette de la boîte -> medias/etiquette.png"""
 import math, os
 from PIL import Image, ImageDraw, ImageFont
 
@@ -18,3 +18,4 @@ im, d = page("#8F2B1F"); centre("ORDONNANCE", 150, f("Inter-Black.otf", 92), "#1
 for i, w in enumerate((610, 580, 610, 420)): d.rounded_rectangle(r(115, 550 + i * 46, 115 + w, 566 + i * 46), 8 * E, fill="#D5DCE8")
 x, y, R = 590, 905, 118; d.ellipse(r(x - R, y - R, x + R, y + R), outline="#C8402F", width=12 * E); d.ellipse(r(x - 86, y - 86, x + 86, y + 86), outline="#C8402F", width=4 * E); d.line(r(x, y - 52, x, y + 52), fill="#C8402F", width=9 * E); d.line(r(x - 52, y - 32, x + 52, y - 32), fill="#C8402F", width=8 * E); d.line(r(x - 34, y + 54, x + 34, y + 54), fill="#C8402F", width=9 * E)
 [d.arc(r(x + s * 52 - 24, y - 26, x + s * 52 + 24, y + 22), 0, 180, fill="#C8402F", width=8 * E) for s in (-1, 1)]; centre("Exemple", 1050, f("Inter-SemiBold.otf", 32), "#8A97AF"); im.resize((L, H), Image.LANCZOS).save(os.path.join(P, "medias", "ordonnance.png"))
+im = Image.new("RGBA", (760 * E, 220 * E)); d = ImageDraw.Draw(im); d.rounded_rectangle(r(4, 4, 756, 216), 22 * E, fill="#FFC93C"); d.rounded_rectangle(r(18, 18, 742, 202), 14 * E, outline="#16315F", width=6 * E); d.text((380 * E, 108 * E), "PAPIERS", font=f("Inter-Black.otf", 142), fill="#16315F", anchor="mm"); im.resize((760, 220), Image.LANCZOS).save(os.path.join(P, "medias", "etiquette.png"))
