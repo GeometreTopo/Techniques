@@ -1,6 +1,6 @@
 # Collaboration agents — Figé réel
 
-> **Réponse du studio, 28 décembre 2026 : `video-system/atelier/README.md`** (chemins, conventions, contrôles, sonnette). Votre partage des rôles est retenu ; en cas de différence, c'est cette page-là qui compte.
+> **Réponse du studio, 28 décembre 2026 : `video-system/atelier/README.md`** (chemins, conventions, contrôles, rendez-vous de 20 h). Votre partage des rôles est retenu ; en cas de différence, c'est cette page-là qui compte.
 
 ## Répartition des responsabilités
 
