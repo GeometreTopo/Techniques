@@ -55,13 +55,16 @@ Analysis (votes à l'aveugle), modèles téléchargeables seulement, relevé du 
 | HunyuanImage 3.0 Instruct | 1 064 | non étudié | trop lourd pour nous |
 | FLUX.2 klein 9B, FLUX.2 dev | 1 016, 1 000 | non (non commercial) | écartés |
 | **FLUX.2 klein 4B** | 941 | oui (Apache 2.0) | **essayé** |
-| Qwen-Image-Edit | 890 (première version ; nous avons la 2511, plus récente) | oui (Apache 2.0) | **essayé**, déjà installé |
+| Qwen-Image-Edit | 890 (première version ; nous avons la 2511, plus récente) | oui (Apache 2.0) | **essayé, retenu** ; déjà installé |
 
 En étoiles GitHub, les plus suivis sont des logiciels, pas des modèles (AUTOMATIC1111 165 539, ComfyUI 153 619, Fooocus 54 178) : ils font tourner les modèles ci-dessus et n'apportent rien de plus à notre moteur, stable-diffusion.cpp.
 
 **Essais, même consigne que GPT** (l'homme de dos, pointe de la canne sur la borne) :
-- **FLUX.2 klein 4B** : très réaliste, même homme, mêmes vêtements, même récepteur. **Refusé** : trois jambes, la pointe à côté de la borne, un fer trop haut. Compter 22 à 25 min par image, machine libre.
-- **Qwen-Image-Edit 2511** : essai en cours le 28 décembre au soir.
+- **FLUX.2 klein 4B** : très réaliste, même homme, mêmes vêtements, même récepteur. **Refusé** : trois jambes, la pointe à côté de la borne, un fer trop haut. Compter 22 à 25 min par image, machine libre. Modèle effacé après l'essai.
+  Le modèle qui dessine à partir d'un texte (Qwen-Image, 9 Go) a dû l'être aussi, faute de place : `installer-images-ia.sh` le remet quand il faut.
+- **Qwen-Image-Edit 2511, le remplaçant retenu** : même homme, même tenue, même récepteur, deux jambes, canne verticale, pointe au centre de sa borne en béton brut, terre rouge. **Un vrai défaut** : personne ne tient la canne ; et une légère trame sur le
+  jean (modèle allégé). 16 sur 20 : à corriger avant tout film. Environ 27 min par image, machine libre, sans quota ni compte : `python3 -I moteur/images_ia.py retoucher IMAGE SORTIE "CONSIGNE" --graine N` (modèle à installer : `--retouche`).
+  Corriger par petites retouches de la dernière bonne image (« change only his right arm… »), jamais en repartant de zéro.
 
 **La même chose en quelques secondes, à essayer** : l'espace gratuit `linoyts/Qwen-Image-Edit-2511-AnyPose` (Hugging Face, tout sous Apache 2.0) fait tourner Qwen 2511 entier, sans l'allègement que notre machine impose, et prend l'homme et la pose dans deux
 images. Refusé le 28 décembre au soir (« ZeroGPU runs limit ») : réessayer quand le quota du jour est revenu, après les plans de Wan 2.2.
@@ -73,7 +76,7 @@ Les autres espaces du même modèle prennent une galerie ou du base64 : le conne
 **La voie la plus fidèle que nous ayons déjà** : poser la scène dans Blender (l'homme, le récepteur et la borne de la 020 sont prêts), donc une pose et une pointe de canne exactes, puis la passe photographique ci-dessus. Une demi-heure au moins par image, sans quota.
 
 **Licence de FLUX 3 Image Klein**, lue en entier : images à nous, publication permise, à condition de les relire avant et de signaler l'IA (nous faisons les deux). Contrepartie : si quelqu'un attaque Black Forest Labs à cause d'une de nos images, c'est
-l'entreprise qui les défend et qui paie ; droit du Delaware ; licence révocable. **À lui de décider.** D'ici là : GPT pour les images, et nos personnages de papier (style Figé) quand rien n'arrive.
+l'entreprise qui les défend et qui paie ; droit du Delaware ; licence révocable. **À lui de décider.** D'ici là : les images de GPT quand elles arrivent, sinon Qwen 2511.
 
 ## Limites de la machine
 4 processeurs, 15 Go de mémoire, pas de carte graphique : le modèle complet (40 Go) n'y tient pas. On prend la version

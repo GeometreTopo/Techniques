@@ -65,7 +65,8 @@ Demande du propriétaire, 25 décembre 2026 : « tout ce qui sera planifié doit
    **Commander d'avance, chaque dimanche** : GPT doit toujours avoir **deux semaines de travail** devant lui (sa demande du 28 décembre : « pour qu'il ne chôme pas […] tout doit être détaillé »). Une demande par film qui gagne à montrer une vraie
    scène, livrable la veille au soir de sa nuit de création, quatre images par soir au plus ; chaque image décrite en entier (caméra, cadre, personnages, objets, lieu, lumière, mouvement), sur le modèle de `atelier/demandes/007-vendu-deux-fois.json`.
    Puis `python3 moteur/atelier.py programme` et `python3 moteur/test_atelier.py`. Les images de GPT qui n'ont pas passé GitHub sont dans le Drive. Les images de GPT sont animées avec Wan 2.2
-   (`docs/VIDEO-IA.md`) et montées par `moteur/reel.py`. Rien n'est arrivé la nuit de la création : prendre la vidéo suivante du calendrier.
+   (`docs/VIDEO-IA.md`) et montées par `moteur/reel.py`. **Rien n'est arrivé la veille** : faire les images nous-mêmes avec Qwen 2511 (`docs/IMAGES-IA.md`, « Remplacer GPT »), 27 min chacune, en tâche de fond dès la fin du cycle précédent et jamais en même temps que
+   VoxCPM2 (mémoire) ; elles se notent avec `atelier/FIDELITE.md` comme celles de GPT. Pas prêtes à temps : prendre la vidéo suivante du calendrier.
 2. **Relire chaque fait de la fiche** dans son texte, et chercher si une loi l'a changé depuis le 25 décembre. Un fait douteux : on retire la phrase, ou la vidéo. Un fait nouveau entre d'abord dans `faits.json`, avec son texte dans `textes/`.
 3. **Vidéos filmées** (`"film"`) : « je t'enverrai souvent des vidéos filmées à partir de caméras ou pas » (25 décembre). Ses vidéos arrivent dans la conversation ou dans son Drive, quand il veut : les regarder, choisir le jour du
    calendrier qui leur va le mieux et l'avancer s'il le faut, sans le lui demander. Rien deux jours avant une sortie : employer `"repli"`, sans le relancer plus d'une fois.
