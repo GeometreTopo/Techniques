@@ -29,5 +29,12 @@
   "reseau": "instagram",
   "etat": "DEJA_SUR_LE_COMPTE",
   "lien": "https://www.instagram.com/reel/DhdbVYBIUKF/"
+ },
+ {
+  "date": "2026-12-28T16:02:30+01:00",
+  "reseau": "instagram-story",
+  "etat": "PROGRAMME_BUFFER",
+  "buffer": "6b327a06648b3eea779e5f35",
+  "heure": "2026-12-29T08:00:00+01:00"
  }
 ]

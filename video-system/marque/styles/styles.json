@@ -170,13 +170,13 @@
   {
     "cle": "fige-reel",
     "nom": "Figé réel",
-    "modele": "Photographies photoréalistes générées avec ChatGPT ImageGen",
+    "modele": "première vidéo le 7 janvier",
     "image": 1.0,
-    "accroche": "Le vrai terrain, en images réalistes",
+    "accroche": "Comme une photo, une scène par image",
     "description": "Une succession de photographies réalistes du géomètre, de ses instruments et de situations foncières camerounaises. Chaque plan est fixe ou animé avec retenue au montage ; l’identité du personnage et le matériel restent cohérents d’une scène à l’autre.",
     "pourquoi": "Le spectateur reconnaît le métier dans un univers documentaire crédible, proche du terrain et des situations qu’il rencontre.",
     "pour": "Levés GNSS, bornage, implantation, lotissement, cadastre, immatriculation foncière, conseils et sensibilisation.",
     "a_savoir": "Images générées avec ChatGPT ImageGen à partir de références validées. Garder le même géomètre : homme africain, casquette noire, polo gris clair, gilet jaune fluorescent à bandes réfléchissantes grises, jean bleu et chaussures de sécurité. Respecter le GNSS Hi-Target blanc/jaune/gris, la canne et le contrôleur. Ne pas présenter les images synthétiques comme des photos de chantiers réels.",
-    "moteur": "ChatGPT ImageGen pour les images ; génération vidéo/rushes avec le modèle disponible ; montage dans le moteur GéomètreTopo. Ressources : video-system/marque/styles/fige-reel/."
+    "moteur": "ChatGPT ImageGen pour les images ; mouvement par Wan 2.2 (docs/VIDEO-IA.md) ; montage par le fond `video` (moteur/reel.py). Commande des images : atelier/README.md."
   }
 ]

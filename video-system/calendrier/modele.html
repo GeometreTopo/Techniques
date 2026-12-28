@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calendrier des vidéos</title>
-<meta name="claude:search" content="Calendrier éditorial de trois mois : une vidéo par jour, chaque jour représenté par l'image de son style. On touche un jour pour lire son message, sa mise en scène, ce qu'il faut filmer et la citation du texte officiel qui le prouve. Mosaïque ou liste, filtre par thème, par style ou par jour de tournage, liste de tournage à copier. Autres noms : planning de publication, content calendar.">
+<meta name="claude:search" content="Calendrier éditorial de trois mois : quatre vidéos nouvelles par semaine, chacune représentée par l'image de son style. On touche un jour pour lire son message, sa mise en scène, ce qu'il faut filmer et la citation du texte officiel qui le prouve. Mosaïque ou liste, filtre par thème, par style ou par jour de tournage, liste de tournage à copier. Autres noms : planning de publication, content calendar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@1&family=Inter+Tight:wght@400;600;800&display=swap">
@@ -119,7 +119,8 @@ dialog::backdrop{background:rgb(20 10 5/.6)}
   <div class="tete">
     <div>
       <h1>Calendrier <i>des vidéos</i></h1>
-      <p>Une vidéo par jour, du 25 décembre au 31 mars, à 18&nbsp;h, heure du Cameroun (7&nbsp;h le samedi). Touchez un jour pour voir sa fiche.</p>
+      <p>Depuis janvier, quatre vidéos nouvelles par semaine. L'heure change d'une vidéo et d'un réseau à l'autre (10&nbsp;h, 12&nbsp;h&nbsp;30, 18&nbsp;h, 21&nbsp;h, heure du Cameroun) pour trouver celle de votre public. Touchez un jour pour voir sa fiche.</p>
+      <p id="fin" hidden></p>
       <dl class="compte" id="compte"></dl>
     </div>
     <button class="suite" id="suite" type="button"></button>
@@ -129,7 +130,7 @@ dialog::backdrop{background:rgb(20 10 5/.6)}
 <main class="bande" id="plan">
   <div class="outils">
     <div class="groupe" id="vue"><button type="button" data-v="mosaique">Mosaïque</button><button type="button" data-v="liste">Liste</button></div>
-    <select id="choix" aria-label="Quels jours montrer"></select>
+    <select id="choix" aria-label="Quelles vidéos montrer"></select>
   </div>
   <p class="cle"><span><span class="rond"><svg viewBox="0 0 24 24"><path d="M3 7h11v10H3zM14 11l7-4v10l-7-4"/></svg></span>vos images</span><span><span class="rond fait"><svg viewBox="0 0 24 24"><path d="M5 13l5 5L20 6"/></svg></span>déjà programmée</span><span><span class="img"><i></i><i></i><i></i></span>plusieurs styles dans la même vidéo</span><span id="nombre" role="status"></span></p>
   <div id="mois"></div>
@@ -138,7 +139,7 @@ dialog::backdrop{background:rgb(20 10 5/.6)}
 <section class="bande doux" id="tournage">
   <header>
     <h2>Ce que <i>vous filmez</i></h2>
-    <p>Des plans courts, au téléphone tenu droit : appareil, mains, borne, sol, jamais de visage ni de document de client. Déposez-les dans votre Drive, dossier «&nbsp;Geometre topo&nbsp;», deux jours avant la sortie. Rien n'est arrivé&nbsp;? La vidéo sort quand même, avec la solution prévue dans sa fiche.</p>
+    <p>Des plans courts, au téléphone tenu droit : appareil, mains, borne, sol, jamais de visage ni de document de client. Déposez-les dans votre Drive, dossier «&nbsp;Geometre topo&nbsp;», une semaine avant la sortie si possible. Rien n'est arrivé&nbsp;? La vidéo sort quand même, avec la solution prévue dans sa fiche.</p>
     <p><button class="simple" id="copier" type="button">Copier la liste de tournage</button></p>
   </header>
   <ul class="colonnes" id="prises"></ul>
@@ -146,8 +147,8 @@ dialog::backdrop{background:rgb(20 10 5/.6)}
 
 <section class="bande" id="styles">
   <header>
-    <h2>Quatorze styles, <i>un autre chaque jour</i></h2>
-    <p>Le style principal n'est jamais celui de la veille. Le nombre dit combien de vidéos emploient ce style d'ici au 31 mars. Touchez un style pour voir ses jours.</p>
+    <h2>Quinze styles, <i>jamais deux fois de suite</i></h2>
+    <p>Le style principal n'est jamais celui de la vidéo précédente. Le nombre dit combien de vidéos emploient ce style d'ici au 31 mars. Touchez un style pour voir ses vidéos.</p>
   </header>
   <ul class="colonnes" id="barres"></ul>
 </section>
@@ -165,7 +166,8 @@ dialog::backdrop{background:rgb(20 10 5/.6)}
     <h2>Comment le calendrier <i>se suit</i></h2>
   </header>
   <ol class="colonnes">
-    <li><b>Chaque nuit à 3&nbsp;h.</b> La fiche du prochain jour libre est ouverte, le texte officiel est relu, la vidéo est produite, contrôlée, puis programmée sur Facebook, Instagram et TikTok.</li>
+    <li><b>Mardi, mercredi, samedi et dimanche à 3&nbsp;h.</b> La fiche de la prochaine vidéo est ouverte, le texte officiel est relu, la vidéo est produite, contrôlée, puis programmée sur Facebook, Instagram et TikTok.</li>
+    <li><b>Une vidéo décolle&nbsp;?</b> La suivante attend sur ce réseau, puis tout reprend quand les vues retombent.</li>
     <li><b>L'actualité passe devant.</b> Une loi nouvelle ou une affaire publique peut prendre un jour. La vidéo prévue recule, elle n'est pas perdue.</li>
     <li><b>Les pages que vous suivez donnent la question.</b> Le Notaire et Wilev Surveys montrent ce que les gens demandent. La réponse vient du texte, avec notre regard de géomètre.</li>
     <li><b>Le style GTA commence trois jours avant.</b> C'est le plus long à calculer. Les autres se font dans la nuit.</li>
@@ -188,32 +190,34 @@ const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", 
 const THEMES = {acheter: "Acheter", titre: "Titre foncier", bornage: "Bornage", voisins: "Voisins", construire: "Construire", interdit: "Zones interdites", famille: "Famille et héritage", metier: "Le métier", argent: "Impôts et frais"};
 const FORMATS = {motion: "Motion design", filmee: "Filmée à la caméra", mixte: "Vos images et du motion design"};
 const premier = d => d.getDate() === 1 ? "1er" : d.getDate(), dire = (d, sem = true) => `${sem ? SEM[d.getDay()] + " " : ""}${premier(d)} ${MOIS[d.getMonth()]}`, maj = s => s[0].toUpperCase() + s.slice(1);
-const heure = d => d.getDay() === 6 ? 7 : 18, image = e => `<span class="img">${e.image.map(c => `<i class="${c}"></i>`).join("")}</span>`;
+const sorties = e => Object.values(e.heures || {tous: e.d.getDay() === 6 ? "07:00" : "18:00"}), hdit = h => h.replace(/^0/, "").replace(":00", "\u00a0h").replace(":30", "\u00a0h\u00a030");
+const RESEAUX = {facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok"}, heure = e => new Set(sorties(e)).size === 1 ? hdit(sorties(e)[0]) : Object.entries(e.heures).map(([k, h]) => `${RESEAUX[k]} ${hdit(h)}`).join(", "), image = e => `<span class="img">${e.image.map(c => `<i class="${c}"></i>`).join("")}</span>`;
 const aFilmer = e => e.format !== "motion" && !/^Rien de nouveau/.test(e.film || ""), svg = p => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`, CAMERA = svg("M3 7h11v10H3zM14 11l7-4v10l-7-4"), COCHE = svg("M5 13l5 5L20 6");
 const memoire = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v) } catch { return null } };
 J.forEach((e, i) => { e.d = date(e.date); e.i = i });
-const maintenant = new Date(), prochaine = J.find(e => new Date(e.d.getFullYear(), e.d.getMonth(), e.d.getDate(), heure(e.d) + 1) > maintenant) || J[J.length - 1], nouvelles = J.filter(e => !e.projet || e.statut === "prevue");
+const maintenant = new Date(), prochaine = J.find(e => new Date(e.d.getFullYear(), e.d.getMonth(), e.d.getDate(), +sorties(e).sort().at(-1).slice(0, 2) + 1) > maintenant) || J[J.length - 1], nouvelles = J.filter(e => !e.projet || e.statut === "prevue");
 
-// en-tête
-$("#compte").innerHTML = [[J.length, "jours remplis"], [J.filter(aFilmer).length, "avec vos images"], [Object.keys(D.faits).length, "faits vérifiés"]].map(([n, t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join("");
-$("#suite").innerHTML = `${image(prochaine)}<span>Prochaine sortie : ${dire(prochaine.d)}, ${heure(prochaine.d)}&nbsp;h<b>${esc(prochaine.titre)}</b>${esc(prochaine.message)}<br><u>Voir la fiche</u></span>`;
+// en-tête ; un mois avant la fin, la page prévient aussi
+const reste = Math.ceil((J.at(-1).d - maintenant) / 864e5); if (reste <= 31) { $("#fin").hidden = false; $("#fin").innerHTML = `<b>Il reste ${Math.max(reste, 0)}\u00a0jours de calendrier.</b> La suite est à écrire.` }
+$("#compte").innerHTML = [[J.length, "vidéos"], [J.filter(aFilmer).length, "avec vos images"], [Object.keys(D.faits).length, "faits vérifiés"]].map(([n, t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join("");
+$("#suite").innerHTML = `${image(prochaine)}<span>Prochaine sortie : ${dire(prochaine.d)}, ${heure(prochaine)}<b>${esc(prochaine.titre)}</b>${esc(prochaine.message)}<br><u>Voir la fiche</u></span>`;
 $("#suite").onclick = () => ouvrir(prochaine.i);
 
 // mosaïque et liste : les derniers jours de décembre ouvrent la page de janvier
 const pages = new Map(); for (const e of J) { const m = Math.max(e.d.getFullYear() * 12 + e.d.getMonth(), 2027 * 12); pages.has(m) || pages.set(m, []); pages.get(m).push(e) }
-$("#mois").innerHTML = [...pages].map(([m, L]) => `<section><h2><i>${maj(MOIS[m % 12])}</i></h2><div class="sem" aria-hidden="true">${"LMMJVSD".split("").map(l => `<span>${l}</span>`).join("")}</div><div class="jours">${"<span class=vide></span>".repeat((L[0].d.getDay() + 6) % 7)}${L.map(e =>
-  `<button type="button" class="jour${e === prochaine ? " ici" : ""}" data-i="${e.i}">${image(e)}<span class="num">${e.d.getDate()}</span>${aFilmer(e) ? `<span class="rond">${CAMERA}</span>` : ""}${e.statut === "programmee" ? `<span class="rond fait">${COCHE}</span>` : ""}<span class="texte"><small>${maj(dire(e.d))}${e.fort ? " · " + esc(e.fort) : ""}</small><b>${esc(e.titre)}</b><small>${e.styles.map(esc).join(" + ")} · ${FORMATS[e.format].toLowerCase()}</small></span></button>`).join("")}</div></section>`).join("");
+$("#mois").innerHTML = [...pages].map(([m, L]) => `<section><h2><i>${maj(MOIS[m % 12])}</i></h2><div class="sem" aria-hidden="true">${"LMMJVSD".split("").map(l => `<span>${l}</span>`).join("")}</div><div class="jours">${"<span class=vide></span>".repeat((L[0].d.getDay() + 6) % 7)}${L.map((e, i) =>
+  `${"<span class=vide></span>".repeat(i && Math.round((e.d - L[i - 1].d) / 864e5) - 1)}<button type="button" class="jour${e === prochaine ? " ici" : ""}" data-i="${e.i}">${image(e)}<span class="num">${e.d.getDate()}</span>${aFilmer(e) ? `<span class="rond">${CAMERA}</span>` : ""}${e.statut === "programmee" ? `<span class="rond fait">${COCHE}</span>` : ""}<span class="texte"><small>${maj(dire(e.d))}${e.fort ? " · " + esc(e.fort) : ""}</small><b>${esc(e.titre)}</b><small>${e.styles.map(esc).join(" + ")} · ${FORMATS[e.format].toLowerCase()}</small></span></button>`).join("")}</div></section>`).join("");
 $("#mois").onclick = ev => { const b = ev.target.closest(".jour"); b && ouvrir(+b.dataset.i) };
 
 // filtre : « theme:voisins », « style:Figé », « film:1 »
 const F = {vue: memoire("vue") || "mosaique", choix: ""}, option = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
-$("#choix").innerHTML = option("", "Tous les jours") + option("film:1", "À filmer par vous") + option("film:", "Motion design") + `<optgroup label="Thème">${Object.entries(THEMES).map(([k, v]) => option("theme:" + k, v)).join("")}</optgroup><optgroup label="Style">${D.styles.map(s => option("style:" + s.nom, s.nom)).join("")}</optgroup>`;
+$("#choix").innerHTML = option("", "Toutes les vidéos") + option("film:1", "À filmer par vous") + option("film:", "Motion design") + `<optgroup label="Thème">${Object.entries(THEMES).map(([k, v]) => option("theme:" + k, v)).join("")}</optgroup><optgroup label="Style">${D.styles.map(s => option("style:" + s.nom, s.nom)).join("")}</optgroup>`;
 function filtrer() {
   const [k, v] = F.choix.split(":"); let n = 0;
   $("#mois").className = F.vue === "liste" ? "liste" : ""; $("#choix").value = F.choix;
   for (const b of $("#vue").children) b.setAttribute("aria-pressed", b.dataset.v === F.vue);
   for (const b of document.querySelectorAll(".jour")) { const e = J[b.dataset.i], oui = !k || (k === "film" ? aFilmer(e) === !!v : k === "theme" ? e.theme === v : e.styles.includes(v)); b.classList.toggle("non", !oui); n += oui }
-  $("#nombre").innerHTML = k ? `${n} jours sur ${J.length}.&nbsp;<button type="button">Tout revoir</button>` : "";
+  $("#nombre").innerHTML = k ? `${n} vidéos sur ${J.length}.&nbsp;<button type="button">Tout revoir</button>` : "";
 }
 $("#vue").onclick = ev => { const b = ev.target.closest("button"); if (b) { F.vue = b.dataset.v; memoire("vue", F.vue); filtrer() } };
 $("#choix").onchange = ev => { F.choix = ev.target.value; filtrer() };
@@ -225,7 +229,7 @@ let ouvert = 0; const bloc = (t, v, c = "") => v ? `<div class="${c}"><h3>${t}</
 function preuve(i) { const f = D.faits[i], nom = `${esc(f.source)}, ${esc(f.article)}`; return `<div class="preuve"><p>${esc(f.dit)}</p><blockquote>« ${esc(f.citation)} »</blockquote><small>${f.lien ? `<a href="${esc(f.lien)}" target="_blank" rel="noopener">${nom}</a>` : nom}</small></div>` }
 function ouvrir(i) {
   const e = J[ouvert = i], veille = new Date(e.d); veille.setDate(veille.getDate() - 2);
-  $("#quand").textContent = `${maj(dire(e.d))}, ${heure(e.d)}\u00a0h`; $("#avant").disabled = !i; $("#apres").disabled = i === J.length - 1;
+  $("#quand").textContent = `${maj(dire(e.d))}, ${heure(e)}`; $("#avant").disabled = !i; $("#apres").disabled = i === J.length - 1;
   $("#corps").innerHTML = `<div class="entete">${image(e)}<div><h2 class="titre">${esc(e.titre)}</h2><p>${e.styles.map(esc).join(" + ")}<br>${FORMATS[e.format]}<br>${THEMES[e.theme]}${e.fort ? "<br>" + esc(e.fort) : ""}</p></div></div>
     <p class="message">${esc(e.message)}</p>
     ${e.statut === "programmee" ? `<p>Vidéo prête, programmée sur Facebook, Instagram et TikTok.</p>` : ""}

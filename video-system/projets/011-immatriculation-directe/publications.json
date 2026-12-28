@@ -6,7 +6,7 @@
   "etat": "SCHEDULED",
   "video_id": "1058250210630799",
   "lien": "https://www.facebook.com/reel/1058250210630799/",
-  "heure": "2027-01-04T18:00:00+01:00",
+  "heure": "2027-01-04T21:00:00+01:00",
   "empreinte": "b77643d6fc785e4c",
   "fichier": "sortie/011-immatriculation-directe/publication-meta.mp4"
  },
@@ -15,6 +15,6 @@
   "reseau": "instagram",
   "etat": "PROGRAMME_BUFFER",
   "buffer": "6b2a58984922e6db93800575",
-  "heure": "2027-01-04T18:00:00+01:00"
+  "heure": "2027-01-04T10:00:00+01:00"
  }
 ]

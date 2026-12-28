@@ -10,7 +10,7 @@ Des personnages découpés, avec un contour blanc. Ils sont immobiles, mais on l
 
 - **Pourquoi le choisir** : Un visage attire l'œil avant tout le reste, et la situation se comprend même sans le son.
 - **Pour quels sujets** : Scènes de vie, dialogues, erreurs à éviter, humour : vendeur, notaire, famille, voisin…
-- **À savoir** : Chaque nouveau personnage se dessine une seule fois. Prêts : le géomètre (8 poses), le grand-père, la petite-fille, la voisine, le chef du village.
+- **À savoir** : Chaque nouveau personnage se dessine une seule fois. Prêts : le géomètre (8 poses), le grand-père, la grand-mère, la petite-fille, la voisine, le chef du village, le vendeur, le notaire.
 - Moteur : élément `fige`, dossiers `marque/personnages/` ; docs/STORYBOARD.md, « Personnages figés »
 
 ## 2. Carte
@@ -84,14 +84,14 @@ Vos images traitées comme au cinéma : ralentis, mots peints sur un mur ou plan
 - Moteur : `cinema.py`, `detourage.py`, Blender ; docs/CINEMA.md, projets/015-le-piege-bande-annonce/film.py
 
 ## 9. Maquette
-*Modèle : 013*
+*Modèle : 022*
 
-Un plateau en 3D aux couleurs pâles, où les pièces se posent et se relient toutes seules.
+Une maison, un tribunal, un terrain en modèle réduit, filmés d'une seule prise. Le toit s'ouvre comme un couvercle, les personnages de papier y vivent la scène, la caméra passe d'une pièce à l'autre.
 
-- **Pourquoi le choisir** : Il montre comment les choses dépendent les unes des autres.
-- **Pour quels sujets** : Expliquer un système, les étapes d'un projet, un partage de terrain.
-- **À savoir** : En observation : vous avez dit que ce n'était « pas encore ça ».
-- Moteur : plugin Lemo-Opuscar (Isometric Infographic), seulement à sa demande ; projets/013-lemo-iso-argent-conseils/film
+- **Pourquoi le choisir** : On regarde dedans par curiosité, puis on suit un objet d'une pièce à l'autre : toute une histoire sans une seule coupe.
+- **Pour quels sujets** : Histoires de famille, papiers, succession, voisinage ; montrer un lieu, un trajet, les étapes d'une démarche.
+- **À savoir** : Environ une heure et demie de calcul pour 30 secondes. La maison meublée, le tribunal, la famille et les quatre bornes sont prêts. Le plateau de la 013, « pas encore ça », est abandonné.
+- Moteur : Blender, textes posés par notre moteur ; modèle et méthode : projets/022-qui-sait-ou-est-le-papier-du-terrain/NOTES.md
 
 ## 10. Épuré
 *Modèle : 006 (votre montage)*
@@ -143,13 +143,12 @@ Un homme de dos fait le tour du terrain ; dans un coin, le carnet trace le plan 
 - **À savoir** : Images réalistes générées par IA : étiquette obligatoire sur les trois réseaux. Le quota vidéo gratuit est limité chaque jour.
 - Moteur : élément `carnet`, plans animés (`docs/VIDEO-IA.md`), borne et récepteur posés par `projets/019-le-tour-du-terrain-en-foret/borne.py`
 
-
 ## 15. Figé réel
-*Modèle : photographies photoréalistes générées avec ChatGPT ImageGen*
+*Modèle : première vidéo le 7 janvier*
 
 Une succession de photographies réalistes du géomètre, de ses instruments et de situations foncières camerounaises. Chaque plan est fixe ou animé avec retenue au montage ; l’identité du personnage et le matériel restent cohérents d’une scène à l’autre.
 
-- **Pourquoi le choisir** : le spectateur reconnaît le métier dans un univers documentaire crédible, proche du terrain.
-- **Pour quels sujets** : levés GNSS, bornage, implantation, lotissement, cadastre, immatriculation foncière et conseils.
-- **À savoir** : les images sont générées avec ChatGPT ImageGen à partir de références validées. Conserver le même géomètre (casquette noire, polo gris clair, gilet jaune à bandes grises, jean bleu, chaussures de sécurité) et le GNSS Hi-Target blanc/jaune/gris avec canne et contrôleur. Ne jamais présenter les images synthétiques comme des photos de chantiers réels.
-- **Moteur** : ChatGPT ImageGen pour les images, génération vidéo pour les rushes, puis montage dans le moteur GéomètreTopo.
+- **Pourquoi le choisir** : Le spectateur reconnaît le métier dans un univers documentaire crédible, proche du terrain et des situations qu’il rencontre.
+- **Pour quels sujets** : Levés GNSS, bornage, implantation, lotissement, cadastre, immatriculation foncière, conseils et sensibilisation.
+- **À savoir** : Images générées avec ChatGPT ImageGen à partir de références validées. Garder le même géomètre : homme africain, casquette noire, polo gris clair, gilet jaune fluorescent à bandes réfléchissantes grises, jean bleu et chaussures de sécurité. Respecter le GNSS Hi-Target blanc/jaune/gris, la canne et le contrôleur. Ne pas présenter les images synthétiques comme des photos de chantiers réels.
+- Moteur : ChatGPT ImageGen pour les images ; mouvement par Wan 2.2 (docs/VIDEO-IA.md) ; montage par le fond `video` (moteur/reel.py). Commande des images : atelier/README.md.

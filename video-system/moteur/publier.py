@@ -379,6 +379,27 @@ def noter(projet, entree):
     print(f"{entree['reseau']} : {entree['etat']} {entree.get('lien') or entree.get('conteneur', '')}")
 
 
+def heure_sortie(texte, sur_facebook):
+    quand = datetime.datetime.strptime(texte, "%Y-%m-%d %H:%M").replace(tzinfo=FUSEAU)
+    ecart = (quand - datetime.datetime.now(FUSEAU)).total_seconds()
+    if ecart >= 29 * 86400 or (sur_facebook and ecart <= 600):   # 10 min : contrainte de Facebook seul
+        raise ErreurMeta("l'heure doit être entre 10 min (Facebook) et 29 jours d'ici")
+    if ecart <= 0:                                  # rappel parti en retard : Instagram publie tout de suite
+        print(f"heure dépassée de {-ecart / 60:.0f} min : publication tout de suite", flush=True)
+    return quand
+
+
+def deplacer(projet, quand):
+    """Change l'heure d'une vidéo déjà programmée sur Facebook, relue chez Meta avant d'être notée."""
+    f, j = journal(projet); e = next((e for e in reversed(j) if e["reseau"] == "facebook" and e["etat"] == "SCHEDULED"), None)
+    if not e: raise ErreurMeta("aucune vidéo programmée sur Facebook pour ce projet")
+    graph("POST", e["video_id"], data={"scheduled_publish_time": str(int(quand.timestamp()))})
+    v = graph("GET", e["video_id"], params={"fields": "scheduled_publish_time,published"}); lu = v.get("scheduled_publish_time")
+    if v.get("published") or not lu or datetime.datetime.strptime(lu, "%Y-%m-%dT%H:%M:%S%z") != quand: raise ErreurMeta(f"heure inchangée chez Meta : {lu}")
+    e["heure"] = quand.isoformat(); json.dump(j, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"facebook : {os.path.basename(projet)} sortira le {quand:%d/%m/%Y à %H h %M}")
+
+
 def empreinte(fichier, texte):
     h = hashlib.sha256(texte.encode())
     with open(fichier, "rb") as fh:
@@ -392,12 +413,14 @@ def deja_publie(projet, reseau, emp):
 
 
 def en_retard():
-    """Projets en ligne sur Facebook depuis plus de 10 min et absents d'Instagram (rappel manqué : limite d'usage, session
-    arrêtée). Une publication annulée ou supprimée sur Facebook n'est pas rattrapée."""
+    """Projets en ligne sur Facebook depuis plus de 10 min et absents d'Instagram, une fois passée leur heure Instagram (chaque réseau a la
+    sienne, et une vidéo peut attendre : règle de l'élan). Une publication annulée ou supprimée sur Facebook n'est pas rattrapée."""
     limite = datetime.datetime.now(FUSEAU) - datetime.timedelta(minutes=10)
     for f in sorted(glob.glob(os.path.join(RACINE, "projets", "*", "publications.json"))):
         projet = os.path.dirname(f); j = journal(projet)[1]
         if any(e["reseau"] == "instagram" and e["etat"] in ("PUBLISHED", "DEJA_SUR_LE_COMPTE") for e in j): continue
+        ig = next((e["heure"] for e in reversed(j) if e["reseau"] == "instagram" and e.get("heure")), None)
+        if ig and datetime.datetime.fromisoformat(ig) >= limite: continue
         echues = [e for e in j if e["reseau"] == "facebook" and e.get("heure") and datetime.datetime.fromisoformat(e["heure"]) < limite]
         if not echues: continue
         try:
@@ -414,6 +437,7 @@ def main():
     ap.add_argument("--preparer", action="store_true", help="préparer la vidéo aux spécifications Meta, hors ligne")
     ap.add_argument("--essai", action="store_true", help="Facebook en brouillon, Instagram envoyé sans publication")
     ap.add_argument("--quand", help="« AAAA-MM-JJ HH:MM », heure du Cameroun")
+    ap.add_argument("--deplacer", action="store_true", help="Facebook : changer l'heure d'une vidéo déjà programmée (avec --quand)")
     ap.add_argument("--conteneur", help="publier sur Instagram une vidéo déjà envoyée (id du conteneur)")
     ap.add_argument("--reseaux", default="facebook,instagram")
     ap.add_argument("--video", help="vidéo source (défaut : sortie/<projet>/video.mp4, la pleine qualité)")
@@ -438,6 +462,7 @@ def main():
     projet = os.path.abspath(a.projet); reseaux = {r.strip() for r in a.reseaux.split(",") if r.strip()}
     nom = os.path.basename(projet.rstrip("/"))
     try:
+        if a.deplacer: return deplacer(projet, heure_sortie(a.quand, True))
         if a.conteneur:
             _, ig = comptes()
             pret = next((e for e in journal(projet)[1] if e.get("conteneur") == a.conteneur), {})
@@ -459,13 +484,7 @@ def main():
         if a.verifier:
             print("tout est prêt : rien n'a été envoyé"); return
         quand = None
-        if a.quand:
-            quand = datetime.datetime.strptime(a.quand, "%Y-%m-%d %H:%M").replace(tzinfo=FUSEAU)
-            ecart = (quand - datetime.datetime.now(FUSEAU)).total_seconds()
-            if ecart >= 29 * 86400 or ("facebook" in reseaux and ecart <= 600):   # 10 min : contrainte de Facebook seul
-                raise ErreurMeta("l'heure doit être entre 10 min (Facebook) et 29 jours d'ici")
-            if ecart <= 0:                                  # rappel parti en retard : Instagram publie tout de suite
-                print(f"heure dépassée de {-ecart / 60:.0f} min : publication tout de suite", flush=True)
+        if a.quand: quand = heure_sortie(a.quand, "facebook" in reseaux)
         emp = empreinte(fichier, texte)
         couverture = os.path.join(os.path.dirname(fichier), "couverture.jpg")
         if "facebook" in reseaux:

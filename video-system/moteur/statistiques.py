@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Statistiques des vidéos de la Page Facebook et du compte Instagram, lues chez Meta à chaque appel (rien n'est enregistré : dépôt public).
+"""Statistiques des vidéos de la Page Facebook et du compte Instagram, lues chez Meta à chaque appel. Seul le dernier compte de vues, public, est gardé (journal/vues.json).
 
     python3 moteur/statistiques.py               vidéos publiées depuis 30 jours, puis ce qui marche (durée, heure) depuis juillet 2026
     python3 moteur/statistiques.py --jours 7
+    python3 moteur/statistiques.py --elan        une vidéo est-elle en train de décoller ? Si oui, la suivante attend sur ce réseau (quelques lignes : à lancer à chaque cycle)
 
 « moy. » : secondes regardées en moyenne ; « à 3 s » et « à 10 s » : part des gens encore là (Facebook). TikTok : connecteur Composio, TIKTOK_LIST_VIDEOS."""
 import argparse, datetime, glob, json, os, statistics, sys
@@ -37,7 +38,7 @@ def facebook(v):
     try: s = {x["name"]: x["values"][0]["value"] for x in p.graph("GET", f"{v['id']}/video_insights").get("data", []) if x.get("values")}
     except p.ErreurMeta: s = {}
     ret = s.get("post_video_retention_graph") or {}; soc = s.get("post_video_social_actions") or {}
-    return {"reseau": "Facebook", "quand": v["quand"], "duree": v.get("length", 0), "vues": v.get("views", 0), "moy": s.get("post_video_avg_time_watched", 0) / 1000, "a3": ret.get("3"), "a10": ret.get("10"),
+    return {"id": v["id"], "reseau": "Facebook", "quand": v["quand"], "duree": v.get("length", 0), "vues": v.get("views", 0), "moy": s.get("post_video_avg_time_watched", 0) / 1000, "a3": ret.get("3"), "a10": ret.get("10"),
             "jaime": sum((s.get("post_video_likes_by_reaction_type") or {}).values()), "com": soc.get("COMMENT", 0), "part": soc.get("SHARE", 0), "titre": titre(v.get("description"))}
 
 
@@ -45,16 +46,36 @@ def instagram(m):
     if m.get("media_product_type") != "REELS": return None
     try: s = {x["name"]: x["values"][0]["value"] for x in p.graph("GET", f"{m['id']}/insights", params={"metric": METRIQUES_IG}).get("data", [])}
     except p.ErreurMeta: return None
-    return {"reseau": "Instagram", "quand": m["quand"], "duree": 0, "vues": s.get("views", 0), "moy": s.get("ig_reels_avg_watch_time", 0) / 1000, "a3": None, "a10": None,
+    return {"id": m["id"], "reseau": "Instagram", "quand": m["quand"], "duree": 0, "vues": s.get("views", 0), "moy": s.get("ig_reels_avg_watch_time", 0) / 1000, "a3": None, "a10": None,
             "jaime": s.get("likes", 0), "com": s.get("comments", 0), "part": s.get("shares", 0) + s.get("saved", 0), "titre": titre(m.get("caption"))}
 
 
+def elan(videos, avant, maintenant):
+    """[(vidéo, fois la médiane, vues par jour, décolle ?)] pour les sorties de moins de 7 jours. Décolle : 3 fois la médiane du réseau, et encore 10 % de vues en plus par jour."""
+    L = []
+    for x in videos:
+        age = (maintenant - x["quand"]).total_seconds() / 86400
+        autres = [y["vues"] for y in videos if y["reseau"] == x["reseau"] and y["id"] != x["id"] and maintenant - y["quand"] > datetime.timedelta(days=1)]
+        if not 0 < age <= 7 or len(autres) < 3: continue
+        quand, vues = avant.get(x["id"], (None, 0)); ecoule = (maintenant - datetime.datetime.fromisoformat(quand)).total_seconds() / 86400 if quand else age
+        if ecoule < 0.04 or not quand and age > 2: continue                      # relevé de moins d'une heure, ou aucun relevé d'une vidéo déjà ancienne : on ne juge pas
+        fois, jour = x["vues"] / max(statistics.median(autres), 1), (x["vues"] - vues) / ecoule
+        L.append((x, fois, jour, fois >= 3 and jour >= 0.1 * x["vues"]))
+    return sorted(L, key=lambda e: -e[1])
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("--jours", type=int, default=30); a = ap.parse_args()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("--jours", type=int, default=30); ap.add_argument("--elan", action="store_true"); a = ap.parse_args()
     page, ig = p.comptes()
     with ThreadPoolExecutor(8) as ex:
         fb = [x for x in ex.map(facebook, pages(f"{page}/videos", "id,created_time,length,views,description,published,privacy")) if x]
         rs = [x for x in ex.map(instagram, pages(f"{ig}/media", "id,caption,timestamp,media_product_type")) if x]
+    if a.elan:
+        ici, vues = datetime.datetime.now(p.FUSEAU), os.path.join(p.RACINE, "journal", "vues.json"); avant = json.load(open(vues, encoding="utf-8")) if os.path.exists(vues) else {}
+        recentes = [x for x in fb + rs if ici - x["quand"] < datetime.timedelta(days=45)]; L = elan(recentes, avant, ici)
+        for x, fois, jour, oui in L: print(f"{x['reseau']:9s} {x['quand']:%d/%m} {x['vues']:6d} vues, {fois:4.1f} × la médiane, {jour:+6.0f} par jour  {'DÉCOLLE' if oui else ''}  {x['titre'][:50]}")
+        for r in ("Facebook", "Instagram"): print(f"{r} :", "LAISSER VIVRE, la suivante attend (docs/CYCLE-QUOTIDIEN.md, « Règle de l'élan »)" if any(oui and x["reseau"] == r for x, _, _, oui in L) else "publier comme prévu")
+        json.dump({x["id"]: (ici.isoformat(timespec="minutes"), x["vues"]) for x in recentes}, open(vues, "w", encoding="utf-8"), indent=0); return
     limite = datetime.datetime.now(p.FUSEAU) - datetime.timedelta(days=a.jours); pc = lambda v: f"{v * 100:3.0f} %" if v is not None else "    –"
     print(f"\n{'date':12s} {'réseau':9s} {'durée':>5s} {'vues':>6s} {'moy.':>6s} {'à 3 s':>5s} {'à 10 s':>6s} {'♥':>4s} {'com':>3s} {'part':>4s}  titre")
     for x in sorted(fb + rs, key=lambda x: x["quand"], reverse=True):

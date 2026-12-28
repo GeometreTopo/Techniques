@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Après une programmation : note la vidéo partout d'un seul coup (projet, calendrier TikTok, historique, calendrier de trois mois).
 
-    python3 moteur/noter.py projets/019-le-tour-du-terrain-en-foret "2026-12-29 18:00" --video ID --instagram ID --tiktok ID \\
+    python3 moteur/noter.py projets/019-le-tour-du-terrain-en-foret 2027-01-05 --video ID --instagram ID --tiktok ID \\
         --texte texte-tiktok.txt --couverture 3000 --message "Le message en une phrase" --style Figé --voix E
 
+Heures : celles du calendrier, une par réseau (planning.py jour) ; « 2027-01-05 18:00 » les met toutes à 18 h.
 Identifiants : ceux de Buffer (Facebook est déjà noté par publier.py). L'ancienne vidéo TikTok du même jour passe à la fin du calendrier : la commande affiche
 sa publication Buffer et sa nouvelle date, à reporter dans Buffer AVANT de programmer la nouvelle (`--ancienne` : seulement l'afficher, sans rien écrire)."""
 import argparse, datetime as dt, json, os, re, sys
@@ -40,18 +41,18 @@ def deplacer(cal, date):
 
 
 def main(a):
-    quand = dt.datetime.strptime(a.quand, "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone(dt.timedelta(hours=1))); date = quand.date().isoformat(); pc = os.path.join(R, "tiktok/calendrier.json"); cal = json.loads(lire(pc))
-    vieille, libre = deplacer(cal, date); print(f"À déplacer dans Buffer : {vieille['buffer']} « {vieille['titre']} » -> brouillon le {libre}T18:00:00+01:00" if vieille else "Aucune ancienne vidéo TikTok ce jour-là")
+    from planning import PC, heures, noter
+    date, _, une = a.quand.partition(" "); jour = dt.date.fromisoformat(date); h = {r: une for r in ("facebook", "instagram", "tiktok")} if une else heures(date, json.loads(lire(PC))); iso = {r: f"{date}T{v}:00+01:00" for r, v in h.items()}; pc = os.path.join(R, "tiktok/calendrier.json"); cal = json.loads(lire(pc))
+    vieille, libre = deplacer(cal, date); print(f"À déplacer dans Buffer : {vieille['buffer']} « {vieille['titre']} » -> brouillon le {libre}T18:00:00+01:00" if vieille else "Aucune ancienne vidéo TikTok ce jour-là"); print("Heures :", ", ".join(f"{r} {v}" for r, v in iso.items()))
     if a.ancienne: return
     if not all((a.video, a.instagram, a.tiktok, a.texte, a.message, a.style, a.voix)): sys.exit("il manque --video, --instagram, --tiktok, --texte, --message, --style ou --voix")
-    nom = os.path.basename(os.path.normpath(a.projet)); numero = nom[:3]; ph = os.path.join(R, "journal/historique.md"); page = inserer(lire(ph), numero, quand.date(), f"{a.message} | {a.style} | {a.voix} | programmée")
-    pp = os.path.join(a.projet, "publications.json"); pub = json.loads(lire(pp)) if os.path.exists(pp) else []; note = dt.datetime.now(quand.tzinfo).isoformat(timespec="seconds")
-    pub += [{"date": note, "reseau": r, "etat": "PROGRAMME_BUFFER", "buffer": b, "heure": quand.isoformat()} for r, b in (("instagram", a.instagram), ("tiktok", a.tiktok))]
+    nom = os.path.basename(os.path.normpath(a.projet)); numero = nom[:3]; ph = os.path.join(R, "journal/historique.md"); page = inserer(lire(ph), numero, jour, f"{a.message} | {a.style} | {a.voix} | programmée")
+    pp = os.path.join(a.projet, "publications.json"); pub = json.loads(lire(pp)) if os.path.exists(pp) else []; note = dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).isoformat(timespec="seconds")
+    pub += [{"date": note, "reseau": r, "etat": "PROGRAMME_BUFFER", "buffer": b, "heure": iso[r]} for r, b in (("instagram", a.instagram), ("tiktok", a.tiktok))]
     if vieille: vieille["date"] = libre
-    texte = lire(a.texte).strip(); cal.append({"date": date, "heure": f"{quand:%H:%M}", "source": "projet", "projet": nom, "nom": nom, "titre": texte.split("\n")[0], "texte": texte, "video_buffer": a.video, "couverture_ms": a.couverture, "buffer": a.tiktok})
+    texte = lire(a.texte).strip(); cal.append({"date": date, "heure": h["tiktok"], "source": "projet", "projet": nom, "nom": nom, "titre": texte.split("\n")[0], "texte": texte, "video_buffer": a.video, "couverture_ms": a.couverture, "buffer": a.tiktok})
     for p, v in ((pp, pub), (pc, sorted(cal, key=lambda e: (e["date"], e["heure"])))): ecrire(p, json.dumps(v, ensure_ascii=False, indent=1))
-    from planning import noter
-    ecrire(ph, page); print("Calendrier de trois mois :", "jour noté" if noter(date, numero) else "ce jour n'y est pas"); print(f"{nom} : notée (projet, calendrier TikTok, historique) ; {len(cal)} vidéos TikTok, dernière le {max(e['date'] for e in cal)}")
+    ecrire(ph, page); print("Calendrier de trois mois :", "jour noté" if noter(date, numero, h) else "ce jour n'y est pas"); print(f"{nom} : notée (projet, calendrier TikTok, historique) ; {len(cal)} vidéos TikTok, dernière le {max(e['date'] for e in cal)}")
 
 
 if __name__ == "__main__" and len(sys.argv) > 1:
