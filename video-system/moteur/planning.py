@@ -92,8 +92,9 @@ def page(cal, faits, styles):
             with open(p, "wb") as f: f.write(webp(Image.open(src[0])))
         if os.path.exists(p):
             with open(p, "rb") as f: css["p-" + n] = f.read()
+    attente = lambda n: [{"facebook": "Facebook", "instagram": "Instagram", "tiktok": "TikTok"}[p["reseau"]] for f in glob.glob(os.path.join(R, "projets", f"{n}-*", "publications.json")) for p in json.loads(lire(f)) if p.get("etat") == "BROUILLON_BUFFER"]
     vus = {i for e in cal for i in e["faits"]}; cles = {s["nom"]: s["cle"] for s in styles.values()}
-    d = {"jours": [{**e, "heures": e.get("heures") or (heures(e["date"], cal) if e["statut"] == "prevue" else None), "image": ["p-" + e["projet"]] if "p-" + str(e.get("projet")) in css else ["s-" + cles[s] for s in e["styles"]]} for e in cal], "faits": {i: {k: f[k] for k in ("dit", "source", "article", "citation", "lien")} for i, f in faits.items() if i in vus},
+    d = {"jours": [{**e, "attente": attente(e["projet"]) if e.get("projet") else [], "heures": e.get("heures") or (heures(e["date"], cal) if e["statut"] == "prevue" else None), "image": ["p-" + e["projet"]] if "p-" + str(e.get("projet")) in css else ["s-" + cles[s] for s in e["styles"]]} for e in cal], "faits": {i: {k: f[k] for k in ("dit", "source", "article", "citation", "lien")} for i, f in faits.items() if i in vus},
          "styles": [{k: s[k] for k in ("cle", "nom", "accroche")} for s in styles.values()]}
     h = lire(os.path.join(D, "modele.html")).replace("/*IMAGES*/", "\n".join(f".{k}{{background-image:url(data:image/webp;base64,{base64.b64encode(b).decode()})}}" for k, b in css.items()))
     h = h.replace("/*DONNEES*/", json.dumps(d, ensure_ascii=False).replace("<", "\\u003c")); s = os.path.join(R, "sortie/calendrier"); os.makedirs(s, exist_ok=True); s = os.path.join(s, "calendrier.html")
