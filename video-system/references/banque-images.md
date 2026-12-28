@@ -11,6 +11,8 @@ Dernière lecture : **24 décembre 2026**, 3 vidéos et 86 photos.
 2. Trier sur vignettes : `fields: files(name,thumbnailLink)`, remplacer `=s220` par `=s900`, `curl` dans le scratchpad, une planche par 24 photos.
 3. `GOOGLEDRIVE_DOWNLOAD_FILE` donne une adresse temporaire (1 h) : `curl` dans le scratchpad, puis `moteur/medias.py preparer` (recadrage 9:16, sans GPS).
 
+**Deux Drive sont reliés à Composio depuis le 28 décembre 2026** : chaque appel demande maintenant `account` (l'erreur en donne la liste). Le dossier « Geometre topo » est dans l'ancien compte ; celui de l'entreprise n'en a pas encore.
+
 **Limites** : ne lire que le dossier de l'entreprise. « Doc perso » ne s'ouvre pas. Les cours en vidéo qu'on lui a partagés (photo, image de marque) ne lui appartiennent pas : jamais
 dans nos films. Aucun identifiant de fichier, aucune adresse et aucun nom de client dans ce dépôt, qui est public. Les originaux n'y entrent pas.
 
