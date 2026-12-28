@@ -1,9 +1,9 @@
-# Banque d'images : le Google Drive du propriétaire
+# Banque d'images : le Google Drive et les albums du propriétaire
 
 Relié par Composio, vérifié le 24 décembre 2026 à sa demande (« Connecte-toi à mon Drive pour que tu aies davantage de vidéos à utiliser »).
 **À relire à chaque cycle** (`docs/CYCLE-QUOTIDIEN.md`, étape 2) : les fichiers ajoutés depuis la date ci-dessous sont des images fraîches, à employer en premier.
 
-Dernière lecture : **24 décembre 2026**, 3 vidéos et 86 photos.
+Dernière lecture du Drive : **28 décembre 2026**, 3 vidéos et 86 photos, rien de nouveau depuis le 24. Deux **albums Google Photos** reçus le 28 décembre : 56 fichiers, inventaire plus bas.
 
 ## Lire et télécharger
 1. `COMPOSIO_MULTI_EXECUTE_TOOL`, `GOOGLEDRIVE_FIND_FILE` : `q` = `name = 'Geometre topo' and mimeType = 'application/vnd.google-apps.folder'`, puis `'<ID du dossier>' in parents and
@@ -38,6 +38,38 @@ VIDEO1 est vide : le propriétaire a peut-être commencé un envoi qui n'a pas a
 | `20260313_111017`, `111029` | fouille et poteau en béton | construction, « avant de couler » |
 | `20260329_181510`, `181536` | bloc de béton tenu à la main, pied d'arbre et ciment au sol | borne, repère |
 | `20260117_120111`, `20260428_1401xx`, `20260501_144529`, `20260329_1815xx` | canne dans les herbes, brousse, bananiers | terrain difficile, limite introuvable |
+
+## Albums reçus le 28 décembre 2026 (téléphone, 1920 × 1080 et 1080 × 1920)
+Adresses et identifiants hors de ce dépôt : elles sont dans la conversation. Pour retélécharger, ouvrir l'album, puis lire l'adresse de chaque fichier. « Employé » : à ne pas reprendre en premier.
+
+**Premier album (septembre à novembre, 22 fichiers)**
+| N° | Ce qu'on voit | Emploi |
+|---|---|---|
+| 01, 04, 05 | mur et borne à tête rouge puis la parcelle ; parcelle et collines ; piquet, ruban et borne près des bananiers | employés (024) |
+| 02 (33 s), 03 en double | marche le long de la limite jusqu'à la borne | employés (023, 025) |
+| 08, 12, 22 | piste rouge (0 à 4 s) ; collines ; grand chantier | employés (028) |
+| 09 | pierre blanche à côté d'une chaussure | employé (025) |
+| 11, 13 | canne posée sur la borne (0 à 0,3 s) ; canne et flaque | **libres** |
+| 20, 21 | grand chantier de bâtiment | éviter : gilet d'une autre entreprise, camion à son nom, voiture |
+| 06, 07, 10, 14 à 19 | capture d'écran WhatsApp ; un autre homme qui vend un terrain (prix, papiers) ; visage ; plans avec des noms ; écran de carnet | **jamais** |
+
+**Second album (mi-septembre, 34 fichiers)**
+| N° | Ce qu'on voit | Emploi |
+|---|---|---|
+| 02 | borne seule sur sa motte, à plus d'un pas du mur | **le meilleur plan** ; employé (026, 025) |
+| 13 | photo, canne sur la borne | employée (026) |
+| 18 | puits, maison, récepteur à la fenêtre | employé (027) |
+| 19 | voiture, récepteur, borne au sol | employé recadré (028) : **la plaque se lit** |
+| 21 (28 s) | récepteur devant les bananiers ; son sans parole | employé (028), et son des six films |
+| 05 | parcelle verte | **libre** |
+| 22, 26, 27 | borne près d'une flaque ; borne et carnet | **libres** |
+| 30, 31 | borne que l'on plante à la houe | **gardées pour le 30 janvier** (« Planter une borne ») |
+| 03 (19 s) | filmé couché, ombres | difficile |
+| 28, 32 | déjà publiées (24 septembre et 12 octobre) | **jamais une seconde fois** |
+| 10 à 12, 33, 34 | station totale, homme au prisme : visages | recadrer sur l'appareil, sinon jamais |
+| 04, 16, 20 | doubles | — |
+
+Déjà publiés, parmi ses envois plus anciens : `20261023_132504`, `20261110_155209`, `20261110_155220`. Encore libres : `20261023_135652` (mur et trépied, 15 s), `20260731_162825` (parcelle, fleurs rouges).
 
 ## À ne jamais montrer
 - Dossiers techniques, plans et calques (`20260305_143432`, `20260329_1753xx`, `20260329_1941xx`, `20260423_*`, `20260708_102212`) : noms, coordonnées, cachets.

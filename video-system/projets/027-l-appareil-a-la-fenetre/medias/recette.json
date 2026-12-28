@@ -1,0 +1,30 @@
+{
+ "note": "Rushes filmés par le propriétaire au téléphone (albums envoyés le 28 décembre 2026 et Drive), jamais publiés. Originaux non versionnés. Aucun visage. Préparer : python3 -I moteur/medias.py preparer projets/027-l-appareil-a-la-fenetre --sources DOSSIER",
+ "etalonnage": "eq=contrast=1.04:saturation=1.12:gamma=1.38",
+ "crf": 24,
+ "son": [
+  "album2-21.mp4",
+  9.0,
+  27.0
+ ],
+ "plans": {
+  "fenetre": {
+   "source": "album2-18.mp4",
+   "debut": 3.85,
+   "fin": 4.65,
+   "vitesse": 0.29
+  },
+  "maison": {
+   "source": "album2-18.mp4",
+   "debut": 4.75,
+   "fin": 6.0,
+   "etalonnage": "eq=contrast=1.04:saturation=1.12:gamma=1.15"
+  },
+  "puits": {
+   "source": "album2-18.mp4",
+   "debut": 7.3,
+   "fin": 9.5,
+   "etalonnage": "eq=contrast=1.02:saturation=1.18:gamma=1.75"
+  }
+ }
+}

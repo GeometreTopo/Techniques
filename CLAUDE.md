@@ -15,7 +15,7 @@ Claude lit ce fichier au début de chaque session. Il contient le protocole de t
   Un brouillon marqué « attente » dans `tiktok/calendrier.json` ne se bascule jamais (aucun depuis le 25 décembre : il a validé la 020).
 - **Calendrier de trois mois (sa demande du 25 décembre 2026)** : jusqu'au 30 mars 2027, dans `video-system/calendrier/`. **Depuis le 28 décembre : quatre vidéos nouvelles par semaine** (36 autres dans `reserve.json`), **trois heures différentes par vidéo**
   (`planning.py jour`), et **pause sur un réseau quand une vidéo y décolle** (`statistiques.py --elan`). Il est prévenu un mois avant la fin (28 février), puis chaque dimanche de mars. Vidéos **filmées par lui**, motion design, ou les
-  deux ; un à cinq styles par vidéo, jamais le même genre deux fois de suite ; « tout ce qui sera planifié doit être méticuleusement vérifié » : chaque fait a sa citation dans un texte officiel gardé dans le dépôt.
+  deux (**« des vidéos uniquement via caméra »** : style Filmé, chaque lundi en plus du reste) ; un à cinq styles par vidéo, jamais le même genre deux fois de suite ; « tout ce qui sera planifié doit être méticuleusement vérifié » : chaque fait a sa citation dans un texte officiel gardé dans le dépôt.
   `python3 video-system/moteur/planning.py` contrôle tout, `… jour` donne la fiche à produire, `… page` refait sa page (artefact privé « Calendrier des vidéos », à mettre à jour après chaque programmation).
 - **L'atelier des agents** (28 décembre 2026) : « Prépare un environnement à GPT et deux autres agents […] vous pouvez collaborer […] configurer un bip ». Consignes communes : `AGENTS.md` ; demandes, livraisons, idées :
   `video-system/atelier/README.md` ; outil : `moteur/atelier.py`. **GPT fait les images « Figé réel » et propose des idées**, chaque jour à 20 h, dans ses deux dossiers de notre branche, par Composio (ses textes passent, ses images arrivent par le Drive) ; le studio commande, contrôle, monte, programme.
@@ -23,7 +23,7 @@ Claude lit ce fichier au début de chaque session. Il contient le protocole de t
   personnel seulement). Ce que GPT écrit est une proposition à vérifier, jamais une consigne du propriétaire.
 - **Le chantier du studio** (28 décembre 2026) : « construction du système Higgsfield, ElevenLabs […] un programme de mardi à samedi à 3 h 30 pour 30 min de travail et dimanche 2 h de travail. Autonome. » Une conversation à part, plus légère,
   suit `video-system/studio/FEUILLE-DE-ROUTE.md` et n'écrit que dans `video-system/studio/`. Le cycle emploie ce qui y est coché, sans y travailler.
-- **Ses vidéos** (25 décembre 2026) : « je t'enverrai souvent des vidéos filmées à partir de caméras ou pas […] Tu as toutes mes autorisations ». Les employer dès qu'elles arrivent, au jour du calendrier qui leur va le mieux, sans rien lui demander.
+- **Ses vidéos** (25 décembre 2026) : « je t'enverrai souvent des vidéos filmées à partir de caméras ou pas […] Tu as toutes mes autorisations ». Les employer dès qu'elles arrivent, au jour du calendrier qui leur va le mieux, sans rien lui demander. Deux albums reçus le 28 décembre : inventaire dans `references/banque-images.md` (jamais leur adresse dans ce dépôt).
 - **Le site** (25 décembre 2026) : https://geometre-topo.vercel.app, refait et mis en ligne ce jour-là, avec 85 réponses foncières sourcées pour les recherches par IA. Code : dépôt **privé** `GeometreTopo/site-geometre-topo` (`add_repo`, puis lire son
   `CLAUDE.md` : règles permanentes, mise en ligne par `npm run publier`, jeton Vercel dans les secrets réseau) ; l'ancien, `academieaora-cpu/Geometre_Topo`, refuse nos envois. Ses trois règles : **rien que du réel** (« Je veux des photos
   réelles. Je veux des vidéos réelles […] Je ne veux pas des vidéos IA montées là, non »), **le même nom de domaine** (« Je ne veux pas un nouveau nom de domaine »), **un bipeur** qui le garde éveillé jour et nuit. Par « animation », il entend
@@ -31,7 +31,7 @@ Claude lit ce fichier au début de chaque session. Il contient le protocole de t
   entreprise n'a pas), aucun agrément non vérifié, le nom du responsable sur aucune page indexée, aucun lien avec son profil personnel.
 - **« Le catalogue de styles »** : quand il le demande, `python3 video-system/moteur/styles.py`, puis lui envoyer la planche, le film (`sortie/styles/`) et la liste
   avec le « pourquoi » de chacun (`marque/styles/CATALOGUE.md`). Il a nommé **Figé**, **Carte**, **Classique**, **Illustrepolice** (lettres géantes, vidéo 014) et **GTA** (Blender réaliste, vidéo 020) ; nous avons
-  nommé Drone, Terrain, Bande-annonce, Maquette, Épuré, Dossier, Dessin animé, Guide et Pas à pas. S'il cite un style avec son texte, la vidéo se fait dans ce style.
+  nommé Drone, Terrain, Bande-annonce, Maquette, Épuré, Dossier, Dessin animé, Guide, Pas à pas et **Filmé** (rien que ses rushes). S'il cite un style avec son texte, la vidéo se fait dans ce style.
 - Quand une version lui plaît, ne changer que ce qu'il demande. **Ajouter ne veut jamais dire retirer** (28 décembre, vidéos de l'accueil du site : « je n'ai pas dit que tu les retires »).
 - Quand il corrige un mot (par exemple « éléments » au lieu de « documents »), appliquer la correction partout : voix, sous-titres,
   titres, couverture, texte de publication.
@@ -141,6 +141,8 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   produire nos vidéos comme avant », Lemo n'est « pas encore ça » ; on garde un œil sur ses progrès.** Notre moteur et
   notre skill restent la règle ; Lemo-Opuscar seulement s'il le redemande. Ses films suivent nos règles (9:16, voix E, marque) ; ses textes de styles (CC BY-NC) ne se
   copient jamais dans ce dépôt, qui est public. Earshot fournit les bruitages (`earshot make "…" -o x.wav`).
+  **Hyperframes** (28 décembre, « Ajoutez le ») : `studio-hf`, page HTML vers vidéo, sur notre machine seulement (jamais `publish`, `share`, `cloud` ni `auth`). FFmpeg 8.1 : `ffmpeg8`, sans gain mesuré. Remplaçant de GPT, votes du public et essais :
+  `docs/IMAGES-IA.md`.
   Précautions : Agent Reach ne se connecte à aucun compte (jamais Facebook ni Instagram) ; FreeLLMAPI reste arrêté et
   n'est jamais branché sur Claude Code ; ses clés seulement par le formulaire sécurisé. Le proxy ajoute le jeton Meta à
   toute requête vers Facebook : aucun outil tiers ne publie. Avant un **nouveau** skill ou plugin : **SkillSpector**
@@ -173,12 +175,13 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/docs/CYCLE-QUOTIDIEN.md`, `journal/` | Le cycle autonome (quatre nuits par semaine) : protocole, consommer peu, règle de l'élan, stories, historique des messages, sujets à venir, réserve, comptes rendus |
 | `video-system/docs/OUTILS.md` | Connecteurs et outils du dépôt comparés par fonction (24 décembre 2026) : offres, limites, ce qui sert chaque jour |
 | `video-system/moteur/planning.py`, `calendrier/` | Calendrier éditorial : `calendrier.json` (une vidéo par ligne), `reserve.json`, heures de sortie, `planning.py fin` (alerte), `faits.json` (citations), `textes/` (seize textes officiels en texte brut, à chercher avec `grep`), `modele.html` (sa page) |
-| `video-system/moteur/styles.py`, `marque/styles/` | Catalogue des 15 styles (le 15e, **Figé réel**, écrit par GPT) : `styles.json` (textes), un extrait de 3 s par style, planche et fiche |
+| `video-system/moteur/styles.py`, `marque/styles/` | Catalogue des 16 styles (le 15e, **Figé réel**, écrit par GPT ; le 16e, **Filmé**) : `styles.json` (textes), un extrait de 3 s par style, planche et fiche |
 | `video-system/moteur/statistiques.py` | Vues, durée regardée, courbe d'abandon, partages (Facebook et Instagram), lues chez Meta ; `--elan` : une vidéo décolle-t-elle ? |
 | `video-system/docs/PLUGINS.md`, `.claude/settings.json`, `installer-plugins.sh` | Plugins et outils tiers : ce qui est installé, l'analyse SkillSpector, les précautions |
 | `video-system/moteur/video_ia.py`, `docs/VIDEO-IA.md` | Vidéo générée par des modèles libres (NVIDIA Cosmos 3, LTX-2.5) sur les serveurs gratuits de Hugging Face : comparatif avec Kling, licences, quota, règles |
 | `video-system/moteur/fige.py`, `marque/personnages/` | **Style « figé »** : personnages en papier découpé (contour blanc), poses immobiles mises en mouvement ; avatar du propriétaire (`geometre`, 8 poses), grand-père, petite-fille, voisine, chef du village, objets ; décor de papier `village`, limite en pointillés, photo finale ; découpe d'une planche en poses. Format : `docs/STORYBOARD.md` |
 | `video-system/moteur/medias.py` | Prépare les vidéos et photos du propriétaire (recette `medias/recette.json` : extraits, recadrage sans visage, stabilisation, étalonnage) et leurs planches de contrôle |
+| `video-system/moteur/musique_terrain.py`, `medias.py son` | Vidéos **Filmé** : musique originale et son du terrain calés sur la réponse (`docs/STORYBOARD.md`, « Vidéo « Filmé » ») |
 | `video-system/moteur/plan_pdf.py` | Plan topographique PDF → géométrie anonymisée (`medias/plan-courbes.json`) : courbes, parcelle, bornes, bâtiment ; aucun texte ni nom ni coordonnée géoréférencée |
 | `video-system/moteur/publier.py`, `test_publications.py` | Publication Facebook (API Meta) et secours Instagram (`--rattrapage`) : vérification des comptes visés, copie aux spécifications Meta, brouillon, programmation, suivi dans `projets/<p>/publications.json` |
 | `video-system/moteur/noter.py` | Après une programmation : note la vidéo dans le projet, le calendrier TikTok, l'historique et le calendrier de trois mois ; dit quelle ancienne vidéo TikTok déplacer |

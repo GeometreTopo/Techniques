@@ -95,6 +95,8 @@ session, ni de la limite d'usage de Claude qui a fait manquer l'Instagram de la 
 - **Offre gratuite de Buffer** (lue le 21 décembre 2026) : 3 comptes reliés et **10 publications programmées par compte**, sans
   limite de durée. Au-delà, `saveToDraft: true` garde tout (vidéo, texte, date) ; on bascule quand une place se libère :
   `edit_post` avec `saveToDraft: false`, `mode: customScheduled` et la même date.
+- **Facebook au-delà de 30 jours** : Meta refuse, Buffer accepte (canal de la Page, `metadata.facebook.type: reel`). Employé pour les 024 et 027 (1er et 8 février). `publications.json` : `"reseau": "facebook"`, `"buffer"`, sans `video_id` ;
+  le rattrapage Instagram ne s'occupe que des vidéos publiées par Meta. `upload_asset` veut la taille **exacte** du fichier, à l'octet près.
 - **Autorisations** (vérifié le 22 décembre 2026 dans le journal de la session) : les 45 demandes reçues par le propriétaire
   venaient de `create_post` (34) et `edit_post` (11), réglés sur « Always ask » dans son connecteur. Envois et lectures passent
   sans demande. Une règle `permissions.allow` dans `.claude/settings.json` n'y change rien (documentation de Claude Code,

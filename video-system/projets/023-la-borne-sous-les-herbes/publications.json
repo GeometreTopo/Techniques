@@ -1,0 +1,27 @@
+[
+ {
+  "date": "2026-12-28T23:57:10+01:00",
+  "reseau": "facebook",
+  "type": "reel",
+  "etat": "SCHEDULED",
+  "video_id": "1186672034118754",
+  "lien": "https://www.facebook.com/reel/1186672034118754/",
+  "heure": "2027-01-03T18:00:00+01:00",
+  "empreinte": "391847abf604cbc4",
+  "fichier": "sortie/023-la-borne-sous-les-herbes/publication-meta.mp4"
+ },
+ {
+  "date": "2026-12-29T00:01:27+01:00",
+  "reseau": "instagram",
+  "etat": "BROUILLON_BUFFER",
+  "buffer": "6b32e9dcb998d6803b05e69c",
+  "heure": "2027-01-03T21:00:00+01:00"
+ },
+ {
+  "date": "2026-12-29T00:01:27+01:00",
+  "reseau": "tiktok",
+  "etat": "PROGRAMME_BUFFER",
+  "buffer": "6b32e9ff5a6ad1030a0319c3",
+  "heure": "2027-01-03T10:00:00+01:00"
+ }
+]

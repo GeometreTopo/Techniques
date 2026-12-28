@@ -90,6 +90,18 @@ est la plus naturelle ; avec `fondu`, la scène suivante joue déjà pendant le 
 (mode `sol`) se posent en pixels de l'image du plan en cours (`"image": [x, y]`, `"quad"`) et suivent son zoom : les poser sur
 une photo ou un arrêt sur image (`gel`), pas sur une vidéo qui bouge.
 
+### Vidéo « Filmé » (vidéos 023 à 028, 28 décembre 2026)
+Sa demande : « des vidéos uniquement via caméra, filmées par un homme ». Rien que ses images, 13 à 17 s, une question dès la première image, **la réponse montrée par la caméra**, son texte en `legende`, le son du terrain et une petite musique
+originale. Ni voix, ni image créée par IA : pas d'étiquette « contenu IA » (`publier.py --sans-ia`, Buffer `isAiGenerated: false`). Modèle : `projets/026-ce-mur-n-est-pas-la-limite/`.
+```bash
+python3 -I moteur/medias.py preparer projets/<p> --sources DOSSIER    # recette.json ; « glisse » : le cadre passe du mur à la borne sans couper ; « etalonnage » par plan
+python3 -I moteur/medias.py son projets/<p> --sources DOSSIER         # « son » : [rush, début, fin], un passage sans aucune parole -> audio/terrain.mp3
+~/lemo-opuscar/.venv/bin/python moteur/musique_terrain.py projets/<p> # audio/mixage.mp3, calée sur « revele » (seconde de la réponse) et sur les coupes
+```
+- Avant de choisir un rush : le comparer **à l'œil** aux vidéos déjà en ligne. La comparaison automatique a laissé passer une vidéo déjà publiée (son texte cachait l'image).
+- Pas de ralenti par images fondues dans l'herbe (elle se dédouble) : vitesse réelle, ou une image fixe avec un zoom lent. La légende ne couvre jamais la borne, l'appareil ni le puits : changer `y`.
+- Réglages du storyboard : `sous_titres: false`, `vignettage: 0`, `degrades: 0`, `sans_habillage: true`, `mixage`, une seule scène et des coupes franches (`fondu: 0`).
+
 ### Lettres géantes (style « titres américains », vidéo 014, `moteur/geant.py`, `lettres.py`, `lettres3d.py`)
 Chaque mot fait ce qu'il dit : l'argent est barré, le titre est arraché, la dette s'allonge, la borne quitte son mot. Les textes
 portent toute la phrase (`"sous_titres": false` à la racine) ; coupes franches (`"transition": "coupe"`, `"degrades": 0`).
@@ -315,6 +327,7 @@ En `drone3d`, la couverture accepte aussi `"instant"` (temps vu par les engins, 
 | `image` | `fichier`, `rect: [x, y, l, h]`, `cadre`, `kenburns` |
 | `plan_courbes` | plan topographique réel **anonymisé** (`medias/plan-courbes.json`, produit par `moteur/plan_pdf.py` : aucun texte, mètres relatifs). `mode` : `carte` (carte papier dans `rect`, `titre` en bandeau, nord et `barre_echelle` en m) ou `sol` (projeté au sol d'un plan réel : `quad` = 4 coins en pixels de l'image, haut-gauche, haut-droit, bas-droit, bas-gauche). `cadrage` (`[x0, y0, x1, y1]` en m, défaut : la parcelle + `marge`), `points` (durée de l'apparition des points du levé, 0 = sans), `pas` (m), `courbes` (durée du tracé des courbes, en vague depuis la parcelle), `courbes_debut`, `parcelle_debut`, `duree_parcelle`, `parcelle`, `batiment`, `voies`, `noms_bornes` |
 | `cible` | cercle tireté posé au sol (ellipse) qui se trace et pulse : `x`, `y` ou `image: [x, y]` (pixels de l'image du plan), `rayon: [rx, ry]`, `symbole` (`?`), `texte` (étiquette au-dessus), `couleur`, `hauteur` |
+| `legende` | style **Filmé** : texte posé comme sur un téléphone, une boîte blanche par ligne, noir en gras, sans effet ni bruitage. `texte` (`\n`), `y` (haut, 400 par défaut), `taille` (60), `fond: "nuit"` pour la signature ; `debut: -1` pour être lisible dès la première image |
 | `logo` | `y`, `largeur` ; `fond` (couleur de la palette, par exemple `"fond"`) : cartouche derrière le logo, pour un décor clair (vue drone 3D) |
 | `contact` | `y`, `lignes` optionnelles `[["vert", "WhatsApp …"], ["clair", "site"]]` |
 

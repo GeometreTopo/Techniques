@@ -1,0 +1,67 @@
+{
+ "note": "Rushes filmés par le propriétaire au téléphone (albums envoyés le 28 décembre 2026 et Drive), jamais publiés. Originaux non versionnés. Aucun visage. Préparer : python3 -I moteur/medias.py preparer projets/028-avant-de-mesurer-on-marche --sources DOSSIER",
+ "etalonnage": "eq=contrast=1.05:saturation=1.10:gamma=1.02",
+ "crf": 24,
+ "son": [
+  "album2-21.mp4",
+  9.0,
+  27.0
+ ],
+ "plans": {
+  "bottes": {
+   "source": "20260731_071342.mp4",
+   "debut": 0.1,
+   "fin": 2.35,
+   "recadrage": [
+    560,
+    0,
+    608,
+    1080
+   ]
+  },
+  "piste": {
+   "source": "album1-08.mp4",
+   "debut": 0.1,
+   "fin": 2.35,
+   "recadrage": [
+    760,
+    0,
+    608,
+    1080
+   ]
+  },
+  "herbes": {
+   "source": "album2-21.mp4",
+   "debut": 14.2,
+   "fin": 16.5
+  },
+  "colline": {
+   "source": "album1-12.mp4",
+   "debut": 0.2,
+   "fin": 2.3,
+   "recadrage": [
+    560,
+    0,
+    608,
+    1080
+   ]
+  },
+  "chantier": {
+   "source": "album1-22.mp4",
+   "debut": 2.5,
+   "fin": 4.4
+  },
+  "appareil": {
+   "source": "album2-19.mp4",
+   "debut": 2.6,
+   "fin": 4.1,
+   "recadrage": [
+    0,
+    480,
+    810,
+    1440
+   ],
+   "vitesse": 0.5
+  }
+ }
+}

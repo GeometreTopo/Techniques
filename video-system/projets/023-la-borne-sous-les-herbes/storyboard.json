@@ -1,0 +1,167 @@
+{
+ "titre": "La borne sous les herbes",
+ "graine": 23,
+ "style": "Filmé",
+ "sous_titres": false,
+ "vignettage": 0,
+ "degrades": 0,
+ "avant": 0,
+ "fin": 0,
+ "contenu_ia": false,
+ "mixage": "audio/mixage.mp3",
+ "intentions": {
+  "signature": "Uniquement ses images, au rythme de ses propres vidéos : la légende blanche du téléphone, le son du terrain, rien de dessiné",
+  "soutien": [
+   "Une question dès la première image, la réponse montrée par la caméra"
+  ],
+  "idees": [
+   "Demande du propriétaire, 28 décembre 2026 : « des vidéos uniquement via caméra, filmées par un homme »"
+  ]
+ },
+ "couverture": {
+  "fond": "video",
+  "degrades": 0,
+  "plans": [
+   {
+    "fichier": "medias/depart.mp4",
+    "zoom": [
+     1,
+     1
+    ]
+   }
+  ],
+  "elements": [
+   {
+    "type": "legende",
+    "texte": "Une borne se cache\nsur ce terrain.",
+    "y": 330,
+    "debut": -1,
+    "fin": 2.65
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "sous_titre": "",
+   "fond": "video",
+   "duree": 17.4,
+   "transition": "coupe",
+   "degrades": 0,
+   "sans_habillage": true,
+   "plans": [
+    {
+     "fichier": "medias/depart.mp4",
+     "debut": 0,
+     "zoom": [
+      1,
+      1
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "fondu": 0
+    },
+    {
+     "fichier": "medias/cendre.mp4",
+     "debut": 2.7,
+     "zoom": [
+      1,
+      1
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "fondu": 0
+    },
+    {
+     "fichier": "medias/fosse.mp4",
+     "debut": 5.3,
+     "zoom": [
+      1,
+      1
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "fondu": 0
+    },
+    {
+     "fichier": "medias/arrivee.mp4",
+     "debut": 7.9,
+     "zoom": [
+      1,
+      1
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "legende",
+     "texte": "Une borne se cache\nsur ce terrain.",
+     "y": 330,
+     "debut": -1,
+     "fin": 2.65
+    },
+    {
+     "type": "legende",
+     "texte": "Vous la voyez ?",
+     "y": 330,
+     "debut": 2.75,
+     "fin": 5.25
+    },
+    {
+     "type": "legende",
+     "texte": "Toujours pas ?",
+     "y": 330,
+     "debut": 5.35,
+     "fin": 7.8
+    },
+    {
+     "type": "legende",
+     "texte": "Regardez bien…",
+     "y": 330,
+     "debut": 7.9,
+     "fin": 10.7
+    },
+    {
+     "type": "legende",
+     "texte": "La voilà.",
+     "y": 330,
+     "debut": 11.7,
+     "fin": 14.0
+    },
+    {
+     "type": "legende",
+     "texte": "Avant d'acheter,\nfaites retrouver\ntoutes les bornes.",
+     "y": 330,
+     "debut": 14.2
+    },
+    {
+     "type": "legende",
+     "texte": "Géomètre Topo",
+     "y": 616,
+     "fond": "nuit",
+     "taille": 46,
+     "debut": 14.2
+    },
+    {
+     "type": "legende",
+     "texte": "+237 697 813 446",
+     "y": 686,
+     "fond": "nuit",
+     "taille": 46,
+     "debut": 14.2
+    }
+   ]
+  }
+ ],
+ "revele": 11.7
+}

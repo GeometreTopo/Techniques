@@ -1,0 +1,193 @@
+{
+ "titre": "Avant de mesurer, on marche",
+ "graine": 28,
+ "style": "Filmé",
+ "sous_titres": false,
+ "vignettage": 0,
+ "degrades": 0,
+ "avant": 0,
+ "fin": 0,
+ "contenu_ia": false,
+ "mixage": "audio/mixage.mp3",
+ "intentions": {
+  "signature": "Uniquement ses images, au rythme de ses propres vidéos : la légende blanche du téléphone, le son du terrain, rien de dessiné",
+  "soutien": [
+   "Une question dès la première image, la réponse montrée par la caméra"
+  ],
+  "idees": [
+   "Demande du propriétaire, 28 décembre 2026 : « des vidéos uniquement via caméra, filmées par un homme »"
+  ]
+ },
+ "couverture": {
+  "fond": "video",
+  "degrades": 0,
+  "plans": [
+   {
+    "fichier": "medias/bottes.mp4",
+    "zoom": [
+     1,
+     1
+    ]
+   }
+  ],
+  "elements": [
+   {
+    "type": "legende",
+    "texte": "Avant de mesurer,\non marche.",
+    "y": 330,
+    "debut": -1,
+    "fin": 2.2
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "sous_titre": "",
+   "fond": "video",
+   "duree": 16.6,
+   "transition": "coupe",
+   "degrades": 0,
+   "sans_habillage": true,
+   "plans": [
+    {
+     "fichier": "medias/bottes.mp4",
+     "debut": 0,
+     "zoom": [
+      1,
+      1
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "fondu": 0
+    },
+    {
+     "fichier": "medias/piste.mp4",
+     "debut": 2.25,
+     "zoom": [
+      1,
+      1
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "fondu": 0
+    },
+    {
+     "fichier": "medias/herbes.mp4",
+     "debut": 4.5,
+     "zoom": [
+      1,
+      1
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "fondu": 0
+    },
+    {
+     "fichier": "medias/colline.mp4",
+     "debut": 6.8,
+     "zoom": [
+      1,
+      1
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "fondu": 0
+    },
+    {
+     "fichier": "medias/chantier.mp4",
+     "debut": 8.9,
+     "zoom": [
+      1,
+      1
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "fondu": 0
+    },
+    {
+     "fichier": "medias/appareil.mp4",
+     "debut": 10.8,
+     "zoom": [
+      1,
+      1
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "legende",
+     "texte": "Avant de mesurer,\non marche.",
+     "y": 330,
+     "debut": -1,
+     "fin": 2.2
+    },
+    {
+     "type": "legende",
+     "texte": "Sur les pistes.",
+     "y": 330,
+     "debut": 2.3,
+     "fin": 4.45
+    },
+    {
+     "type": "legende",
+     "texte": "Dans les herbes.",
+     "y": 330,
+     "debut": 4.55,
+     "fin": 6.75
+    },
+    {
+     "type": "legende",
+     "texte": "Sous les collines.",
+     "y": 330,
+     "debut": 6.85,
+     "fin": 8.85
+    },
+    {
+     "type": "legende",
+     "texte": "Sur les chantiers.",
+     "y": 330,
+     "debut": 8.95,
+     "fin": 10.75
+    },
+    {
+     "type": "legende",
+     "texte": "Ensuite seulement,\non pose l'appareil.",
+     "y": 330,
+     "debut": 10.9
+    },
+    {
+     "type": "legende",
+     "texte": "Géomètre Topo",
+     "y": 532,
+     "fond": "nuit",
+     "taille": 46,
+     "debut": 12.6
+    },
+    {
+     "type": "legende",
+     "texte": "+237 697 813 446",
+     "y": 602,
+     "fond": "nuit",
+     "taille": 46,
+     "debut": 12.6
+    }
+   ]
+  }
+ ],
+ "revele": 10.8
+}

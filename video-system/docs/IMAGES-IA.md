@@ -44,6 +44,29 @@ le gilet et la terre deviennent vrais. Le juge indépendant passe de 3 à 5 sur 
 - Avec Blender en même temps, suspendre l'un des deux (`kill -STOP`, puis `-CONT`) : la mémoire suffit (modèle lu directement sur le disque, `--mmap`), le processeur non.
 - Jamais sur la photo d'une vraie personne : seulement des personnages de synthèse.
 
+## Remplacer GPT pour les images fidèles (28 décembre 2026)
+Sa demande : « Recherche une alternative à GPT dans GitHub, à partir des notes données par le public ». Le besoin : partir d'une image du géomètre et le garder **identique** dans une autre scène. On regarde donc le classement « retouche d'image » d'Artificial
+Analysis (votes à l'aveugle), modèles téléchargeables seulement, relevé du 3 novembre 2026.
+| Modèle | Votes (Elo) | Droit de publier pour l'entreprise | Chez nous |
+|---|---|---|---|
+| FLUX 3 Image | 1 123 | — | absent de la page publique de Black Forest Labs le 28 décembre |
+| Qwen-Image-2.1 | 1 081 | non (recherche) | écarté |
+| **FLUX 3 Image Klein** | **1 072** | **oui, gratuit** sous 5 millions de dollars de chiffre d'affaires | devrait tenir sur notre machine (fichiers de 3,5 à 6 Go, moteur compatible depuis le 16 octobre) ; **pas téléchargé : la licence engage le propriétaire**, voir plus bas |
+| HunyuanImage 3.0 Instruct | 1 064 | non étudié | trop lourd pour nous |
+| FLUX.2 klein 9B, FLUX.2 dev | 1 016, 1 000 | non (non commercial) | écartés |
+| **FLUX.2 klein 4B** | 941 | oui (Apache 2.0) | **essayé** |
+| Qwen-Image-Edit | 890 (première version ; nous avons la 2511, plus récente) | oui (Apache 2.0) | **essayé**, déjà installé |
+
+En étoiles GitHub, les plus suivis sont des logiciels, pas des modèles (AUTOMATIC1111 165 539, ComfyUI 153 619, Fooocus 54 178) : ils font tourner les modèles ci-dessus et n'apportent rien de plus à notre moteur, stable-diffusion.cpp.
+
+**Essais, même consigne que GPT** (l'homme de dos, pointe de la canne sur la borne) :
+- **FLUX.2 klein 4B** : très réaliste, même homme, mêmes vêtements, même récepteur. **Refusé** : trois jambes, la pointe à côté de la borne, un fer trop haut. Compter 22 à 25 min par image, machine libre.
+- **Qwen-Image-Edit 2511** : essai en cours le 28 décembre au soir.
+- Espace gratuit `prithivMLmods/Flux.2-Klein-Edit-Ultra-Fast` (Hugging Face) : même modèle en quelques secondes, mais sur le quota de 5 min par jour, dont Wan 2.2 a besoin.
+
+**Licence de FLUX 3 Image Klein**, lue en entier : images à nous, publication permise, à condition de les relire avant et de signaler l'IA (nous faisons les deux). Contrepartie : si quelqu'un attaque Black Forest Labs à cause d'une de nos images, c'est
+l'entreprise qui les défend et qui paie ; droit du Delaware ; licence révocable. **À lui de décider.** D'ici là : GPT pour les images, et nos personnages de papier (style Figé) quand rien n'arrive.
+
 ## Limites de la machine
 4 processeurs, 15 Go de mémoire, pas de carte graphique : le modèle complet (40 Go) n'y tient pas. On prend la version
 allégée Q3_K_S (9 Go) et le lecteur de texte Q3_K_S (3,5 Go), 4 étapes, petit format 576 × 1024 agrandi en 1080 × 1920.

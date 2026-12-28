@@ -21,6 +21,8 @@ requête vers graph.facebook.com, quel que soit le programme qui l'envoie. Aucun
 | **motionmaxxing** (`Tejashmakwana/motionmaxxing`, Apache 2.0), 24 décembre | skill | méthode de films motion design (lancement, typographie animée) rendus par navigateur | « CRITICAL » : lu ligne par ligne, sans danger ; il ne cherche une clé ElevenLabs que pour appeler ElevenLabs, et nous n'en mettons pas |
 | **Cinetic Studio** (`Leonxlnx/cinetic`, MIT), 24 décembre | skill | même famille : publicités, films de produit, musique et bruitages | 32/100, moyen : appels à ffmpeg |
 | **reanimate** (`NiazMorshed2007/reanimate`, MIT), 24 décembre | skill + Bun | reproduire l'animation d'une page ou d'une vidéo de référence | 48/100, moyen : deux « HIGH » dues à une limite de l'analyseur (fonctions mathématiques) |
+| **Hyperframes** (`heygen-com/hyperframes`, Apache 2.0), 28 décembre (« Ajoutez le ») | outil `studio-hf` (version 0.10.80 fixée) | une page HTML animée devient une vidéo : textes, schémas, écrans en mouvement ; le mieux noté de sa famille sur GitHub (115 625 étoiles) | « DO_NOT_INSTALL » (93 et 100 sur 100) : lu ligne par ligne, fausses alertes ; deux vrais points, coupés : collecte d'usage et mise à jour automatique |
+| **FFmpeg 8.1** (BtbN, GPL), 28 décembre | `ffmpeg8`, `ffprobe8`, à côté du 6.1 d'Ubuntu | voir « Plus puissant que FFmpeg ? » | empreinte SHA-256 vérifiée |
 | **SkillSpector** (`NVIDIA/SkillSpector`, Apache 2.0) | outil `skillspector` | analyse de sécurité d'un skill ou d'un plugin | — |
 
 Les plugins sont déclarés dans `.claude/settings.json` : les sessions suivantes devraient les installer d'elles-mêmes (à vérifier
@@ -47,6 +49,18 @@ avec `claude plugin list`). Les programmes hors plugin s'installent à chaque se
   ouvert avec son écran : seulement sur l'ordinateur du propriétaire.
   Le serveur MCP du plugin est écrit pour Windows (`cmd /c uvx blender-mcp`) : ici il échoue (« cmd » introuvable), sans conséquence.
 - Avant tout **nouveau** skill ou plugin : `skillspector scan DOSSIER --no-llm`, lire les alertes graves une par une.
+
+## Hyperframes
+```bash
+studio-hf init essai --skip-skills --non-interactive --resolution portrait && cd essai   # puis écrire index.html
+studio-hf check --json && studio-hf render --output film.mp4 --fps 30 --quality delivery
+```
+**Tout reste sur notre machine** : jamais `share`, `publish`, `cloud`, `auth`, `media-use` ni `skills` (ses skills ne sont pas installés). Il ne filme rien et n'invente aucune image : il sert aux titres, aux schémas et aux écrans animés. Notre moteur
+reste la règle. `check` signale un texte sous y 1248 ou à moins de 124 px du bord gauche : là se posent les boutons de TikTok et d'Instagram. Essai du 28 décembre : 10 s, envoyé au propriétaire.
+
+## Plus puissant que FFmpeg ? (28 décembre 2026, « recherche et installe »)
+**Rien ne le remplace** : les outils les mieux notés de GitHub s'appuient dessus (Hyperframes 115 625 étoiles, OpenCut 101 271, OpenMontage 91 642, Remotion 82 116 ; FFmpeg 70 949). Le seul vrai pas possible était sa version récente, la 8.1 au lieu de
+la 6.1 : installée. Mesuré sur le même extrait, mêmes réglages : 19,1 s contre 19,8 s, même poids, même fidélité (SSIM 0,989). Le moteur garde donc la 6.1. OpenMontage n'est pas installé : licence AGPL, et presque tout y passe par des services payants.
 
 ## Lemo-Opuscar
 - Au premier usage, il copie sa bibliothèque dans `~/lemo-opuscar` (hors du dépôt) : `sh <plugin>/scripts/setup.sh` puis

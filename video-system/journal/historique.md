@@ -20,8 +20,14 @@
 | 021 | 31 déc. | Le papier signé du chef est utile, mais il ne permet aucune vente : « Respectez le chef. Demandez le titre. » | Figé | E | programmée |
 | 022 | 1er janv. 2027 | Le jour de l'An, une famille range un seul papier et dit à tous où il est. | Maquette + Figé | E | programmée |
 | 010 | 2 janv. 2027 | La clause d'inaliénabilité : lire le certificat avant de payer | Dessin animé | la sienne | programmée |
+| 023 | 3 janv. | Une borne se cache sur ce terrain : cherchez-la. Avant d'acheter, faites retrouver toutes les bornes. | Filmé | aucune (son du terrain, musique) | programmée |
 | 011 | 4 janv. | L'immatriculation directe, étape par étape | Guide | la sienne | programmée |
 | 012 | 6 janv. | L'argent ne suffit pas : il faut de bons conseils | Drone | grand-père | programmée |
+| 026 | 11 janv. | Un mur ne dit pas où passe la limite. La borne, si. | Filmé | aucune (son du terrain, musique) | programmée |
+| 025 | 18 janv. | Une pierre blanche n'est pas une borne. Un doute ? Envoyez-nous la photo. | Filmé | aucune (son du terrain, musique) | programmée |
+| 028 | 25 janv. | Avant de mesurer, on marche : pistes, herbes, collines, chantiers. | Filmé | aucune (son du terrain, musique) | programmée |
+| 024 | 1er févr. | Une limite ne se devine pas : elle va d'une borne à l'autre. | Filmé | aucune (son du terrain, musique) | programmée |
+| 027 | 8 févr. | Un plan de terrain montre aussi la maison et le puits, pas seulement les limites. | Filmé | aucune (son du terrain, musique) | programmée |
 | 016 | réserve | Un arbre, un mur, un chemin : aucun n'est une limite sûre ; une borne, si | Terrain et Illustrepolice | Manon (non publiable) | à redire avec la voix E |
 | 013, 015 | non publiées | essais : même texte que la 012 ; bande-annonce du thème de la 014 | Maquette ; Bande-annonce | E ; Nord | non validées |
 

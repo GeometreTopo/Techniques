@@ -51,4 +51,16 @@ command -v agy >/dev/null || [ -x "$HOME/.local/bin/agy" ] || curl -fsSL https:/
 [ -f "$HOME/.gemini/antigravity-cli/settings.json" ] || { mkdir -p "$HOME/.gemini/antigravity-cli"; echo '{ "modelProvider": "gemini" }' > "$HOME/.gemini/antigravity-cli/settings.json"; }
 command -v gemini >/dev/null || npm install -g --silent @google/gemini-cli
 
-echo "Prêt : skillspector, earshot, agent-reach, motionmaxxing, cinetic-studio, reanimate, agy, gemini, FreeLLMAPI (~/freellmapi, arrêté), blender $(blender --version 2>/dev/null | head -1 | cut -d' ' -f2)"
+# Hyperframes (heygen-com, Apache 2.0, sa demande du 28 décembre 2026) : une page HTML devient une vidéo. Version fixée après analyse (docs/PLUGINS.md), sans script d'installation ; collecte, mise à jour et ajouts automatiques coupés par studio-hf.
+if [ "$(hyperframes --version 2>/dev/null)" != 0.10.80 ]; then npm install -g --ignore-scripts --no-audit --no-fund --loglevel=error hyperframes@0.10.80; fi
+mkdir -p "$HOME/.local/bin"; printf '#!/bin/sh\nexport HYPERFRAMES_NO_TELEMETRY=1 HYPERFRAMES_NO_UPDATE_CHECK=1 HYPERFRAMES_NO_AUTO_INSTALL=1 HYPERFRAMES_NO_OPTIONAL_INSTALL=1 DO_NOT_TRACK=1\nexec hyperframes "$@"\n' > "$HOME/.local/bin/studio-hf"; chmod +x "$HOME/.local/bin/studio-hf"
+
+# FFmpeg 8.1 (BtbN, GPL, même demande), à côté de celui d'Ubuntu (6.1, 2023) que nos moteurs emploient : ffmpeg8, ffprobe8. Empreinte vérifiée.
+if [ ! -x "$HOME/.local/opt/ffmpeg8/bin/ffmpeg" ]; then
+  t=$(mktemp -d); n=ffmpeg-n8.1-latest-linux64-gpl-8.1; u=https://github.com/BtbN/FFmpeg-Builds/releases/download/latest
+  curl -fsSL -o "$t/$n.tar.xz" "$u/$n.tar.xz"; curl -fsSL "$u/checksums.sha256" | grep " $n.tar.xz\$" | (cd "$t" && sha256sum -c --quiet)
+  mkdir -p "$HOME/.local/opt"; tar xJf "$t/$n.tar.xz" -C "$HOME/.local/opt" && mv "$HOME/.local/opt/$n" "$HOME/.local/opt/ffmpeg8"; rm -rf "$t"
+fi
+for x in ffmpeg ffprobe; do ln -sfn "$HOME/.local/opt/ffmpeg8/bin/$x" "$HOME/.local/bin/${x}8"; done
+
+echo "Prêt : skillspector, earshot, agent-reach, motionmaxxing, cinetic-studio, reanimate, agy, gemini, studio-hf (Hyperframes), ffmpeg8, FreeLLMAPI (~/freellmapi, arrêté), blender $(blender --version 2>/dev/null | head -1 | cut -d' ' -f2)"

@@ -421,7 +421,7 @@ def en_retard():
         if any(e["reseau"] == "instagram" and e["etat"] in ("PUBLISHED", "DEJA_SUR_LE_COMPTE") for e in j): continue
         ig = next((e["heure"] for e in reversed(j) if e["reseau"] == "instagram" and e.get("heure")), None)
         if ig and datetime.datetime.fromisoformat(ig) >= limite: continue
-        echues = [e for e in j if e["reseau"] == "facebook" and e.get("heure") and datetime.datetime.fromisoformat(e["heure"]) < limite]
+        echues = [e for e in j if e["reseau"] == "facebook" and e.get("video_id") and e.get("heure") and datetime.datetime.fromisoformat(e["heure"]) < limite]
         if not echues: continue
         try:
             if graph("GET", echues[-1]["video_id"], params={"fields": "published"}).get("published"): yield projet

@@ -1,0 +1,51 @@
+{
+ "note": "Rushes filmés par le propriétaire au téléphone (albums envoyés le 28 décembre 2026 et Drive), jamais publiés. Originaux non versionnés. Aucun visage. Préparer : python3 -I moteur/medias.py preparer projets/025-cette-pierre-n-est-pas-une-borne --sources DOSSIER",
+ "etalonnage": "eq=contrast=1.05:saturation=1.10:gamma=1.02",
+ "crf": 24,
+ "son": [
+  "album2-21.mp4",
+  9.0,
+  27.0
+ ],
+ "plans": {
+  "pierre": {
+   "source": "album1-09.mp4",
+   "debut": 0.1,
+   "fin": 3.5,
+   "recadrage": [
+    300,
+    569,
+    760,
+    1351
+   ]
+  },
+  "vraie": {
+   "source": "album2-02.mp4",
+   "debut": 3.4,
+   "fin": 7.0,
+   "recadrage": [
+    290,
+    0,
+    608,
+    1080
+   ],
+   "glisse": [
+    480,
+    0.0,
+    3.4
+   ]
+  },
+  "rouge": {
+   "source": "album1-02.mp4",
+   "debut": 30.2,
+   "fin": 32.9,
+   "recadrage": [
+    740,
+    0,
+    608,
+    1080
+   ],
+   "stabiliser": true
+  }
+ }
+}

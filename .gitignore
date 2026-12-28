@@ -222,3 +222,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 sons/
+
+# Vidéos « Filmé » : extraits préparés trop lourds pour un dépôt public ; la recette les refait (medias.py preparer)
+video-system/projets/02[3-8]-*/medias/*.mp4

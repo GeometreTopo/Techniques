@@ -507,6 +507,18 @@ class Reel:
         c.drawString(txt, bx + bw + 14, by + 13, f2, skia.Paint(AntiAlias=True, Color=fond))
         c.restore()
 
+    # -------- légende d'une vidéo filmée
+    def el_legende(self, c, sc, el, k, a, cam):
+        """Texte posé comme sur un téléphone, à la façon de ses propres vidéos : une boîte par ligne, noir sur blanc, sans effet (style Filmé). "fond": "nuit" pour la signature."""
+        t = el.get("taille", 60); f = police(t, "Bold"); L = el["texte"].split("\n"); pas = t * 1.4; y = el.get("y", 400); nuit = el.get("fond") == "nuit"
+        P = skia.Path(); P.setFillType(skia.PathFillType.kWinding)
+        for i, l in enumerate(L):
+            lg = f.measureText(l) + t * 1.05
+            P.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH((W - lg) / 2, y + i * pas, lg, pas + (t * 0.3 if i + 1 < len(L) else 0)), t * 0.3, t * 0.3))
+        p = skia.Paint(AntiAlias=True, Color=couleur(self.pal["fond"]) if nuit else skia.ColorWHITE); q = skia.Paint(AntiAlias=True, Color=skia.ColorWHITE if nuit else skia.Color(16, 18, 24))
+        p.setAlphaf(a * clamp(k / 0.1)); q.setAlphaf(a * clamp(k / 0.1)); c.drawPath(P, p)
+        for i, l in enumerate(L): c.drawString(l, (W - f.measureText(l)) / 2, y + i * pas + t * 1.05, f, q)
+
     # -------- repère au sol
     def el_cible(self, c, sc, el, k, a, cam):
         """Cercle tireté posé au sol (ellipse) qui se trace et pulse ; "symbole" au centre ; "texte" dans une étiquette au-dessus."""

@@ -1,0 +1,147 @@
+{
+ "titre": "Pourquoi le géomètre vient à votre fenêtre",
+ "graine": 27,
+ "style": "Filmé",
+ "sous_titres": false,
+ "vignettage": 0,
+ "degrades": 0,
+ "avant": 0,
+ "fin": 0,
+ "contenu_ia": false,
+ "mixage": "audio/mixage.mp3",
+ "intentions": {
+  "signature": "Uniquement ses images, au rythme de ses propres vidéos : la légende blanche du téléphone, le son du terrain, rien de dessiné",
+  "soutien": [
+   "Une question dès la première image, la réponse montrée par la caméra"
+  ],
+  "idees": [
+   "Demande du propriétaire, 28 décembre 2026 : « des vidéos uniquement via caméra, filmées par un homme »"
+  ]
+ },
+ "couverture": {
+  "fond": "video",
+  "degrades": 0,
+  "plans": [
+   {
+    "fichier": "medias/fenetre.mp4",
+    "zoom": [
+     1,
+     1
+    ]
+   }
+  ],
+  "elements": [
+   {
+    "type": "legende",
+    "texte": "Pourquoi le géomètre\nva à votre fenêtre ?",
+    "y": 330,
+    "debut": -1,
+    "fin": 2.15
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "sous_titre": "",
+   "fond": "video",
+   "duree": 13.0,
+   "transition": "coupe",
+   "degrades": 0,
+   "sans_habillage": true,
+   "plans": [
+    {
+     "fichier": "medias/fenetre.mp4",
+     "debut": 0,
+     "zoom": [
+      1,
+      1
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "fondu": 0
+    },
+    {
+     "fichier": "medias/maison.mp4",
+     "debut": 2.75,
+     "zoom": [
+      1,
+      1
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "fondu": 0
+    },
+    {
+     "fichier": "medias/puits.mp4",
+     "debut": 4.0,
+     "zoom": [
+      1,
+      1
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "legende",
+     "texte": "Pourquoi le géomètre\nva à votre fenêtre ?",
+     "y": 1150,
+     "debut": -1,
+     "fin": 2.15
+    },
+    {
+     "type": "legende",
+     "texte": "Pour placer la maison\nsur le plan.",
+     "y": 1150,
+     "debut": 2.3,
+     "fin": 3.95
+    },
+    {
+     "type": "legende",
+     "texte": "Et le puits aussi.",
+     "y": 330,
+     "debut": 4.1,
+     "fin": 6.2
+    },
+    {
+     "type": "legende",
+     "texte": "Un plan de terrain montre\nce qu'il y a dessus,\npas seulement ses limites.",
+     "y": 330,
+     "debut": 6.3,
+     "fin": 9.4
+    },
+    {
+     "type": "legende",
+     "texte": "Votre maison est-elle\nsur votre plan ?",
+     "y": 330,
+     "debut": 9.6
+    },
+    {
+     "type": "legende",
+     "texte": "Géomètre Topo",
+     "y": 532,
+     "fond": "nuit",
+     "taille": 46,
+     "debut": 9.6
+    },
+    {
+     "type": "legende",
+     "texte": "+237 697 813 446",
+     "y": 602,
+     "fond": "nuit",
+     "taille": 46,
+     "debut": 9.6
+    }
+   ]
+  }
+ ],
+ "revele": 2.75
+}

@@ -3,6 +3,7 @@
 
     python3 moteur/medias.py preparer projets/<p> --sources DOSSIER [--plan NOM] [--force]
     python3 moteur/medias.py planche  projets/<p> [--pas 0.25]     # contrôle : toutes les images des plans préparés
+    python3 moteur/medias.py son      projets/<p> --sources DOSSIER  # vidéo « Filmé » : le son du terrain -> audio/terrain.mp3 (puis musique_terrain.py)
 
 Lit projets/<p>/medias/recette.json et écrit projets/<p>/medias/<nom>.mp4 (vertical 1080 x 1920, 30 i/s, sans son)
 ou <nom>.jpg pour une photo. Ces fichiers sont versionnés : ils ne doivent montrer ni visage ni nom de client
@@ -20,7 +21,12 @@ recette.json :
 - `source` : fin du nom du fichier dans --sources (les envois portent un préfixe aléatoire).
 - `recadrage` : [x, y, largeur, hauteur] en pixels de l'image redressée (vidéo verticale, photo selon son orientation).
   Le cadre est ramené au format 9:16 (centré) puis mis à 1080 x 1920.
+- `etalonnage` : pour ce plan seulement (plan sombre).
+- `glisse` : [x, t0, t1] : le cadre part de `recadrage` et rejoint l'abscisse x entre les secondes t0 et t1 de l'extrait (rush horizontal : on
+  passe du mur à la borne sans couper).
 - `stabiliser` : stabilisation en deux passes (vidstab), utile pour les plans tenus à la main.
+- `son` (à la racine de la recette) : [source, debut, fin], un passage du son naturel au moins aussi long que le film, **sans aucune parole**
+  (le vérifier par transcription : les conversations de chantier ne se publient pas).
 - `vitesse` : 0,5 = ralenti (images interpolées par mélange), 2 = accéléré. `inverse` : le plan passe à l'envers.
 """
 import sys, os, json, argparse, subprocess, tempfile, shutil
@@ -87,14 +93,15 @@ def preparer(projet, sources, seul=None, force=False):
                 subprocess.check_call(["ffmpeg", "-v", "error", "-y"] + coupe + ["-i", src, "-vf",
                                        f"vidstabdetect=shakiness=7:accuracy=15:result={trf}", "-f", "null", "-"])
                 filtres.append(f"vidstabtransform=input={trf}:smoothing={p.get('lissage', 18)}:optzoom=1:interpol=bicubic")
-            filtres.append(f"crop={l}:{h}:{x}:{y}")
+            g = p.get("glisse"); u = f"clip((t-{g[1]})/{g[2] - g[1]}\\,0\\,1)" if g else ""
+            filtres.append(f"crop={l}:{h}:" + (f"'{x}+({min(g[0], lw - l)}-{x})*{u}*{u}*(3-2*{u})'" if g else str(x)) + f":{y}")
             filtres.append(f"scale={W}:{H}:flags=lanczos")
             if p.get("inverse"): filtres.append("reverse")
             v = p.get("vitesse", 1.0)
             if v != 1.0:
                 filtres.append(f"setpts=PTS/{v}")
                 if v < 1: filtres.append("minterpolate=fps=30:mi_mode=blend")
-            filtres += [eta, "fps=30", "format=yuv420p"]
+            filtres += [p.get("etalonnage", eta), "fps=30", "format=yuv420p"]
             subprocess.check_call(["ffmpeg", "-v", "error", "-y"] + coupe + ["-i", src, "-an", "-map_metadata", "-1", "-vf", ",".join(filtres),
                                    "-c:v", "libx264", "-preset", "slow", "-crf", str(rec.get("crf", 22)), "-g", "15",
                                    "-movflags", "+faststart", dest])
@@ -117,13 +124,29 @@ def planche(projet, pas=0.25):
         print(dest)
 
 
+def son(projet, sources):
+    """Son naturel du film : un seul passage, bruit de fond adouci, ramené à -30 LUFS (le téléphone enregistre bas : plus fort, on entendrait son souffle). La musique vient par-dessus."""
+    rec = json.load(open(os.path.join(projet, "medias", "recette.json"), encoding="utf-8")); nom, d0, d1 = rec["son"]
+    sb = json.load(open(os.path.join(projet, "storyboard.json"), encoding="utf-8")); dur = sum(sc["duree"] for sc in sb["scenes"])
+    if d1 - d0 < dur: sys.exit(f"le passage de son ({d1 - d0:.1f} s) est plus court que le film ({dur:.1f} s)")
+    entree = ["ffmpeg", "-nostdin", "-hide_banner", "-y", "-ss", str(d0), "-t", str(dur), "-i", trouver(sources, nom), "-vn"]
+    net = f"highpass=f=80,afftdn=nr=10:nf=-45,alimiter=limit=0.5:level=false,afade=t=in:d=0.15,afade=t=out:st={dur - 0.5:.2f}:d=0.5"
+    j = subprocess.run(entree + ["-af", net + ",loudnorm=I=-30:TP=-8:LRA=9:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = json.loads(j[j.rindex("{"):j.rindex("}") + 1])
+    dest = os.path.join(projet, "audio", "terrain.mp3"); os.makedirs(os.path.dirname(dest), exist_ok=True)
+    subprocess.check_call(entree + ["-v", "error", "-af", f"{net},loudnorm=I=-30:TP=-8:LRA=9:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
+                                    f"measured_thresh={m['input_thresh']}:offset={m['target_offset']},alimiter=limit=0.12:level=false", "-map_metadata", "-1", "-ar", "48000", "-c:a", "libmp3lame", "-q:a", "2", dest])
+    print(dest, f"{dur:.1f} s, mesuré avant : {m['input_i']} LUFS")
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("action", choices=["preparer", "planche"]); ap.add_argument("projet")
+    ap = argparse.ArgumentParser(); ap.add_argument("action", choices=["preparer", "planche", "son"]); ap.add_argument("projet")
     ap.add_argument("--sources"); ap.add_argument("--plan"); ap.add_argument("--force", action="store_true")
     ap.add_argument("--pas", type=float, default=0.25)
     a = ap.parse_args()
-    if a.action == "preparer":
-        if not a.sources: sys.exit("--sources DOSSIER requis (fichiers bruts envoyés par le propriétaire)")
+    if a.action != "planche" and not a.sources: sys.exit("--sources DOSSIER requis (fichiers bruts envoyés par le propriétaire)")
+    if a.action == "son": son(a.projet, a.sources)
+    elif a.action == "preparer":
         preparer(a.projet, a.sources, a.plan, a.force)
     else:
         planche(a.projet, a.pas)

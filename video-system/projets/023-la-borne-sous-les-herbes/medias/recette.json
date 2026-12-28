@@ -1,0 +1,60 @@
+{
+ "note": "Rushes filmés par le propriétaire au téléphone (albums envoyés le 28 décembre 2026 et Drive), jamais publiés. Originaux non versionnés. Aucun visage. Préparer : python3 -I moteur/medias.py preparer projets/023-la-borne-sous-les-herbes --sources DOSSIER",
+ "etalonnage": "eq=contrast=1.05:saturation=1.10:gamma=1.02",
+ "crf": 24,
+ "son": [
+  "album1-02.mp4",
+  15.0,
+  32.6
+ ],
+ "plans": {
+  "depart": {
+   "source": "album1-02.mp4",
+   "debut": 0.2,
+   "fin": 2.9,
+   "recadrage": [
+    656,
+    0,
+    608,
+    1080
+   ],
+   "stabiliser": true
+  },
+  "cendre": {
+   "source": "album1-02.mp4",
+   "debut": 9.9,
+   "fin": 12.5,
+   "recadrage": [
+    656,
+    0,
+    608,
+    1080
+   ],
+   "stabiliser": true
+  },
+  "fosse": {
+   "source": "album1-02.mp4",
+   "debut": 18.7,
+   "fin": 21.3,
+   "recadrage": [
+    656,
+    0,
+    608,
+    1080
+   ],
+   "stabiliser": true
+  },
+  "arrivee": {
+   "source": "album1-02.mp4",
+   "debut": 26.2,
+   "fin": 33.0,
+   "recadrage": [
+    745,
+    0,
+    608,
+    1080
+   ],
+   "stabiliser": true
+  }
+ }
+}

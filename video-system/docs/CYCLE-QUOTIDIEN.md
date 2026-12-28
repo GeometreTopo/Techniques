@@ -34,6 +34,8 @@ La limite d'usage hebdomadaire de Claude a été atteinte le 26 décembre à 5 h
    **Garée chez Meta** : la 019 (`1155288013794641`, remplacée par la 020), au 20 janvier 2027. La supprimer s'il le demande ; sinon la repousser de 25 jours avant cette date (Meta refuse plus de 30 jours).
    TikTok : dès qu'une place se libère (10 publications programmées au plus), basculer le brouillon le plus proche : `edit_post`, `saveToDraft: false`,
    `mode: customScheduled`, même date, `metadata.tiktok.isBrandOrganic: true`.
+   **Vidéos « Filmé »** (023 à 028) : les brouillons Instagram et TikTok marqués `"BROUILLON_BUFFER"` dans leur `publications.json` se basculent de la même façon, la sortie la plus proche d'abord (la 023 : Instagram, 3 janvier à 21 h ; première place
+   le 30 décembre), avec `isAiGenerated: false`, puis on écrit `"PROGRAMME_BUFFER"`. `grep -l BROUILLON_BUFFER projets/*/publications.json` dit ce qui reste.
 4. `python3 moteur/statistiques.py --elan` (la règle de l'élan, section 6), puis `--jours 5` ; `TIKTOK_LIST_VIDEOS` (Composio) une fois par semaine, le dimanche : vues, durée regardée, part des gens encore là à 3 s et à 10 s, partages, commentaires.
    Écrire **une leçon** dans le compte rendu : pourquoi cela a marché, ou non, et ce qu'on change. Ne pas recopier une vidéo qui a marché.
 5. `moteur/veille-h3.sh` : l'alerte que le propriétaire a demandée sur la licence de MiniMax H3. S'il répond « ALERTE », le lui dire en premier dans le message du jour (`docs/VIDEO-IA.md`).
@@ -67,6 +69,8 @@ Demande du propriétaire, 25 décembre 2026 : « tout ce qui sera planifié doit
 2. **Relire chaque fait de la fiche** dans son texte, et chercher si une loi l'a changé depuis le 25 décembre. Un fait douteux : on retire la phrase, ou la vidéo. Un fait nouveau entre d'abord dans `faits.json`, avec son texte dans `textes/`.
 3. **Vidéos filmées** (`"film"`) : « je t'enverrai souvent des vidéos filmées à partir de caméras ou pas » (25 décembre). Ses vidéos arrivent dans la conversation ou dans son Drive, quand il veut : les regarder, choisir le jour du
    calendrier qui leur va le mieux et l'avancer s'il le faut, sans le lui demander. Rien deux jours avant une sortie : employer `"repli"`, sans le relancer plus d'une fois.
+   **Style « Filmé »** (sa demande du 28 décembre : « je veux dans le calendrier qu'il y ait des vidéos uniquement via caméra, filmées par un homme ») : le 3 janvier, puis **chaque lundi**, en plus des sujets prévus. Six sont prêtes, jusqu'au 8 février ;
+   dès qu'il envoie des rushes, préparer les lundis suivants (`docs/STORYBOARD.md`, « Vidéo Filmé » ; ce qui reste : `references/banque-images.md`). Ses vidéos brutes sont les plus vues de la Page. Un nouveau film : ajouter son numéro à la règle du `.gitignore`.
 4. **Style GTA** (21 janvier, 6 et 23 février, 13 mars ; en partie les 31 janvier, 28 février et 21 mars) : commencer trois cycles avant, à côté des vidéos courtes. Décor, homme, récepteur et borne de la 020 sont prêts (`projets/020-…/NOTES.md`).
 5. **L'actualité passe devant** : loi promulguée, affaire publique, question qui monte. Échanger les dates dans `calendrier.json`, puis relancer le contrôle ; un jour qui porte un `"fort"` (fête, journée mondiale) ne bouge pas. En attente : la loi de
    finances 2027 (`journal/sujets.md`, sujet 0) ; dès qu'elle est promulguée, relire aussi `F1` à `F5`.

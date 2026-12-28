@@ -1,0 +1,147 @@
+{
+ "titre": "Ce mur n'est pas la limite",
+ "graine": 26,
+ "style": "Filmé",
+ "sous_titres": false,
+ "vignettage": 0,
+ "degrades": 0,
+ "avant": 0,
+ "fin": 0,
+ "contenu_ia": false,
+ "mixage": "audio/mixage.mp3",
+ "intentions": {
+  "signature": "Uniquement ses images, au rythme de ses propres vidéos : la légende blanche du téléphone, le son du terrain, rien de dessiné",
+  "soutien": [
+   "Une question dès la première image, la réponse montrée par la caméra"
+  ],
+  "idees": [
+   "Demande du propriétaire, 28 décembre 2026 : « des vidéos uniquement via caméra, filmées par un homme »"
+  ]
+ },
+ "couverture": {
+  "fond": "video",
+  "degrades": 0,
+  "plans": [
+   {
+    "fichier": "medias/mur.mp4",
+    "zoom": [
+     1,
+     1
+    ]
+   }
+  ],
+  "elements": [
+   {
+    "type": "legende",
+    "texte": "Votre terrain s'arrête\nà ce mur ?",
+    "y": 330,
+    "debut": -1,
+    "fin": 2.0
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "sous_titre": "",
+   "fond": "video",
+   "duree": 13.6,
+   "transition": "coupe",
+   "degrades": 0,
+   "sans_habillage": true,
+   "plans": [
+    {
+     "fichier": "medias/mur.mp4",
+     "debut": 0,
+     "zoom": [
+      1,
+      1
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "fondu": 0
+    },
+    {
+     "fichier": "medias/borne.jpg",
+     "debut": 4.85,
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "centre": [
+      0.5,
+      0.4
+     ],
+     "fondu": 0
+    },
+    {
+     "fichier": "medias/canne.jpg",
+     "debut": 9.9,
+     "zoom": [
+      1.0,
+      1.08
+     ],
+     "centre": [
+      0.62,
+      0.72
+     ],
+     "fondu": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "legende",
+     "texte": "Votre terrain s'arrête\nà ce mur ?",
+     "y": 330,
+     "debut": -1,
+     "fin": 2.0
+    },
+    {
+     "type": "legende",
+     "texte": "La borne, elle, est ici.",
+     "y": 330,
+     "debut": 3.0,
+     "fin": 5.3
+    },
+    {
+     "type": "legende",
+     "texte": "Entre les deux, il y a\nun morceau de terrain.",
+     "y": 330,
+     "debut": 5.4,
+     "fin": 7.6
+    },
+    {
+     "type": "legende",
+     "texte": "Où passe la limite ?\nLe mur ne le dit pas.",
+     "y": 330,
+     "debut": 7.7,
+     "fin": 9.85
+    },
+    {
+     "type": "legende",
+     "texte": "La borne, si.",
+     "y": 330,
+     "debut": 10.0
+    },
+    {
+     "type": "legende",
+     "texte": "Géomètre Topo",
+     "y": 448,
+     "fond": "nuit",
+     "taille": 46,
+     "debut": 10.0
+    },
+    {
+     "type": "legende",
+     "texte": "+237 697 813 446",
+     "y": 518,
+     "fond": "nuit",
+     "taille": 46,
+     "debut": 10.0
+    }
+   ]
+  }
+ ],
+ "revele": 3.0
+}
