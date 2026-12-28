@@ -1,0 +1,77 @@
+{
+  "titre": "Six lieux du pays, vides, qui serviront à tous les films",
+  "type": "images",
+  "statut": "ouverte",
+  "pour": "2027-01-20",
+  "video": "Travail de fond, une image les soirs sans film. Le studio y pose ses lettres, ses personnages et ses mouvements de caméra : personne au premier plan, rien de coupé, rien d'écrit.",
+  "lieu": "Six lieux différents du Centre du Cameroun, en saison sèche, un matin ordinaire. Des lieux vivants et propres, ni misère, ni carte postale.",
+  "references": ["video-system/marque/borne/borne-terre-rouge.jpg pour les images 3 et 6"],
+  "images": [
+    {
+      "nom": "1-rue-du-quartier",
+      "jour": "2027-01-06",
+      "raconte": "La rue où tout le monde habite.",
+      "camera": "Au milieu de la rue : 1,60 m de haut, 28 mm, 0°.",
+      "cadre": "La piste rouge part du bas de l'image et file vers x 50, y 48. Maisons des deux côtés, de y 34 à y 70. Ciel de y 0 à y 33, un fil électrique le traverse.",
+      "personnages": "Au loin seulement : un enfant à vélo, une femme avec une bassine sur la tête, petits et flous.",
+      "objets": "Murs en parpaings, portails de métal vert et bleu, deux manguiers, un étal de fruits fermé, une mototaxi garée à droite, sans plaque lisible.",
+      "lumiere": "8 h, soleil venant de la gauche.",
+      "mouvement": "Avancée dans la rue."
+    },
+    {
+      "nom": "2-piste-du-village",
+      "jour": "2027-01-12",
+      "raconte": "Le chemin du retour au village.",
+      "camera": "Au bord de la piste : 1 m de haut, 35 mm, 0°.",
+      "cadre": "La piste entre à gauche, tourne et disparaît à droite vers x 72, y 50. Une maison de terre au toit de tôle vers x 26, y 48. Forêt derrière, ciel dans le haut.",
+      "personnages": "Personne.",
+      "objets": "Bananiers plantains, palmiers à huile, tas de bois, ornières sèches, deux poules.",
+      "lumiere": "7 h, brume légère, soleil bas venant de la droite.",
+      "mouvement": "Glissement le long de la piste."
+    },
+    {
+      "nom": "3-parcelle-nue",
+      "jour": "2027-01-13",
+      "raconte": "Le terrain dont tout le monde rêve.",
+      "camera": "Depuis un coin du terrain, vers le coin opposé : 2,50 m de haut, à 4,50 m de la borne, 24 mm, −8°.",
+      "cadre": "Une borne au premier plan, à x 50, pied à y 77. Le terrain, 25 m sur 20 m, s'ouvre derrière elle jusqu'à y 48 ; les trois autres bornes se devinent. Voisins bâtis à gauche et à droite, le fond libre.",
+      "personnages": "Personne.",
+      "objets": "Borne de la fiche, herbe basse jaunie, une termitière, un tas de parpaings chez le voisin de droite.",
+      "lumiere": "9 h, soleil venant de la gauche.",
+      "mouvement": "Montée lente au-dessus du terrain."
+    },
+    {
+      "nom": "4-bureau",
+      "jour": "2027-01-13",
+      "raconte": "Le guichet, tôt le matin.",
+      "camera": "Face au guichet : 1,50 m de haut, à 3 m, 28 mm, 0°.",
+      "cadre": "Comptoir de bois de x 0 à x 100, à y 62. Deux chaises vides derrière, étagères de registres de y 34 à y 58. Banc d'attente dans le bas. Mur nu dans le haut.",
+      "personnages": "Personne.",
+      "objets": "Ventilateur, tampons sur leur support, piles de chemises cartonnées, stylo au bout d'une ficelle, calendrier sans aucun texte.",
+      "lumiere": "8 h, fenêtre à gauche, rayons dans la poussière.",
+      "mouvement": "Avancée vers le comptoir."
+    },
+    {
+      "nom": "5-marche",
+      "jour": "2027-01-19",
+      "raconte": "Là où l'on parle des terrains à vendre.",
+      "camera": "Entre deux étals : 1,40 m de haut, 35 mm, 0°.",
+      "cadre": "Étals des deux côtés, de y 40 à y 78, parasols et bâches au-dessus. L'allée au milieu, vers x 50. Des tissus flous dans le haut.",
+      "personnages": "Des silhouettes de dos, floues, au fond. Aucun visage net.",
+      "objets": "Régimes de plantain, tomates en petits tas, pagnes pliés, bassines. Aucune marque.",
+      "lumiere": "10 h, lumière filtrée par les bâches.",
+      "mouvement": "Avancée dans l'allée."
+    },
+    {
+      "nom": "6-chantier",
+      "jour": "2027-01-20",
+      "raconte": "Les fondations commencent : c'est le moment d'appeler le géomètre.",
+      "camera": "Au coin du chantier : 1,80 m de haut, à 3 m de la première fouille, 24 mm, −10°.",
+      "cadre": "Les fouilles dessinent un rectangle de x 12 à x 88 et de y 44 à y 76. Ficelle blanche tendue entre des piquets de bois. Une borne dans le coin du premier plan, à x 20 et y 77. Ciel dans le haut.",
+      "personnages": "Personne.",
+      "objets": "Fers à béton liés, brouette, tas de sable et de gravier, sacs de ciment sans inscription, bétonnière au fond à droite.",
+      "lumiere": "9 h, soleil venant de la gauche.",
+      "mouvement": "Survol lent des fouilles."
+    }
+  ]
+}

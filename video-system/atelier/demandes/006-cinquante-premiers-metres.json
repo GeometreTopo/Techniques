@@ -1,0 +1,57 @@
+{
+  "titre": "Les cinquante premiers mètres sont à tout le monde",
+  "type": "images",
+  "statut": "ouverte",
+  "pour": "2027-01-08",
+  "video": "14 janvier 2027, styles Drone et Carte, 25 s environ. Message : au bord de la mer, 50 mètres après la limite des plus hautes marées appartiennent au domaine public (ordonnance n° 74-2, article 3). Le studio dessine lui-même la ligne et les 50 mètres : ne rien tracer dans l'image.",
+  "lieu": "Une plage du sud du Cameroun : sable blond, mer gris vert à longues vagues basses, laisse de mer bien visible, cocotiers penchés, forêt dense derrière, une pirogue de bois tirée au sec. Une maison en construction, trop près de l'eau : poteaux de béton, parpaings gris, fers qui dépassent du toit, à 25 m de la ligne de marée haute. Aucun hôtel, aucun parasol.",
+  "plan_du_lieu": "On regarde la terre depuis l'eau : la mer est devant nous, le sable ensuite, les cocotiers à 40 m, la forêt à 70 m. La maison est à droite, la pirogue à gauche. Ce plan ne change pas d'une image à l'autre.",
+  "personnages": {"geometre": "Le géomètre de la fiche, de dos."},
+  "references": ["livraisons/001-references-du-geometre/ (2-mesure, 5-dos-debout) pour l'image 3"],
+  "images": [
+    {
+      "nom": "1-drone",
+      "jour": "2027-01-07",
+      "raconte": "Une belle place, au bord de l'eau. Trop au bord.",
+      "camera": "Drone, au-dessus de l'eau, à 20 m du sable, tourné vers la terre : 35 m de haut, 24 mm, −35°.",
+      "cadre": "L'eau dans le bas, à partir de y 80. La ligne de marée haute vers y 68, le sable clair de y 68 à y 48, les cocotiers vers y 45, la forêt au-dessus, le ciel dans le haut. La maison en construction à droite, de x 60 à x 84, vers y 54. La pirogue à gauche, vers x 20 et y 62.",
+      "personnages": "Personne.",
+      "objets": "Maison, pirogue, trois tas de sable et un tas de parpaings près de la maison.",
+      "lumiere": "9 h, soleil venant de la gauche, ombres des cocotiers vers la droite.",
+      "mouvement": "Avancée lente au-dessus du sable, vers la maison."
+    },
+    {
+      "nom": "2-laisse-de-mer",
+      "jour": "2027-01-07",
+      "raconte": "La mer laisse sa marque : c'est là que l'on commence à compter.",
+      "camera": "Sur le sable, le long de la plage : 20 cm de haut, à 1 m de la ligne, 35 mm, 0°.",
+      "cadre": "La ligne d'algues et de débris part du bas, vers x 40, et file vers le fond jusqu'à x 55, y 50. Sable mouillé et sombre à gauche, avec la mer ; sable sec et clair à droite, avec la maison, floue, vers x 82.",
+      "personnages": "Personne.",
+      "objets": "Algues brunes, fibres de coco, petits coquillages, un morceau de bois flotté.",
+      "lumiere": "9 h, soleil venant de la mer, le sable mouillé brille.",
+      "mouvement": "Glissement au ras du sable, le long de la ligne."
+    },
+    {
+      "nom": "3-geometre-plage",
+      "jour": "2027-01-08",
+      "raconte": "Cinquante mètres, cela se mesure.",
+      "camera": "Derrière lui, dos à la mer, tournée vers la terre : 1,50 m de haut, à 5,50 m, 35 mm, 0°.",
+      "cadre": "Le géomètre de x 36 à x 56, de y 36 à y 70, les pieds sur la ligne de marée haute. La canne verticale à sa droite, vers x 60, la pointe sur la ligne. Devant lui, le sable nu jusqu'aux cocotiers ; la maison à droite, de x 70 à x 95, vers y 46.",
+      "personnages": "De dos, tête droite, il regarde la maison. Main droite sur la canne, bras gauche le long du corps.",
+      "objets": "Canne, récepteur et carnet de la fiche. Pas de borne : personne ne borne la plage.",
+      "lumiere": "9 h, soleil venant de la gauche.",
+      "mouvement": "Le regard part de ses pieds et monte vers la maison."
+    },
+    {
+      "nom": "4-zenithal",
+      "jour": "2027-01-08",
+      "raconte": "Vu d'en haut, tout le monde comprend.",
+      "camera": "Drone à la verticale (−90°), 60 m de haut, 24 mm.",
+      "cadre": "Des bandes horizontales, de bas en haut : l'eau et l'écume de y 100 à y 80, la ligne d'algues à y 78, le sable sec de y 78 à y 36, les cocotiers de y 36 à y 24, la forêt jusqu'en haut. La maison à droite, de x 62 à x 80 et de y 44 à y 54 : elle est dans le sable. La pirogue à gauche, vers x 22 et y 70.",
+      "personnages": "Personne.",
+      "objets": "Les mêmes qu'à l'image 1, à la même place.",
+      "lumiere": "9 h, ombres des cocotiers vers la droite.",
+      "mouvement": "Montée lente ; le studio colore les 50 mètres."
+    }
+  ]
+}

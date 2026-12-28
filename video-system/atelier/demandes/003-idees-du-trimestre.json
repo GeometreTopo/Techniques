@@ -4,5 +4,6 @@
   "statut": "ouverte",
   "pour": "2027-01-05",
   "nombre": 5,
-  "consigne": "Cinq vidéos de 20 à 35 secondes que les gens enverraient à un frère, à une tante, à un ami de la diaspora. Lire d'abord journal/historique.md (déjà fait) et calendrier/calendrier.json (déjà prévu), dans video-system : aucune idée ne doit s'y trouver. Une idée tient en un objet ou une situation que tout le monde a vue au Cameroun, et en une seule phrase à retenir. Un fichier par idée, d'après idees/modele.md."
+  "jours": {"2027-01-03": 3, "2027-01-05": 2},
+  "consigne": "Cinq vidéos de 20 à 35 secondes que les gens enverraient à un frère, à une tante, à un ami de la diaspora. Lire d'abord journal/historique.md (déjà fait) et calendrier/calendrier.json (déjà prévu), dans video-system : aucune idée ne doit s'y trouver. Une idée tient en un objet ou une situation que tout le monde a vue au Cameroun, et en une seule phrase à retenir. Un fichier par idée, d'après idees/modele.md. Chaque image du déroulé se décrit comme dans nos demandes : qui, où, quels objets, d'où regarde la caméra."
 }

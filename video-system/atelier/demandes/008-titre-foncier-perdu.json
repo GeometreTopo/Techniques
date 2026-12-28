@@ -1,0 +1,124 @@
+{
+  "titre": "Vous avez perdu votre titre foncier ?",
+  "type": "images",
+  "statut": "ouverte",
+  "pour": "2027-01-18",
+  "video": "24 janvier 2027, style Figé réel, 30 s environ. Message : un nouveau duplicatum ne sort qu'après une ordonnance du président du tribunal (décret n° 76/165, article 43). On rit au début (la chèvre), puis on montre le bon chemin : deux portes, dans l'ordre.",
+  "lieu": "Une maison simple à Mbalmayo, saison sèche. Salon : murs vert d'eau, sol en ciment lissé rouge, canapé marron à housses beiges, buffet de bois sombre à trois tiroirs, rideau à fleurs, une fenêtre à gauche. Cour : terre rouge balayée, mur en parpaings, manguier, bassine, une corde à linge.",
+  "personnages": {
+    "proprietaire": "Homme camerounais de 48 ans, 1,72 m, un peu rond, cheveux courts, moustache noire. Polo bordeaux uni, pantalon de toile beige, ceinture marron, sandales noires. Visage inventé.",
+    "chevre": "Chèvre naine d'Afrique centrale, brune avec une tache blanche sur le front et les pattes avant blanches, petites cornes droites, corde bleue au cou. La même partout."
+  },
+  "objet_principal": "Le titre perdu : une chemise cartonnée vert pâle, une feuille épaisse à lignes grises floues, un cachet rond violet flou. Aucun mot, aucune armoirie : ne pas imiter un vrai titre foncier.",
+  "references": ["vos fiches 0-fiche-proprietaire et 0-fiche-chevre, puis 0-decor"],
+  "images": [
+    {
+      "nom": "0-fiche-proprietaire",
+      "jour": "2027-01-14",
+      "raconte": "Le même homme pour tout le film.",
+      "camera": "De face, 1,20 m de haut, à 4 m, 50 mm, 0°.",
+      "cadre": "Quatre vues sur un seul fond gris clair uni : en haut, deux bustes (face, profil gauche) ; en bas, deux corps entiers (face, dos).",
+      "personnages": "Le propriétaire, bras le long du corps, air bon enfant.",
+      "lumiere": "Douce et égale, comme en studio.",
+      "mouvement": "Aucun : cette image sert de modèle."
+    },
+    {
+      "nom": "0-fiche-chevre",
+      "jour": "2027-01-14",
+      "raconte": "La même chèvre pour tout le film.",
+      "camera": "50 cm de haut, à 2,50 m, 50 mm, 0°.",
+      "cadre": "Deux vues sur un seul fond gris clair uni : en haut, la tête de face ; en bas, l'animal entier, de profil gauche.",
+      "personnages": "La chèvre, calme, regard vif.",
+      "lumiere": "Douce et égale, comme en studio.",
+      "mouvement": "Aucun : cette image sert de modèle."
+    },
+    {
+      "nom": "0-decor",
+      "jour": "2027-01-14",
+      "raconte": "Le salon rangé : le lieu des images 2, 3 et 7.",
+      "camera": "Depuis la porte : 1,50 m de haut, à 4 m du buffet, 24 mm, 0°.",
+      "cadre": "Le buffet au fond, au milieu, de x 34 à x 66 et de y 46 à y 66. Le canapé à droite, la fenêtre à gauche avec son rideau, le sol rouge dans le bas. Le mur vert d'eau, nu, dans le haut.",
+      "personnages": "Personne.",
+      "objets": "Buffet, canapé, table basse, ventilateur sur pied, une photo de famille floue au mur.",
+      "lumiere": "9 h, fenêtre à gauche.",
+      "mouvement": "Aucun : cette image fixe la place de chaque chose."
+    },
+    {
+      "nom": "1-chevre",
+      "jour": "2027-01-15",
+      "raconte": "Première image, celle qui arrête le pouce : la chèvre mâche un papier. Lequel ?",
+      "camera": "Dans la cour, à hauteur de ses yeux : 45 cm de haut, à 90 cm, 50 mm, 0°.",
+      "cadre": "La tête de la chèvre de face, de x 28 à x 72 et de y 38 à y 72, très nette. Une feuille dépasse de sa bouche, à droite, à moitié mangée, le cachet violet encore visible. La cour floue derrière ; un mur uni dans le haut.",
+      "personnages": "La chèvre, qui nous regarde sans aucun remords.",
+      "objets": "La feuille mâchée ; au sol, floue, la chemise vert pâle ouverte.",
+      "lumiere": "9 h, soleil venant de la gauche, poils éclairés par derrière.",
+      "mouvement": "Avancée lente vers la feuille, puis arrêt."
+    },
+    {
+      "nom": "2-tiroir",
+      "jour": "2027-01-15",
+      "raconte": "Le tiroir est vide.",
+      "camera": "Depuis l'intérieur du tiroir, au fond, tournée vers lui : 35 mm, à 70 cm de son visage, +15°.",
+      "cadre": "Les bords de bois du tiroir encadrent l'image à gauche, à droite et en bas. Le visage du propriétaire au-dessus, de x 30 à x 70, vers y 45. Le plafond vert d'eau, nu, dans le haut.",
+      "personnages": "Le propriétaire se penche, les deux mains sur les bords du tiroir, yeux ronds, bouche entrouverte.",
+      "objets": "Au fond du tiroir, dans le bas de l'image : un trousseau de clés, une pile usée, un bouton. Pas de papier.",
+      "lumiere": "9 h, fenêtre à gauche, le tiroir dans l'ombre.",
+      "mouvement": "Le tiroir s'ouvre : la lumière arrive sur son visage."
+    },
+    {
+      "nom": "3-recherche",
+      "jour": "2027-01-16",
+      "raconte": "Il a tout retourné.",
+      "camera": "Depuis la porte, comme 0-decor : 1,50 m de haut, à 4 m du buffet, 24 mm, 0°.",
+      "cadre": "Le même salon, en désordre : les trois tiroirs ouverts, les coussins au sol, des papiers partout. Le propriétaire assis par terre, au milieu, de x 38 à x 62, de y 48 à y 74.",
+      "personnages": "Le propriétaire, un coussin sur les genoux, une main sur la tête, découragé.",
+      "objets": "Tous les objets de 0-decor, déplacés. À la fenêtre, à gauche, la chèvre passe la tête et mâche toujours.",
+      "lumiere": "10 h, fenêtre à gauche.",
+      "mouvement": "Glissement de l'homme vers la fenêtre : on découvre la chèvre."
+    },
+    {
+      "nom": "4-tribunal",
+      "jour": "2027-01-16",
+      "raconte": "Première porte : le tribunal.",
+      "camera": "Au pied des marches, derrière lui : 1,20 m de haut, à 5 m, 35 mm, +6°.",
+      "cadre": "Le propriétaire de dos, de x 40 à x 60, de y 42 à y 76, monte la troisième marche. La grande porte ouverte devant lui, de x 32 à x 68. La façade jaune pâle remplit l'image ; le haut du mur est nu, pour le titre.",
+      "personnages": "Le propriétaire de dos, une chemise cartonnée vide sous le bras gauche. Deux personnes attendent sur un banc, à droite, floues.",
+      "objets": "Cinq marches de ciment, double porte de bois sombre, deux colonnes simples, un drapeau du Cameroun sur un mât à droite, immobile. Aucune inscription.",
+      "lumiere": "9 h, soleil venant de la gauche.",
+      "mouvement": "On monte les marches avec lui."
+    },
+    {
+      "nom": "5-ordonnance",
+      "jour": "2027-01-17",
+      "raconte": "Le président du tribunal signe une ordonnance.",
+      "camera": "De l'autre côté du bureau : 1,30 m de haut, à 80 cm de la feuille, 50 mm, −35°.",
+      "cadre": "La feuille au centre, de x 28 à x 72 et de y 44 à y 66. Une main tient le stylo, venant du haut à droite ; l'autre pose un tampon de bois à côté, venant de la gauche.",
+      "personnages": "Deux mains de femme camerounaise, la cinquantaine, manches de veste noire, montre dorée fine. Aucun visage.",
+      "objets": "Feuille à lignes grises floues, cachet rond violet flou, stylo noir, tampon, pile de dossiers attachés par une sangle, à droite.",
+      "lumiere": "Intérieur, fenêtre à gauche.",
+      "mouvement": "Descente vers la pointe du stylo."
+    },
+    {
+      "nom": "6-guichet",
+      "jour": "2027-01-17",
+      "raconte": "Deuxième porte : la conservation foncière.",
+      "camera": "Derrière l'épaule droite du propriétaire : 1,55 m de haut, à 1,20 m du guichet, 35 mm, −5°.",
+      "cadre": "Premier plan flou : l'épaule bordeaux du propriétaire, de x 0 à x 26. De l'autre côté du comptoir, une agente, de x 46 à x 80, de y 36 à y 66. Entre eux, au centre, la nouvelle chemise vert pâle passe d'une main à l'autre, à x 48 et y 66.",
+      "personnages": "L'agente : femme camerounaise de 35 ans, cheveux courts, chemisier blanc, sourire discret, visage inventé. Les mains du propriétaire reçoivent le dossier.",
+      "objets": "Comptoir de bois, étagère de gros registres reliés derrière elle, ventilateur, stylo attaché à une ficelle. Aucun écran lisible.",
+      "lumiere": "Intérieur, fenêtre à gauche.",
+      "mouvement": "Avancée vers le dossier qui change de main."
+    },
+    {
+      "nom": "7-coffre",
+      "jour": "2027-01-17",
+      "raconte": "Cette fois, il est bien gardé.",
+      "camera": "Dans le salon, face au buffet : 1,40 m de haut, à 1,60 m, 35 mm, 0°.",
+      "cadre": "Le propriétaire de trois quarts, de x 14 à x 46, de y 36 à y 78. Il ferme à clé une boîte de métal posée sur le buffet, de x 50 à x 78, vers y 58. À la fenêtre, tout à gauche, la chèvre regarde, floue. Le bas de l'image : la façade du buffet, nue, pour nos coordonnées.",
+      "personnages": "Le propriétaire, clé dans la main droite, regarde la chèvre du coin de l'œil et sourit.",
+      "objets": "Boîte de métal grise ; par l'ouverture, la chemise vert pâle dans une pochette transparente.",
+      "lumiere": "17 h 30, lumière chaude par la fenêtre à gauche.",
+      "mouvement": "Recul lent ; la chèvre entre dans le cadre."
+    }
+  ]
+}

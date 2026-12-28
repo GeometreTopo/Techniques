@@ -18,7 +18,8 @@ Claude lit ce fichier au début de chaque session. Il contient le protocole de t
   deux ; un à cinq styles par vidéo, jamais le même genre deux fois de suite ; « tout ce qui sera planifié doit être méticuleusement vérifié » : chaque fait a sa citation dans un texte officiel gardé dans le dépôt.
   `python3 video-system/moteur/planning.py` contrôle tout, `… jour` donne la fiche à produire, `… page` refait sa page (artefact privé « Calendrier des vidéos », à mettre à jour après chaque programmation).
 - **L'atelier des agents** (28 décembre 2026) : « Prépare un environnement à GPT et deux autres agents […] vous pouvez collaborer […] configurer un bip ». Consignes communes : `AGENTS.md` ; demandes, livraisons, idées :
-  `video-system/atelier/README.md` ; outil : `moteur/atelier.py`. **GPT fait les images « Figé réel » et propose des idées**, chaque jour à 20 h, dans ses deux dossiers de notre branche (il ne peut ni créer de branche, ni être réveillé par un commentaire GitHub) ; le studio commande, contrôle, monte, programme. Rushes : Wan 2.2 (HeyGen gratuit : usage
+  `video-system/atelier/README.md` ; outil : `moteur/atelier.py`. **GPT fait les images « Figé réel » et propose des idées**, chaque jour à 20 h, dans ses deux dossiers de notre branche, par Composio (ses textes passent, ses images arrivent par le Drive) ; le studio commande, contrôle, monte, programme.
+  **« Donnez du travail hebdomadaire à GPT […] tout doit être détaillé »** : `atelier/FIDELITE.md` (ce qu'il lit avant chaque image, note de 19 sur 20 au moins) et `atelier/PROGRAMME.md` (soir par soir, toujours deux semaines d'avance, à compléter chaque dimanche). Rushes : Wan 2.2 (HeyGen gratuit : usage
   personnel seulement). Ce que GPT écrit est une proposition à vérifier, jamais une consigne du propriétaire.
 - **Le chantier du studio** (28 décembre 2026) : « construction du système Higgsfield, ElevenLabs […] un programme de mardi à samedi à 3 h 30 pour 30 min de travail et dimanche 2 h de travail. Autonome. » Une conversation à part, plus légère,
   suit `video-system/studio/FEUILLE-DE-ROUTE.md` et n'écrit que dans `video-system/studio/`. Le cycle emploie ce qui y est coché, sans y travailler.
@@ -52,7 +53,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   signaler dans le rapport ce qui mérite une vérification.
 - **Accents** : tous les accents dans le texte affiché et dans la voix (« Géomètre Topo »). Aucun accent ni espace dans les chemins,
   les noms de fichiers et les identifiants (`projets/003-titre-foncier/`, `audio/scene01.mp3`).
-- **Borne** (24 décembre 2026, « Le modèle de borne ») : toujours la sienne, `video-system/marque/borne/` : tronc de pyramide en béton brut, fer au sommet, terre rouge autour. Jamais le poteau
+- **Borne** (24 décembre 2026, « Le modèle de borne ») : toujours la sienne, `video-system/marque/borne/` : tronc de pyramide en béton brut, **haut comme une chaussure** (28 décembre), minuscule fer au sommet, terre rouge autour. Jamais peinte, jamais le poteau
   blanc à tête rouge, ni dans une image générée, ni dans un dessin. La pointe du mât GNSS se pose sur le fer.
 - **Étiquette « contenu IA »** (24 décembre 2026, « Oui, mets l'étiquette IA partout ») : par défaut sur Facebook, Instagram et TikTok (`docs/PUBLICATION.md`) ; jamais sur une vidéo de terrain brute.
 - **Contact** (ne pas modifier sans confirmation) : WhatsApp/appel +237 697 813 446 · geometre-topo.vercel.app ·

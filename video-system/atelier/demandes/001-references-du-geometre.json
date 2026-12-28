@@ -1,12 +1,91 @@
 {
-  "titre": "Vos deux images de référence, telles quelles",
+  "titre": "La fiche du géomètre, sans visage : six images auxquelles toutes les autres seront comparées",
   "type": "images",
-  "format": "libre",
   "statut": "ouverte",
   "pour": "2026-12-29",
-  "consigne": "Rien à créer : déposer ici les deux images déjà faites le 28 décembre (le triptyque du géomètre et la planche des scènes métier). C'est aussi l'essai du chemin : si une image ne peut pas être poussée dans GitHub depuis ChatGPT, le dire dans REPONSE.md.",
+  "consigne": "Remplace la première version de cette demande, qui réclamait le triptyque face, dos, profil : ce dépôt est public, aucun visage du géomètre ne s'y dépose. Six images nouvelles, faites avec la photo maîtresse chargée dans ImageGen. Elles fixent la tenue, le matériel et l'échelle de la borne pour tous les films qui suivent : prendre le temps qu'il faut.",
+  "lieu": "Le bord d'un champ de maïs, terre rouge et herbe basse, quelques feuilles sèches. Rien d'autre : ni maison, ni route, ni personne. Le même endroit sur les six images.",
+  "references": [
+    "la photo maîtresse, dans votre ChatGPT",
+    "video-system/marque/personnages/homme-casquette/dos-debout.jpg",
+    "video-system/marque/personnages/homme-casquette/de-dos-borne.jpg",
+    "video-system/marque/personnages/homme-casquette/de-dos-gros-plan.jpg",
+    "video-system/marque/personnages/homme-casquette/mains-borne.jpg",
+    "video-system/marque/borne/borne-terre-rouge.jpg"
+  ],
   "images": [
-    {"nom": "1-triptyque", "scene": "Le géomètre, face, dos et profil. Le studio n'emploiera que les vues sans visage."},
-    {"nom": "2-scenes-metier", "scene": "La planche des scènes métier."}
+    {
+      "nom": "1-borne-et-chaussure",
+      "jour": "2026-12-28",
+      "raconte": "L'échelle, une fois pour toutes : la borne a la hauteur de la chaussure.",
+      "camera": "De profil, au ras du sol : objectif à 15 cm de haut, à 1,35 m, 50 mm, horizontale (0°).",
+      "cadre": "La chaussure droite, pointe vers la droite, de x 8 à x 60. La borne juste devant elle, de x 67 à x 87. Les deux posent sur la même ligne, à y 74, et montent à la même hauteur, y 57. Le bas du jean sort par le haut de l'image.",
+      "personnages": "Seulement le pied et le bas de la jambe droite du géomètre, jean bleu.",
+      "objets": "Chaussure de sécurité montante en cuir gris foncé, semelle gris clair, lacets noirs noués, un peu de terre sur le bout. Borne de la fiche : béton brut, ergot de fer d'un centimètre au centre du sommet.",
+      "decor": "Terre rouge fraîchement retournée autour de la borne, avec des mottes ; herbe basse derrière, puis le maïs flou.",
+      "lumiere": "9 h, soleil venant de la gauche, ombres nettes vers la droite.",
+      "mouvement": "Le studio avancera lentement vers l'ergot : l'ergot bien net, rien de collé au bord droit."
+    },
+    {
+      "nom": "2-mesure",
+      "jour": "2026-12-28",
+      "raconte": "Le geste de tous nos films : la pointe de la canne sur l'ergot de la borne.",
+      "camera": "Derrière lui, décalée de 35° vers sa droite (trois quarts arrière droit), à hauteur d'épaule : 1,45 m, à 5,50 m, 50 mm, −5°.",
+      "cadre": "L'homme entier, de y 33 (haut de la casquette) à y 78 (semelles), entre x 25 et x 55. La canne à sa droite, vers x 62, parfaitement verticale, de y 29 (récepteur) à y 74. La borne sous la canne, vers x 62, haute comme sa chaussure.",
+      "personnages": "Le géomètre debout, tête baissée vers le carnet. On voit la casquette, la nuque, l'oreille droite et le bord de la barbe ; ni œil, ni nez, ni bouche. Main droite sur le carnet, bras gauche le long du corps.",
+      "objets": "Canne noire de 2 m, pointe posée exactement sur l'ergot. Récepteur blanc, jaune et gris en haut. Carnet noir pincé à 1,25 m, écran bleu pâle tourné vers lui.",
+      "decor": "Herbe basse, terre rouge autour de la borne, rideau de maïs vert derrière lui.",
+      "lumiere": "9 h, soleil venant de la gauche ; l'ombre de la canne tombe à droite, droite elle aussi.",
+      "mouvement": "Descente lente du récepteur jusqu'à la borne, le long de la canne : la canne se voit entière, sans coupure.",
+      "jamais": "La pointe plantée à côté de la borne, comme sur `de-dos-borne.jpg` : c'est le défaut à corriger."
+    },
+    {
+      "nom": "3-accroupi",
+      "jour": "2026-12-29",
+      "raconte": "Il dégage la borne à la main : elle était là, sous l'herbe.",
+      "camera": "De profil, côté droit du géomètre : 50 cm de haut, à 1,30 m, 50 mm, −5°. Le haut du cadre coupe à la base du cou.",
+      "cadre": "La borne au centre, de x 42 à x 62, pied à y 74, ergot à y 56. Les deux mains de part et d'autre, entre y 50 et y 72. Le genou à terre à gauche, vers x 20. Ni tête, ni menton dans l'image.",
+      "personnages": "Le géomètre un genou à terre, buste penché. Main gauche qui écarte l'herbe, main droite qui pousse la terre du dos des doigts. Ongles courts, un peu de terre. Montre noire au poignet gauche.",
+      "objets": "La borne de la fiche. Pas de canne, pas d'outil.",
+      "decor": "Herbes hautes couchées à droite, terre rouge remuée à gauche.",
+      "lumiere": "9 h, soleil venant de la gauche, l'ergot brille un peu.",
+      "mouvement": "Avancée très lente vers la borne."
+    },
+    {
+      "nom": "4-carnet",
+      "jour": "2026-12-29",
+      "raconte": "Il lit la position du point.",
+      "camera": "Par-dessus son épaule droite : 1,60 m de haut, à 80 cm du carnet, 50 mm, −20°.",
+      "cadre": "Premier plan flou : le bord de l'épaule et du gilet jaune, de x 0 à x 32. Le carnet net, de x 42 à x 78, entre y 38 et y 72. La canne noire derrière lui, verticale. Le sol flou en bas.",
+      "personnages": "Une épaule et une main droite, le pouce sur les touches. Pas de tête.",
+      "objets": "Carnet noir à écran et touches, pince noire sur la canne. À l'écran : fond bleu pâle, un polygone clair flou, aucun mot, aucun chiffre lisible.",
+      "decor": "Le maïs, très flou.",
+      "lumiere": "9 h, lumière douce sur l'écran, sans reflet blanc.",
+      "mouvement": "Le regard glisse de l'épaule vers l'écran."
+    },
+    {
+      "nom": "5-dos-debout",
+      "jour": "2026-12-29",
+      "raconte": "La tenue complète, de dos : la fiche de référence.",
+      "camera": "Exactement derrière lui, à hauteur de hanche : 1 m, à 5,50 m, 50 mm, 0°.",
+      "cadre": "L'homme entier, au milieu (x 50), de y 33 à y 78.",
+      "personnages": "Debout, immobile, bras le long du corps, pieds écartés de la largeur des épaules, tête droite. Montre au poignet gauche.",
+      "objets": "Aucun : ni canne, ni sac.",
+      "decor": "Herbe basse, maïs flou.",
+      "lumiere": "9 h, soleil venant de la gauche.",
+      "mouvement": "Aucun : cette image sert de modèle."
+    },
+    {
+      "nom": "6-recepteur",
+      "jour": "2026-12-29",
+      "raconte": "L'appareil seul, pour ne plus jamais le déformer.",
+      "camera": "De face : 1,90 m de haut, à 70 cm, 50 mm, +10°.",
+      "cadre": "Le récepteur au centre, de x 24 à x 76, entre y 42 et y 62. La canne descend tout droit et sort par le bas, à x 50.",
+      "personnages": "Personne.",
+      "objets": "Calotte blanche, bande jaune continue, dessous gris clair, petit panneau noir à trois voyants (un vert allumé), embout argenté, canne noire. Aucun nom de marque.",
+      "decor": "Ciel bleu pâle, feuillage flou dans le bas.",
+      "lumiere": "9 h, soleil venant de la gauche, un reflet doux sur la calotte.",
+      "mouvement": "Quart de tour très lent autour de l'appareil."
+    }
   ]
 }

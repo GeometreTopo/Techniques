@@ -1,0 +1,39 @@
+{
+  "titre": "Faut-il vraiment un notaire pour acheter un terrain ?",
+  "type": "images",
+  "statut": "ouverte",
+  "pour": "2027-01-05",
+  "video": "12 janvier 2027, style Épuré, 20 s environ. Message : oui, sans acte notarié, la vente est nulle (ordonnance n° 74-1, article 8). Deux images seulement, faites pour se répondre : même cadrage, même geste, même place des mains ; seul le lieu change.",
+  "lieu": "Image 1 : un bord de piste en terre rouge, un vieux véhicule crème poussiéreux. Image 2 : le bureau d'un notaire, table de bois verni, sobre.",
+  "personnages": {
+    "acheteur": "Mains d'homme camerounais, 35 ans, manche de chemise à carreaux bleus et blancs retroussée, alliance à la main gauche. Les mêmes mains sur les deux images.",
+    "vendeur": "Mains d'homme camerounais, 55 ans, manche de boubou brun, chevalière sans motif à la main droite."
+  },
+  "references": [],
+  "images": [
+    {
+      "nom": "1-capot",
+      "jour": "2027-01-05",
+      "raconte": "Le contrat signé sur le capot d'une voiture.",
+      "camera": "Debout devant le capot : 1,70 m de haut, à 90 cm de la feuille, 50 mm, −55°.",
+      "cadre": "La feuille au centre, de x 28 à x 72 et de y 40 à y 64, un peu de travers. La main droite de l'acheteur signe en bas de la feuille, venant de la droite. La main gauche du vendeur la retient, venant de la gauche. Le capot remplit tout le reste.",
+      "personnages": "Deux paires de mains, aucun visage.",
+      "objets": "Feuille de cahier à carreaux arrachée, écriture bleue illisible, stylo à bille bleu, un petit caillou qui l'empêche de s'envoler, traces de doigts dans la poussière du capot.",
+      "decor": "Terre rouge floue au bord du cadre. Ni plaque, ni marque de voiture.",
+      "lumiere": "12 h, soleil haut, ombres courtes sous les mains.",
+      "mouvement": "Descente lente vers la pointe du stylo ; puis passage direct à l'image 2."
+    },
+    {
+      "nom": "2-etude",
+      "jour": "2027-01-05",
+      "raconte": "Le même geste, au bon endroit.",
+      "camera": "Exactement la même que l'image 1 : 1,70 m, 90 cm, 50 mm, −55°.",
+      "cadre": "L'acte au centre, de x 28 à x 72 et de y 40 à y 64, bien droit. La main droite de l'acheteur signe au même endroit que sur l'image 1 ; la main gauche du vendeur est posée à plat, à la même place.",
+      "personnages": "Les deux mêmes paires de mains, mêmes manches.",
+      "objets": "Acte épais de plusieurs feuilles reliées sur le côté, lignes grises floues, cachet rond violet flou en bas à gauche, stylo noir, tampon de bois posé sur son socle vers x 84 et y 38.",
+      "decor": "Table de bois verni, coin d'une lampe allumée en haut à gauche.",
+      "lumiere": "Intérieur, fenêtre à gauche, lumière calme.",
+      "mouvement": "Le même que l'image 1, plus lent."
+    }
+  ]
+}

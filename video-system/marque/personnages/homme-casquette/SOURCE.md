@@ -9,4 +9,4 @@ Images créées par ChatGPT, envoyées par le propriétaire le 24 décembre 2026
 
 - Il n'est pas le même homme que l'avatar au casque jaune (`homme-gnss`) : ne pas les mélanger dans un même film.
 - Il peut ressembler à une vraie personne : **mouvements de caméra seulement**, on ne lui fait rien faire d'autre ; jamais son visage.
-- Prévu pour un film à part (`journal/sujets.md`). Étiquette « contenu IA » sur les trois réseaux.
+- Depuis le 28 décembre 2026, c'est le géomètre du style Figé réel : GPT en fait les nouvelles poses, toujours sans visage (`atelier/FIDELITE.md`). Étiquette « contenu IA » sur les trois réseaux.

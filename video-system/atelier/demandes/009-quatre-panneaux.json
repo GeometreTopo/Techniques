@@ -1,0 +1,72 @@
+{
+  "titre": "On demande peut-être un titre sur votre terrain",
+  "type": "images",
+  "statut": "ouverte",
+  "pour": "2027-01-22",
+  "video": "28 janvier 2027, style Carte, 25 s environ. Message : chaque demande de titre foncier est affichée au service foncier, à la sous-préfecture, à la mairie et à la chefferie ; lisez les panneaux (décret n° 76/165, article 13). La caméra du studio vole d'un panneau à l'autre : les quatre premiers se cadrent donc exactement de la même façon.",
+  "lieu": "Quatre lieux différents d'une même petite ville du Centre, le même matin. À chaque fois, un panneau d'affichage et, dessus, la même affiche.",
+  "objet_principal": "L'affiche, la même partout : une feuille blanche verticale, lignes grises floues, un petit carré au trait en bas à droite, quatre punaises dorées. Aucun mot lisible. Autour d'elle, quelques feuilles plus anciennes, jaunies.",
+  "cadre_commun": "Le panneau de face, droit, de x 14 à x 86 et de y 36 à y 70. L'affiche au milieu du panneau, de x 38 à x 62 et de y 42 à y 64. Autour, le lieu. Caméra : 1,50 m de haut, à 2 m du panneau, 35 mm, 0°.",
+  "references": [],
+  "images": [
+    {
+      "nom": "1-service-foncier",
+      "jour": "2027-01-21",
+      "raconte": "Premier panneau : le service foncier.",
+      "camera": "1,50 m de haut, à 2 m du panneau, 35 mm, 0°.",
+      "cadre": "Le cadre commun.",
+      "personnages": "Personne.",
+      "objets": "Panneau de liège à cadre de bois, dans un couloir ; un banc vide dessous ; à droite, une pile de registres reliés sur une étagère.",
+      "decor": "Couloir, mur beige en haut et brun en bas, carrelage clair.",
+      "lumiere": "9 h, fenêtre à gauche.",
+      "mouvement": "Arrivée rapide sur l'affiche, puis départ vers la droite."
+    },
+    {
+      "nom": "2-sous-prefecture",
+      "jour": "2027-01-21",
+      "raconte": "Deuxième panneau : la sous-préfecture.",
+      "camera": "1,50 m de haut, à 2 m du panneau, 35 mm, 0°.",
+      "cadre": "Le cadre commun.",
+      "personnages": "Personne au premier plan ; deux personnes de dos, floues, au fond à gauche.",
+      "objets": "Panneau de bois peint en vert sous un petit auvent de tôle, contre la façade blanche ; pied d'un mât à drapeau à droite.",
+      "decor": "Cour de terre rouge balayée, bordure de pierres peintes en blanc, un flamboyant.",
+      "lumiere": "9 h, soleil venant de la gauche, ombre de l'auvent au-dessus de l'affiche.",
+      "mouvement": "Le même."
+    },
+    {
+      "nom": "3-mairie",
+      "jour": "2027-01-21",
+      "raconte": "Troisième panneau : la mairie.",
+      "camera": "1,50 m de haut, à 2 m du panneau, 35 mm, 0°.",
+      "cadre": "Le cadre commun.",
+      "personnages": "Personne au premier plan ; une file de trois personnes, floue, à droite.",
+      "objets": "Vitrine d'affichage à cadre d'aluminium dans le hall ; plante en pot à gauche.",
+      "decor": "Hall, murs jaune pâle, sol en granito, porte ouverte sur la lumière.",
+      "lumiere": "9 h, lumière venant de la porte, à droite. Aucun reflet sur l'affiche.",
+      "mouvement": "Le même."
+    },
+    {
+      "nom": "4-chefferie",
+      "jour": "2027-01-22",
+      "raconte": "Quatrième panneau : la chefferie. C'est votre village.",
+      "camera": "1,50 m de haut, à 2 m du panneau, 35 mm, 0°.",
+      "cadre": "Le cadre commun.",
+      "personnages": "Personne au premier plan ; trois anciens assis sous un arbre, flous, au fond à droite.",
+      "objets": "Panneau de planches brutes cloué sur deux poteaux de bois, petit toit de tôle.",
+      "decor": "Cour de terre rouge, grande case du chef au toit de tôle à gauche, manguier à droite, poules.",
+      "lumiere": "9 h, soleil venant de la gauche.",
+      "mouvement": "Arrivée lente : la caméra reste."
+    },
+    {
+      "nom": "5-doigt",
+      "jour": "2027-01-22",
+      "raconte": "Elle reconnaît le terrain.",
+      "camera": "Même panneau que la 4, de près : 1,50 m de haut, à 60 cm, 50 mm, 0°.",
+      "cadre": "L'affiche remplit l'image de x 18 à x 82 et de y 36 à y 78. Un index se pose sur le petit carré au trait, à x 64 et y 68.",
+      "personnages": "La main d'une femme camerounaise de 60 ans, peau marquée, bracelet de perles rouges, manche de pagne violet.",
+      "objets": "L'affiche, ses punaises, le bois brut autour.",
+      "lumiere": "9 h, soleil venant de la gauche, ombre du doigt sur le papier.",
+      "mouvement": "Avancée vers le bout du doigt ; le studio pose le nom."
+    }
+  ]
+}

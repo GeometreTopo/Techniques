@@ -1,0 +1,60 @@
+{
+  "titre": "Deux titres pour un seul terrain : les deux tombent",
+  "type": "images",
+  "statut": "ouverte",
+  "pour": "2027-01-04",
+  "video": "10 janvier 2027, styles Dossier et Illustrepolice, 25 s environ. Message : quand deux titres couvrent le même sol, ils sont nuls tous les deux, et l'on cherche le vrai propriétaire (décret n° 76/165, article 2). Ton grave et simple, comme une enquête.",
+  "lieu": "Un bureau d'administration sans nom : grande table de bois sombre, rayée par l'usage ; mur beige en haut, brun en bas ; étagère de chemises cartonnées floue au fond ; sol carrelé clair. Une seule fenêtre, à gauche.",
+  "personnages": {
+    "main-homme": "Main d'homme camerounais, la cinquantaine, manche de chemise bleu ciel, montre à bracelet de cuir marron au poignet gauche.",
+    "main-femme": "Main de femme camerounaise, la quarantaine, manche de pagne ocre à petits losanges, bracelet fin doré au poignet droit."
+  },
+  "objet_principal": "Les deux dossiers, les mêmes sur les quatre images : chemises cartonnées vert pâle, 24 × 32 cm, coin inférieur droit corné, élastique fin. Dans chacune, une feuille dépasse de 4 cm : un quadrilatère au trait, quatre petits ronds aux angles, un cachet rond violet flou. Aucun mot, aucune armoirie : ne pas imiter un vrai titre foncier.",
+  "references": ["video-system/marque/borne/borne-terre-rouge.jpg pour l'image 2"],
+  "images": [
+    {
+      "nom": "1-deux-chemises",
+      "jour": "2027-01-04",
+      "raconte": "Deux dossiers identiques, jusqu'au coin corné.",
+      "camera": "À la verticale au-dessus de la table (−90°), à 1,10 m, 35 mm.",
+      "cadre": "Les deux dossiers côte à côte, droits : le premier de x 9 à x 46, le second de x 54 à x 91, tous deux de y 37 à y 66. Du bois nu en haut et en bas.",
+      "personnages": "Personne.",
+      "objets": "Les deux dossiers, un crayon posé en travers entre eux, vers y 72.",
+      "lumiere": "9 h, fenêtre à gauche, ombres longues et douces vers la droite.",
+      "mouvement": "Descente lente entre les deux ; le studio pose les mots."
+    },
+    {
+      "nom": "2-fil-rouge",
+      "jour": "2027-01-04",
+      "raconte": "Les deux racontent le même sol.",
+      "camera": "Devant la table : 1,60 m de haut, à 1 m, 35 mm, −45°.",
+      "cadre": "Au centre, de x 30 à x 70 et de y 42 à y 60, un plateau de bois rempli de terre rouge avec quatre bornes miniatures aux coins. Un dossier en haut à gauche, l'autre en haut à droite, vers y 36. Un fil de laine rouge part de chacun et s'attache à la même borne miniature, celle de devant.",
+      "personnages": "Personne.",
+      "objets": "Plateau 40 × 30 cm, terre rouge émiettée, quatre bornes en béton brut hautes de 3 cm, deux fils rouges tendus.",
+      "lumiere": "9 h, fenêtre à gauche ; les fils rouges sont la couleur la plus vive.",
+      "mouvement": "Le regard suit un fil, arrive à la borne, repart par l'autre."
+    },
+    {
+      "nom": "3-deux-mains",
+      "jour": "2027-01-04",
+      "raconte": "Chacun est sûr du sien.",
+      "camera": "Au bord de la table : objectif à 8 cm au-dessus du bois, à 90 cm, 50 mm, 0°.",
+      "cadre": "La main d'homme entre par la gauche et appuie sur son dossier, de x 6 à x 44 ; la main de femme entre par la droite, de x 56 à x 94. Les doigts vers y 55, la table à y 68. Un vide net au milieu.",
+      "personnages": "Les deux mains seulement, tendues, doigts écartés sur le carton. Les corps sortent du cadre.",
+      "objets": "Les deux dossiers face à face, bord à bord, séparés de 6 cm.",
+      "lumiere": "9 h, fenêtre à gauche, fond sombre.",
+      "mouvement": "Poussée lente vers le vide entre les deux."
+    },
+    {
+      "nom": "4-chute",
+      "jour": "2027-01-04",
+      "raconte": "Et les deux tombent.",
+      "camera": "Au ras du carrelage : 25 cm de haut, à 1,80 m de la table, 35 mm, +10°.",
+      "cadre": "Le bord de la table dans le haut, à y 36. Les deux dossiers en plein vol, ouverts, l'un vers x 32 et y 50, l'autre vers x 68 et y 60 ; quatre feuilles se séparent autour d'eux. Le sol à partir de y 78.",
+      "personnages": "Personne.",
+      "objets": "Les deux dossiers, quatre feuilles à lignes grises floues, un élastique qui saute.",
+      "lumiere": "9 h, rayon de la fenêtre à gauche, poussière dans l'air.",
+      "mouvement": "Arrêt sur image, très léger ralenti vers le bas."
+    }
+  ]
+}

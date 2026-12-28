@@ -2,29 +2,130 @@
   "titre": "Les mangues du voisin sont tombées chez vous",
   "type": "images",
   "statut": "ouverte",
-  "pour": "2027-01-02",
-  "video": "7 janvier 2027, style Figé réel, 25 s environ. Message : les fruits tombés tout seuls chez vous sont à vous ; les branches, c'est au voisin de les couper (Code civil, article 673). Ton : léger, on finit en souriant.",
-  "decor": "Un quartier de Yaoundé, saison sèche, terre rouge. Un mur mitoyen en parpaings bruts, haut d'environ 1,60 m. D'un côté, la cour de la voisine, propre, avec une bassine et un banc de bois ; de l'autre, celle du voisin, avec un grand manguier chargé de mangues mûres. Une grosse branche dépasse chez la voisine.",
+  "pour": "2027-01-01",
+  "video": "7 janvier 2027, style Figé réel, 25 s environ. Message : les fruits tombés tout seuls chez vous sont à vous ; les branches, c'est au voisin de les couper ; les racines, vous pouvez les couper à la limite (Code civil, article 673). Ton léger, on finit en souriant.",
+  "lieu": "Un quartier calme de Yaoundé, saison sèche. Deux cours séparées par un mur. Cour de la voisine : terre rouge tassée et balayée, maison à l'enduit ocre, porte en métal vert, banc de bois brut contre la maison, bassine émaillée bleue, corde à linge avec deux pagnes. Cour du voisin : herbe courte et feuilles sèches, maison bleu pâle, toit de tôle rouillée, échelle de bois. Le mur : parpaings gris bruts, joints visibles, un chaperon de ciment, un peu de mousse ; 12 m de long, 1,30 m de haut.",
+  "plan_du_lieu": "On se tient devant les deux maisons et l'on regarde vers la rue. Le mur part des maisons et file droit vers la rue, au milieu. À gauche du mur, la voisine ; à droite, le voisin. Le manguier est chez le voisin, à 2 m du mur, à mi-longueur ; sa grosse branche passe à 60 cm au-dessus du mur et avance de 2 m chez la voisine. Au bout du mur, côté rue, une borne dans sa terre rouge. Ce plan ne change pas d'une image à l'autre. Vu depuis la rue, tout s'inverse : la voisine est à droite.",
   "personnages": {
-    "voisine": "Femme camerounaise d'environ cinquante ans, pagne wax bleu et jaune, foulard assorti. Visage inventé, le même sur toutes les images.",
-    "voisin": "Homme camerounais d'environ soixante ans, chemise blanche à manches courtes, pantalon gris, lunettes. Visage inventé, le même sur toutes les images.",
-    "geometre": "Le géomètre de nos références, de dos ou de trois quarts arrière."
+    "voisine": "Femme camerounaise de 50 ans, 1,65 m, silhouette ronde, peau brun foncé, visage rond, petites rides de sourire. Pagne wax bleu à grands motifs ronds jaunes (haut à manches courtes et jupe longue), foulard du même tissu noué sur le front, petites boucles d'oreilles dorées, sandales de cuir marron. Visage inventé.",
+    "voisin": "Homme camerounais de 60 ans, 1,75 m, mince, peau brun foncé, cheveux courts blancs sur les tempes, fine moustache grise, lunettes rectangulaires à monture noire fine. Chemise blanche à manches courtes, col ouvert, pantalon gris à pinces, ceinture noire, sandales marron. Visage inventé.",
+    "geometre": "Le géomètre de la fiche, de trois quarts arrière."
   },
   "references": [
-    "video-system/marque/personnages/homme-casquette/de-dos-borne.jpg",
-    "video-system/marque/personnages/homme-casquette/de-dos-gros-plan.jpg",
-    "video-system/marque/borne/borne-terre-rouge.jpg"
+    "vos fiches 0-fiche-voisine et 0-fiche-voisin, puis 0-decor, chargées dans chaque scène",
+    "livraisons/001-references-du-geometre/ (2-mesure) pour l'image 6",
+    "video-system/marque/borne/borne-terre-rouge.jpg pour l'image 6"
   ],
   "images": [
-    {"nom": "1-mur", "scene": "Première image du film, celle qui arrête le pouce : vue d'en bas depuis la cour de la voisine, la branche lourde de mangues traverse le milieu de l'image, au-dessus du mur. Personne. Lumière du matin ; le tiers haut est un ciel dégagé, pour le titre."},
-    {"nom": "2-chute", "scene": "Au ras du sol, gros plan : une mangue mûre vient de tomber sur la terre rouge, un peu de poussière autour ; deux autres plus loin. Le mur et la branche flous derrière."},
-    {"nom": "3-regards", "scene": "Plan moyen, le mur au milieu de l'image : à gauche la voisine tient la mangue, à droite le voisin la montre du doigt par-dessus le mur. Expressions de comédie, aucune colère."},
-    {"nom": "4-branche", "scene": "Le voisin, sur une échelle posée de son côté du mur, scie la branche qui dépasse. La voisine regarde, les bras croisés, amusée."},
-    {"nom": "5-racine", "scene": "Gros plan au pied du mur, côté voisine : une racine est passée sous les parpaings et ressort dans la cour. Deux mains la coupent à la limite avec une machette, geste calme."},
-    {"nom": "6-limite", "scene": "Au bout du mur, une borne dans sa terre rouge. Le géomètre, de dos, y pose la pointe de sa canne, le récepteur bien vertical ; les deux voisins regardent, un de chaque côté."},
-    {"nom": "7-partage", "scene": "Lumière de fin de journée : les deux voisins rient par-dessus le mur, une bassine de mangues posée dessus. Le tiers bas reste simple, pour nos coordonnées."}
-  ],
-  "rushes": [
-    {"nom": "2-chute", "scene": "Facultatif, seulement avec un outil dont la licence permet la publication par une entreprise (pas l'offre gratuite de HeyGen) : 5 secondes, plan fixe au ras du sol, la mangue tombe et roule un peu. Sinon, rien à faire : le studio animera l'image."}
+    {
+      "nom": "0-fiche-voisine",
+      "jour": "2026-12-30",
+      "raconte": "La même femme pour tout le film.",
+      "camera": "De face, 1,20 m de haut, à 4 m, 50 mm, 0°.",
+      "cadre": "Quatre vues sur un seul fond gris clair uni : en haut, deux bustes (face, profil gauche) ; en bas, deux corps entiers (face, dos). Séparées par du vide, sans trait.",
+      "personnages": "La voisine, bras le long du corps, léger sourire.",
+      "lumiere": "Douce et égale, comme en studio.",
+      "mouvement": "Aucun : cette image sert de modèle."
+    },
+    {
+      "nom": "0-fiche-voisin",
+      "jour": "2026-12-30",
+      "raconte": "Le même homme pour tout le film.",
+      "camera": "De face, 1,20 m de haut, à 4 m, 50 mm, 0°.",
+      "cadre": "Les quatre mêmes vues que la fiche de la voisine, même fond.",
+      "personnages": "Le voisin, bras le long du corps, air digne.",
+      "lumiere": "Douce et égale, comme en studio.",
+      "mouvement": "Aucun : cette image sert de modèle."
+    },
+    {
+      "nom": "0-decor",
+      "jour": "2026-12-30",
+      "raconte": "Les deux cours vides : le lieu de tous les plans.",
+      "camera": "Devant les maisons, dans l'axe du mur, tournée vers la rue : 2,20 m de haut, à 2 m du début du mur, 24 mm, −5°.",
+      "cadre": "Le mur part du bas de l'image, à x 50, et file vers le fond. Cour de la voisine à gauche, avec le banc et la bassine ; cour du voisin à droite, avec le manguier de x 62 à x 95 et l'échelle contre le tronc. La branche passe au-dessus du mur, vers y 38, et retombe à gauche avec dix mangues. La rue et la borne au bout du mur, vers y 55.",
+      "personnages": "Personne.",
+      "objets": "Banc, bassine bleue, corde à linge et deux pagnes, échelle, deux mangues au sol à gauche.",
+      "lumiere": "9 h, soleil venant de la gauche, ombre du mur courte vers la droite.",
+      "mouvement": "Aucun : cette image fixe la place de chaque chose."
+    },
+    {
+      "nom": "1-mur",
+      "jour": "2026-12-31",
+      "raconte": "Première image du film, celle qui arrête le pouce : une branche lourde de mangues passe la frontière.",
+      "camera": "Dans la cour de la voisine, face au mur : 40 cm de haut, à 5 m du mur, 28 mm, +12°.",
+      "cadre": "Le mur traverse toute l'image, de y 52 à y 73. La branche entre par la droite et descend vers la gauche, de y 34 à y 50, au-dessus du mur ; les mangues les plus basses pendent devant les parpaings. Le ciel, vide, de y 0 à y 33.",
+      "personnages": "Personne.",
+      "objets": "Dix mangues mûres, jaune orangé, une plus rouge que les autres au milieu. La bassine bleue posée au sol sous la branche, vers x 30.",
+      "lumiere": "9 h, soleil dans notre dos, venant de la gauche : les mangues brillent.",
+      "mouvement": "Lente montée du sol vers la branche, puis arrêt sur la mangue rouge."
+    },
+    {
+      "nom": "2-chute",
+      "jour": "2026-12-31",
+      "raconte": "Elle est tombée toute seule.",
+      "camera": "Cour de la voisine, au ras du sol : 6 cm de haut, à 50 cm de la mangue, 50 mm, 0°.",
+      "cadre": "La mangue rouge au premier plan, de x 22 à x 78 et de y 50 à y 74, nette. Deux autres mangues floues derrière, vers x 15 et x 85. Le mur et la branche, très flous, en haut.",
+      "personnages": "Personne.",
+      "objets": "Mangue mûre, une petite meurtrissure, sa queue et une feuille encore attachées ; un léger nuage de poussière rouge autour d'elle.",
+      "lumiere": "9 h, soleil venant de la gauche, la poussière accroche la lumière.",
+      "mouvement": "Un tremblement à l'arrivée, puis avancée lente."
+    },
+    {
+      "nom": "3-regards",
+      "jour": "2026-12-31",
+      "raconte": "À qui est-elle ? Chacun est sûr de lui.",
+      "camera": "Devant les maisons, dans l'axe du mur, tournée vers la rue : 1,40 m de haut, à 2,40 m d'eux, 35 mm, 0°.",
+      "cadre": "Le mur, vu par son bout, au milieu, de x 46 à x 54. À gauche la voisine, de x 8 à x 42 ; à droite le voisin, de x 58 à x 92. Leurs têtes vers y 36, leurs genoux vers y 80.",
+      "personnages": "La voisine tient la mangue rouge à deux mains contre elle, sourcils levés, regard vers lui. Le voisin se penche par-dessus le mur et montre la mangue de l'index droit, bouche entrouverte. Comédie : aucun des deux n'est en colère.",
+      "objets": "La branche au-dessus d'eux, dans le haut de l'image, avec neuf mangues : il en manque une.",
+      "lumiere": "9 h, soleil venant de la gauche.",
+      "mouvement": "Aller et retour d'un visage à l'autre, puis descente sur la mangue."
+    },
+    {
+      "nom": "4-branche",
+      "jour": "2027-01-01",
+      "raconte": "La branche, c'est à lui de la couper.",
+      "camera": "Dans la cour de la voisine, derrière son épaule gauche : 1,55 m de haut, à 80 cm d'elle et à 4 m du mur, 35 mm, +8°.",
+      "cadre": "Premier plan : l'épaule et le foulard de la voisine, flous, de x 0 à x 28. Au fond, le voisin sur l'échelle, de x 48 à x 78 et de y 34 à y 72, derrière le mur. La branche entre eux.",
+      "personnages": "Le voisin, debout sur le quatrième barreau, de son côté du mur, scie la branche au ras du tronc, appliqué, langue entre les dents. La voisine, de dos, bras croisés.",
+      "objets": "Échelle de bois posée contre le tronc, chez lui. Scie à main à poignée de bois. Sciure qui tombe.",
+      "lumiere": "10 h, soleil venant de la gauche.",
+      "mouvement": "Glissement de l'épaule vers la scie."
+    },
+    {
+      "nom": "5-racine",
+      "jour": "2027-01-01",
+      "raconte": "La racine, elle peut la couper elle-même, à la limite.",
+      "camera": "Cour de la voisine, au pied du mur : 35 cm de haut, à 90 cm, 50 mm, −20°.",
+      "cadre": "Le bas du mur en haut de l'image, jusqu'à y 50. La racine sort sous les parpaings, à x 50, et avance vers nous. Les deux mains de part et d'autre, entre y 45 et y 72. La lame touche la racine au ras du mur.",
+      "personnages": "Les mains et les avant-bras de la voisine, manches au motif bleu et jaune. Geste calme et précis.",
+      "objets": "Racine de manguier, épaisse comme un poignet, écorce brune, coupe claire. Machette usée à manche de bois, tenue main droite ; la main gauche tient la racine, loin de la lame.",
+      "lumiere": "10 h, soleil venant de la gauche, ombre du mur derrière.",
+      "mouvement": "Avancée lente vers la coupe.",
+      "jamais": "Sang, geste violent, lame levée."
+    },
+    {
+      "nom": "6-limite",
+      "jour": "2027-01-01",
+      "raconte": "Et la limite, qui la connaît ? La borne.",
+      "camera": "Depuis la rue, face au bout du mur : 1,30 m de haut, à 5,50 m, 50 mm, −3°.",
+      "cadre": "Le bout du mur au milieu, de x 46 à x 56. La borne juste devant, à x 50, pied à y 77, sommet à y 73. Le géomètre à gauche du mur, de trois quarts arrière, de x 24 à x 44, de y 33 à y 78 ; sa canne verticale sur la borne. Derrière le mur, le voisin à gauche, la voisine à droite, plus petits, têtes vers y 46.",
+      "personnages": "Le géomètre regarde son carnet. Les deux voisins, chacun de son côté, regardent la pointe de la canne, curieux et calmes.",
+      "objets": "Canne, récepteur, carnet, borne : la fiche. La branche qui dépassait a disparu : une coupe nette et claire sur le tronc.",
+      "decor": "Le sol de la rue en terre rouge au premier plan ; les deux maisons au fond, bleu pâle à gauche, ocre à droite.",
+      "lumiere": "11 h, soleil haut, venant de la droite (on regarde de l'autre côté).",
+      "mouvement": "Descente le long de la canne jusqu'à la borne."
+    },
+    {
+      "nom": "7-partage",
+      "jour": "2027-01-01",
+      "raconte": "Une limite claire, et l'on partage les mangues.",
+      "camera": "Dans la cour de la voisine, face au mur : 1,40 m de haut, à 2,60 m, 35 mm, 0°.",
+      "cadre": "Le mur traverse l'image, sommet à y 56. À gauche, la voisine, de notre côté, de trois quarts, de x 10 à x 42. À droite, le voisin, derrière le mur, accoudé dessus, de x 56 à x 90. Les visages vers y 40. Le bas de l'image, à partir de y 70 : le mur nu, pour nos coordonnées.",
+      "personnages": "Ils rient tous les deux, en se regardant. Chacun tient d'une main la bassine posée sur le mur.",
+      "objets": "Bassine émaillée bleue pleine de mangues, une mangue coupée en deux dans la main libre de la voisine. Aucune branche au-dessus du mur.",
+      "lumiere": "17 h 30, soleil bas derrière le manguier, lumière orangée, visages éclairés par le sol.",
+      "mouvement": "Recul lent."
+    }
   ]
 }

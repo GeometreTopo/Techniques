@@ -1,0 +1,115 @@
+{
+  "titre": "Vendu deux fois",
+  "type": "images",
+  "statut": "ouverte",
+  "pour": "2027-01-11",
+  "video": "17 janvier 2027, style Bande-annonce, 25 s environ. Message : vendre le même terrain à deux personnes, c'est jusqu'à trois ans de prison (ordonnance n° 74-1, article 8). Images de cinéma : brume, contre-jour, contrastes, peu de couleurs. Toujours une photo, jamais une affiche.",
+  "lieu": "Un terrain nu à la sortie de Yaoundé, sur une pente douce : herbes hautes jaunies, terre rouge, un avocatier seul au fond. Quatre bornes aux coins, 25 m sur 20 m. Une piste rouge passe au bord gauche, une autre au bord droit. Collines vertes et brume derrière.",
+  "plan_du_lieu": "On regarde le terrain depuis le bas de la pente. Lui arrive par la piste de gauche, elle par la piste de droite. L'avocatier est au fond, au milieu. La borne du premier plan est celle du coin bas, au milieu de l'image.",
+  "personnages": {
+    "acheteur": "Homme camerounais de 42 ans, 1,80 m, solide, crâne rasé, barbe courte. Chemise bleu ciel aux manches retroussées, pantalon beige, chaussures de ville marron poussiéreuses. Visage inventé.",
+    "acheteuse": "Femme camerounaise de 36 ans, 1,68 m, fine, longues tresses noires attachées en chignon haut. Veste légère vert bouteille, tee-shirt blanc uni, jean noir, baskets blanches, petit sac noir en bandoulière. Visage inventé.",
+    "vendeur": "On ne voit jamais son visage. Homme de dos, trapu, chapeau de paille, chemise sombre, pantalon noir, sacoche de cuir marron à l'épaule."
+  },
+  "objet_principal": "Le même contrat dans les deux mains : une chemise cartonnée rouge sombre, sans aucun mot.",
+  "references": ["vos fiches 0-fiche-acheteur et 0-fiche-acheteuse", "video-system/marque/borne/borne-terre-rouge.jpg"],
+  "images": [
+    {
+      "nom": "0-fiche-acheteur",
+      "jour": "2027-01-09",
+      "raconte": "Le même homme pour tout le film.",
+      "camera": "De face, 1,20 m de haut, à 4 m, 50 mm, 0°.",
+      "cadre": "Quatre vues sur un seul fond gris clair uni : en haut, deux bustes (face, profil gauche) ; en bas, deux corps entiers (face, dos).",
+      "personnages": "L'acheteur, bras le long du corps, air confiant.",
+      "lumiere": "Douce et égale, comme en studio.",
+      "mouvement": "Aucun : cette image sert de modèle."
+    },
+    {
+      "nom": "0-fiche-acheteuse",
+      "jour": "2027-01-09",
+      "raconte": "La même femme pour tout le film.",
+      "camera": "De face, 1,20 m de haut, à 4 m, 50 mm, 0°.",
+      "cadre": "Les quatre mêmes vues, même fond.",
+      "personnages": "L'acheteuse, bras le long du corps, air décidé.",
+      "lumiere": "Douce et égale, comme en studio.",
+      "mouvement": "Aucun : cette image sert de modèle."
+    },
+    {
+      "nom": "1-aube",
+      "jour": "2027-01-09",
+      "raconte": "Première image : un terrain, un matin. Tout semble simple.",
+      "camera": "Bas de la pente : 30 cm de haut, à 1,20 m de la borne, 24 mm, +5°.",
+      "cadre": "La borne au premier plan, à x 50, pied à y 76, sommet à y 66. Le terrain monte derrière elle ; l'avocatier, seul, vers x 50 et y 44. Ciel pâle et brume de y 0 à y 33.",
+      "personnages": "Personne.",
+      "objets": "La borne de la fiche, de la rosée sur les herbes.",
+      "lumiere": "6 h 30, soleil pas encore levé, brume bleutée, une ligne rose à l'horizon.",
+      "mouvement": "Avancée au ras des herbes, au-dessus de la borne."
+    },
+    {
+      "nom": "2-lui",
+      "jour": "2027-01-10",
+      "raconte": "Il a acheté ce terrain. Il vient le clôturer.",
+      "camera": "Piste de gauche, devant le véhicule : 60 cm de haut, à 4 m de lui, 35 mm, +5°.",
+      "cadre": "L'acheteur descend du pick-up, de x 34 à x 60, de y 34 à y 78. Le pick-up derrière lui, chargé, de x 45 à x 100. Le terrain flou à gauche.",
+      "personnages": "L'acheteur, un pied au sol, la main gauche sur la portière, le contrat rouge sombre dans la main droite. Il regarde le terrain et sourit.",
+      "objets": "Pick-up blanc sale sans marque ni plaque lisible, piquets de bois et rouleau de grillage dans la benne.",
+      "lumiere": "7 h, soleil bas venant de la droite, brume, phares encore allumés.",
+      "mouvement": "Montée lente des chaussures vers le visage."
+    },
+    {
+      "nom": "3-elle",
+      "jour": "2027-01-10",
+      "raconte": "Elle aussi. Le même matin.",
+      "camera": "Piste de droite, l'image en miroir de la 2 : 60 cm de haut, à 4 m d'elle, 35 mm, +5°.",
+      "cadre": "L'acheteuse debout, de x 40 à x 66, de y 34 à y 78. Derrière elle, un tricycle cargo, de x 0 à x 55. Le terrain flou à droite.",
+      "personnages": "L'acheteuse, le contrat rouge sombre serré contre elle, lève les yeux et aperçoit quelqu'un au loin : son sourire s'arrête.",
+      "objets": "Tricycle cargo sans plaque lisible, chargé de parpaings et de deux rouleaux de fil barbelé.",
+      "lumiere": "7 h, soleil bas venant de la gauche, brume.",
+      "mouvement": "Avancée vers ses yeux."
+    },
+    {
+      "nom": "4-face-a-face",
+      "jour": "2027-01-11",
+      "raconte": "Le même contrat dans les deux mains.",
+      "camera": "Bas de la pente, dans l'axe de la borne : 50 cm de haut, à 4,50 m, 35 mm, +6°.",
+      "cadre": "La borne au milieu, à x 50, pied à y 78. Lui à gauche, de profil, de x 14 à x 38 ; elle à droite, de profil, de x 62 à x 86 ; têtes vers y 36. Entre eux, l'avocatier au loin.",
+      "personnages": "Face à face, à 2 m l'un de l'autre, immobiles. Chacun tend son contrat rouge sombre devant lui. Regards incrédules, aucun geste violent.",
+      "objets": "La borne, les deux contrats identiques.",
+      "lumiere": "7 h 30, contre-jour : le soleil sort juste derrière l'avocatier, contours lumineux.",
+      "mouvement": "Descente des contrats vers la borne."
+    },
+    {
+      "nom": "5-vendeur",
+      "jour": "2027-01-11",
+      "raconte": "Le vendeur, lui, est déjà loin.",
+      "camera": "Au milieu de la piste : 80 cm de haut, à 7 m derrière la moto, 50 mm, 0°.",
+      "cadre": "Une mototaxi qui s'éloigne, vue de dos, de x 38 à x 62, de y 44 à y 72. Le vendeur assis derrière le conducteur. La piste file vers le fond, poussière rouge des deux côtés.",
+      "personnages": "Le vendeur de dos, chapeau de paille, sacoche à l'épaule d'où dépassent deux enveloppes brunes épaisses. Le conducteur de dos, casque noir. Aucun visage.",
+      "objets": "Moto simple, sans plaque lisible. Deux enveloppes fermées, aucun billet visible.",
+      "lumiere": "7 h 30, soleil de face, bas, poussière dorée.",
+      "mouvement": "Fixe : c'est lui qui s'éloigne ; zoom lent sur les deux enveloppes."
+    },
+    {
+      "nom": "6-deux-clotures",
+      "jour": "2027-01-11",
+      "raconte": "Deux clôtures pour un seul terrain.",
+      "camera": "Drone à la verticale (−90°), 40 m de haut, 24 mm.",
+      "cadre": "Le terrain au centre, de x 13 à x 87 et de y 40 à y 74, bornes aux quatre coins. Une clôture de piquets et de grillage part du coin bas gauche, une de poteaux et de barbelés du coin haut droit ; elles se croisent au milieu, à x 50 et y 56.",
+      "personnages": "Deux petites silhouettes, une à chaque bout.",
+      "objets": "Le pick-up au bord gauche, le tricycle au bord droit.",
+      "lumiere": "12 h, ombres courtes, couleurs éteintes.",
+      "mouvement": "Montée lente en tournant d'un quart de tour."
+    },
+    {
+      "nom": "7-porte",
+      "jour": "2027-01-11",
+      "raconte": "Jusqu'à trois ans.",
+      "camera": "Dans un couloir de béton : 1,40 m de haut, à 3 m de la porte, 35 mm, 0°.",
+      "cadre": "Une porte de métal à barreaux, presque fermée, de x 26 à x 74 et de y 20 à y 88. Une bande de lumière verticale entre la porte et le mur, à x 72. Le chapeau de paille posé au sol, devant, vers x 40 et y 84.",
+      "personnages": "Personne : seulement une ombre d'homme sur le mur du fond, floue.",
+      "objets": "Porte peinte en gris, écaillée ; le chapeau du vendeur. Aucune inscription, aucun uniforme.",
+      "lumiere": "Intérieur, une seule lumière froide venant de derrière la porte.",
+      "mouvement": "La bande de lumière se referme ; le studio pose les trois mots."
+    }
+  ]
+}
