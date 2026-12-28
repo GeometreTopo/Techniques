@@ -74,8 +74,8 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   **Autorisation unique, donnée le 22 décembre 2026** (« je veux donner une seule autorisation ultime », puis « Réglage Buffer
   fait, always allow ») : programmer et basculer dans Buffer sans rien lui demander, pour ce qui est au calendrier et pour chaque
   vidéo qu'il commande. `delete_post` seulement à sa demande (`docs/PUBLICATION.md`, « Autorisations »).
-  **En cours** : Facebook et Instagram jusqu'au **6 janvier 2027 à 18 h** ; TikTok, **une vidéo par jour à 18 h** (sa demande du
-  22 décembre : « 01 parte chaque jour »), jusqu'au **15 janvier** (`tiktok/calendrier.json`). Une nouvelle création sort le même
+  **En cours** : jours, heures et état dans `calendrier/calendrier.json` ; TikTok, **une vidéo par jour** (sa demande du
+  22 décembre : « 01 parte chaque jour »), jusqu'au **24 janvier** (`tiktok/calendrier.json`). Une nouvelle création sort le même
   jour partout : sur TikTok, elle prend la place de l'ancienne vidéo du jour, qui passe à la fin. **Depuis le 28 décembre : quatre vidéos nouvelles par semaine**, trois heures
   différentes par vidéo, une **story Instagram** le lendemain à 8 h (TikTok n'ouvre les stories à aucun programme : il le fait lui-même). Tâches planifiées, dans la session
   `session_01D2zg5UGqPdSNusNJgF97au`, **à ne jamais archiver** : le cycle `trig_01MBBGvkB1MH89m1abQ3YcUw` (mardi, mercredi, samedi, dimanche, 2 h 58), l'alerte de fin de calendrier
@@ -185,7 +185,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/plan_pdf.py` | Plan topographique PDF → géométrie anonymisée (`medias/plan-courbes.json`) : courbes, parcelle, bornes, bâtiment ; aucun texte ni nom ni coordonnée géoréférencée |
 | `video-system/moteur/publier.py`, `test_publications.py` | Publication Facebook (API Meta) et secours Instagram (`--rattrapage`) : vérification des comptes visés, copie aux spécifications Meta, brouillon, programmation, suivi dans `projets/<p>/publications.json` |
 | `video-system/moteur/noter.py` | Après une programmation : note la vidéo dans le projet, le calendrier TikTok, l'historique et le calendrier de trois mois ; dit quelle ancienne vidéo TikTok déplacer |
-| `video-system/tiktok/calendrier.json` | Calendrier TikTok jusqu'au 15 janvier 2027, une vidéo par jour : date, texte d'origine, vidéo et publication Buffer |
+| `video-system/tiktok/calendrier.json` | Calendrier TikTok, une vidéo par jour jusqu'au 24 janvier 2027 : date, texte d'origine, vidéo et publication Buffer |
 | `video-system/moteur/voix.py` | Voix : script, découpage, alignement mot à mot (`aligner`) |
 | `video-system/moteur/voix_libre.py`, `installer-voix-libre.sh` | Voix libre Chatterbox (gratuite, locale, contrôlée par transcription) : `docs/VOIX-LIBRE.md` ; `--modele`, `--catalogue`, `--extrait` |
 | `video-system/marque/voix-libre/catalogue.json`, `extraits/` | Catalogue des voix : modèles (référence, moteur `chatterbox`, `voxcpm` ou `qwen`, réglages) et voix ElevenLabs déjà utilisées ; un extrait d'écoute par modèle |

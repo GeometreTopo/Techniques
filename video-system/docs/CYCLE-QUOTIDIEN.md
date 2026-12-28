@@ -110,7 +110,7 @@ Une vidéo refusée se corrige. Si la correction n'aboutit pas dans la nuit, on 
 - **Un sujet de saison a une date limite** (le propriétaire, 24 décembre : la vidéo des fêtes « doit absolument partir avant janvier 2027 ») : il passe devant les autres et sort
   avant la fin de la saison sur les trois comptes. Si un réseau échoue, la republier avant cette date. Date passée : abandonner le sujet.
 - Marche à suivre : `docs/PUBLICATION.md`, « Programmer une nouvelle vidéo ». Sur TikTok, la nouvelle vidéo prend la place de l'ancienne vidéo du jour, qui passe au premier jour
-  libre après la dernière : `python3 moteur/noter.py projets/<p> AAAA-MM-JJ --ancienne` donne la publication à déplacer, sa nouvelle date et les trois heures de sortie.
+  libre : `python3 moteur/noter.py projets/<p> AAAA-MM-JJ --ancienne` donne la publication à déplacer, sa nouvelle date et les trois heures de sortie.
   Une fois tout programmé, `noter.py` avec les identifiants de Buffer remplit `publications.json`, `tiktok/calendrier.json`, la ligne de `journal/historique.md` et le jour du calendrier.
 - **Étiquette « contenu IA » sur chaque vidéo** (décision du propriétaire, 24 décembre) : Facebook la reçoit par défaut ; dans Buffer, toujours `isAiGenerated: true` pour Instagram et TikTok.
   Seule exception : une vidéo de terrain brute, sans voix ni image créée par IA (`docs/PUBLICATION.md`, « Étiquette IA »). Images réalistes générées (comme la 019) : le dire aussi à l'écran et dans le texte.

@@ -5,7 +5,7 @@
         --texte texte-tiktok.txt --couverture 3000 --message "Le message en une phrase" --style Figé --voix E
 
 Heures : celles du calendrier, une par réseau (planning.py jour) ; « 2027-01-05 18:00 » les met toutes à 18 h.
-Identifiants : ceux de Buffer (Facebook est déjà noté par publier.py). L'ancienne vidéo TikTok du même jour passe à la fin du calendrier : la commande affiche
+Identifiants : ceux de Buffer (Facebook est déjà noté par publier.py). L'ancienne vidéo TikTok du même jour passe au premier jour libre : la commande affiche
 sa publication Buffer et sa nouvelle date, à reporter dans Buffer AVANT de programmer la nouvelle (`--ancienne` : seulement l'afficher, sans rien écrire)."""
 import argparse, datetime as dt, json, os, re, sys
 
@@ -36,8 +36,10 @@ def inserer(page, numero, jour, reste):
 
 
 def deplacer(cal, date):
-    """(ancienne entrée du jour ou None, date libre après la dernière)"""
-    return next((e for e in cal if e["date"] == date), None), (dt.date.fromisoformat(max(e["date"] for e in cal)) + dt.timedelta(1)).isoformat()
+    """(ancienne entrée du jour ou None, premier jour sans vidéo ensuite : des vidéos déjà datées plus loin ne laissent pas de trou)"""
+    pris = {e["date"] for e in cal}; libre = dt.date.fromisoformat(date)
+    while libre.isoformat() in pris: libre += dt.timedelta(1)
+    return next((e for e in cal if e["date"] == date), None), libre.isoformat()
 
 
 def main(a):
@@ -63,4 +65,4 @@ elif __name__ == "__main__":                                                   #
     T = "| N° | Sortie |\n|---|---|\n| 002 | 14 déc. 2026 | a |\n| 008 | 28 déc. | b |\n| 010 | 2 janv. 2027 | c |\n| 012 | 6 janv. | d |\n| 016 | réserve | e |"; J = dt.date
     ordre = lambda d: [l.split(" | ")[0][2:] + " " + l.split(" | ")[1] for l in inserer(T, "099", d, "x").split("\n")[2:]]
     assert ordre(J(2026, 12, 29))[2] == "099 29 déc." and ordre(J(2027, 1, 1))[2] == "099 1er janv. 2027" and ordre(J(2027, 1, 7))[4] == "099 7 janv." and ordre(J(2026, 12, 1))[0].startswith("099 1er déc.")
-    assert deplacer([{"date": "2026-12-31"}, {"date": "2026-12-29"}], "2026-12-29") == ({"date": "2026-12-29"}, "2027-01-01"); print("noter.py : tout est bon")
+    assert deplacer([{"date": "2027-02-08"}, {"date": "2026-12-30"}, {"date": "2026-12-29"}], "2026-12-29") == ({"date": "2026-12-29"}, "2026-12-31"); print("noter.py : tout est bon")

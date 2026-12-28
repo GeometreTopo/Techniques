@@ -62,7 +62,15 @@ En étoiles GitHub, les plus suivis sont des logiciels, pas des modèles (AUTOMA
 **Essais, même consigne que GPT** (l'homme de dos, pointe de la canne sur la borne) :
 - **FLUX.2 klein 4B** : très réaliste, même homme, mêmes vêtements, même récepteur. **Refusé** : trois jambes, la pointe à côté de la borne, un fer trop haut. Compter 22 à 25 min par image, machine libre.
 - **Qwen-Image-Edit 2511** : essai en cours le 28 décembre au soir.
-- Espace gratuit `prithivMLmods/Flux.2-Klein-Edit-Ultra-Fast` (Hugging Face) : même modèle en quelques secondes, mais sur le quota de 5 min par jour, dont Wan 2.2 a besoin.
+
+**La même chose en quelques secondes, à essayer** : l'espace gratuit `linoyts/Qwen-Image-Edit-2511-AnyPose` (Hugging Face, tout sous Apache 2.0) fait tourner Qwen 2511 entier, sans l'allègement que notre machine impose, et prend l'homme et la pose dans deux
+images. Refusé le 28 décembre au soir (« ZeroGPU runs limit ») : réessayer quand le quota du jour est revenu, après les plans de Wan 2.2.
+1. `curl -F "files=@homme.jpg" -F "files=@borne.jpg" https://linoyts-qwen-image-edit-2511-anypose.hf.space/gradio_api/upload` (noms de fichiers neutres, sans métadonnées) ;
+2. connecteur « Huggingface_MCP », `dynamic_space`, `invoke`, outil `Qwen_Image_Edit_2511_AnyPose_infer` : `reference_image` et `pose_image` = `https://…hf.space/gradio_api/file=<chemin reçu>`, `prompt` en anglais, `width` 928, `height` 1664,
+   `num_inference_steps` 4, `randomize_seed` faux, `rewrite_prompt` faux.
+Les autres espaces du même modèle prennent une galerie ou du base64 : le connecteur ne sait pas les remplir.
+
+**La voie la plus fidèle que nous ayons déjà** : poser la scène dans Blender (l'homme, le récepteur et la borne de la 020 sont prêts), donc une pose et une pointe de canne exactes, puis la passe photographique ci-dessus. Une demi-heure au moins par image, sans quota.
 
 **Licence de FLUX 3 Image Klein**, lue en entier : images à nous, publication permise, à condition de les relire avant et de signaler l'IA (nous faisons les deux). Contrepartie : si quelqu'un attaque Black Forest Labs à cause d'une de nos images, c'est
 l'entreprise qui les défend et qui paie ; droit du Delaware ; licence révocable. **À lui de décider.** D'ici là : GPT pour les images, et nos personnages de papier (style Figé) quand rien n'arrive.

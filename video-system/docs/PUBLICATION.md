@@ -114,18 +114,8 @@ session, ni de la limite d'usage de Claude qui a fait manquer l'Instagram de la 
 - Le compte Buffer a été ouvert par le propriétaire le 21 décembre 2026. Ne pas noter son adresse e-mail dans ce dépôt public.
   Si un compte se déconnecte : https://publish.buffer.com/settings/channels.
 
-**En cours jusqu'au 6 janvier 2027** (heures du Cameroun) : Facebook chez Meta, Instagram dans Buffer à la même heure.
-TikTok continue jusqu'au 15 janvier, une vidéo par jour à 18 h (« Calendrier », plus bas).
-
-| Vidéo | Publication | Facebook |
-|---|---|---|
-| 003 | mercredi 23 déc. 2026, 18 h | vidéo 2373729996720879 |
-| 007 | samedi 26 déc., 7 h | vidéo 1012976784753882 |
-| 008 | lundi 28 déc., 18 h | vidéo 1633621814726569 |
-| 009 | mercredi 30 déc., 18 h | vidéo 1183099494298617 |
-| 010 | samedi 2 janv. 2027, 7 h | vidéo 1928381197998287 |
-| 011 | lundi 4 janv., 18 h | vidéo 1058250210630799 |
-| 012 | mercredi 6 janv., 18 h | Reel 4752940128326551 |
+**Ce qui est programmé** : jour, heures et état de chaque vidéo dans `calendrier/calendrier.json` ; identifiants dans `projets/<p>/publications.json` ; TikTok dans `tiktok/calendrier.json`. (L'ancien tableau, retiré le 28 décembre, donnait
+encore 18 h partout alors que les heures changent d'un réseau à l'autre.)
 
 **Une seule tâche planifiée** : `trig_01MBBGvkB1MH89m1abQ3YcUw` (session `session_01D2zg5UGqPdSNusNJgF97au`, à ne jamais archiver), chaque nuit à
 2 h 58 depuis le 24 décembre : elle lance le cycle quotidien, qui commence par basculer les brouillons TikTok, traiter les erreurs de Buffer et lancer `--rattrapage`. Les 14 anciens rappels Instagram de la session du 20 décembre
