@@ -142,3 +142,14 @@ Un homme de dos fait le tour du terrain ; dans un coin, le carnet trace le plan 
 - **Pour quels sujets** : Montrer le métier : levé, bornage, surface, implantation. Aucun texte à dire.
 - **À savoir** : Images réalistes générées par IA : étiquette obligatoire sur les trois réseaux. Le quota vidéo gratuit est limité chaque jour.
 - Moteur : élément `carnet`, plans animés (`docs/VIDEO-IA.md`), borne et récepteur posés par `projets/019-le-tour-du-terrain-en-foret/borne.py`
+
+
+## 15. Figé réel
+*Modèle : photographies photoréalistes générées avec ChatGPT ImageGen*
+
+Une succession de photographies réalistes du géomètre, de ses instruments et de situations foncières camerounaises. Chaque plan est fixe ou animé avec retenue au montage ; l’identité du personnage et le matériel restent cohérents d’une scène à l’autre.
+
+- **Pourquoi le choisir** : le spectateur reconnaît le métier dans un univers documentaire crédible, proche du terrain.
+- **Pour quels sujets** : levés GNSS, bornage, implantation, lotissement, cadastre, immatriculation foncière et conseils.
+- **À savoir** : les images sont générées avec ChatGPT ImageGen à partir de références validées. Conserver le même géomètre (casquette noire, polo gris clair, gilet jaune à bandes grises, jean bleu, chaussures de sécurité) et le GNSS Hi-Target blanc/jaune/gris avec canne et contrôleur. Ne jamais présenter les images synthétiques comme des photos de chantiers réels.
+- **Moteur** : ChatGPT ImageGen pour les images, génération vidéo pour les rushes, puis montage dans le moteur GéomètreTopo.
