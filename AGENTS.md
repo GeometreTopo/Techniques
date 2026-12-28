@@ -7,6 +7,7 @@ lui répondre en français, en peu de mots. **Le dépôt est public** : tout ce 
 | Agent | Rôle | Où il écrit |
 |---|---|---|
 | Claude, « le studio » | sujets, faits de droit, voix, montage, contrôle, programmation, site | branche `claude/video-production-system-izs0tn` |
+| Claude, « le chantier » | construit le studio : mouvements de caméra et voix (`video-system/studio/FEUILLE-DE-ROUTE.md`), mardi à samedi 30 min, dimanche 2 h | même branche, dossier `video-system/studio/` |
 | GPT | images « Figé réel », rushes, idées | branche `gpt/atelier`, dossiers `video-system/atelier/livraisons/` et `video-system/atelier/idees/` |
 | Agents « plans » | plans et croquis rendus anonymes | leur propre branche ; ici, jamais un plan de client, seulement ses tracés (`video-system/moteur/plan_pdf.py`) |
 
