@@ -1,0 +1,12 @@
+{
+  "titre": "Vos deux images de référence, telles quelles",
+  "type": "images",
+  "format": "libre",
+  "statut": "ouverte",
+  "pour": "2026-12-29",
+  "consigne": "Rien à créer : déposer ici les deux images déjà faites le 28 décembre (le triptyque du géomètre et la planche des scènes métier). C'est aussi l'essai du chemin : si une image ne peut pas être poussée dans GitHub depuis ChatGPT, le dire dans REPONSE.md.",
+  "images": [
+    {"nom": "1-triptyque", "scene": "Le géomètre, face, dos et profil. Le studio n'emploiera que les vues sans visage."},
+    {"nom": "2-scenes-metier", "scene": "La planche des scènes métier."}
+  ]
+}
