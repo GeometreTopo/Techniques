@@ -3,31 +3,27 @@
 - **Projet :** visuels « Figé réel » — Géomètre Topo
 - **Référence maîtresse :** photo originale « Géomètre en mission au milieu de la verdure.png »
 - **Résultat :** troisième essai généré le 28 décembre 2026
-- **Note : 12/20 — REJETÉ**
-- **Statut :** ne pas intégrer à une livraison et ne pas utiliser comme référence maîtresse.
+- **Note corrigée selon l'évaluation de l'utilisateur : 18/20**
+- **Statut :** presque conforme, mais non validé pour livraison finale tant que la correction demandée n'est pas appliquée et réévaluée.
 
-## Évaluation détaillée
+## Évaluation et correction demandée
 
-| Critère | Note | Constat |
-|---|---:|---|
-| Visage et traits reconnaissables | 1/5 | Le visage généré ne peut pas être considéré comme fidèle à la personne de la photo maîtresse. |
-| Silhouette et proportions | 2/3 | Gabarit général cohérent, mais ressemblance corporelle non démontrée. |
-| Vêtements et accessoires | 2/3 | Gilet fluorescent et jean proches, mais polo bleu marine au lieu du polo gris clair ; casquette et détails du gilet non identiques. |
-| GNSS, canne et contrôleur | 2/4 | Canne noire et contrôleur monté présents, mais récepteur avec bande bleue au lieu de la bande jaune et détails différents. |
-| Bornes et échelle | 3/3 | Borne petite, à peu près à hauteur de chaussure, sans élément métallique qui dépasse. |
-| Phot réalisme et cohérence de scène | 2/2 | Rendu photographique crédible. |
-| **TOTAL** | **12/20** | **REJETÉ — seuil obligatoire : 19/20.** |
+L'utilisateur estime que cette image mérite **18/20**. Le seul défaut signalé est la peinture appliquée sur la borne : **cette peinture n'est pas nécessaire** et doit être supprimée. Ne pas transformer ce point en défaut de taille ou de forme de la borne si ce n'est pas ce qui a été signalé.
 
-## Décision et prochaine étape
+| Point contrôlé | Évaluation |
+|---|---|
+| Note globale | **18/20 — évaluation de l'utilisateur** |
+| Défaut restant signalé | Peinture sur la borne non nécessaire |
+| Correction | Représenter la borne sans peinture décorative/superflue ; conserver son aspect naturel de béton brut |
+| Seuil de validation | 19/20 minimum |
+| Décision actuelle | À corriger puis à réévaluer ; ne pas annoncer 19/20 avant vérification |
 
-Les trois essais générés restent sous le seuil. Ne pas les livrer. Les défauts récurrents montrent qu'une simple description textuelle ne suffit pas à verrouiller l'identité du personnage et les détails du matériel.
+## Consignes pour la reprise
 
-Pour le prochain essai, utiliser directement la photo maîtresse comme image de référence attachée à la demande de génération (et non uniquement sa description textuelle). Si cette référence n'est pas effectivement disponible dans l'outil de génération, arrêter la génération et demander à l'utilisateur de la joindre à nouveau.
+1. Reprendre l'image 003 en conservant tous les éléments déjà satisfaisants.
+2. Supprimer uniquement la peinture non nécessaire sur la borne ; ne pas modifier le personnage, son visage, sa tenue, le GNSS, la composition ou le décor sans raison.
+3. Garder la borne à une échelle réaliste, petite, approximativement à hauteur de chaussure, jamais au genou.
+4. Comparer la version corrigée à la référence maîtresse et réévaluer honnêtement la fidélité.
+5. Ne valider la nouvelle version que si elle atteint au moins 19/20.
 
-Conserver impérativement :
-- visage, silhouette et traits de la photo originale ;
-- polo gris clair, gilet jaune fluorescent à bandes grises, casquette noire et jean bleu ;
-- récepteur Hi-Target blanc avec bande jaune, canne noire et contrôleur fixé à la canne ;
-- borne cadastrale blanche/grise à sommet rouge, hauteur de chaussure, sans tige métallique.
-
-**Règle de décision :** seuil non négociable de 19/20. Toute image inférieure est rejetée ; aucune note ne doit être arrondie ou gonflée.
+**Important :** la note de 18/20 est la correction apportée par l'utilisateur à l'évaluation précédente. Aucune sous-note détaillée n'est inventée ici.
