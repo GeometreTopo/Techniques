@@ -24,7 +24,7 @@ Plans : `moteur/reel.py` (zooms, arrêt sur image), `moteur/cinema.py` (ralenti 
 Voix : `docs/VOIX-LIBRE.md` (VoxCPM2, Qwen3-TTS, Chatterbox, prises réécoutées par Whisper), catalogue `marque/voix-libre/catalogue.json`, bruitages Earshot, `moteur/controle_voix.py`.
 
 ## Semaine 1 : la caméra (comme les mouvements de Higgsfield)
-- [ ] 1. **Analyse de Higgsfield**, sur ses pages officielles : ses fonctions, une ligne chacune, en face ce que nous avons et ce qui manque. *Fini quand* `studio/ANALYSE.md` tient en 60 lignes et classe les manques par utilité pour nos vidéos.
+- [x] 1. **Analyse de Higgsfield**, sur ses pages officielles : ses fonctions, une ligne chacune, en face ce que nous avons et ce qui manque. *Fini quand* `studio/ANALYSE.md` tient en 60 lignes et classe les manques par utilité pour nos vidéos.
 - [ ] 2. **Le relief d'une image** : Depth Anything V2 Small (vérifier sa licence) sur processeur. *Fini quand* une photo 1080 × 1920 donne sa carte de profondeur en moins d'une minute.
 - [ ] 3. **Premier mouvement, « avancée »** : `studio/plan.py image.jpg avancee --duree 3 -o plan.mp4`, déplacement en relief, 1080 × 1920, 30 i/s. *Fini quand* aucun trou ni bord déchiré ne se voit sur la planche.
 - [ ] 4. **Dix mouvements** dans `studio/mouvements.json` : recul, gauche, droite, montée, descente, orbite, plongée rapide, vertige, main tenue, regard qui se pose. *Fini quand* chacun passe le même contrôle que l'avancée.
