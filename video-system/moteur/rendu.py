@@ -602,7 +602,7 @@ class Video(Interfaces, ChantierElements, Reel, Geant, Fige, Carnet):
 
     def el_document(self, c, sc, el, k, a, cam):
         """Fiche document illustrée (aucune imitation de document officiel) : bandeau titre, lignes, sceau, numéro.
-        "depuis": lieu ou parcelle -> la fiche sort du bâtiment ; "signature": true -> une signature se trace."""
+        "depuis": lieu ou parcelle -> la fiche sort du bâtiment ; "signature": true -> une signature se trace ; "sceau": couleur de la coche (false : aucune)."""
         x, y = self.position(el, cam, (W / 2, 820)); e = el.get("echelle", 1.0)
         kk = ease_out(k / 0.6)
         if el.get("depuis"):
@@ -637,9 +637,9 @@ class Video(Interfaces, ChantierElements, Reel, Geant, Fige, Carnet):
                 sg.cubicTo(-w / 2 + 175, h / 2 - 170, -w / 2 + 200, h / 2 - 60, -w / 2 + 240, h / 2 - 120)
                 sg.cubicTo(-w / 2 + 255, h / 2 - 140, -w / 2 + 270, h / 2 - 100, -w / 2 + 300, h / 2 - 115)
                 c.drawPath(sg, p)
-        sx, sy = w / 2 - 120, h / 2 - 120; ks = overshoot((k - 0.55) / 0.4)
-        if ks > 0:
-            cs = self.C[el.get("sceau", "vert")]
+        sx, sy = w / 2 - 120, h / 2 - 120; ks = overshoot((k - 0.55) / 0.4); sceau = el.get("sceau", "vert")
+        if ks > 0 and sceau:
+            cs = self.C[sceau]
             c.drawCircle(sx, sy, 72 * ks, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=8, Color=cs))
             c.drawCircle(sx, sy, 54 * ks, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=3, Color=cs))
             p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=10, StrokeCap=skia.Paint.kRound_Cap, Color=cs)

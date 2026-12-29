@@ -22,6 +22,7 @@
 | 010 | 2 janv. 2027 | La clause d'inaliénabilité : lire le certificat avant de payer | Dessin animé | la sienne | programmée |
 | 029 | 3 janv. | Une journée : le client voulait juste un levé, il lui fallait aussi un dossier technique. Dites toujours à quoi doit servir le levé. | Filmé | E | programmée |
 | 011 | 4 janv. | L'immatriculation directe, étape par étape | Guide | la sienne | programmée |
+| 035 | 5 janv. | Tant que le terrain de famille n'est pas partagé, une vente est nulle. D'abord le partage, ensuite chacun vend sa part. | Figé | E | programmée |
 | 012 | 6 janv. | L'argent ne suffit pas : il faut de bons conseils | Drone | grand-père | programmée |
 | 032 | 11 janv. | Acheter une partie d'un terrain titré : votre lot doit recevoir son propre titre (morcellement). | Filmé | E | programmée |
 | 031 | 18 janv. | Une terre libre se demande par la voie indirecte : la concession, provisoire puis définitive. | Filmé | E | programmée |

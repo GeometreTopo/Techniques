@@ -1,0 +1,54 @@
+{
+ "mots": [
+  {
+   "mot": "Ils",
+   "debut": 0.0,
+   "fin": 0.06
+  },
+  {
+   "mot": "ont",
+   "debut": 0.06,
+   "fin": 0.22
+  },
+  {
+   "mot": "vendu",
+   "debut": 0.22,
+   "fin": 0.6
+  },
+  {
+   "mot": "le",
+   "debut": 0.6,
+   "fin": 0.7
+  },
+  {
+   "mot": "terrain",
+   "debut": 0.7,
+   "fin": 0.98
+  },
+  {
+   "mot": "de",
+   "debut": 0.98,
+   "fin": 1.12
+  },
+  {
+   "mot": "papa.",
+   "debut": 1.12,
+   "fin": 1.36
+  },
+  {
+   "mot": "Sans",
+   "debut": 1.36,
+   "fin": 1.7
+  },
+  {
+   "mot": "leur",
+   "debut": 1.7,
+   "fin": 1.9
+  },
+  {
+   "mot": "sœur.",
+   "debut": 1.9,
+   "fin": 2.315
+  }
+ ]
+}

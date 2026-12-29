@@ -1,0 +1,99 @@
+{
+ "mots": [
+  {
+   "mot": "La",
+   "debut": 0.06,
+   "fin": 0.146
+  },
+  {
+   "mot": "bonne",
+   "debut": 0.17,
+   "fin": 0.386
+  },
+  {
+   "mot": "façon",
+   "debut": 0.386,
+   "fin": 0.766
+  },
+  {
+   "mot": ":",
+   "debut": 0.766,
+   "fin": 0.966
+  },
+  {
+   "mot": "le",
+   "debut": 0.966,
+   "fin": 1.206
+  },
+  {
+   "mot": "partage",
+   "debut": 1.206,
+   "fin": 1.766
+  },
+  {
+   "mot": "d'abord.",
+   "debut": 1.766,
+   "fin": 2.416
+  },
+  {
+   "mot": "Chez",
+   "debut": 2.805,
+   "fin": 2.946
+  },
+  {
+   "mot": "le",
+   "debut": 2.946,
+   "fin": 3.026
+  },
+  {
+   "mot": "notaire",
+   "debut": 3.026,
+   "fin": 3.426
+  },
+  {
+   "mot": "si",
+   "debut": 3.426,
+   "fin": 3.566
+  },
+  {
+   "mot": "tout",
+   "debut": 3.566,
+   "fin": 3.726
+  },
+  {
+   "mot": "le",
+   "debut": 3.726,
+   "fin": 3.846
+  },
+  {
+   "mot": "monde",
+   "debut": 3.846,
+   "fin": 4.006
+  },
+  {
+   "mot": "est",
+   "debut": 4.006,
+   "fin": 4.126
+  },
+  {
+   "mot": "d'accord,",
+   "debut": 4.126,
+   "fin": 4.366
+  },
+  {
+   "mot": "au",
+   "debut": 4.586,
+   "fin": 4.636
+  },
+  {
+   "mot": "tribunal",
+   "debut": 4.766,
+   "fin": 5.266
+  },
+  {
+   "mot": "sinon.",
+   "debut": 5.266,
+   "fin": 5.7
+  }
+ ]
+}

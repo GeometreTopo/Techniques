@@ -1,0 +1,27 @@
+[
+ {
+  "date": "2026-12-29T22:15:50+01:00",
+  "reseau": "facebook",
+  "type": "reel",
+  "etat": "SCHEDULED",
+  "video_id": "2261254284424871",
+  "lien": "https://www.facebook.com/reel/2261254284424871/",
+  "heure": "2027-01-05T18:00:00+01:00",
+  "empreinte": "89304cd390c4391b",
+  "fichier": "sortie/035-ils-ont-vendu-le-terrain-de-papa/publication-meta.mp4"
+ },
+ {
+  "date": "2026-12-29T22:16:21+01:00",
+  "reseau": "instagram",
+  "etat": "PROGRAMME_BUFFER",
+  "buffer": "6b34231ef825697b2270d738",
+  "heure": "2027-01-05T21:00:00+01:00"
+ },
+ {
+  "date": "2026-12-29T22:16:21+01:00",
+  "reseau": "tiktok",
+  "etat": "PROGRAMME_BUFFER",
+  "buffer": "6b34231e2a68e87cc6875f78",
+  "heure": "2027-01-05T10:00:00+01:00"
+ }
+]

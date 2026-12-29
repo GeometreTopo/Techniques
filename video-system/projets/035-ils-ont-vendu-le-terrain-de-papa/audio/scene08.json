@@ -1,0 +1,69 @@
+{
+ "mots": [
+  {
+   "mot": "Chez",
+   "debut": 0.06,
+   "fin": 0.323
+  },
+  {
+   "mot": "vous,",
+   "debut": 0.323,
+   "fin": 0.546
+  },
+  {
+   "mot": "le",
+   "debut": 0.725,
+   "fin": 0.803
+  },
+  {
+   "mot": "terrain",
+   "debut": 0.835,
+   "fin": 1.103
+  },
+  {
+   "mot": "de",
+   "debut": 1.103,
+   "fin": 1.263
+  },
+  {
+   "mot": "papa",
+   "debut": 1.263,
+   "fin": 1.483
+  },
+  {
+   "mot": "est-il",
+   "debut": 1.483,
+   "fin": 1.883
+  },
+  {
+   "mot": "partagé",
+   "debut": 1.883,
+   "fin": 2.363
+  },
+  {
+   "mot": "?",
+   "debut": 2.363,
+   "fin": 2.423
+  },
+  {
+   "mot": "Géomètre",
+   "debut": 2.423,
+   "fin": 3.243
+  },
+  {
+   "mot": "Topo,",
+   "debut": 3.243,
+   "fin": 3.723
+  },
+  {
+   "mot": "sur",
+   "debut": 3.723,
+   "fin": 3.923
+  },
+  {
+   "mot": "WhatsApp.",
+   "debut": 3.923,
+   "fin": 4.203
+  }
+ ]
+}

@@ -310,7 +310,7 @@ En `drone3d`, la couverture accepte aussi `"instant"` (temps vu par les engins, 
 | `titre` | `texte` (`\n`, `*accent*`), `style` (`sombre`, `clair`, `rouge`, `accent`, `vert`), `taille`, `largeur`, `surligne` (coup de surligneur sur les mots clés), `delai_surligne` |
 | `etiquette` | `texte`, `style`, `taille`, `pointe` |
 | `tampon` | `texte`, `couleur`, `angle`, `taille`, `fond` (couleur de fond, par exemple `"blanc"` sur une image réelle) |
-| `document` | `titre`, `numero`, `icone`, `couleur`, `sceau`, `echelle`, `angle`, `depuis` (la fiche sort du bâtiment ou de la parcelle), `signature` (une signature se trace) |
+| `document` | `titre`, `numero`, `icone`, `couleur`, `sceau`, `echelle`, `angle`, `depuis` (la fiche sort du bâtiment ou de la parcelle), `signature` (une signature se trace ; sans `icone`, qui la recouvre). `sceau: false` : pas de coche, pour un acte nul |
 | `liste` | `items: [{"texte", "icone", "couleur", "debut"}]` (`icone` : `ok`, `non` ou une icône de la bibliothèque), `barre` (texte rayé), `y`, `taille` |
 | `checklist` | `titre`, `items: [{"texte", "icone"}]`, `depart`, `pas` : coches en cascade |
 | `personne` | `role`, `emotion`, `geste`, `taille`, `miroir`, `nom` (sous les pieds), `bulle` + `bulle_debut` + `bulle_fin`, `geste_debut`, `geste_apres: {"debut", "geste"}`, `emotion_apres: {"debut", "emotion"}`, `anim` (`aucune` : pas d'entrée) |

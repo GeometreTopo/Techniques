@@ -1,0 +1,49 @@
+{
+ "mots": [
+  {
+   "mot": "L'acheteur",
+   "debut": 0.06,
+   "fin": 0.506
+  },
+  {
+   "mot": "a",
+   "debut": 0.506,
+   "fin": 0.566
+  },
+  {
+   "mot": "payé.",
+   "debut": 0.566,
+   "fin": 1.032
+  },
+  {
+   "mot": "Le",
+   "debut": 1.253,
+   "fin": 1.526
+  },
+  {
+   "mot": "terrain",
+   "debut": 1.526,
+   "fin": 1.866
+  },
+  {
+   "mot": "n'est",
+   "debut": 1.866,
+   "fin": 2.106
+  },
+  {
+   "mot": "pas",
+   "debut": 2.106,
+   "fin": 2.286
+  },
+  {
+   "mot": "à",
+   "debut": 2.286,
+   "fin": 2.426
+  },
+  {
+   "mot": "lui.",
+   "debut": 2.426,
+   "fin": 2.708
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "mots": [
+  {
+   "mot": "Ensuite,",
+   "debut": 0.06,
+   "fin": 0.448
+  },
+  {
+   "mot": "on",
+   "debut": 0.576,
+   "fin": 0.654
+  },
+  {
+   "mot": "borne",
+   "debut": 0.686,
+   "fin": 0.914
+  },
+  {
+   "mot": "la",
+   "debut": 0.914,
+   "fin": 0.994
+  },
+  {
+   "mot": "part",
+   "debut": 0.994,
+   "fin": 1.174
+  },
+  {
+   "mot": "de",
+   "debut": 1.174,
+   "fin": 1.314
+  },
+  {
+   "mot": "chacun.",
+   "debut": 1.314,
+   "fin": 1.763
+  },
+  {
+   "mot": "Et",
+   "debut": 1.879,
+   "fin": 1.929
+  },
+  {
+   "mot": "chacun",
+   "debut": 2.172,
+   "fin": 2.434
+  },
+  {
+   "mot": "vend",
+   "debut": 2.434,
+   "fin": 2.654
+  },
+  {
+   "mot": "la",
+   "debut": 2.654,
+   "fin": 2.814
+  },
+  {
+   "mot": "sienne,",
+   "debut": 2.814,
+   "fin": 3.154
+  },
+  {
+   "mot": "s'il",
+   "debut": 3.154,
+   "fin": 3.514
+  },
+  {
+   "mot": "le",
+   "debut": 3.514,
+   "fin": 3.634
+  },
+  {
+   "mot": "veut.",
+   "debut": 3.634,
+   "fin": 3.884
+  }
+ ]
+}

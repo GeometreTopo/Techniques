@@ -1,0 +1,74 @@
+{
+ "mots": [
+  {
+   "mot": "Et",
+   "debut": 0.06,
+   "fin": 0.124
+  },
+  {
+   "mot": "la",
+   "debut": 0.17,
+   "fin": 0.224
+  },
+  {
+   "mot": "loi",
+   "debut": 0.224,
+   "fin": 0.444
+  },
+  {
+   "mot": "est",
+   "debut": 0.444,
+   "fin": 0.584
+  },
+  {
+   "mot": "nette",
+   "debut": 0.584,
+   "fin": 1.071
+  },
+  {
+   "mot": ":",
+   "debut": 1.071,
+   "fin": 1.205
+  },
+  {
+   "mot": "vendre",
+   "debut": 1.205,
+   "fin": 1.464
+  },
+  {
+   "mot": "un",
+   "debut": 1.464,
+   "fin": 1.584
+  },
+  {
+   "mot": "terrain",
+   "debut": 1.584,
+   "fin": 1.824
+  },
+  {
+   "mot": "indivis,",
+   "debut": 1.824,
+   "fin": 2.384
+  },
+  {
+   "mot": "c'est",
+   "debut": 2.384,
+   "fin": 2.584
+  },
+  {
+   "mot": "une",
+   "debut": 2.584,
+   "fin": 2.744
+  },
+  {
+   "mot": "vente",
+   "debut": 2.744,
+   "fin": 3.024
+  },
+  {
+   "mot": "nulle.",
+   "debut": 3.024,
+   "fin": 3.545
+  }
+ ]
+}

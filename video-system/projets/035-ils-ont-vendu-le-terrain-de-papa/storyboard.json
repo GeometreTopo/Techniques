@@ -441,7 +441,7 @@
      "type": "ligne",
      "texte": "Tant qu'il n'est pas",
      "y": 250,
-     "taille": 88,
+     "taille": 80,
      "debut": 0.0
     },
     {
@@ -502,14 +502,14 @@
     {
      "type": "document",
      "titre": "ACTE\nDE VENTE",
-     "icone": "document",
      "couleur": "accent",
      "signature": true,
      "x": 360,
      "y": 1370,
      "echelle": 0.72,
      "angle": -5,
-     "debut": "@vendre-0.1"
+     "debut": "@vendre-0.1",
+     "sceau": false
     },
     {
      "type": "loi",
@@ -631,7 +631,7 @@
      "type": "ligne",
      "texte": "L'acheteur a payé.",
      "y": 250,
-     "taille": 92,
+     "taille": 84,
      "debut": 0.0
     },
     {
@@ -745,7 +745,6 @@
     {
      "type": "document",
      "titre": "ACTE DE\nPARTAGE",
-     "icone": "document",
      "sceau": "vert",
      "signature": true,
      "x": 285,
@@ -805,7 +804,7 @@
      "type": "ligne",
      "texte": "Décret n° 76/165, article 28",
      "y": 1790,
-     "taille": 40,
+     "taille": 54,
      "debut": "@tribunal+0.2"
     }
    ],
@@ -913,7 +912,7 @@
     {
      "type": "fige",
      "personnage": "soeur",
-     "pose": "plan",
+     "pose": "plan-sourire",
      "x": 885,
      "y": 1755,
      "hauteur": 555,
@@ -938,7 +937,7 @@
      "type": "ligne",
      "texte": "Ensuite, on borne",
      "y": 250,
-     "taille": 92,
+     "taille": 84,
      "debut": 0.0
     },
     {
