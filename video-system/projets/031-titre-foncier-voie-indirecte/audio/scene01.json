@@ -1,0 +1,84 @@
+{
+ "mots": [
+  {
+   "mot": "Cette",
+   "debut": 0.0,
+   "fin": 0.18
+  },
+  {
+   "mot": "terre",
+   "debut": 0.18,
+   "fin": 0.46
+  },
+  {
+   "mot": "est",
+   "debut": 0.46,
+   "fin": 0.6
+  },
+  {
+   "mot": "libre,",
+   "debut": 0.6,
+   "fin": 0.9
+  },
+  {
+   "mot": "personne",
+   "debut": 1.02,
+   "fin": 1.46
+  },
+  {
+   "mot": "ne",
+   "debut": 1.46,
+   "fin": 1.68
+  },
+  {
+   "mot": "l'a",
+   "debut": 1.68,
+   "fin": 1.88
+  },
+  {
+   "mot": "jamais",
+   "debut": 1.88,
+   "fin": 2.04
+  },
+  {
+   "mot": "occupée",
+   "debut": 2.04,
+   "fin": 2.56
+  },
+  {
+   "mot": "?",
+   "debut": 2.56,
+   "fin": 2.6
+  },
+  {
+   "mot": "La",
+   "debut": 2.6,
+   "fin": 2.663
+  },
+  {
+   "mot": "voie",
+   "debut": 3.087,
+   "fin": 3.32
+  },
+  {
+   "mot": "directe",
+   "debut": 3.32,
+   "fin": 3.78
+  },
+  {
+   "mot": "vous",
+   "debut": 3.78,
+   "fin": 3.86
+  },
+  {
+   "mot": "est",
+   "debut": 3.86,
+   "fin": 4.02
+  },
+  {
+   "mot": "fermée.",
+   "debut": 4.02,
+   "fin": 4.47
+  }
+ ]
+}

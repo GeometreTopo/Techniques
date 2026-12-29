@@ -33,7 +33,7 @@ zéro 24 h après la première utilisation.
 |---|---|---|---|---|
 | `gr2_wan_2_2_14b_image_to_video_generate_video` | **Wan 2.2 14B** (Apache 2.0), 480 × 832, 16 i/s, 4 étapes, 3,4 s | 48 s | **environ 5,5 s** | environ 45 : **à prendre d'abord** |
 | `gr1_cosmos3_super_image2video_4step_generate` | Cosmos 3 Super, 480 × 832, 24 i/s, 81 images | 166 s | environ 126 s | 2 au plus : pour un seul plan difficile |
-| `gr3_z_image_turbo_generate` | images | 60 s | non mesuré | |
+| `gr3_z_image_turbo_generate` | images | 60 s | 5 planches de suite le 29 décembre, sans refus | personnages « figé » de la 035 (`marque/personnages/SOURCE.md`) |
 
 - Une demande est refusée si le reste du jour est inférieur à la **durée demandée**, même quand le calcul serait court : commencer par les demandes longues.
 - L'image de départ se donne par son adresse publique : le fichier versionné (`raw.githubusercontent.com/…/<commit>/…`), jamais une image privée.

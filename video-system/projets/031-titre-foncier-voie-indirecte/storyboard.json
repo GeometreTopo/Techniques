@@ -178,8 +178,8 @@
    ]
   },
   {
-   "sous_titre": "Vous avez *5* *ans* au plus pour réaliser ce programme.",
-   "texte_voix": "Vous avez cinq ans au plus pour réaliser ce programme.",
+   "sous_titre": "Vous avez *5* *ans* maximum pour réaliser ce programme.",
+   "texte_voix": "Vous avez cinq ans maximum pour réaliser ce programme.",
    "fond": "video",
    "transition": "coupe",
    "plans": [
@@ -214,7 +214,7 @@
     {
      "type": "point",
      "numero": 2,
-     "texte": "Cinq ans au plus",
+     "texte": "Cinq ans maximum",
      "source": "Décret n° 76/166, article 3 ; prolongation exceptionnelle",
      "debut": 0.05
     }

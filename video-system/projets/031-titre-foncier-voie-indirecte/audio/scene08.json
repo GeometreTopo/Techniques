@@ -1,0 +1,59 @@
+{
+ "mots": [
+  {
+   "mot": "Avant",
+   "debut": 0.06,
+   "fin": 0.164
+  },
+  {
+   "mot": "de",
+   "debut": 0.17,
+   "fin": 0.324
+  },
+  {
+   "mot": "demander,",
+   "debut": 0.324,
+   "fin": 0.837
+  },
+  {
+   "mot": "faites",
+   "debut": 0.962,
+   "fin": 1.012
+  },
+  {
+   "mot": "mesurer",
+   "debut": 1.186,
+   "fin": 1.704
+  },
+  {
+   "mot": "le",
+   "debut": 1.704,
+   "fin": 1.824
+  },
+  {
+   "mot": "terrain.",
+   "debut": 1.824,
+   "fin": 2.34
+  },
+  {
+   "mot": "Géomètre",
+   "debut": 2.599,
+   "fin": 3.064
+  },
+  {
+   "mot": "Topo,",
+   "debut": 3.064,
+   "fin": 3.544
+  },
+  {
+   "mot": "sur",
+   "debut": 3.544,
+   "fin": 3.744
+  },
+  {
+   "mot": "WhatsApp.",
+   "debut": 3.744,
+   "fin": 4.024
+  }
+ ]
+}

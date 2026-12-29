@@ -1,0 +1,44 @@
+{
+ "mots": [
+  {
+   "mot": "Il",
+   "debut": 0.06,
+   "fin": 0.124
+  },
+  {
+   "mot": "reste",
+   "debut": 0.17,
+   "fin": 0.384
+  },
+  {
+   "mot": "la",
+   "debut": 0.384,
+   "fin": 0.644
+  },
+  {
+   "mot": "voie",
+   "debut": 0.644,
+   "fin": 0.824
+  },
+  {
+   "mot": "indirecte",
+   "debut": 0.824,
+   "fin": 1.544
+  },
+  {
+   "mot": ":",
+   "debut": 1.544,
+   "fin": 1.544
+  },
+  {
+   "mot": "la",
+   "debut": 1.544,
+   "fin": 1.884
+  },
+  {
+   "mot": "concession.",
+   "debut": 1.884,
+   "fin": 2.544
+  }
+ ]
+}

@@ -146,7 +146,7 @@ propriétaire (24 décembre 2026). Pour son avatar (`geometre`) et, plus tard, p
 {"type": "fige", "personnage": "geometre", "pose": "marche", "x": -330, "y": 1770, "hauteur": 1230, "entree": "fixe",
  "deplace": [{"debut": 0, "x": 520, "duree": 1.5}], "poses": [{"debut": "@borne", "pose": "borne"}]}
 ```
-- `personnage` : `geometre`, `grand-pere`, `petite-fille`, `voisine`, `chef`, `vendeur`, `notaire`, et `decor` (manguier, arbre-abattu, rocher, maison, a-vendre, reveil, billets, etude, nuage, loupe) ; ajouter les suivants avec
+- `personnage` : `geometre`, `grand-pere`, `petite-fille`, `voisine`, `chef`, `vendeur`, `notaire`, `freres` (et l'acheteur), `soeur`, `papa` (son portrait), et `decor` (manguier, arbre-abattu, rocher, maison, a-vendre, reveil, billets, etude, nuage, loupe) ; ajouter les suivants avec
   `marque/personnages/SOURCE.md`.
 - `pose` : `bras-croises`, `montre`, `marche`, `dos`, `borne`, `plan`, `stop`, `pouce` (liste : `poses.json` du personnage). `poses` : changements
   de pose sur un mot, avec un petit rebond. `miroir` : retourne le personnage (deux personnages face à face).

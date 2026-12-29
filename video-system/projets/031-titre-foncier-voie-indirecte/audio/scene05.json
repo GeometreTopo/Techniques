@@ -1,0 +1,54 @@
+{
+ "mots": [
+  {
+   "mot": "Ensuite,",
+   "debut": 0.06,
+   "fin": 0.45
+  },
+  {
+   "mot": "la",
+   "debut": 0.576,
+   "fin": 0.626
+  },
+  {
+   "mot": "commission",
+   "debut": 0.686,
+   "fin": 0.944
+  },
+  {
+   "mot": "vient",
+   "debut": 0.944,
+   "fin": 1.284
+  },
+  {
+   "mot": "constater",
+   "debut": 1.284,
+   "fin": 1.744
+  },
+  {
+   "mot": "ce",
+   "debut": 1.744,
+   "fin": 1.944
+  },
+  {
+   "mot": "que",
+   "debut": 1.944,
+   "fin": 2.084
+  },
+  {
+   "mot": "vous",
+   "debut": 2.084,
+   "fin": 2.204
+  },
+  {
+   "mot": "avez",
+   "debut": 2.204,
+   "fin": 2.384
+  },
+  {
+   "mot": "fait.",
+   "debut": 2.384,
+   "fin": 2.714
+  }
+ ]
+}

@@ -198,8 +198,8 @@
    ]
   },
   {
-   "sous_titre": "Demandez le *certificat* *de* *propriété* à la conservation foncière : *48* *heures* au plus, dit le texte.",
-   "texte_voix": "Demandez le certificat de propriété à la conservation foncière : quarante-huit heures au plus, dit le texte.",
+   "sous_titre": "Demandez le *certificat* *de* *propriété* à la conservation foncière : *48* *heures* maximum, dit le texte.",
+   "texte_voix": "Demandez le certificat de propriété à la conservation foncière : quarante-huit heures maximum, dit le texte.",
    "fond": "video",
    "transition": "coupe",
    "plans": [

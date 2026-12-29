@@ -172,19 +172,43 @@ def ecouter(w, x, sr):
     return mots
 
 
+UNITES = "zero un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf".split()
+DIZAINES = {2: "vingt", 3: "trente", 4: "quarante", 5: "cinquante", 6: "soixante", 8: "quatre-vingt"}
+
+
+def en_lettres(n):
+    """1974 -> « mille neuf cent soixante-quatorze » (jusqu'à 999 999) : la voix dit les nombres en lettres, la réécoute les écrit en chiffres."""
+    if n < 20: return UNITES[n]
+    if n < 100:
+        d, u = divmod(n, 10)
+        if d in (7, 9): d, u = d - 1, u + 10
+        return DIZAINES[d] + (f"{' et ' if u in (1, 11) and d != 8 else '-'}{UNITES[u]}" if u else "")
+    base, nom = (100, "cent") if n < 1000 else (1000, "mille"); k, r = divmod(n, base)
+    return (en_lettres(k) + " " if k > 1 else "") + nom + (" " + en_lettres(r) if r else "")
+
+
+def morceaux(mot):
+    """Un mot en morceaux comparables à l'oreille : « procès-verbal » = « procès verbal », « 48 » = « quarante-huit »."""
+    r = []
+    for n in (_norm(p) for p in mot.split("-")): r += re.split(r"[ -]", en_lettres(int(n))) if n.isdigit() and len(n) < 7 else [n] if n else []
+    return [_son(n) for n in r]
+
+
 def controler(attendu, mots):
     """(part des mots attendus retrouvés dans l'ordre, indice du dernier mot reconnu qui appartient à la phrase).
     Après le dernier mot retrouvé, un mot reconnu proche du mot attendu suivant (« sécurité » pour « sécurisé »)
     appartient encore à la phrase : la transcription l'a mal écrit, ce n'est pas un surplus à couper."""
-    a = [_son(n) for n in (_norm(m) for m in attendu.split()) if n]
-    r = [_son(_norm(m["text"])) for m in mots]
+    a = [n for m in attendu.split() for n in morceaux(m)]
+    r, rang = [], []
+    for i, m in enumerate(mots):
+        for n in morceaux(m["text"]): r.append(n); rang.append(i)
     blocs = [b for b in difflib.SequenceMatcher(None, a, r, autojunk=False).get_matching_blocks() if b.size]
     if not blocs: return 0.0, None
     fin = max(blocs, key=lambda b: b.b + b.size)
     ia, ir = fin.a + fin.size, fin.b + fin.size
     while ia < len(a) and ir < len(r) and difflib.SequenceMatcher(None, a[ia], r[ir]).ratio() >= 0.6:
         ia += 1; ir += 1
-    return sum(b.size for b in blocs) / max(1, len(a)), ir - 1
+    return sum(b.size for b in blocs) / max(1, len(a)), rang[ir - 1]
 
 
 def couper(x, sr, t_fin, t_parasite):

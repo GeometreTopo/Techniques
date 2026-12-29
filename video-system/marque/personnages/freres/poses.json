@@ -1,0 +1,46 @@
+{
+ "reference": 1037,
+ "contour": 18,
+ "poses": {
+  "poignee": {
+   "largeur": 846,
+   "hauteur": 1037,
+   "pied": 393
+  },
+  "aine": {
+   "largeur": 394,
+   "hauteur": 1016,
+   "pied": 158
+  },
+  "cadet": {
+   "largeur": 374,
+   "hauteur": 1015,
+   "pied": 186
+  },
+  "benjamin": {
+   "largeur": 399,
+   "hauteur": 1007,
+   "pied": 200
+  },
+  "aine-choc": {
+   "largeur": 374,
+   "hauteur": 1016,
+   "pied": 204
+  },
+  "cadet-choc": {
+   "largeur": 358,
+   "hauteur": 1015,
+   "pied": 180
+  },
+  "benjamin-choc": {
+   "largeur": 399,
+   "hauteur": 1018,
+   "pied": 200
+  },
+  "acheteur-choc": {
+   "largeur": 465,
+   "hauteur": 1026,
+   "pied": 206
+  }
+ }
+}

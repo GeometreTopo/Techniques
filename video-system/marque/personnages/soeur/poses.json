@@ -1,0 +1,26 @@
+{
+ "reference": 926,
+ "contour": 18,
+ "poses": {
+  "arrive": {
+   "largeur": 488,
+   "hauteur": 916,
+   "pied": 249
+  },
+  "fachee": {
+   "largeur": 385,
+   "hauteur": 923,
+   "pied": 194
+  },
+  "demande": {
+   "largeur": 406,
+   "hauteur": 926,
+   "pied": 246
+  },
+  "plan": {
+   "largeur": 364,
+   "hauteur": 923,
+   "pied": 218
+  }
+ }
+}

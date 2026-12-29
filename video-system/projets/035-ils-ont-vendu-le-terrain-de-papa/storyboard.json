@@ -1,0 +1,1051 @@
+{
+ "titre": "Ils ont vendu le terrain de papa. Sans leur sœur.",
+ "graine": 35,
+ "sous_titres": false,
+ "vignettage": 0,
+ "degrades": 0,
+ "avant": 0.3,
+ "ecart": 0.1,
+ "fin": 2.2,
+ "intentions": {
+  "signature": "Tout le monde se fige quand la quatrième arrive avec ses valises : « Et ma part ? ».",
+  "soutien": [
+   "Style « figé » : trois frères, leur sœur, l'acheteur, le portrait de papa",
+   "La citation exacte de l'article 1er, puis le tampon NULLE",
+   "Le terrain coupé en quatre parts, borne par borne"
+  ],
+  "idees": [
+   "Une histoire que chaque famille reconnaît, puis la bonne façon de faire",
+   "Finir sur une question : chez vous, est-ce partagé ?"
+  ]
+ },
+ "voix": {
+  "fournisseur": "VoxCPM2 (local)",
+  "modele_catalogue": "voxcpm-femme",
+  "voix": "E",
+  "fichier": "audio/voix-complete.mp3"
+ },
+ "couverture": {
+  "fond": "village",
+  "degrades": 0,
+  "elements": [
+   {
+    "type": "limite",
+    "points": [
+     [
+      150,
+      1470
+     ],
+     [
+      930,
+      1470
+     ],
+     [
+      1040,
+      1770
+     ],
+     [
+      40,
+      1770
+     ]
+    ],
+    "ferme": true,
+    "plein": true,
+    "epaisseur": 11,
+    "bornes": 0.95,
+    "debut": -3
+   },
+   {
+    "type": "fige",
+    "personnage": "freres",
+    "pose": "cadet",
+    "x": 150,
+    "y": 1665,
+    "hauteur": 800,
+    "entree": "fixe",
+    "debut": -1
+   },
+   {
+    "type": "fige",
+    "personnage": "freres",
+    "pose": "benjamin",
+    "x": 940,
+    "y": 1665,
+    "hauteur": 800,
+    "entree": "fixe",
+    "debut": -1
+   },
+   {
+    "type": "fige",
+    "personnage": "freres",
+    "pose": "poignee",
+    "x": 545,
+    "y": 1745,
+    "hauteur": 860,
+    "entree": "fixe",
+    "debut": -1
+   },
+   {
+    "type": "ligne",
+    "texte": "Ils ont vendu",
+    "y": 250,
+    "taille": 96,
+    "debut": -2,
+    "cascade": 0
+   },
+   {
+    "type": "mot",
+    "texte": "LE TERRAIN DE PAPA",
+    "y": 420,
+    "hauteur": 112,
+    "debut": -2,
+    "entree": "fixe"
+   },
+   {
+    "type": "mot",
+    "texte": "SANS LEUR SŒUR.",
+    "y": 610,
+    "hauteur": 132,
+    "debut": -2,
+    "entree": "fixe",
+    "couleur": "rouge"
+   }
+  ]
+ },
+ "mixage": "audio/mixage.mp3",
+ "scenes": [
+  {
+   "sous_titre": "Ils ont vendu le terrain de papa. Sans leur sœur.",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "manguier",
+     "x": 150,
+     "y": 1330,
+     "hauteur": 560,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "maison",
+     "x": 930,
+     "y": 1325,
+     "hauteur": 520,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "limite",
+     "points": [
+      [
+       150,
+       1470
+      ],
+      [
+       930,
+       1470
+      ],
+      [
+       1040,
+       1770
+      ],
+      [
+       40,
+       1770
+      ]
+     ],
+     "ferme": true,
+     "plein": true,
+     "epaisseur": 11,
+     "bornes": 0.95,
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "freres",
+     "pose": "cadet",
+     "x": 150,
+     "y": 1665,
+     "hauteur": 800,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "freres",
+     "pose": "benjamin",
+     "x": 940,
+     "y": 1665,
+     "hauteur": 800,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "freres",
+     "pose": "poignee",
+     "x": 545,
+     "y": 1745,
+     "hauteur": 860,
+     "entree": "fixe",
+     "debut": -1,
+     "parle": true
+    },
+    {
+     "type": "ligne",
+     "texte": "Ils ont vendu",
+     "y": 250,
+     "taille": 96,
+     "debut": -1.2,
+     "cascade": 0
+    },
+    {
+     "type": "mot",
+     "texte": "LE TERRAIN DE PAPA",
+     "y": 420,
+     "hauteur": 112,
+     "debut": -1.2,
+     "entree": "fixe"
+    },
+    {
+     "type": "mot",
+     "texte": "SANS LEUR SŒUR.",
+     "y": 610,
+     "hauteur": 132,
+     "debut": "@sans-0.08",
+     "entree": "frappe",
+     "couleur": "rouge",
+     "choc": 14
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 0.35
+  },
+  {
+   "sous_titre": "Et la voilà qui arrive : « Et ma part ? »",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "manguier",
+     "x": 150,
+     "y": 1330,
+     "hauteur": 560,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "maison",
+     "x": 930,
+     "y": 1325,
+     "hauteur": 520,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "limite",
+     "points": [
+      [
+       150,
+       1470
+      ],
+      [
+       930,
+       1470
+      ],
+      [
+       1040,
+       1770
+      ],
+      [
+       40,
+       1770
+      ]
+     ],
+     "ferme": true,
+     "plein": true,
+     "epaisseur": 11,
+     "bornes": 0.95,
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "freres",
+     "pose": "cadet-choc",
+     "x": 560,
+     "y": 1650,
+     "hauteur": 760,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "freres",
+     "pose": "benjamin-choc",
+     "x": 955,
+     "y": 1650,
+     "hauteur": 760,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "freres",
+     "pose": "aine-choc",
+     "x": 690,
+     "y": 1740,
+     "hauteur": 820,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "freres",
+     "pose": "acheteur-choc",
+     "x": 870,
+     "y": 1755,
+     "hauteur": 820,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "soeur",
+     "pose": "arrive",
+     "x": -260,
+     "y": 1755,
+     "hauteur": 820,
+     "entree": "fixe",
+     "debut": 0,
+     "deplace": [
+      {
+       "debut": 0.0,
+       "x": 215,
+       "duree": 1.0
+      }
+     ]
+    },
+    {
+     "type": "ligne",
+     "texte": "Et la voilà",
+     "y": 250,
+     "taille": 96,
+     "debut": 0.0
+    },
+    {
+     "type": "mot",
+     "texte": "« ET MA PART ? »",
+     "y": 430,
+     "hauteur": 124,
+     "debut": "@ma-0.15",
+     "entree": "frappe",
+     "couleur": "rouge",
+     "choc": 12
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 0.7
+  },
+  {
+   "sous_titre": "Tant que le terrain n'est pas partagé, il est à eux quatre.",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "limite",
+     "points": [
+      [
+       150,
+       1470
+      ],
+      [
+       930,
+       1470
+      ],
+      [
+       1040,
+       1770
+      ],
+      [
+       40,
+       1770
+      ]
+     ],
+     "ferme": true,
+     "plein": true,
+     "epaisseur": 11,
+     "bornes": 0.95,
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "papa",
+     "pose": "cadre",
+     "x": 540,
+     "y": 1290,
+     "hauteur": 430,
+     "entree": "pop",
+     "debut": 0.05
+    },
+    {
+     "type": "fige",
+     "personnage": "freres",
+     "pose": "aine-choc",
+     "x": 165,
+     "y": 1745,
+     "hauteur": 700,
+     "entree": "bond",
+     "debut": "@quatre-0.55"
+    },
+    {
+     "type": "fige",
+     "personnage": "freres",
+     "pose": "cadet",
+     "x": 400,
+     "y": 1760,
+     "hauteur": 700,
+     "entree": "bond",
+     "debut": "@quatre-0.4"
+    },
+    {
+     "type": "fige",
+     "personnage": "freres",
+     "pose": "benjamin",
+     "x": 650,
+     "y": 1760,
+     "hauteur": 700,
+     "entree": "bond",
+     "debut": "@quatre-0.25"
+    },
+    {
+     "type": "fige",
+     "personnage": "soeur",
+     "pose": "fachee",
+     "x": 905,
+     "y": 1755,
+     "hauteur": 650,
+     "entree": "bond",
+     "debut": "@quatre-0.1"
+    },
+    {
+     "type": "ligne",
+     "texte": "Tant qu'il n'est pas",
+     "y": 250,
+     "taille": 88,
+     "debut": 0.0
+    },
+    {
+     "type": "mot",
+     "texte": "PARTAGÉ,",
+     "y": 465,
+     "hauteur": 118,
+     "debut": "@partage-0.12",
+     "entree": "frappe"
+    },
+    {
+     "type": "ligne",
+     "texte": "il est",
+     "y": 562,
+     "taille": 84,
+     "debut": "@il"
+    },
+    {
+     "type": "mot",
+     "texte": "À EUX QUATRE",
+     "y": 745,
+     "hauteur": 112,
+     "debut": "@quatre-0.12",
+     "entree": "frappe",
+     "couleur": "vert",
+     "choc": 12
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 0.5
+  },
+  {
+   "sous_titre": "Et la loi est nette : vendre un terrain indivis, c'est une vente nulle.",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "maison",
+     "x": 930,
+     "y": 1325,
+     "hauteur": 520,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "freres",
+     "pose": "acheteur-choc",
+     "x": 880,
+     "y": 1755,
+     "hauteur": 860,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "document",
+     "titre": "ACTE\nDE VENTE",
+     "icone": "document",
+     "couleur": "accent",
+     "signature": true,
+     "x": 360,
+     "y": 1370,
+     "echelle": 0.72,
+     "angle": -5,
+     "debut": "@vendre-0.1"
+    },
+    {
+     "type": "loi",
+     "y": 228,
+     "largeur": 960,
+     "taille": 46,
+     "reference": "Loi n° 80-22 du 14 juillet 1980",
+     "article": "Article 1er",
+     "citation": "Est *nulle de plein droit et de nul effet*, toute cession immobilière à titre onéreux ou gratuit portant sur une *propriété indivise*.",
+     "note": "Indivise : elle appartient à plusieurs personnes et n'est pas encore partagée.",
+     "debut": 0.0
+    },
+    {
+     "type": "tampon",
+     "texte": "NULLE",
+     "x": 370,
+     "y": 1420,
+     "taille": 150,
+     "couleur": "rouge",
+     "angle": -10,
+     "fond": "blanc",
+     "debut": "@nulle-0.05"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 2.2
+  },
+  {
+   "sous_titre": "L'acheteur a payé. Le terrain n'est pas à lui.",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "manguier",
+     "x": 150,
+     "y": 1330,
+     "hauteur": 560,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "maison",
+     "x": 930,
+     "y": 1325,
+     "hauteur": 520,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "limite",
+     "points": [
+      [
+       150,
+       1470
+      ],
+      [
+       930,
+       1470
+      ],
+      [
+       1040,
+       1770
+      ],
+      [
+       40,
+       1770
+      ]
+     ],
+     "ferme": true,
+     "plein": true,
+     "epaisseur": 11,
+     "bornes": 0.95,
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "freres",
+     "pose": "acheteur-choc",
+     "x": 420,
+     "y": 1755,
+     "hauteur": 980,
+     "entree": "fixe",
+     "debut": -1
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "billets",
+     "x": 830,
+     "y": 1740,
+     "hauteur": 420,
+     "entree": "pop",
+     "debut": "@paye-0.15",
+     "sortie": {
+      "debut": "@terrain-0.1",
+      "type": "souffle"
+     }
+    },
+    {
+     "type": "fige",
+     "personnage": "decor",
+     "pose": "nuage",
+     "x": 830,
+     "y": 1740,
+     "hauteur": 420,
+     "entree": "pop",
+     "debut": "@terrain-0.1",
+     "sortie": {
+      "debut": "@terrain+0.45",
+      "type": "souffle"
+     }
+    },
+    {
+     "type": "ligne",
+     "texte": "L'acheteur a payé.",
+     "y": 250,
+     "taille": 92,
+     "debut": 0.0
+    },
+    {
+     "type": "mot",
+     "texte": "LE TERRAIN",
+     "y": 430,
+     "hauteur": 122,
+     "debut": "@terrain-0.12",
+     "entree": "frappe"
+    },
+    {
+     "type": "mot",
+     "texte": "N'EST PAS À LUI.",
+     "y": 620,
+     "hauteur": 122,
+     "debut": "@pas-0.12",
+     "entree": "frappe",
+     "couleur": "rouge",
+     "choc": 12
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 0.5
+  },
+  {
+   "sous_titre": "La bonne façon : le partage d'abord. Chez le notaire si tout le monde est d'accord, au tribunal sinon.",
+   "fond": "ciel",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "freres",
+     "pose": "aine",
+     "x": 150,
+     "y": 1810,
+     "hauteur": 800,
+     "entree": "fixe",
+     "debut": -1,
+     "sortie": {
+      "debut": "@notaire-0.62",
+      "type": "bas"
+     }
+    },
+    {
+     "type": "fige",
+     "personnage": "freres",
+     "pose": "cadet",
+     "x": 420,
+     "y": 1810,
+     "hauteur": 800,
+     "entree": "fixe",
+     "debut": -1,
+     "sortie": {
+      "debut": "@notaire-0.56",
+      "type": "bas"
+     }
+    },
+    {
+     "type": "fige",
+     "personnage": "freres",
+     "pose": "benjamin",
+     "x": 665,
+     "y": 1810,
+     "hauteur": 800,
+     "entree": "fixe",
+     "debut": -1,
+     "sortie": {
+      "debut": "@notaire-0.5",
+      "type": "bas"
+     }
+    },
+    {
+     "type": "fige",
+     "personnage": "soeur",
+     "pose": "demande",
+     "x": 925,
+     "y": 1810,
+     "hauteur": 740,
+     "entree": "fixe",
+     "debut": -1,
+     "sortie": {
+      "debut": "@notaire-0.44",
+      "type": "bas"
+     }
+    },
+    {
+     "type": "ligne",
+     "texte": "La bonne façon :",
+     "y": 250,
+     "taille": 92,
+     "debut": 0.0
+    },
+    {
+     "type": "mot",
+     "texte": "LE PARTAGE",
+     "y": 420,
+     "hauteur": 122,
+     "debut": "@partage-0.12",
+     "entree": "frappe",
+     "couleur": "vert",
+     "choc": 10
+    },
+    {
+     "type": "ligne",
+     "texte": "d'abord.",
+     "y": 515,
+     "taille": 92,
+     "debut": "@d'abord"
+    },
+    {
+     "type": "document",
+     "titre": "ACTE DE\nPARTAGE",
+     "icone": "document",
+     "sceau": "vert",
+     "signature": true,
+     "x": 285,
+     "y": 1130,
+     "echelle": 0.78,
+     "angle": -4,
+     "debut": "@notaire-0.35"
+    },
+    {
+     "type": "bandeau",
+     "texte": "NOTAIRE",
+     "y": 1560,
+     "x": 65,
+     "largeur": 440,
+     "fond": "vert",
+     "couleur": "blanc",
+     "debut": "@notaire-0.1"
+    },
+    {
+     "type": "ligne",
+     "texte": "si l'on s'entend",
+     "x": 285,
+     "y": 1690,
+     "taille": 62,
+     "debut": "@d'accord-0.2"
+    },
+    {
+     "type": "document",
+     "titre": "JUGEMENT\nDÉFINITIF",
+     "icone": "document",
+     "sceau": "rouge",
+     "x": 795,
+     "y": 1130,
+     "echelle": 0.78,
+     "angle": 4,
+     "debut": "@tribunal-0.35"
+    },
+    {
+     "type": "bandeau",
+     "texte": "TRIBUNAL",
+     "y": 1560,
+     "x": 575,
+     "largeur": 440,
+     "fond": "nuit",
+     "couleur": "blanc",
+     "debut": "@tribunal-0.1"
+    },
+    {
+     "type": "ligne",
+     "texte": "sinon",
+     "x": 795,
+     "y": 1690,
+     "taille": 62,
+     "debut": "@sinon"
+    },
+    {
+     "type": "ligne",
+     "texte": "Décret n° 76/165, article 28",
+     "y": 1790,
+     "taille": 40,
+     "debut": "@tribunal+0.2"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 0.7
+  },
+  {
+   "sous_titre": "Ensuite, on borne la part de chacun. Et chacun vend la sienne, s'il le veut.",
+   "fond": "village",
+   "elements": [
+    {
+     "type": "limite",
+     "points": [
+      [
+       150,
+       1470
+      ],
+      [
+       930,
+       1470
+      ],
+      [
+       1040,
+       1770
+      ],
+      [
+       40,
+       1770
+      ]
+     ],
+     "ferme": true,
+     "plein": true,
+     "epaisseur": 11,
+     "bornes": 0.95,
+     "debut": -1
+    },
+    {
+     "type": "limite",
+     "points": [
+      [
+       540,
+       1470
+      ],
+      [
+       540,
+       1770
+      ]
+     ],
+     "epaisseur": 9,
+     "bornes": 0.8,
+     "plein": true,
+     "debut": "@borne-0.1",
+     "duree": 0.4
+    },
+    {
+     "type": "limite",
+     "points": [
+      [
+       100,
+       1610
+      ],
+      [
+       985,
+       1610
+      ]
+     ],
+     "epaisseur": 9,
+     "bornes": 0.8,
+     "plein": true,
+     "debut": "@borne+0.2",
+     "duree": 0.5
+    },
+    {
+     "type": "fige",
+     "personnage": "freres",
+     "pose": "aine",
+     "x": 400,
+     "y": 1592,
+     "hauteur": 520,
+     "entree": "pop",
+     "debut": "@chacun-0.3"
+    },
+    {
+     "type": "fige",
+     "personnage": "freres",
+     "pose": "cadet",
+     "x": 690,
+     "y": 1592,
+     "hauteur": 520,
+     "entree": "pop",
+     "debut": "@chacun-0.15"
+    },
+    {
+     "type": "fige",
+     "personnage": "freres",
+     "pose": "benjamin",
+     "x": 205,
+     "y": 1755,
+     "hauteur": 600,
+     "entree": "pop",
+     "debut": "@chacun"
+    },
+    {
+     "type": "fige",
+     "personnage": "soeur",
+     "pose": "plan",
+     "x": 885,
+     "y": 1755,
+     "hauteur": 555,
+     "entree": "pop",
+     "debut": "@chacun+0.15"
+    },
+    {
+     "type": "fige",
+     "personnage": "geometre",
+     "pose": "plan",
+     "x": 540,
+     "y": 1420,
+     "hauteur": 470,
+     "entree": "bond",
+     "debut": 0.0,
+     "sortie": {
+      "debut": "@et-0.1",
+      "type": "bas"
+     }
+    },
+    {
+     "type": "ligne",
+     "texte": "Ensuite, on borne",
+     "y": 250,
+     "taille": 92,
+     "debut": 0.0
+    },
+    {
+     "type": "mot",
+     "texte": "LA PART DE CHACUN",
+     "y": 420,
+     "hauteur": 112,
+     "debut": "@part-0.12",
+     "entree": "frappe",
+     "couleur": "vert",
+     "choc": 10
+    },
+    {
+     "type": "ligne",
+     "texte": "Et chacun vend",
+     "y": 540,
+     "taille": 88,
+     "debut": "@et"
+    },
+    {
+     "type": "mot",
+     "texte": "LA SIENNE",
+     "y": 715,
+     "hauteur": 120,
+     "debut": "@sienne-0.12",
+     "entree": "frappe"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.015,
+   "pause": 0.6
+  },
+  {
+   "sous_titre": "Chez vous, le terrain de papa est-il partagé ? Géomètre Topo, sur WhatsApp.",
+   "fond": "jaune",
+   "elements": [
+    {
+     "type": "fige",
+     "personnage": "papa",
+     "pose": "cadre",
+     "x": 290,
+     "y": 1500,
+     "hauteur": 720,
+     "entree": "pop",
+     "debut": -0.1
+    },
+    {
+     "type": "fige",
+     "personnage": "soeur",
+     "pose": "demande",
+     "x": 775,
+     "y": 1800,
+     "hauteur": 1000,
+     "entree": "droite",
+     "debut": 0.0,
+     "parle": true
+    },
+    {
+     "type": "ligne",
+     "texte": "Chez vous,",
+     "y": 250,
+     "taille": 92,
+     "debut": -0.05
+    },
+    {
+     "type": "mot",
+     "texte": "LE TERRAIN DE PAPA",
+     "y": 420,
+     "hauteur": 110,
+     "debut": "@terrain-0.12",
+     "entree": "frappe"
+    },
+    {
+     "type": "mot",
+     "texte": "EST-IL PARTAGÉ ?",
+     "y": 620,
+     "hauteur": 122,
+     "debut": "@partage-0.3",
+     "entree": "frappe",
+     "couleur": "rouge",
+     "choc": 10
+    },
+    {
+     "type": "bandeau",
+     "texte": "GÉOMÈTRE TOPO",
+     "y": 1650,
+     "x": 30,
+     "largeur": 520,
+     "fond": "nuit",
+     "couleur": "blanc",
+     "debut": "@geometre-0.1"
+    },
+    {
+     "type": "bandeau",
+     "texte": "+237 697 813 446",
+     "y": 1775,
+     "x": 30,
+     "largeur": 520,
+     "fond": "vert",
+     "couleur": "blanc",
+     "debut": "@whatsapp-0.1"
+    }
+   ],
+   "transition": "coupe",
+   "degrades": 0,
+   "poussee": 0.0
+  }
+ ]
+}
