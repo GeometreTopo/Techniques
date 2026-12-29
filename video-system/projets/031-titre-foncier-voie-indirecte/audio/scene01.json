@@ -1,0 +1,54 @@
+{
+ "mots": [
+  {
+   "mot": "Cette",
+   "debut": 0.0,
+   "fin": 0.18
+  },
+  {
+   "mot": "terre",
+   "debut": 0.18,
+   "fin": 0.46
+  },
+  {
+   "mot": "est",
+   "debut": 0.46,
+   "fin": 0.62
+  },
+  {
+   "mot": "libre",
+   "debut": 0.62,
+   "fin": 1.267
+  },
+  {
+   "mot": ":",
+   "debut": 1.267,
+   "fin": 1.458
+  },
+  {
+   "mot": "personne",
+   "debut": 1.458,
+   "fin": 1.84
+  },
+  {
+   "mot": "ne",
+   "debut": 1.84,
+   "fin": 1.9
+  },
+  {
+   "mot": "l'a",
+   "debut": 1.9,
+   "fin": 2.08
+  },
+  {
+   "mot": "jamais",
+   "debut": 2.08,
+   "fin": 2.3
+  },
+  {
+   "mot": "occupée.",
+   "debut": 2.3,
+   "fin": 2.905
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "mots": [
+  {
+   "mot": "Le",
+   "debut": 0.06,
+   "fin": 0.124
+  },
+  {
+   "mot": "dossier",
+   "debut": 0.17,
+   "fin": 0.504
+  },
+  {
+   "mot": "se",
+   "debut": 0.504,
+   "fin": 0.604
+  },
+  {
+   "mot": "dépose",
+   "debut": 0.604,
+   "fin": 1.004
+  },
+  {
+   "mot": "à",
+   "debut": 1.004,
+   "fin": 1.104
+  },
+  {
+   "mot": "la",
+   "debut": 1.104,
+   "fin": 1.164
+  },
+  {
+   "mot": "sous-préfecture.",
+   "debut": 1.164,
+   "fin": 1.704
+  },
+  {
+   "mot": "Vous",
+   "debut": 2.024,
+   "fin": 2.203
+  },
+  {
+   "mot": "devez",
+   "debut": 2.437,
+   "fin": 2.724
+  },
+  {
+   "mot": "recevoir",
+   "debut": 2.724,
+   "fin": 3.104
+  },
+  {
+   "mot": "un",
+   "debut": 3.104,
+   "fin": 3.284
+  },
+  {
+   "mot": "récépissé",
+   "debut": 3.284,
+   "fin": 3.824
+  },
+  {
+   "mot": "sous",
+   "debut": 3.824,
+   "fin": 3.964
+  },
+  {
+   "mot": "72",
+   "debut": 3.964,
+   "fin": 4.424
+  },
+  {
+   "mot": "heures.",
+   "debut": 4.424,
+   "fin": 4.868
+  }
+ ]
+}

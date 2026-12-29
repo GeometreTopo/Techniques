@@ -1,0 +1,49 @@
+{
+ "mots": [
+  {
+   "mot": "Vous",
+   "debut": 0.06,
+   "fin": 0.11
+  },
+  {
+   "mot": "avez",
+   "debut": 0.17,
+   "fin": 0.323
+  },
+  {
+   "mot": "5",
+   "debut": 0.323,
+   "fin": 0.623
+  },
+  {
+   "mot": "ans",
+   "debut": 0.623,
+   "fin": 0.803
+  },
+  {
+   "mot": "maximum",
+   "debut": 0.803,
+   "fin": 1.183
+  },
+  {
+   "mot": "pour",
+   "debut": 1.183,
+   "fin": 1.523
+  },
+  {
+   "mot": "réaliser",
+   "debut": 1.523,
+   "fin": 1.963
+  },
+  {
+   "mot": "ce",
+   "debut": 1.963,
+   "fin": 2.083
+  },
+  {
+   "mot": "programme.",
+   "debut": 2.083,
+   "fin": 2.693
+  }
+ ]
+}

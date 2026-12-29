@@ -1,0 +1,59 @@
+{
+ "mots": [
+  {
+   "mot": "À",
+   "debut": 0.06,
+   "fin": 0.11
+  },
+  {
+   "mot": "part",
+   "debut": 0.17,
+   "fin": 0.254
+  },
+  {
+   "mot": "les",
+   "debut": 0.254,
+   "fin": 0.414
+  },
+  {
+   "mot": "moustiques.",
+   "debut": 0.414,
+   "fin": 1.071
+  },
+  {
+   "mot": "La",
+   "debut": 1.291,
+   "fin": 1.554
+  },
+  {
+   "mot": "voie",
+   "debut": 1.554,
+   "fin": 1.774
+  },
+  {
+   "mot": "directe",
+   "debut": 1.774,
+   "fin": 2.274
+  },
+  {
+   "mot": "vous",
+   "debut": 2.274,
+   "fin": 2.374
+  },
+  {
+   "mot": "est",
+   "debut": 2.374,
+   "fin": 2.514
+  },
+  {
+   "mot": "donc",
+   "debut": 2.514,
+   "fin": 2.694
+  },
+  {
+   "mot": "fermée.",
+   "debut": 2.694,
+   "fin": 3.252
+  }
+ ]
+}

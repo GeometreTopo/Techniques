@@ -1,0 +1,59 @@
+{
+ "mots": [
+  {
+   "mot": "Avant",
+   "debut": 0.06,
+   "fin": 0.175
+  },
+  {
+   "mot": "de",
+   "debut": 0.175,
+   "fin": 0.335
+  },
+  {
+   "mot": "déposer,",
+   "debut": 0.335,
+   "fin": 0.755
+  },
+  {
+   "mot": "faites",
+   "debut": 0.835,
+   "fin": 1.035
+  },
+  {
+   "mot": "retrouver",
+   "debut": 1.035,
+   "fin": 1.355
+  },
+  {
+   "mot": "vos",
+   "debut": 1.355,
+   "fin": 1.655
+  },
+  {
+   "mot": "limites.",
+   "debut": 1.655,
+   "fin": 2.386
+  },
+  {
+   "mot": "Géomètre",
+   "debut": 3.04,
+   "fin": 3.495
+  },
+  {
+   "mot": "Topo,",
+   "debut": 3.495,
+   "fin": 4.015
+  },
+  {
+   "mot": "sur",
+   "debut": 4.015,
+   "fin": 4.125
+  },
+  {
+   "mot": "WhatsApp.",
+   "debut": 4.241,
+   "fin": 4.655
+  }
+ ]
+}

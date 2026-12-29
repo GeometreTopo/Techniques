@@ -1,0 +1,84 @@
+{
+ "mots": [
+  {
+   "mot": "Votre",
+   "debut": 0.0,
+   "fin": 0.3
+  },
+  {
+   "mot": "famille",
+   "debut": 0.3,
+   "fin": 0.6
+  },
+  {
+   "mot": "occupe",
+   "debut": 0.6,
+   "fin": 1.14
+  },
+  {
+   "mot": "cette",
+   "debut": 1.14,
+   "fin": 1.28
+  },
+  {
+   "mot": "terre",
+   "debut": 1.28,
+   "fin": 1.5
+  },
+  {
+   "mot": "depuis",
+   "debut": 1.5,
+   "fin": 1.72
+  },
+  {
+   "mot": "longtemps",
+   "debut": 1.72,
+   "fin": 2.579
+  },
+  {
+   "mot": "?",
+   "debut": 2.579,
+   "fin": 2.871
+  },
+  {
+   "mot": "La",
+   "debut": 2.871,
+   "fin": 2.98
+  },
+  {
+   "mot": "voie",
+   "debut": 2.981,
+   "fin": 3.2
+  },
+  {
+   "mot": "directe",
+   "debut": 3.2,
+   "fin": 3.7
+  },
+  {
+   "mot": "vers",
+   "debut": 3.7,
+   "fin": 3.8
+  },
+  {
+   "mot": "le",
+   "debut": 3.8,
+   "fin": 3.94
+  },
+  {
+   "mot": "titre",
+   "debut": 3.94,
+   "fin": 4.18
+  },
+  {
+   "mot": "foncier",
+   "debut": 4.18,
+   "fin": 4.62
+  },
+  {
+   "mot": "existe.",
+   "debut": 4.62,
+   "fin": 5.317
+  }
+ ]
+}

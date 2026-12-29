@@ -1,0 +1,84 @@
+{
+ "mots": [
+  {
+   "mot": "D'abord",
+   "debut": 0.06,
+   "fin": 0.296
+  },
+  {
+   "mot": "provisoire",
+   "debut": 0.296,
+   "fin": 1.076
+  },
+  {
+   "mot": ":",
+   "debut": 1.076,
+   "fin": 1.116
+  },
+  {
+   "mot": "vous",
+   "debut": 1.116,
+   "fin": 1.209
+  },
+  {
+   "mot": "déposez",
+   "debut": 1.453,
+   "fin": 1.976
+  },
+  {
+   "mot": "un",
+   "debut": 1.976,
+   "fin": 2.076
+  },
+  {
+   "mot": "croquis",
+   "debut": 2.076,
+   "fin": 2.416
+  },
+  {
+   "mot": "du",
+   "debut": 2.416,
+   "fin": 2.556
+  },
+  {
+   "mot": "terrain",
+   "debut": 2.556,
+   "fin": 2.876
+  },
+  {
+   "mot": "et",
+   "debut": 2.876,
+   "fin": 3.116
+  },
+  {
+   "mot": "un",
+   "debut": 3.116,
+   "fin": 3.236
+  },
+  {
+   "mot": "programme",
+   "debut": 3.236,
+   "fin": 3.616
+  },
+  {
+   "mot": "de",
+   "debut": 3.616,
+   "fin": 3.816
+  },
+  {
+   "mot": "mise",
+   "debut": 3.816,
+   "fin": 3.956
+  },
+  {
+   "mot": "en",
+   "debut": 3.956,
+   "fin": 4.096
+  },
+  {
+   "mot": "valeur.",
+   "debut": 4.096,
+   "fin": 4.446
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "mots": [
+  {
+   "mot": "L'avis",
+   "debut": 0.06,
+   "fin": 0.366
+  },
+  {
+   "mot": "de",
+   "debut": 0.366,
+   "fin": 0.446
+  },
+  {
+   "mot": "fin",
+   "debut": 0.446,
+   "fin": 0.686
+  },
+  {
+   "mot": "de",
+   "debut": 0.686,
+   "fin": 0.846
+  },
+  {
+   "mot": "bornage",
+   "debut": 0.846,
+   "fin": 1.266
+  },
+  {
+   "mot": "est",
+   "debut": 1.266,
+   "fin": 1.546
+  },
+  {
+   "mot": "publié.",
+   "debut": 1.546,
+   "fin": 2.302
+  },
+  {
+   "mot": "Pendant",
+   "debut": 2.486,
+   "fin": 2.806
+  },
+  {
+   "mot": "30",
+   "debut": 2.806,
+   "fin": 3.006
+  },
+  {
+   "mot": "jours,",
+   "debut": 3.006,
+   "fin": 3.476
+  },
+  {
+   "mot": "toute",
+   "debut": 3.74,
+   "fin": 3.906
+  },
+  {
+   "mot": "personne",
+   "debut": 3.906,
+   "fin": 4.286
+  },
+  {
+   "mot": "intéressée",
+   "debut": 4.286,
+   "fin": 4.906
+  },
+  {
+   "mot": "peut",
+   "debut": 4.906,
+   "fin": 5.066
+  },
+  {
+   "mot": "encore",
+   "debut": 5.066,
+   "fin": 5.346
+  },
+  {
+   "mot": "s'opposer.",
+   "debut": 5.346,
+   "fin": 6.035
+  }
+ ]
+}

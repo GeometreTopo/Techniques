@@ -13,447 +13,467 @@
   {
    "text": "est",
    "start": 0.46,
-   "end": 0.6
+   "end": 0.62
   },
   {
-   "text": "libre,",
-   "start": 0.6,
+   "text": "libre.",
+   "start": 0.62,
    "end": 0.9
   },
   {
-   "text": "personne",
-   "start": 1.02,
-   "end": 1.46
+   "text": "Personne",
+   "start": 1.32,
+   "end": 1.84
   },
   {
    "text": "ne",
-   "start": 1.46,
-   "end": 1.68
+   "start": 1.84,
+   "end": 1.9
   },
   {
    "text": "l'a",
-   "start": 1.68,
-   "end": 1.88
+   "start": 1.9,
+   "end": 2.08
   },
   {
    "text": "jamais",
-   "start": 1.88,
-   "end": 2.04
+   "start": 2.08,
+   "end": 2.3
   },
   {
-   "text": "occupée,",
-   "start": 2.04,
-   "end": 2.56
+   "text": "occupée.",
+   "start": 2.3,
+   "end": 2.86
   },
   {
-   "text": "la",
-   "start": 2.6,
-   "end": 3.12
-  },
-  {
-   "text": "voie",
+   "text": "À",
    "start": 3.12,
-   "end": 3.32
+   "end": 3.64
   },
   {
-   "text": "directe",
-   "start": 3.32,
-   "end": 3.78
+   "text": "part",
+   "start": 3.64,
+   "end": 3.8
   },
   {
-   "text": "vous",
-   "start": 3.78,
-   "end": 3.86
+   "text": "les",
+   "start": 3.8,
+   "end": 3.96
   },
   {
-   "text": "est",
-   "start": 3.86,
-   "end": 4.02
-  },
-  {
-   "text": "fermée.",
-   "start": 4.02,
-   "end": 4.42
-  },
-  {
-   "text": "Il",
-   "start": 4.7,
-   "end": 5.2
-  },
-  {
-   "text": "reste",
-   "start": 5.2,
-   "end": 5.46
-  },
-  {
-   "text": "la",
-   "start": 5.46,
-   "end": 5.72
-  },
-  {
-   "text": "voie",
-   "start": 5.72,
-   "end": 5.9
-  },
-  {
-   "text": "indirecte,",
-   "start": 5.9,
-   "end": 6.62
-  },
-  {
-   "text": "la",
-   "start": 6.62,
-   "end": 6.96
-  },
-  {
-   "text": "concession.",
-   "start": 6.96,
-   "end": 7.38
-  },
-  {
-   "text": "D'abord",
-   "start": 7.88,
-   "end": 8.54
-  },
-  {
-   "text": "provisoire,",
-   "start": 8.54,
-   "end": 9.32
-  },
-  {
-   "text": "vous",
-   "start": 9.36,
-   "end": 9.76
-  },
-  {
-   "text": "déposez",
-   "start": 9.76,
-   "end": 10.22
-  },
-  {
-   "text": "un",
-   "start": 10.22,
-   "end": 10.32
-  },
-  {
-   "text": "croquis",
-   "start": 10.32,
-   "end": 10.66
-  },
-  {
-   "text": "du",
-   "start": 10.66,
-   "end": 10.8
-  },
-  {
-   "text": "terrain",
-   "start": 10.8,
-   "end": 11.12
-  },
-  {
-   "text": "et",
-   "start": 11.12,
-   "end": 11.36
-  },
-  {
-   "text": "un",
-   "start": 11.36,
-   "end": 11.48
-  },
-  {
-   "text": "programme",
-   "start": 11.48,
-   "end": 11.86
-  },
-  {
-   "text": "de",
-   "start": 11.86,
-   "end": 12.08
-  },
-  {
-   "text": "mise",
-   "start": 12.08,
-   "end": 12.2
-  },
-  {
-   "text": "en",
-   "start": 12.2,
-   "end": 12.32
-  },
-  {
-   "text": "valeur.",
-   "start": 12.32,
-   "end": 12.54
-  },
-  {
-   "text": "Vous",
-   "start": 12.9,
-   "end": 13.4
-  },
-  {
-   "text": "avez",
-   "start": 13.4,
-   "end": 13.64
-  },
-  {
-   "text": "5",
-   "start": 13.64,
-   "end": 13.9
-  },
-  {
-   "text": "ans",
-   "start": 13.9,
-   "end": 14.1
-  },
-  {
-   "text": "ou",
-   "start": 14.1,
-   "end": 14.16
-  },
-  {
-   "text": "plus",
-   "start": 14.16,
-   "end": 14.4
-  },
-  {
-   "text": "pour",
-   "start": 14.4,
-   "end": 14.62
-  },
-  {
-   "text": "réaliser",
-   "start": 14.62,
-   "end": 15.1
-  },
-  {
-   "text": "ce",
-   "start": 15.1,
-   "end": 15.22
-  },
-  {
-   "text": "programme.",
-   "start": 15.22,
-   "end": 15.54
-  },
-  {
-   "text": "Ensuite,",
-   "start": 16.2,
-   "end": 16.7
-  },
-  {
-   "text": "la",
-   "start": 16.86,
-   "end": 17.06
-  },
-  {
-   "text": "commission",
-   "start": 17.06,
-   "end": 17.38
-  },
-  {
-   "text": "vient",
-   "start": 17.38,
-   "end": 17.72
-  },
-  {
-   "text": "constater",
-   "start": 17.72,
-   "end": 18.18
-  },
-  {
-   "text": "ce",
-   "start": 18.18,
-   "end": 18.38
-  },
-  {
-   "text": "que",
-   "start": 18.38,
-   "end": 18.52
-  },
-  {
-   "text": "vous",
-   "start": 18.52,
-   "end": 18.64
-  },
-  {
-   "text": "avez",
-   "start": 18.64,
-   "end": 18.82
-  },
-  {
-   "text": "fait.",
-   "start": 18.82,
-   "end": 19.06
-  },
-  {
-   "text": "Programme",
-   "start": 19.72,
-   "end": 20.22
-  },
-  {
-   "text": "réalisé",
-   "start": 20.22,
-   "end": 20.66
+   "text": "moustiques.",
+   "start": 3.96,
+   "end": 4.36
   },
   {
    "text": "La",
-   "start": 21.27,
-   "end": 21.52
+   "start": 4.58,
+   "end": 5.1
   },
   {
-   "text": "concession",
-   "start": 21.52,
-   "end": 21.96
+   "text": "voie",
+   "start": 5.1,
+   "end": 5.32
   },
   {
-   "text": "peut",
-   "start": 21.96,
-   "end": 22.18
-  },
-  {
-   "text": "devenir",
-   "start": 22.18,
-   "end": 22.54
-  },
-  {
-   "text": "définitive,",
-   "start": 22.54,
-   "end": 23.34
-  },
-  {
-   "text": "puis",
-   "start": 23.34,
-   "end": 23.68
-  },
-  {
-   "text": "se",
-   "start": 23.68,
-   "end": 23.84
-  },
-  {
-   "text": "transformer",
-   "start": 23.84,
-   "end": 24.32
-  },
-  {
-   "text": "en",
-   "start": 24.32,
-   "end": 24.58
-  },
-  {
-   "text": "titre",
-   "start": 24.58,
-   "end": 24.8
-  },
-  {
-   "text": "foncier.",
-   "start": 24.8,
-   "end": 25.28
-  },
-  {
-   "text": "Programme",
-   "start": 26.1,
-   "end": 26.6
-  },
-  {
-   "text": "abandonné",
-   "start": 26.6,
-   "end": 27.04
-  },
-  {
-   "text": "Vous",
-   "start": 27.12,
-   "end": 27.48
-  },
-  {
-   "text": "risquez",
-   "start": 27.48,
-   "end": 27.86
-  },
-  {
-   "text": "la",
-   "start": 27.86,
-   "end": 27.9
-  },
-  {
-   "text": "déchéance,",
-   "start": 27.9,
-   "end": 28.44
-  },
-  {
-   "text": "le",
-   "start": 28.64,
-   "end": 28.9
-  },
-  {
-   "text": "terrain",
-   "start": 28.9,
-   "end": 29.2
+   "text": "directe",
+   "start": 5.32,
+   "end": 5.82
   },
   {
    "text": "vous",
-   "start": 29.2,
-   "end": 29.34
+   "start": 5.82,
+   "end": 5.92
   },
   {
-   "text": "échappe.",
-   "start": 29.34,
-   "end": 29.82
+   "text": "est",
+   "start": 5.92,
+   "end": 6.06
   },
   {
-   "text": "Avant",
-   "start": 30.0,
-   "end": 30.62
+   "text": "donc",
+   "start": 6.06,
+   "end": 6.24
+  },
+  {
+   "text": "fermée.",
+   "start": 6.24,
+   "end": 6.7
+  },
+  {
+   "text": "Il",
+   "start": 7.02,
+   "end": 7.54
+  },
+  {
+   "text": "reste",
+   "start": 7.54,
+   "end": 7.78
+  },
+  {
+   "text": "la",
+   "start": 7.78,
+   "end": 8.04
+  },
+  {
+   "text": "voie",
+   "start": 8.04,
+   "end": 8.24
+  },
+  {
+   "text": "indirecte,",
+   "start": 8.24,
+   "end": 8.94
+  },
+  {
+   "text": "la",
+   "start": 8.94,
+   "end": 9.28
+  },
+  {
+   "text": "concession.",
+   "start": 9.28,
+   "end": 9.7
+  },
+  {
+   "text": "D'abord",
+   "start": 10.18,
+   "end": 10.86
+  },
+  {
+   "text": "provisoire,",
+   "start": 10.86,
+   "end": 11.64
+  },
+  {
+   "text": "vous",
+   "start": 11.68,
+   "end": 12.08
+  },
+  {
+   "text": "déposez",
+   "start": 12.08,
+   "end": 12.54
+  },
+  {
+   "text": "un",
+   "start": 12.54,
+   "end": 12.64
+  },
+  {
+   "text": "croquis",
+   "start": 12.64,
+   "end": 12.98
+  },
+  {
+   "text": "du",
+   "start": 12.98,
+   "end": 13.12
+  },
+  {
+   "text": "terrain",
+   "start": 13.12,
+   "end": 13.44
+  },
+  {
+   "text": "et",
+   "start": 13.44,
+   "end": 13.68
+  },
+  {
+   "text": "un",
+   "start": 13.68,
+   "end": 13.8
+  },
+  {
+   "text": "programme",
+   "start": 13.8,
+   "end": 14.18
   },
   {
    "text": "de",
-   "start": 30.62,
-   "end": 30.78
+   "start": 14.18,
+   "end": 14.38
   },
   {
-   "text": "demander,",
-   "start": 30.78,
-   "end": 31.02
+   "text": "mise",
+   "start": 14.38,
+   "end": 14.52
   },
   {
-   "text": "faites",
-   "start": 31.26,
-   "end": 31.72
+   "text": "en",
+   "start": 14.52,
+   "end": 14.66
   },
   {
-   "text": "mesurer",
-   "start": 31.72,
-   "end": 32.16
+   "text": "valeur.",
+   "start": 14.66,
+   "end": 14.86
+  },
+  {
+   "text": "Vous",
+   "start": 15.2,
+   "end": 15.72
+  },
+  {
+   "text": "avez",
+   "start": 15.72,
+   "end": 15.94
+  },
+  {
+   "text": "5",
+   "start": 15.94,
+   "end": 16.24
+  },
+  {
+   "text": "ans",
+   "start": 16.24,
+   "end": 16.42
+  },
+  {
+   "text": "maximum",
+   "start": 16.42,
+   "end": 16.8
+  },
+  {
+   "text": "pour",
+   "start": 16.8,
+   "end": 17.14
+  },
+  {
+   "text": "réaliser",
+   "start": 17.14,
+   "end": 17.58
+  },
+  {
+   "text": "ce",
+   "start": 17.58,
+   "end": 17.7
+  },
+  {
+   "text": "programme.",
+   "start": 17.7,
+   "end": 18.02
+  },
+  {
+   "text": "Ensuite,",
+   "start": 18.66,
+   "end": 19.18
+  },
+  {
+   "text": "la",
+   "start": 19.34,
+   "end": 19.54
+  },
+  {
+   "text": "commission",
+   "start": 19.54,
+   "end": 19.86
+  },
+  {
+   "text": "vient",
+   "start": 19.86,
+   "end": 20.2
+  },
+  {
+   "text": "constater",
+   "start": 20.2,
+   "end": 20.66
+  },
+  {
+   "text": "ce",
+   "start": 20.66,
+   "end": 20.86
+  },
+  {
+   "text": "que",
+   "start": 20.86,
+   "end": 21.0
+  },
+  {
+   "text": "vous",
+   "start": 21.0,
+   "end": 21.12
+  },
+  {
+   "text": "avez",
+   "start": 21.12,
+   "end": 21.3
+  },
+  {
+   "text": "fait.",
+   "start": 21.3,
+   "end": 21.54
+  },
+  {
+   "text": "Programme",
+   "start": 22.18,
+   "end": 22.7
+  },
+  {
+   "text": "réalisé",
+   "start": 22.7,
+   "end": 23.14
+  },
+  {
+   "text": "La",
+   "start": 23.74,
+   "end": 24.0
+  },
+  {
+   "text": "concession",
+   "start": 24.0,
+   "end": 24.44
+  },
+  {
+   "text": "peut",
+   "start": 24.44,
+   "end": 24.66
+  },
+  {
+   "text": "devenir",
+   "start": 24.66,
+   "end": 25.02
+  },
+  {
+   "text": "définitive,",
+   "start": 25.02,
+   "end": 25.82
+  },
+  {
+   "text": "puis",
+   "start": 25.82,
+   "end": 26.18
+  },
+  {
+   "text": "se",
+   "start": 26.18,
+   "end": 26.32
+  },
+  {
+   "text": "transformer",
+   "start": 26.32,
+   "end": 26.8
+  },
+  {
+   "text": "en",
+   "start": 26.8,
+   "end": 27.06
+  },
+  {
+   "text": "titre",
+   "start": 27.06,
+   "end": 27.28
+  },
+  {
+   "text": "foncier.",
+   "start": 27.28,
+   "end": 27.76
+  },
+  {
+   "text": "Programme",
+   "start": 28.52,
+   "end": 29.08
+  },
+  {
+   "text": "abandonné",
+   "start": 29.08,
+   "end": 29.56
+  },
+  {
+   "text": "Vous",
+   "start": 29.6,
+   "end": 29.96
+  },
+  {
+   "text": "risquez",
+   "start": 29.96,
+   "end": 30.34
+  },
+  {
+   "text": "la",
+   "start": 30.34,
+   "end": 30.38
+  },
+  {
+   "text": "déchéance,",
+   "start": 30.38,
+   "end": 30.94
   },
   {
    "text": "le",
-   "start": 32.16,
-   "end": 32.28
+   "start": 31.1,
+   "end": 31.38
   },
   {
-   "text": "terrain.",
-   "start": 32.28,
-   "end": 32.54
+   "text": "terrain",
+   "start": 31.38,
+   "end": 31.66
   },
   {
-   "text": "Géomètre",
-   "start": 33.0,
-   "end": 33.52
+   "text": "vous",
+   "start": 31.66,
+   "end": 31.82
   },
   {
-   "text": "topo",
-   "start": 33.52,
-   "end": 34.0
+   "text": "échappe.",
+   "start": 31.82,
+   "end": 32.3
   },
   {
-   "text": "sur",
-   "start": 34.0,
+   "text": "Avant",
+   "start": 32.56,
+   "end": 33.12
+  },
+  {
+   "text": "de",
+   "start": 33.12,
+   "end": 33.26
+  },
+  {
+   "text": "demander,",
+   "start": 33.26,
+   "end": 33.5
+  },
+  {
+   "text": "faites",
+   "start": 33.74,
    "end": 34.2
   },
   {
-   "text": "WhatsApp.",
+   "text": "mesurer",
    "start": 34.2,
-   "end": 34.48
+   "end": 34.64
+  },
+  {
+   "text": "le",
+   "start": 34.64,
+   "end": 34.76
+  },
+  {
+   "text": "terrain.",
+   "start": 34.76,
+   "end": 35.02
+  },
+  {
+   "text": "Géomètre",
+   "start": 35.46,
+   "end": 36.02
+  },
+  {
+   "text": "topo",
+   "start": 36.02,
+   "end": 36.48
+  },
+  {
+   "text": "sur",
+   "start": 36.48,
+   "end": 36.68
+  },
+  {
+   "text": "WhatsApp.",
+   "start": 36.68,
+   "end": 36.96
   }
  ]
 }

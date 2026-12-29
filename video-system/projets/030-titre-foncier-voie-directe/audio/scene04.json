@@ -1,0 +1,54 @@
+{
+ "mots": [
+  {
+   "mot": "Puis",
+   "debut": 0.06,
+   "fin": 0.11
+  },
+  {
+   "mot": "la",
+   "debut": 0.17,
+   "fin": 0.241
+  },
+  {
+   "mot": "commission",
+   "debut": 0.241,
+   "fin": 0.541
+  },
+  {
+   "mot": "descend",
+   "debut": 0.541,
+   "fin": 0.981
+  },
+  {
+   "mot": "sur",
+   "debut": 0.981,
+   "fin": 1.241
+  },
+  {
+   "mot": "le",
+   "debut": 1.241,
+   "fin": 1.381
+  },
+  {
+   "mot": "terrain,",
+   "debut": 1.381,
+   "fin": 1.681
+  },
+  {
+   "mot": "et",
+   "debut": 1.681,
+   "fin": 2.161
+  },
+  {
+   "mot": "constate",
+   "debut": 2.161,
+   "fin": 2.661
+  },
+  {
+   "mot": "l'occupation.",
+   "debut": 2.661,
+   "fin": 3.398
+  }
+ ]
+}

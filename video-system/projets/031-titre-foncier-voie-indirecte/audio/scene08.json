@@ -1,0 +1,64 @@
+{
+ "mots": [
+  {
+   "mot": "Programme",
+   "debut": 0.06,
+   "fin": 0.474
+  },
+  {
+   "mot": "abandonné",
+   "debut": 0.474,
+   "fin": 0.954
+  },
+  {
+   "mot": "?",
+   "debut": 0.954,
+   "fin": 0.994
+  },
+  {
+   "mot": "Vous",
+   "debut": 0.994,
+   "fin": 1.152
+  },
+  {
+   "mot": "risquez",
+   "debut": 1.315,
+   "fin": 1.734
+  },
+  {
+   "mot": "la",
+   "debut": 1.734,
+   "fin": 1.774
+  },
+  {
+   "mot": "déchéance",
+   "debut": 1.774,
+   "fin": 2.334
+  },
+  {
+   "mot": ":",
+   "debut": 2.334,
+   "fin": 2.494
+  },
+  {
+   "mot": "le",
+   "debut": 2.494,
+   "fin": 2.774
+  },
+  {
+   "mot": "terrain",
+   "debut": 2.774,
+   "fin": 3.054
+  },
+  {
+   "mot": "vous",
+   "debut": 3.054,
+   "fin": 3.214
+  },
+  {
+   "mot": "échappe.",
+   "debut": 3.214,
+   "fin": 3.74
+  }
+ ]
+}

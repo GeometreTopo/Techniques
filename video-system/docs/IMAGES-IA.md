@@ -45,7 +45,7 @@ le gilet et la terre deviennent vrais. Le juge indépendant passe de 3 à 5 sur 
 - Jamais sur la photo d'une vraie personne : seulement des personnages de synthèse.
 
 ## Le plus rapide : Z-Image-Turbo, en ligne et gratuit (29 décembre 2026)
-Connecteur « Huggingface_MCP », `gr3_z_image_turbo_generate` (Tongyi, **Apache 2.0**, lu à la source) : **20 à 30 s par image, sans charger notre machine** ; six images de suite sans refus. Deux usages vérifiés :
+Connecteur « Huggingface_MCP », `gr3_z_image_turbo_generate` (Tongyi, **Apache 2.0**, lu à la source) : **20 à 30 s par image, sans charger notre machine** ; **neuf images par jour**, puis « ZeroGPU quota exceeded » jusqu'au lendemain (le même quota que Wan 2.2). Deux usages vérifiés :
 - **personnages « figé »** (dessin plat) : même graine et mêmes vêtements décrits mot pour mot, les visages restent les mêmes d'une planche à l'autre (035, `marque/personnages/SOURCE.md`) ;
 - **« Figé réel »** : photo verticale 1152 × 2048 d'une femme en pagne sous un manguier, terre rouge, mur de parpaings : crédible au premier regard. À prendre pour les scènes **sans le propriétaire** (voisins, vendeurs, décors), sans attendre GPT.
 Il ne prend **pas d'image de référence** : pour l'avatar du propriétaire et son matériel, garder Qwen-Image-Edit 2511 (plus bas). Vérifier la logique de la scène (de quel côté du mur est l'arbre ?), les mains, et l'étiquette « contenu IA » à la publication.

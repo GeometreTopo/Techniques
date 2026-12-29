@@ -1,0 +1,64 @@
+{
+ "mots": [
+  {
+   "mot": "Sans",
+   "debut": 0.06,
+   "fin": 0.148
+  },
+  {
+   "mot": "opposition,",
+   "debut": 0.17,
+   "fin": 0.568
+  },
+  {
+   "mot": "le",
+   "debut": 0.988,
+   "fin": 1.15
+  },
+  {
+   "mot": "conservateur",
+   "debut": 1.349,
+   "fin": 2.068
+  },
+  {
+   "mot": "foncier",
+   "debut": 2.068,
+   "fin": 2.488
+  },
+  {
+   "mot": "immatricule",
+   "debut": 2.788,
+   "fin": 3.388
+  },
+  {
+   "mot": "le",
+   "debut": 3.388,
+   "fin": 3.468
+  },
+  {
+   "mot": "terrain.",
+   "debut": 3.468,
+   "fin": 3.883
+  },
+  {
+   "mot": "C'est",
+   "debut": 4.129,
+   "fin": 4.288
+  },
+  {
+   "mot": "votre",
+   "debut": 4.288,
+   "fin": 4.408
+  },
+  {
+   "mot": "titre",
+   "debut": 4.408,
+   "fin": 4.748
+  },
+  {
+   "mot": "foncier.",
+   "debut": 4.748,
+   "fin": 5.44
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "mots": [
+  {
+   "mot": "La",
+   "debut": 0.06,
+   "fin": 0.196
+  },
+  {
+   "mot": "condition",
+   "debut": 0.196,
+   "fin": 0.476
+  },
+  {
+   "mot": ":",
+   "debut": 0.476,
+   "fin": 0.816
+  },
+  {
+   "mot": "une",
+   "debut": 0.816,
+   "fin": 0.887
+  },
+  {
+   "mot": "occupation",
+   "debut": 1.24,
+   "fin": 1.676
+  },
+  {
+   "mot": "ou",
+   "debut": 1.676,
+   "fin": 2.156
+  },
+  {
+   "mot": "une",
+   "debut": 2.156,
+   "fin": 2.256
+  },
+  {
+   "mot": "exploitation",
+   "debut": 2.256,
+   "fin": 2.696
+  },
+  {
+   "mot": "d'avant",
+   "debut": 2.696,
+   "fin": 3.176
+  },
+  {
+   "mot": "le",
+   "debut": 3.176,
+   "fin": 3.336
+  },
+  {
+   "mot": "5",
+   "debut": 3.336,
+   "fin": 3.576
+  },
+  {
+   "mot": "août",
+   "debut": 3.576,
+   "fin": 3.876
+  },
+  {
+   "mot": "1974,",
+   "debut": 3.876,
+   "fin": 4.576
+  },
+  {
+   "mot": "et",
+   "debut": 4.576,
+   "fin": 5.396
+  },
+  {
+   "mot": "la",
+   "debut": 5.396,
+   "fin": 5.496
+  },
+  {
+   "mot": "nationalité",
+   "debut": 5.496,
+   "fin": 6.116
+  },
+  {
+   "mot": "camerounaise.",
+   "debut": 6.116,
+   "fin": 6.826
+  }
+ ]
+}

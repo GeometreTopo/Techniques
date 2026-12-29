@@ -1,0 +1,64 @@
+{
+ "mots": [
+  {
+   "mot": "Le",
+   "debut": 0.06,
+   "fin": 0.124
+  },
+  {
+   "mot": "géomètre",
+   "debut": 0.17,
+   "fin": 0.664
+  },
+  {
+   "mot": "assermenté",
+   "debut": 0.664,
+   "fin": 1.244
+  },
+  {
+   "mot": "du",
+   "debut": 1.244,
+   "fin": 1.364
+  },
+  {
+   "mot": "cadastre",
+   "debut": 1.364,
+   "fin": 1.804
+  },
+  {
+   "mot": "borne",
+   "debut": 1.804,
+   "fin": 2.164
+  },
+  {
+   "mot": "le",
+   "debut": 2.164,
+   "fin": 2.244
+  },
+  {
+   "mot": "terrain,",
+   "debut": 2.244,
+   "fin": 2.484
+  },
+  {
+   "mot": "en",
+   "debut": 2.484,
+   "fin": 2.724
+  },
+  {
+   "mot": "présence",
+   "debut": 2.724,
+   "fin": 3.084
+  },
+  {
+   "mot": "des",
+   "debut": 3.084,
+   "fin": 3.224
+  },
+  {
+   "mot": "voisins.",
+   "debut": 3.224,
+   "fin": 3.681
+  }
+ ]
+}

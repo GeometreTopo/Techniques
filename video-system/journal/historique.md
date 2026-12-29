@@ -24,7 +24,7 @@
 | 011 | 4 janv. | L'immatriculation directe, étape par étape | Guide | la sienne | programmée |
 | 012 | 6 janv. | L'argent ne suffit pas : il faut de bons conseils | Drone | grand-père | programmée |
 | 032 | 11 janv. | Acheter une partie d'un terrain titré : votre lot doit recevoir son propre titre (morcellement). | Filmé | E | programmée |
-| 025 | 18 janv. | Une pierre blanche n'est pas une borne. Un doute ? Envoyez-nous la photo. | Filmé | aucune (son du terrain, musique) | programmée |
+| 031 | 18 janv. | Une terre libre se demande par la voie indirecte : la concession, provisoire puis définitive. | Filmé | E | programmée |
 | 033 | 25 janv. | Acheter tout le terrain : le titre existe déjà, il doit changer de nom (mutation totale). | Filmé | E | programmée |
 | 034 | 1er févr. | Un lot à vendre ? Pas de bornes, pas de rue tracée : attendez avant de payer. | Filmé | E | programmée |
 | 027 | 8 févr. | Un plan de terrain montre aussi la maison et le puits, pas seulement les limites. | Filmé | aucune (son du terrain, musique) | programmée |
