@@ -1,0 +1,392 @@
+{
+ "titre": "Acheter une partie : le morcellement",
+ "graine": 32,
+ "style": "Filmé",
+ "sous_titres": "mots",
+ "mots_y": 1190,
+ "vignettage": 0.16,
+ "degrades": 0.35,
+ "avant": 0.15,
+ "ecart": 0.1,
+ "fin": 1.5,
+ "mixage": "audio/mixage.mp3",
+ "intentions": {
+  "signature": "Un vrai message, porté par ses propres images de terrain : chaque phrase est dite sur l'image qui la montre",
+  "soutien": [
+   "Étapes numérotées, chacune avec son texte officiel",
+   "La voix, trois mots à la fois, dans la police de la vidéo 020"
+  ],
+  "idees": [
+   "Demande du propriétaire, 29 décembre 2026 : « avoir des messages pertinents comme l'immatriculation directe et indirecte, le morcellement et toutes les autres approches […] je vous raconte une journée »"
+  ]
+ },
+ "voix": {
+  "fournisseur": "VoiceStudio (local)",
+  "voix": "E",
+  "modele": "voxcpm-femme",
+  "moteur": "voxcpm",
+  "fichier": "audio/voix-complete.mp3"
+ },
+ "couverture": {
+  "fond": "video",
+  "degrades": 0.35,
+  "plans": [
+   {
+    "fichier": "medias/terrain.mp4",
+    "debut": 0,
+    "fondu": 0,
+    "zoom": [
+     1,
+     1
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  ],
+  "elements": [
+   {
+    "type": "accroche",
+    "haut": "Acheter une partie",
+    "bas": "morcellement",
+    "y": 440,
+    "debut": -1
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "sous_titre": "Vous n'achetez qu'une partie d'un grand terrain titré ? Il vous faut un *morcellement*.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/terrain.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/verte.mp4",
+     "debut": "@il-0.15",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "accroche",
+     "haut": "Acheter une partie",
+     "bas": "morcellement",
+     "y": 440,
+     "debut": -1,
+     "fin": 2.7
+    }
+   ]
+  },
+  {
+   "sous_titre": "Votre lot quitte le titre du vendeur, et reçoit le *sien*.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/ruban.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": []
+  },
+  {
+   "sous_titre": "On commence par *borner* le lot. Vendeur, acheteur et géomètre signent le procès-verbal.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/planter.jpg",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "fichier": "medias/carnet.jpg",
+     "debut": "@vendeur-0.2",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "fichier": "medias/prisme.jpg",
+     "debut": "@signent-0.2",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "point",
+     "numero": 1,
+     "texte": "Borner le lot",
+     "source": "Décret n° 2016/1431, articles 3 et 4",
+     "debut": 0.05
+    }
+   ]
+  },
+  {
+   "sous_titre": "Ensuite, le *notaire* : les plans, le certificat d'urbanisme, le certificat de propriété et la copie du titre.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/rover.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/maison2.mp4",
+     "debut": "@certificat-0.2",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/carnet2.jpg",
+     "debut": "@copie-0.3",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "point",
+     "numero": 2,
+     "texte": "Chez le notaire",
+     "source": "Décret n° 2016/1431, article 6",
+     "debut": 0.05
+    }
+   ]
+  },
+  {
+   "sous_titre": "Sans acte notarié, la vente est *nulle*.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/bornemur.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "depart": 1.2
+    }
+   ],
+   "elements": [
+    {
+     "type": "point",
+     "numero": "!",
+     "texte": "L'acte notarié",
+     "source": "Ordonnance n° 74-1, article 8",
+     "debut": 0.05
+    }
+   ]
+  },
+  {
+   "sous_titre": "Enfin, la conservation foncière établit un titre et un plan à *votre* *nom*.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/colline.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/terrain2.mp4",
+     "debut": "@titre-0.2",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "point",
+     "numero": 3,
+     "texte": "Votre titre, votre plan",
+     "source": "Décret n° 76/165, article 26",
+     "debut": 0.05
+    }
+   ]
+  },
+  {
+   "sous_titre": "Plus de *4* *lots* ? Il faut d'abord un lotissement approuvé.",
+   "texte_voix": "Plus de quatre lots ? Il faut d'abord un lotissement approuvé.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/chemin.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/site.mp4",
+     "debut": "@lotissement-0.4",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "point",
+     "numero": "!",
+     "texte": "Plus de quatre lots",
+     "source": "Loi n° 2004/003, article 59",
+     "debut": 0.05
+    }
+   ]
+  },
+  {
+   "sous_titre": "Avant de payer, faites mesurer votre lot. Géomètre Topo, sur WhatsApp.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/recepteur.jpg",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "fichier": "medias/canne.jpg",
+     "debut": "@géomètre-0.15",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.6,
+      0.75
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "accroche",
+     "haut": "Géomètre Topo",
+     "petit": "+237 697 813 446",
+     "taille_petit": 88,
+     "y": 480,
+     "debut": "@géomètre-0.05"
+    }
+   ]
+  }
+ ]
+}

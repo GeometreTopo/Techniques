@@ -1,0 +1,161 @@
+{
+ "note": "Rushes et photos de terrain du propriétaire (albums envoyés le 28 décembre 2026 et Drive). Originaux non versionnés, aucun visage. Préparer : python3 -I moteur/medias.py preparer projets/031-titre-foncier-voie-indirecte --sources DOSSIER",
+ "etalonnage": "eq=contrast=1.05:saturation=1.10:gamma=1.02",
+ "crf": 21,
+ "son": [
+  "album2-21.mp4",
+  0.0,
+  27.7
+ ],
+ "plans": {
+  "bottes": {
+   "source": "20260731_071342.mp4",
+   "debut": 0.1,
+   "fin": 2.4,
+   "recadrage": [
+    1030,
+    0,
+    608,
+    1080
+   ],
+   "glisse": [
+    850,
+    0.3,
+    2.1
+   ]
+  },
+  "brousse": {
+   "source": "20260718_120101.mp4",
+   "debut": 0.0,
+   "fin": 2.45,
+   "recadrage": [
+    500,
+    0,
+    608,
+    1080
+   ]
+  },
+  "carnet3": {
+   "source": "album2-24.jpg"
+  },
+  "cendre": {
+   "source": "album1-02.mp4",
+   "debut": 9.9,
+   "fin": 13.6,
+   "recadrage": [
+    656,
+    0,
+    608,
+    1080
+   ],
+   "stabiliser": true
+  },
+  "colline": {
+   "source": "album1-12.mp4",
+   "debut": 0.05,
+   "fin": 1.35,
+   "recadrage": [
+    560,
+    0,
+    608,
+    1080
+   ],
+   "vitesse": 0.6,
+   "etalonnage": "eq=contrast=1.03:saturation=1.12:gamma=1.12"
+  },
+  "fleurs": {
+   "source": "20260731_162825.mp4",
+   "debut": 0.0,
+   "fin": 2.85,
+   "recadrage": [
+    1000,
+    0,
+    608,
+    1080
+   ]
+  },
+  "gnss": {
+   "source": "album2-19.mp4",
+   "debut": 2.6,
+   "fin": 4.1,
+   "etalonnage": "eq=contrast=1.05:saturation=1.10:gamma=1.02",
+   "recadrage": [
+    0,
+    480,
+    810,
+    1440
+   ],
+   "vitesse": 0.5
+  },
+  "herbes": {
+   "source": "20260117_120111.jpg",
+   "recadrage": [
+    60,
+    0,
+    2268,
+    4032
+   ]
+  },
+  "maison": {
+   "source": "album1-01.mp4",
+   "debut": 2.3,
+   "fin": 4.55,
+   "recadrage": [
+    900,
+    0,
+    608,
+    1080
+   ]
+  },
+  "plaine": {
+   "source": "20260719_110323.jpg",
+   "recadrage": [
+    1180,
+    0,
+    1276,
+    2268
+   ]
+  },
+  "prairie": {
+   "source": "album2-01.jpg",
+   "gamma": 1.35
+  },
+  "roverpied": {
+   "source": "20261023_135652.mp4",
+   "debut": 4.4,
+   "fin": 6.6
+  },
+  "site2": {
+   "source": "album1-22.mp4",
+   "debut": 1.4,
+   "fin": 3.3
+  },
+  "terre": {
+   "source": "20260313_110816.jpg",
+   "recadrage": [
+    378,
+    0,
+    2268,
+    4032
+   ]
+  },
+  "toit": {
+   "source": "20260703_130014.jpg",
+   "recadrage": [
+    2050,
+    0,
+    1276,
+    2268
+   ]
+  },
+  "visite": {
+   "source": "20260718_114137.jpg",
+   "recadrage": [
+    2330,
+    0,
+    1276,
+    2268
+   ]
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "mots": [
+  {
+   "mot": "Maintenant,",
+   "debut": 0.06,
+   "fin": 0.414
+  },
+  {
+   "mot": "on",
+   "debut": 0.534,
+   "fin": 0.714
+  },
+  {
+   "mot": "sait",
+   "debut": 0.714,
+   "fin": 0.914
+  },
+  {
+   "mot": "quoi",
+   "debut": 0.914,
+   "fin": 1.114
+  },
+  {
+   "mot": "mesurer,",
+   "debut": 1.114,
+   "fin": 1.574
+  },
+  {
+   "mot": "et",
+   "debut": 1.574,
+   "fin": 1.857
+  },
+  {
+   "mot": "quelles",
+   "debut": 1.973,
+   "fin": 2.294
+  },
+  {
+   "mot": "pièces",
+   "debut": 2.294,
+   "fin": 2.554
+  },
+  {
+   "mot": "préparer.",
+   "debut": 2.554,
+   "fin": 3.093
+  }
+ ]
+}

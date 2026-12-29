@@ -1,0 +1,54 @@
+{
+ "mots": [
+  {
+   "mot": "Alors,",
+   "debut": 0.06,
+   "fin": 0.395
+  },
+  {
+   "mot": "avant",
+   "debut": 0.599,
+   "fin": 0.724
+  },
+  {
+   "mot": "de",
+   "debut": 0.724,
+   "fin": 0.884
+  },
+  {
+   "mot": "mesurer,",
+   "debut": 0.884,
+   "fin": 1.284
+  },
+  {
+   "mot": "nous",
+   "debut": 1.424,
+   "fin": 1.491
+  },
+  {
+   "mot": "sommes",
+   "debut": 1.725,
+   "fin": 1.984
+  },
+  {
+   "mot": "partis",
+   "debut": 1.984,
+   "fin": 2.264
+  },
+  {
+   "mot": "visiter",
+   "debut": 2.264,
+   "fin": 2.824
+  },
+  {
+   "mot": "le",
+   "debut": 2.824,
+   "fin": 2.964
+  },
+  {
+   "mot": "terrain.",
+   "debut": 2.964,
+   "fin": 3.381
+  }
+ ]
+}

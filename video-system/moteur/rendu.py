@@ -304,7 +304,7 @@ class Video(Interfaces, ChantierElements, Reel, Geant, Fige, Carnet):
             c.save(); getattr(self, "el_" + el["type"])(c, sc, el, k, a, P); c.restore()
         c.restore()
         if not sc.get("sans_habillage"): self.habillage(c, P, f == "monde", sc, t, idx)
-        if not sans_sous_titres and self.sb.get("sous_titres", True): self.sous_titres(c, sc, t)
+        if not sans_sous_titres and self.sb.get("sous_titres", True): (self.mots_centre if self.sb.get("sous_titres") == "mots" else self.sous_titres)(c, sc, t)
         return surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
 
     def viseur(self, c, T, idx):

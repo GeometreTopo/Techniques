@@ -12,16 +12,31 @@ Les médias se préparent avec moteur/medias.py (recadrage sans visage, stabilis
                  au sol d'un plan réel ("mode": "sol", "quad" en pixels de l'image) ; points du levé, courbes, parcelle, bornes.
   cible        : cercle tireté posé au sol (ellipse), avec un symbole et une étiquette.
 """
-import os, json, math, subprocess, random
+import functools, os, json, math, subprocess, random
 from collections import OrderedDict
 import numpy as np
 import skia
+from PIL import ImageFont
 
 from outils import clamp, ease_out, ease_in_out, overshoot, lerp, couleur, boite, dessine_texte, mesure_texte, image
 from dessins import police, rogne
 
 W, H = 1080, 1920
+PETITS = set("un une le la les l' de du des d' et à au aux en sur sous dans par pour ce cet cette ces son sa ses mon ma mes votre vos notre nos on il elle ils nous vous que qu' qui ne n' se s' c'est est sont ou où si puis mais plus très deux trois quatre".split())
+INSEPARABLES = {"géomètre topo", "titre foncier", "conservateur foncier", "conservation foncière"}
 COULEURS_COURBES = {"normale": "#1FA25A", "intermediaire": "#E2A200", "maitresse": "#D8412F"}
+
+
+@functools.lru_cache(None)
+def _typo(nom): return skia.Typeface.MakeFromFile(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "polices", nom))
+
+
+@functools.lru_cache(1024)
+def _serre(texte, nom, taille, serre):
+    """abscisse de chaque lettre (crénage de la police, puis resserrement « serre » en cadratins) et largeur totale"""
+    f = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "polices", nom), taille); x, X = 0.0, []
+    for a, b in zip(texte, texte[1:] + " "): X.append(x); x += f.getlength(a + b) - f.getlength(b) + serre * taille
+    return X, x - serre * taille
 
 
 # ------------------------------------------------------------------ lecture des vidéos image par image
@@ -506,6 +521,48 @@ class Reel:
         f2 = police(26, "Bold"); txt = f"{L} m"
         c.drawString(txt, bx + bw + 14, by + 13, f2, skia.Paint(AntiAlias=True, Color=fond))
         c.restore()
+
+    # -------- textes du style Filmé : ceux de la vidéo 020 (projets/020-…/texte.py), grotesque grasse très serrée et italique à fort contraste
+    def ecrire_serre(self, c, texte, nom, taille, y, alpha=1.0, couleur_=skia.ColorWHITE, x=None, serre=-0.05, halo=0.62, largeur=940, mots=None):
+        """Une ligne centrée (ou à gauche en « x »), réduite pour tenir dans « largeur », avec le halo sombre et doux. « mots » : couleur de chaque mot. Rend la taille employée."""
+        l0 = _serre(texte, nom, 200, serre)[1] / 200; taille = min(taille, largeur / l0); X, l = _serre(texte, nom, round(taille), serre)
+        f = skia.Font(_typo(nom), round(taille)); f.setSubpixel(True); x0 = (W - l) / 2 if x is None else x
+        blob = skia.TextBlob.MakeFromPosTextH(texte, [x0 + v for v in X], y, f)
+        for r, o in ((0.34, 0.85), (0.12, 0.55)): p = skia.Paint(AntiAlias=True, Color=skia.Color(8, 12, 20), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, taille * r)); p.setAlphaf(alpha * halo * o); c.drawTextBlob(blob, 0, 0, p)
+        i = 0
+        for m, k in zip(texte.split(" "), mots or [couleur_] * (texte.count(" ") + 1)):
+            p = skia.Paint(AntiAlias=True, Color=k); p.setAlphaf(alpha); c.drawTextBlob(skia.TextBlob.MakeFromPosTextH(m, [x0 + v for v in X[i:i + len(m)]], y, f), 0, 0, p) if m else None; i += len(m) + 1
+        return taille
+
+    def mots_centre(self, c, sc, t):
+        """« sous_titres »: "mots" : la voix, trois mots au plus à la fois, au centre ; le mot clé en jaune."""
+        U, G, g = [], [], []                                                                                # unités : mots clés qui se suivent, « titre foncier », « Géomètre Topo » restent ensemble
+        for (m, d, f), acc in zip(sc["_mots"], sc["_accent"]):
+            if not any(x.isalnum() for x in m): U[-1][0] += "\u00a0?" if m == "?" else ""; U[-1][4] = True; continue          # « : », « ? » isolés
+            nu = m.strip(",.;:!"); lie = U and not U[-1][4] and (acc and U[-1][3] or (U[-1][0].split("\u00a0")[-1] + " " + nu).lower() in INSEPARABLES)
+            if lie: U[-1] = [U[-1][0] + "\u00a0" + nu, U[-1][1], f, acc or U[-1][3], m[-1] in ",.;:!?"]
+            else: U.append([nu, d, f, acc, m[-1] in ",.;:!?"])
+        for u, suite in zip(U, U[1:] + [["", 0, 0, 0, 0]]):
+            g.append(u); plein = len(g) >= 3 or sum(len(x[0]) + 1 for x in g) + len(suite[0]) > 24
+            if u[4] or plein: j = 0 if u[4] else next((j for j, x in enumerate(reversed(g)) if x[0].lower() not in PETITS), 0); G.append(g[:len(g) - j]); g = g[len(g) - j:]          # jamais « il veut un » puis « levé »
+        G += [g] if g else []; k = max((i for i, g in enumerate(G) if g[0][1] - 0.05 <= t), default=None)
+        if k is None or t > G[k][-1][2] + 0.7: return
+        u = clamp((t - G[k][0][1] + 0.05) / 0.10); y = self.sb.get("mots_y", 1200); s = 0.93 + 0.07 * ease_out(u); c.save(); c.translate(W / 2, y); c.scale(s, s); c.translate(-W / 2, -y)
+        self.ecrire_serre(c, " ".join(x[0] for x in G[k]), "TeXGyreHeros-Bold.otf", 100, y, u, mots=[self.C["accent"] if x[3] else skia.ColorWHITE for x in G[k]]); c.restore()
+
+    def el_accroche(self, c, sc, el, k, a, cam):
+        """Titre du style Filmé, lisible dès la première image (« debut »: -1) : « haut » en grotesque, « bas » en italique, « petit » dessous."""
+        y = el.get("y", 470); u = ease_out(clamp(k / 0.35))
+        t = self.ecrire_serre(c, el["haut"], "TeXGyreHeros-Bold.otf", 158, y - 14 * (1 - u), a * u, serre=-0.06)
+        if el.get("bas"): t = self.ecrire_serre(c, el["bas"], "DMSerifDisplay-Italic.ttf", 214, y + 172 + 24 * (1 - u), a * u, serre=-0.03); y += 172
+        if el.get("petit"): self.ecrire_serre(c, el["petit"], "TeXGyreHeros-Bold.otf", el.get("taille_petit", 62), y + 96, a * u)
+
+    def el_point(self, c, sc, el, k, a, cam):
+        """Étape numérotée en haut de l'image, avec sa source en petit : « numero », « texte », « source »."""
+        y = el.get("y", 352); u = ease_out(clamp(k / 0.22)); x = 70 - 40 * (1 - u); p = skia.Paint(AntiAlias=True, Color=self.C["accent"]); p.setAlphaf(a * u); c.drawCircle(x + 50, y - 26, 50, p)
+        f = skia.Font(_typo("TeXGyreHeros-Bold.otf"), 68); n = str(el["numero"]); p = skia.Paint(AntiAlias=True, Color=couleur(self.pal["fond"])); p.setAlphaf(a * u); c.drawString(n, x + 50 - f.measureText(n) / 2, y - 2, f, p)
+        self.ecrire_serre(c, el["texte"], "TeXGyreHeros-Bold.otf", 84, y, a * u, x=x + 124, largeur=700)
+        if el.get("source"): self.ecrire_serre(c, el["source"], "Inter-SemiBold.otf", 32, y + 54, a * u * 0.95, x=x + 126, serre=0, largeur=760)
 
     # -------- légende d'une vidéo filmée
     def el_legende(self, c, sc, el, k, a, cam):

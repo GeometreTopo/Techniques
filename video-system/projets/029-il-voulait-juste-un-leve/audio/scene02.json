@@ -1,0 +1,79 @@
+{
+ "mots": [
+  {
+   "mot": "Mais",
+   "debut": 0.06,
+   "fin": 0.164
+  },
+  {
+   "mot": "ce",
+   "debut": 0.17,
+   "fin": 0.304
+  },
+  {
+   "mot": "n'est",
+   "debut": 0.304,
+   "fin": 0.484
+  },
+  {
+   "mot": "pas",
+   "debut": 0.484,
+   "fin": 0.604
+  },
+  {
+   "mot": "tout",
+   "debut": 0.604,
+   "fin": 0.744
+  },
+  {
+   "mot": "ce",
+   "debut": 0.744,
+   "fin": 0.884
+  },
+  {
+   "mot": "qu'il",
+   "debut": 0.884,
+   "fin": 0.984
+  },
+  {
+   "mot": "veut",
+   "debut": 0.984,
+   "fin": 1.27
+  },
+  {
+   "mot": ":",
+   "debut": 1.27,
+   "fin": 1.431
+  },
+  {
+   "mot": "il",
+   "debut": 1.431,
+   "fin": 1.604
+  },
+  {
+   "mot": "veut",
+   "debut": 1.604,
+   "fin": 1.784
+  },
+  {
+   "mot": "aussi",
+   "debut": 1.784,
+   "fin": 2.004
+  },
+  {
+   "mot": "un",
+   "debut": 2.004,
+   "fin": 2.204
+  },
+  {
+   "mot": "dossier",
+   "debut": 2.204,
+   "fin": 2.544
+  },
+  {
+   "mot": "technique.",
+   "debut": 2.544,
+   "fin": 3.117
+  }
+ ]
+}

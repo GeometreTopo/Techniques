@@ -1,0 +1,371 @@
+{
+ "titre": "Acheter tout : la mutation totale",
+ "graine": 33,
+ "style": "Filmé",
+ "sous_titres": "mots",
+ "mots_y": 1190,
+ "vignettage": 0.16,
+ "degrades": 0.35,
+ "avant": 0.15,
+ "ecart": 0.1,
+ "fin": 1.5,
+ "mixage": "audio/mixage.mp3",
+ "intentions": {
+  "signature": "Un vrai message, porté par ses propres images de terrain : chaque phrase est dite sur l'image qui la montre",
+  "soutien": [
+   "Étapes numérotées, chacune avec son texte officiel",
+   "La voix, trois mots à la fois, dans la police de la vidéo 020"
+  ],
+  "idees": [
+   "Demande du propriétaire, 29 décembre 2026 : « avoir des messages pertinents comme l'immatriculation directe et indirecte, le morcellement et toutes les autres approches […] je vous raconte une journée »"
+  ]
+ },
+ "voix": {
+  "fournisseur": "VoiceStudio (local)",
+  "voix": "E",
+  "modele": "voxcpm-femme",
+  "moteur": "voxcpm",
+  "fichier": "audio/voix-complete.mp3"
+ },
+ "couverture": {
+  "fond": "video",
+  "degrades": 0.35,
+  "plans": [
+   {
+    "fichier": "medias/borne.mp4",
+    "debut": 0,
+    "fondu": 0,
+    "zoom": [
+     1,
+     1
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  ],
+  "elements": [
+   {
+    "type": "accroche",
+    "haut": "Acheter tout",
+    "bas": "mutation totale",
+    "y": 440,
+    "debut": -1
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "sous_titre": "Vous achetez tout le terrain, d'une borne à l'autre ? C'est une *mutation* *totale*.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/borne.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/arrivee.mp4",
+     "debut": "@l'autre-0.35",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "depart": 2.2
+    }
+   ],
+   "elements": [
+    {
+     "type": "accroche",
+     "haut": "Acheter tout",
+     "bas": "mutation totale",
+     "y": 440,
+     "debut": -1,
+     "fin": 2.7
+    }
+   ]
+  },
+  {
+   "sous_titre": "Le titre foncier existe déjà. Il ne change pas de limites : il change de *nom*.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/plaine.jpg",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "fichier": "medias/terrain2.mp4",
+     "debut": "@change#2-0.2",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "point",
+     "numero": "=",
+     "texte": "Même terrain, autre nom",
+     "source": "Décret n° 76/165, article 22",
+     "debut": 0.05
+    }
+   ]
+  },
+  {
+   "sous_titre": "Vérifiez d'abord que le terrain montré est bien celui du titre : on retrouve les *bornes*, on compare au plan.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/marche2.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/carnet2.jpg",
+     "debut": "@retrouve-0.1",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "fichier": "medias/carnet.jpg",
+     "debut": "@compare-0.2",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "point",
+     "numero": 1,
+     "texte": "Retrouver les bornes",
+     "source": "",
+     "debut": 0.05
+    }
+   ]
+  },
+  {
+   "sous_titre": "Demandez le *certificat* *de* *propriété* à la conservation foncière : *48* *heures* au plus, dit le texte.",
+   "texte_voix": "Demandez le certificat de propriété à la conservation foncière : quarante-huit heures au plus, dit le texte.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/maison.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/route.jpg",
+     "debut": "@conservation-0.2",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "point",
+     "numero": 2,
+     "texte": "Certificat de propriété",
+     "source": "Décret n° 2016/1431, article 6",
+     "debut": 0.05
+    }
+   ]
+  },
+  {
+   "sous_titre": "Le *notaire* rédige l'acte, puis envoie au conservateur l'acte, le plan et la copie du titre.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/mur.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/station.jpg",
+     "debut": "@envoie-0.2",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "point",
+     "numero": 3,
+     "texte": "Notaire, conservateur",
+     "source": "Décret n° 76/165, article 23",
+     "debut": 0.05
+    }
+   ]
+  },
+  {
+   "sous_titre": "Tant que la mutation n'est pas faite, le titre reste au nom du *vendeur*.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/maison2.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/fenetre.mp4",
+     "debut": "@reste-0.2",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "point",
+     "numero": "!",
+     "texte": "Pas de mutation ?",
+     "source": "Décret n° 76/165, article 22",
+     "debut": 0.05
+    }
+   ]
+  },
+  {
+   "sous_titre": "Avant de payer, faites retrouver les bornes. Géomètre Topo, sur WhatsApp.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/penche.jpg",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "fichier": "medias/rover.mp4",
+     "debut": "@géomètre-0.15",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "accroche",
+     "haut": "Géomètre Topo",
+     "petit": "+237 697 813 446",
+     "taille_petit": 88,
+     "y": 480,
+     "debut": "@géomètre-0.05"
+    }
+   ]
+  }
+ ]
+}

@@ -92,7 +92,8 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
         (`plan_courbes` mode `sol`, `cible`), étapes nommées (`progression.libelles`), le vrai plan sur une carte à la fin.
    - **Images de terrain de son Google Drive** : avant de chercher ailleurs, lire `references/banque-images.md` (inventaire, téléchargement par Composio, ce qui ne se montre jamais). Un seul
      vrai plan suffit parfois : dans la 018, le décor de papier laisse place au récepteur GNSS filmé dans la brousse, sur « faites vérifier le terrain ».
-   - **Uniquement filmé** (vidéos 023 à 028, sa demande du 28 décembre 2026) : rien que ses rushes, une question en légende, la réponse montrée par la caméra, ni voix ni image IA : `docs/STORYBOARD.md`, « Vidéo « Filmé » ».
+   - **Filmé** (vidéos 029 à 034, sa correction du 29 décembre 2026) : ses rushes portent **un vrai message** (une voie du titre foncier, un geste du métier) ou **une journée qu'il a racontée**, avec une voix ;
+     jamais un simple diaporama de rushes avec une question en légende (023 à 028, refusées) : `docs/STORYBOARD.md`, « Vidéo « Filmé » ». Modèle : `projets/029-il-voulait-juste-un-leve/storyboard.json`.
    - **Illustrations envoyées par le propriétaire** (vidéo 005 v2, sa méthode : « on part d'un plan général, la carte 3D, puis
      on entre dans les détails à l'aide des images de chaque scène ») : une grande carte illustrée + une planche d'images
      (une par scène). Il les génère lui-même : si l'on manque d'images, lui donner des prompts (style commun, clair, 9:16,

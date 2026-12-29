@@ -1,0 +1,79 @@
+{
+ "mots": [
+  {
+   "mot": "Un",
+   "debut": 0.0,
+   "fin": 0.08
+  },
+  {
+   "mot": "client",
+   "debut": 0.08,
+   "fin": 0.36
+  },
+  {
+   "mot": "nous",
+   "debut": 0.36,
+   "fin": 0.48
+  },
+  {
+   "mot": "appelle",
+   "debut": 0.48,
+   "fin": 0.78
+  },
+  {
+   "mot": ":",
+   "debut": 0.78,
+   "fin": 0.98
+  },
+  {
+   "mot": "il",
+   "debut": 0.98,
+   "fin": 1.22
+  },
+  {
+   "mot": "veut",
+   "debut": 1.22,
+   "fin": 1.42
+  },
+  {
+   "mot": "un",
+   "debut": 1.42,
+   "fin": 1.56
+  },
+  {
+   "mot": "levé,",
+   "debut": 1.56,
+   "fin": 1.8
+  },
+  {
+   "mot": "et",
+   "debut": 1.96,
+   "fin": 2.055
+  },
+  {
+   "mot": "il",
+   "debut": 2.278,
+   "fin": 2.38
+  },
+  {
+   "mot": "est",
+   "debut": 2.388,
+   "fin": 2.5
+  },
+  {
+   "mot": "prêt",
+   "debut": 2.5,
+   "fin": 2.66
+  },
+  {
+   "mot": "à",
+   "debut": 2.66,
+   "fin": 2.78
+  },
+  {
+   "mot": "payer.",
+   "debut": 2.78,
+   "fin": 3.193
+  }
+ ]
+}

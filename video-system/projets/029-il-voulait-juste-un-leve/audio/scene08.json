@@ -1,0 +1,69 @@
+{
+ "mots": [
+  {
+   "mot": "Et",
+   "debut": 0.06,
+   "fin": 0.11
+  },
+  {
+   "mot": "vous,",
+   "debut": 0.17,
+   "fin": 0.244
+  },
+  {
+   "mot": "votre",
+   "debut": 0.344,
+   "fin": 0.543
+  },
+  {
+   "mot": "levé,",
+   "debut": 0.77,
+   "fin": 1.204
+  },
+  {
+   "mot": "c'est",
+   "debut": 1.364,
+   "fin": 1.604
+  },
+  {
+   "mot": "pour",
+   "debut": 1.604,
+   "fin": 1.664
+  },
+  {
+   "mot": "quoi",
+   "debut": 1.664,
+   "fin": 1.844
+  },
+  {
+   "mot": "faire",
+   "debut": 1.844,
+   "fin": 2.064
+  },
+  {
+   "mot": "?",
+   "debut": 2.064,
+   "fin": 2.804
+  },
+  {
+   "mot": "Dites-le",
+   "debut": 2.804,
+   "fin": 3.124
+  },
+  {
+   "mot": "à",
+   "debut": 3.124,
+   "fin": 3.264
+  },
+  {
+   "mot": "Géomètre",
+   "debut": 3.264,
+   "fin": 3.764
+  },
+  {
+   "mot": "Topo.",
+   "debut": 3.764,
+   "fin": 4.144
+  }
+ ]
+}

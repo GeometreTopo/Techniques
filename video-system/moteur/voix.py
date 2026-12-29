@@ -130,10 +130,11 @@ def _norm(mot):
 
 def _son(n):
     """Forme sonore approchée d'un mot normalisé, pour ne pas compter comme faute une orthographe que l'oreille ne
-    distingue pas : « sécurisée » = « sécurisé », « terriens » = « terrien », « morsellement » = « morcellement »."""
+    distingue pas : « sécurisée » = « sécurisé », « terriens » = « terrien », « morsellement » = « morcellement »,
+    « lever » = « levé »."""
     s = re.sub(r"c(?=[eiy])", "s", n)
     s = re.sub(r"(.)\1+", r"\1", s)
-    return re.sub(r"(?:es|s|x|e)$", "", s) if len(s) > 3 else s
+    return re.sub(r"(?:er|ez|es|s|x|e)$", "", s) if len(s) > 3 else s
 
 
 def _ressemble(a, b, seuil=0.6):

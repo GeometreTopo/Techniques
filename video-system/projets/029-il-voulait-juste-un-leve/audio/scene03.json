@@ -1,0 +1,64 @@
+{
+ "mots": [
+  {
+   "mot": "Le",
+   "debut": 0.06,
+   "fin": 0.134
+  },
+  {
+   "mot": "levé,",
+   "debut": 0.17,
+   "fin": 0.434
+  },
+  {
+   "mot": "c'est",
+   "debut": 0.514,
+   "fin": 0.694
+  },
+  {
+   "mot": "la",
+   "debut": 0.694,
+   "fin": 0.774
+  },
+  {
+   "mot": "mesure",
+   "debut": 0.774,
+   "fin": 1.094
+  },
+  {
+   "mot": ":",
+   "debut": 1.094,
+   "fin": 1.294
+  },
+  {
+   "mot": "les",
+   "debut": 1.294,
+   "fin": 1.594
+  },
+  {
+   "mot": "limites,",
+   "debut": 1.594,
+   "fin": 2.094
+  },
+  {
+   "mot": "les",
+   "debut": 2.134,
+   "fin": 2.374
+  },
+  {
+   "mot": "bornes,",
+   "debut": 2.374,
+   "fin": 2.814
+  },
+  {
+   "mot": "les",
+   "debut": 2.814,
+   "fin": 3.014
+  },
+  {
+   "mot": "constructions.",
+   "debut": 3.014,
+   "fin": 3.72
+  }
+ ]
+}

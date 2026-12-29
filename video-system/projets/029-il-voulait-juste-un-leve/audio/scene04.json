@@ -1,0 +1,89 @@
+{
+ "mots": [
+  {
+   "mot": "Le",
+   "debut": 0.06,
+   "fin": 0.134
+  },
+  {
+   "mot": "dossier",
+   "debut": 0.17,
+   "fin": 0.494
+  },
+  {
+   "mot": "technique,",
+   "debut": 0.494,
+   "fin": 0.814
+  },
+  {
+   "mot": "c'est",
+   "debut": 0.874,
+   "fin": 1.114
+  },
+  {
+   "mot": "ce",
+   "debut": 1.114,
+   "fin": 1.154
+  },
+  {
+   "mot": "qu'on",
+   "debut": 1.154,
+   "fin": 1.354
+  },
+  {
+   "mot": "lui",
+   "debut": 1.354,
+   "fin": 1.414
+  },
+  {
+   "mot": "remet",
+   "debut": 1.414,
+   "fin": 1.879
+  },
+  {
+   "mot": ":",
+   "debut": 1.879,
+   "fin": 2.122
+  },
+  {
+   "mot": "le",
+   "debut": 2.122,
+   "fin": 2.214
+  },
+  {
+   "mot": "plan,",
+   "debut": 2.232,
+   "fin": 2.514
+  },
+  {
+   "mot": "les",
+   "debut": 2.634,
+   "fin": 2.699
+  },
+  {
+   "mot": "coordonnées",
+   "debut": 2.843,
+   "fin": 3.434
+  },
+  {
+   "mot": "des",
+   "debut": 3.434,
+   "fin": 3.534
+  },
+  {
+   "mot": "bornes,",
+   "debut": 3.534,
+   "fin": 3.934
+  },
+  {
+   "mot": "la",
+   "debut": 3.934,
+   "fin": 4.154
+  },
+  {
+   "mot": "superficie.",
+   "debut": 4.154,
+   "fin": 4.946
+  }
+ ]
+}

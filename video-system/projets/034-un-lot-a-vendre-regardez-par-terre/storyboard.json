@@ -1,0 +1,376 @@
+{
+ "titre": "Un lot à vendre ? Regardez par terre",
+ "graine": 34,
+ "style": "Filmé",
+ "sous_titres": "mots",
+ "mots_y": 1190,
+ "vignettage": 0.16,
+ "degrades": 0.35,
+ "avant": 0.15,
+ "ecart": 0.1,
+ "fin": 1.5,
+ "mixage": "audio/mixage.mp3",
+ "intentions": {
+  "signature": "Un vrai message, porté par ses propres images de terrain : chaque phrase est dite sur l'image qui la montre",
+  "soutien": [
+   "Étapes numérotées, chacune avec son texte officiel",
+   "La voix, trois mots à la fois, dans la police de la vidéo 020"
+  ],
+  "idees": [
+   "Demande du propriétaire, 29 décembre 2026 : « avoir des messages pertinents comme l'immatriculation directe et indirecte, le morcellement et toutes les autres approches […] je vous raconte une journée »"
+  ]
+ },
+ "voix": {
+  "fournisseur": "VoiceStudio (local)",
+  "voix": "E",
+  "modele": "voxcpm-femme",
+  "moteur": "voxcpm",
+  "fichier": "audio/voix-complete.mp3"
+ },
+ "couverture": {
+  "fond": "video",
+  "degrades": 0.35,
+  "plans": [
+   {
+    "fichier": "medias/sol.mp4",
+    "debut": 0,
+    "fondu": 0,
+    "zoom": [
+     1,
+     1
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  ],
+  "elements": [
+   {
+    "type": "accroche",
+    "haut": "Un lot à vendre ?",
+    "bas": "regardez par terre",
+    "y": 440,
+    "debut": -1
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "sous_titre": "On vous propose un lot dans un *lotissement* ? Regardez d'abord par terre.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/sol.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/sol2.mp4",
+     "debut": "@par-0.4",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "accroche",
+     "haut": "Un lot à vendre ?",
+     "bas": "regardez par terre",
+     "y": 440,
+     "debut": -1,
+     "fin": 2.7
+    }
+   ]
+  },
+  {
+   "sous_titre": "Avant de vendre, le lotisseur doit avoir *borné* les parcelles et les voies.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/planter2.jpg",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "fichier": "medias/site.mp4",
+     "debut": "@voies-0.4",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "point",
+     "numero": 1,
+     "texte": "Des bornes, des voies",
+     "source": "Loi n° 2004/003, article 64",
+     "debut": 0.05
+    }
+   ]
+  },
+  {
+   "sous_titre": "Pas de bornes, pas de rue tracée ? *Attendez* avant de payer.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/verte.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/chemin.mp4",
+     "debut": "@rue-0.2",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/troncs.mp4",
+     "debut": "@attendez-0.1",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": []
+  },
+  {
+   "sous_titre": "Demandez-lui deux papiers : la décision d'*approbation*, et le cahier des *charges*.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/terrain.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/route.jpg",
+     "debut": "@cahier-0.2",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "point",
+     "numero": 2,
+     "texte": "Deux papiers",
+     "source": "Décret n° 2008/0740, article 11",
+     "debut": 0.05
+    }
+   ]
+  },
+  {
+   "sous_titre": "Au-delà de *4* *lots*, sans approbation, les actes sont *nuls*.",
+   "texte_voix": "Au-delà de quatre lots, sans approbation, les actes sont nuls.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/cendre.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/batir.mp4",
+     "debut": "@actes-0.3",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "point",
+     "numero": "!",
+     "texte": "Plus de quatre lots",
+     "source": "Loi n° 2004/003, article 59",
+     "debut": 0.05
+    }
+   ]
+  },
+  {
+   "sous_titre": "Puis faites mesurer votre lot : ses bornes, sa superficie, son accès.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/borne.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/carnet3.jpg",
+     "debut": "@superficie-0.2",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "fichier": "medias/piste.mp4",
+     "debut": "@accès-0.4",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "point",
+     "numero": 3,
+     "texte": "Votre lot, mesuré",
+     "source": "",
+     "debut": 0.05
+    }
+   ]
+  },
+  {
+   "sous_titre": "Géomètre Topo le vérifie avec vous. Écrivez-nous sur WhatsApp.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/station.jpg",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "fichier": "medias/recepteurv.mp4",
+     "debut": "@vous+0.35",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "depart": 0.5
+    }
+   ],
+   "elements": [
+    {
+     "type": "accroche",
+     "haut": "Géomètre Topo",
+     "petit": "+237 697 813 446",
+     "taille_petit": 88,
+     "y": 480,
+     "debut": "@géomètre-0.05"
+    }
+   ]
+  }
+ ]
+}

@@ -21,7 +21,8 @@ recette.json :
 - `source` : fin du nom du fichier dans --sources (les envois portent un préfixe aléatoire).
 - `recadrage` : [x, y, largeur, hauteur] en pixels de l'image redressée (vidéo verticale, photo selon son orientation).
   Le cadre est ramené au format 9:16 (centré) puis mis à 1080 x 1920.
-- `etalonnage` : pour ce plan seulement (plan sombre).
+- `etalonnage` : pour ce plan seulement (plan sombre) ; photo ou image fixe sombre : `gamma` (1.3 éclaircit).
+- `flouter` : photo où un visage se reconnaît : [[x, y, l, h], …] en pixels de l'image finale 1080 x 1920.
 - `glisse` : [x, t0, t1] : le cadre part de `recadrage` et rejoint l'abscisse x entre les secondes t0 et t1 de l'extrait (rush horizontal : on
   passe du mur à la borne sans couper).
 - `stabiliser` : stabilisation en deux passes (vidstab), utile pour les plans tenus à la main.
@@ -79,6 +80,10 @@ def preparer(projet, sources, seul=None, force=False):
             im = im.crop((x, y, x + l, y + h)).resize((W, H), Image.LANCZOS)
             from PIL import ImageEnhance           # même étalonnage léger que les vidéos
             im = ImageEnhance.Color(ImageEnhance.Contrast(im).enhance(1.05)).enhance(1.10)
+            if "gamma" in p: im = im.point([round(255 * (i / 255) ** (1 / p["gamma"])) for i in range(256)] * 3)
+            for fx, fy, fl, fh in p.get("flouter", []):                    # visage : [x, y, l, h] dans l'image finale, bord fondu
+                from PIL import ImageDraw, ImageFilter
+                m = Image.new("L", im.size); ImageDraw.Draw(m).ellipse([fx, fy, fx + fl, fy + fh], fill=255); im.paste(im.filter(ImageFilter.GaussianBlur(max(fl, fh) / 6)), (0, 0), m.filter(ImageFilter.GaussianBlur(4)))
             im.save(dest, quality=90)          # sans EXIF : la position GPS du téléphone ne passe pas dans le dérivé
             print(f"{nom} : photo {l}x{h} en ({x}, {y}) -> {W}x{H}"); continue
         lw, lh = taille_redressee(src)
@@ -127,7 +132,7 @@ def planche(projet, pas=0.25):
 def son(projet, sources):
     """Son naturel du film : un seul passage, bruit de fond adouci, ramené à -30 LUFS (le téléphone enregistre bas : plus fort, on entendrait son souffle). La musique vient par-dessus."""
     rec = json.load(open(os.path.join(projet, "medias", "recette.json"), encoding="utf-8")); nom, d0, d1 = rec["son"]
-    sb = json.load(open(os.path.join(projet, "storyboard.json"), encoding="utf-8")); dur = sum(sc["duree"] for sc in sb["scenes"])
+    sb = json.load(open(os.path.join(projet, "storyboard.json"), encoding="utf-8")); dur = sum(sc.get("duree", 0) for sc in sb["scenes"]) or d1 - d0          # film avec voix : tout le passage, que la musique répète
     if d1 - d0 < dur: sys.exit(f"le passage de son ({d1 - d0:.1f} s) est plus court que le film ({dur:.1f} s)")
     entree = ["ffmpeg", "-nostdin", "-hide_banner", "-y", "-ss", str(d0), "-t", str(dur), "-i", trouver(sources, nom), "-vn"]
     net = f"highpass=f=80,afftdn=nr=10:nf=-45,alimiter=limit=0.5:level=false,afade=t=in:d=0.15,afade=t=out:st={dur - 0.5:.2f}:d=0.5"

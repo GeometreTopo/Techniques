@@ -30,7 +30,7 @@ VIDEO1 est vide : le propriétaire a peut-être commencé un envoi qui n'a pas a
 |---|---|---|
 | `20260718_114137` | piste de latérite, une personne marche de dos | **la plus belle** : arrivée, village, voyage |
 | `20260719_125744`, `20260717_182821`, `20260719_1103xx` | route rouge, cour, palmiers et abri, grand ciel | lieux, silence, fin de film |
-| `20260311_103059` | opérateur au loin, station totale sur la piste | levé ; le visage ne se distingue pas, recadrer large |
+| `20260311_103059` | opérateur au loin, station totale sur la piste | levé ; **agrandi, le visage se reconnaît** : le flouter (`flouter` dans la recette) ; employée (029, 030, 033, 034) |
 | `20260311_115649`, `115700`, `115718` | station totale jaune et blanche | **recadrer sur l'appareil** : le visage se voit |
 | `20260703_125729`, `130014` | toit-terrasse, canne à prisme, sable, planches | chantier, implantation, élévation (125733 : recadrer, une personne assise) |
 | `20260313_1109xx`, `112832` | mur de parpaings et terrain en pente | « un mur n'est pas une limite » |
@@ -49,7 +49,7 @@ Adresses et identifiants hors de ce dépôt : elles sont dans la conversation. P
 | 02 (33 s), 03 en double | marche le long de la limite jusqu'à la borne | employés (023, 025) |
 | 08, 12, 22 | piste rouge (0 à 4 s) ; collines ; grand chantier | employés (028) |
 | 09 | pierre blanche à côté d'une chaussure | employé (025) |
-| 11, 13 | canne posée sur la borne (0 à 0,3 s) ; canne et flaque | **libres** |
+| 11, 13 | canne posée sur la borne (0 à 0,3 s) ; canne et flaque | **libres** (la 13 surtout) |
 | 20, 21 | grand chantier de bâtiment | éviter : gilet d'une autre entreprise, camion à son nom, voiture |
 | 06, 07, 10, 14 à 19 | capture d'écran WhatsApp ; un autre homme qui vend un terrain (prix, papiers) ; visage ; plans avec des noms ; écran de carnet | **jamais** |
 
@@ -61,12 +61,14 @@ Adresses et identifiants hors de ce dépôt : elles sont dans la conversation. P
 | 18 | puits, maison, récepteur à la fenêtre | employé (027) |
 | 19 | voiture, récepteur, borne au sol | employé recadré (028) : **la plaque se lit** |
 | 21 (28 s) | récepteur devant les bananiers ; son sans parole | employé (028), et son des six films |
-| 05 | parcelle verte | **libre** |
-| 22, 26, 27 | borne près d'une flaque ; borne et carnet | **libres** |
-| 30, 31 | borne que l'on plante à la houe | **gardées pour le 30 janvier** (« Planter une borne ») |
+| 05 | parcelle verte, puis la piste (1,5 à 3,3 s) | employé (032, 034) |
+| 22 à 25 | borne près d'une flaque ; canne et carnet | 24 employée (031, 034), les autres **libres** |
+| 26, 27 | borne et carnet de terrain | employées (029, 032, 033) |
+| 29, 30, 31 | borne que l'on plante à la houe | 30 et 31 employées (029, 030, 032, 034) ; elles reviennent le 30 janvier (« Planter une borne »), la 29 est **libre** |
 | 03 (19 s) | filmé couché, ombres | difficile |
 | 28, 32 | déjà publiées (24 septembre et 12 octobre) | **jamais une seconde fois** |
-| 10 à 12, 33, 34 | station totale, homme au prisme : visages | recadrer sur l'appareil, sinon jamais |
+| 12, 34 | homme penché, sa canne au sol ; homme au prisme | recadrés sans visage : employés (029, 033 ; 030, 032) |
+| 10, 11, 33 | les mêmes, visage visible | recadrer sur l'appareil, sinon jamais |
 | 04, 16, 20 | doubles | — |
 
 Déjà publiés, parmi ses envois plus anciens : `20261023_132504`, `20261110_155209`, `20261110_155220`. Encore libres : `20261023_135652` (mur et trépied, 15 s), `20260731_162825` (parcelle, fleurs rouges).

@@ -1,0 +1,165 @@
+{
+ "note": "Rushes et photos de terrain du propriétaire (albums envoyés le 28 décembre 2026 et Drive). Originaux non versionnés, aucun visage. Préparer : python3 -I moteur/medias.py preparer projets/033-acheter-tout-mutation-totale --sources DOSSIER",
+ "etalonnage": "eq=contrast=1.05:saturation=1.10:gamma=1.02",
+ "crf": 21,
+ "son": [
+  "album2-21.mp4",
+  0.0,
+  27.7
+ ],
+ "plans": {
+  "arrivee": {
+   "source": "album1-02.mp4",
+   "debut": 27.6,
+   "fin": 33.0,
+   "recadrage": [
+    745,
+    0,
+    608,
+    1080
+   ],
+   "stabiliser": true
+  },
+  "borne": {
+   "source": "album2-02.mp4",
+   "debut": 4.3,
+   "fin": 6.9,
+   "recadrage": [
+    330,
+    0,
+    608,
+    1080
+   ],
+   "glisse": [
+    480,
+    0.0,
+    2.4
+   ]
+  },
+  "carnet": {
+   "source": "album2-27.jpg"
+  },
+  "carnet2": {
+   "source": "album2-26.jpg"
+  },
+  "fenetre": {
+   "source": "album2-18.mp4",
+   "debut": 3.85,
+   "fin": 4.65,
+   "vitesse": 0.29,
+   "etalonnage": "eq=contrast=1.04:saturation=1.12:gamma=1.38"
+  },
+  "maison": {
+   "source": "album1-01.mp4",
+   "debut": 2.3,
+   "fin": 4.55,
+   "recadrage": [
+    900,
+    0,
+    608,
+    1080
+   ]
+  },
+  "maison2": {
+   "source": "album2-18.mp4",
+   "debut": 4.75,
+   "fin": 6.0,
+   "etalonnage": "eq=contrast=1.04:saturation=1.12:gamma=1.15"
+  },
+  "marche2": {
+   "source": "album1-02.mp4",
+   "debut": 23.6,
+   "fin": 27.8,
+   "recadrage": [
+    745,
+    0,
+    608,
+    1080
+   ],
+   "stabiliser": true
+  },
+  "mur": {
+   "source": "album1-01.mp4",
+   "debut": 0.4,
+   "fin": 2.6,
+   "recadrage": [
+    700,
+    0,
+    608,
+    1080
+   ]
+  },
+  "penche": {
+   "source": "album2-12.jpg",
+   "recadrage": [
+    800,
+    760,
+    1260,
+    2240
+   ]
+  },
+  "plaine": {
+   "source": "20260719_110323.jpg",
+   "recadrage": [
+    1180,
+    0,
+    1276,
+    2268
+   ]
+  },
+  "route": {
+   "source": "20260719_125744.jpg",
+   "recadrage": [
+    480,
+    0,
+    1276,
+    2268
+   ],
+   "gamma": 1.25
+  },
+  "rover": {
+   "source": "20261023_135652.mp4",
+   "debut": 0.2,
+   "fin": 4.4
+  },
+  "station": {
+   "source": "20260311_103059.jpg",
+   "recadrage": [
+    260,
+    300,
+    2099,
+    3732
+   ],
+   "flouter": [
+    [
+     492,
+     350,
+     72,
+     98
+    ],
+    [
+     548,
+     488,
+     36,
+     24
+    ]
+   ]
+  },
+  "terrain2": {
+   "source": "album1-04.mp4",
+   "debut": 6.7,
+   "fin": 8.7,
+   "recadrage": [
+    330,
+    0,
+    608,
+    1080
+   ],
+   "glisse": [
+    620,
+    0.2,
+    1.9
+   ]
+  }
+ }
+}

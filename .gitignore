@@ -225,3 +225,5 @@ sons/
 
 # Vidéos « Filmé » : extraits préparés trop lourds pour un dépôt public ; la recette les refait (medias.py preparer)
 video-system/projets/02[3-8]-*/medias/*.mp4
+video-system/projets/029-*/medias/*.mp4
+video-system/projets/03[0-4]-*/medias/*.mp4

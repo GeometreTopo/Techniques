@@ -1,0 +1,429 @@
+{
+ "titre": "Il voulait juste un levé",
+ "graine": 29,
+ "style": "Filmé",
+ "sous_titres": "mots",
+ "mots_y": 1190,
+ "vignettage": 0.16,
+ "degrades": 0.35,
+ "avant": 0.15,
+ "ecart": 0.1,
+ "fin": 1.5,
+ "mixage": "audio/mixage.mp3",
+ "intentions": {
+  "signature": "Un vrai message, porté par ses propres images de terrain : chaque phrase est dite sur l'image qui la montre",
+  "soutien": [
+   "Étapes numérotées, chacune avec son texte officiel",
+   "La voix, trois mots à la fois, dans la police de la vidéo 020"
+  ],
+  "idees": [
+   "Demande du propriétaire, 29 décembre 2026 : « avoir des messages pertinents comme l'immatriculation directe et indirecte, le morcellement et toutes les autres approches […] je vous raconte une journée »"
+  ]
+ },
+ "voix": {
+  "fournisseur": "VoiceStudio (local)",
+  "voix": "E",
+  "modele": "voxcpm-femme",
+  "moteur": "voxcpm",
+  "fichier": "audio/voix-complete.mp3"
+ },
+ "couverture": {
+  "fond": "video",
+  "degrades": 0.35,
+  "plans": [
+   {
+    "fichier": "medias/recepteur.jpg",
+    "debut": 0,
+    "fondu": 0,
+    "zoom": [
+     1,
+     1
+    ],
+    "centre": [
+     0.5,
+     0.55
+    ]
+   }
+  ],
+  "elements": [
+   {
+    "type": "accroche",
+    "haut": "Il voulait juste",
+    "bas": "un levé",
+    "petit": "une journée de géomètre",
+    "y": 440,
+    "debut": -1
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "sous_titre": "Un client nous appelle : il veut un *levé*, et il est prêt à payer.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/recepteur.jpg",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "fichier": "medias/recepteurv.mp4",
+     "debut": "@prêt-0.25",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "accroche",
+     "haut": "Il voulait juste",
+     "bas": "un levé",
+     "petit": "une journée de géomètre",
+     "y": 440,
+     "debut": -1,
+     "fin": 2.7
+    }
+   ]
+  },
+  {
+   "sous_titre": "Mais ce n'est pas tout ce qu'il veut : il veut aussi un *dossier* *technique*.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/bottes.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/carnet3.jpg",
+     "debut": "@dossier-0.15",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    }
+   ],
+   "elements": []
+  },
+  {
+   "sous_titre": "Le *levé*, c'est la mesure : les limites, les bornes, les constructions.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/station.jpg",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "fichier": "medias/arrivee.mp4",
+     "debut": "@limites-0.15",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "depart": 0.4
+    },
+    {
+     "fichier": "medias/borne.mp4",
+     "debut": "@bornes-0.15",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/fenetre.mp4",
+     "debut": "@constructions-0.35",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "point",
+     "numero": 1,
+     "texte": "Le levé",
+     "source": "",
+     "debut": 0.05
+    }
+   ]
+  },
+  {
+   "sous_titre": "Le *dossier* *technique*, c'est ce qu'on lui remet : le plan, les coordonnées des bornes, la superficie.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/carnet.jpg",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "fichier": "medias/carnet2.jpg",
+     "debut": "@coordonnées-0.15",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "fichier": "medias/terrain.mp4",
+     "debut": "@superficie-0.35",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "point",
+     "numero": 2,
+     "texte": "Le dossier technique",
+     "source": "",
+     "debut": 0.05
+    }
+   ]
+  },
+  {
+   "sous_titre": "Alors, avant de mesurer, nous sommes partis *visiter* le terrain.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/visite.jpg",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "centre": [
+      0.62,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/piste.mp4",
+     "debut": "@visiter-0.1",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": []
+  },
+  {
+   "sous_titre": "On marche le long des limites, on cherche les bornes, on regarde ce qui est construit.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/marche.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/penche.jpg",
+     "debut": "@cherche-0.1",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "fichier": "medias/maison.mp4",
+     "debut": "@regarde-0.1",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "point",
+     "numero": 3,
+     "texte": "La visite",
+     "source": "",
+     "debut": 0.05
+    }
+   ]
+  },
+  {
+   "sous_titre": "Maintenant, on sait quoi mesurer, et quelles pièces préparer.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/rover.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/planter.jpg",
+     "debut": "@pièces-0.5",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    }
+   ],
+   "elements": []
+  },
+  {
+   "sous_titre": "Et vous, votre levé, c'est pour *quoi* *faire* ? Dites-le à Géomètre Topo.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/terrain2.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/bornefixe.jpg",
+     "debut": "@faire+0.5",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.35
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "accroche",
+     "haut": "Géomètre Topo",
+     "petit": "+237 697 813 446",
+     "taille_petit": 88,
+     "y": 480,
+     "debut": "@géomètre-0.05"
+    }
+   ]
+  }
+ ]
+}

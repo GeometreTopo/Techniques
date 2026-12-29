@@ -90,17 +90,24 @@ est la plus naturelle ; avec `fondu`, la scène suivante joue déjà pendant le 
 (mode `sol`) se posent en pixels de l'image du plan en cours (`"image": [x, y]`, `"quad"`) et suivent son zoom : les poser sur
 une photo ou un arrêt sur image (`gel`), pas sur une vidéo qui bouge.
 
-### Vidéo « Filmé » (vidéos 023 à 028, 28 décembre 2026)
-Sa demande : « des vidéos uniquement via caméra, filmées par un homme ». Rien que ses images, 13 à 17 s, une question dès la première image, **la réponse montrée par la caméra**, son texte en `legende`, le son du terrain et une petite musique
-originale. Ni voix, ni image créée par IA : pas d'étiquette « contenu IA » (`publier.py --sans-ia`, Buffer `isAiGenerated: false`). Modèle : `projets/026-ce-mur-n-est-pas-la-limite/`.
+### Vidéo « Filmé » (vidéos 029 à 034, 29 décembre 2026)
+Ses rushes **portent un message**, ils ne se suffisent pas. Les six premières (023 à 028 : une image, une question, une petite musique) lui ont déplu : « Je n'aime pas la façon avec laquelle vous avez utilisé les rushes […] avoir des messages
+pertinents comme l'immatriculation directe et indirecte, le morcellement et toutes les autres approches […] je vous donne un message spécifique, je vous raconte une journée ». Donc deux familles :
+- **le sujet expliqué** : une voie du titre foncier, un geste du métier, en 30 à 40 s ; étapes numérotées, chacune avec son article (`point`) ;
+- **la journée racontée** : ce qu'il nous a dit, avec ses mots, et ce que l'on en apprend. Rien d'inventé : on ne raconte que ce qu'il a raconté.
+
+Chaque phrase se dit **sur l'image qui la montre** (« on cherche les bornes » : un homme penché, sa canne au sol), deux plans par phrase, voix E, ses images seulement, texte de la vidéo 020 (qu'il a validée). La voix est créée par IA : étiquette
+« contenu IA » partout. Modèle : `projets/030-titre-foncier-voie-directe/`.
 ```bash
-python3 -I moteur/medias.py preparer projets/<p> --sources DOSSIER    # recette.json ; « glisse » : le cadre passe du mur à la borne sans couper ; « etalonnage » par plan
+python3 -I moteur/medias.py preparer projets/<p> --sources DOSSIER    # recette.json ; `glisse` : le cadre se déplace ; `flouter` : un visage reconnaissable ; `gamma` : photo sombre
 python3 -I moteur/medias.py son projets/<p> --sources DOSSIER         # « son » : [rush, début, fin], un passage sans aucune parole -> audio/terrain.mp3
-~/lemo-opuscar/.venv/bin/python moteur/musique_terrain.py projets/<p> # audio/mixage.mp3, calée sur « revele » (seconde de la réponse) et sur les coupes
+.venv-voix/bin/python moteur/voix_libre.py projets/<p> --modele voxcpm-femme ; puis voix.py aligner, comme d'habitude
+python3 moteur/musique_terrain.py projets/<p> chrono && ~/lemo-opuscar/.venv/bin/python moteur/musique_terrain.py projets/<p>      # musique sous la voix, deux notes à chaque étape
 ```
-- Avant de choisir un rush : le comparer **à l'œil** aux vidéos déjà en ligne. La comparaison automatique a laissé passer une vidéo déjà publiée (son texte cachait l'image).
-- Pas de ralenti par images fondues dans l'herbe (elle se dédouble) : vitesse réelle, ou une image fixe avec un zoom lent. La légende ne couvre jamais la borne, l'appareil ni le puits : changer `y`.
-- Réglages du storyboard : `sous_titres: false`, `vignettage: 0`, `degrades: 0`, `sans_habillage: true`, `mixage`, une seule scène et des coupes franches (`fondu: 0`).
+- Réglages : `"sous_titres": "mots"` (la voix, trois mots au plus, à `mots_y` 1190 ; les mots clés qui se suivent, « titre foncier » et « Géomètre Topo » ne se coupent jamais : `moteur/test_mots.py`), `accroche` sur la première image (`debut: -1`),
+  `transition: "coupe"`, `fondu: 0`.
+- Avant de choisir un rush : le comparer **à l'œil** aux vidéos déjà en ligne, et regarder chaque photo agrandie : un visage lointain se reconnaît quand même.
+- Pas de ralenti par images fondues dans l'herbe (elle se dédouble) : vitesse réelle, ou une image fixe avec un zoom lent.
 
 ### Lettres géantes (style « titres américains », vidéo 014, `moteur/geant.py`, `lettres.py`, `lettres3d.py`)
 Chaque mot fait ce qu'il dit : l'argent est barré, le titre est arraché, la dette s'allonge, la borne quitte son mot. Les textes
@@ -327,7 +334,9 @@ En `drone3d`, la couverture accepte aussi `"instant"` (temps vu par les engins, 
 | `image` | `fichier`, `rect: [x, y, l, h]`, `cadre`, `kenburns` |
 | `plan_courbes` | plan topographique réel **anonymisé** (`medias/plan-courbes.json`, produit par `moteur/plan_pdf.py` : aucun texte, mètres relatifs). `mode` : `carte` (carte papier dans `rect`, `titre` en bandeau, nord et `barre_echelle` en m) ou `sol` (projeté au sol d'un plan réel : `quad` = 4 coins en pixels de l'image, haut-gauche, haut-droit, bas-droit, bas-gauche). `cadrage` (`[x0, y0, x1, y1]` en m, défaut : la parcelle + `marge`), `points` (durée de l'apparition des points du levé, 0 = sans), `pas` (m), `courbes` (durée du tracé des courbes, en vague depuis la parcelle), `courbes_debut`, `parcelle_debut`, `duree_parcelle`, `parcelle`, `batiment`, `voies`, `noms_bornes` |
 | `cible` | cercle tireté posé au sol (ellipse) qui se trace et pulse : `x`, `y` ou `image: [x, y]` (pixels de l'image du plan), `rayon: [rx, ry]`, `symbole` (`?`), `texte` (étiquette au-dessus), `couleur`, `hauteur` |
-| `legende` | style **Filmé** : texte posé comme sur un téléphone, une boîte blanche par ligne, noir en gras, sans effet ni bruitage. `texte` (`\n`), `y` (haut, 400 par défaut), `taille` (60), `fond: "nuit"` pour la signature ; `debut: -1` pour être lisible dès la première image |
+| `accroche` | style **Filmé** : titre lisible dès la première image (`debut: -1`) : `haut` (grotesque serrée), `bas` (italique), `petit`, `y` (470) ; sert aussi de signature (`haut` « Géomètre Topo », `petit` le numéro) |
+| `point` | style **Filmé** : étape en haut de l'image : `numero` (rond jaune : 1, 2, « ! »), `texte` court, `source` (l'article, en petit), `y` (352) |
+| `legende` | texte posé comme sur un téléphone, une boîte blanche par ligne, noir en gras, sans effet ni bruitage. `texte` (`\n`), `y` (haut, 400 par défaut), `taille` (60), `fond: "nuit"` pour la signature ; `debut: -1` pour être lisible dès la première image |
 | `logo` | `y`, `largeur` ; `fond` (couleur de la palette, par exemple `"fond"`) : cartouche derrière le logo, pour un décor clair (vue drone 3D) |
 | `contact` | `y`, `lignes` optionnelles `[["vert", "WhatsApp …"], ["clair", "site"]]` |
 

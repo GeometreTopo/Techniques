@@ -1,0 +1,8 @@
+Scène 1 : Un client nous appelle : il veut un levé, et il est prêt à payer.
+Scène 2 : Mais ce n'est pas tout ce qu'il veut : il veut aussi un dossier technique.
+Scène 3 : Le levé, c'est la mesure : les limites, les bornes, les constructions.
+Scène 4 : Le dossier technique, c'est ce qu'on lui remet : le plan, les coordonnées des bornes, la superficie.
+Scène 5 : Alors, avant de mesurer, nous sommes partis visiter le terrain.
+Scène 6 : On marche le long des limites, on cherche les bornes, on regarde ce qui est construit.
+Scène 7 : Maintenant, on sait quoi mesurer, et quelles pièces préparer.
+Scène 8 : Et vous, votre levé, c'est pour quoi faire ? Dites-le à Géomètre Topo.

@@ -1,0 +1,84 @@
+{
+ "mots": [
+  {
+   "mot": "On",
+   "debut": 0.06,
+   "fin": 0.11
+  },
+  {
+   "mot": "marche",
+   "debut": 0.17,
+   "fin": 0.305
+  },
+  {
+   "mot": "le",
+   "debut": 0.305,
+   "fin": 0.465
+  },
+  {
+   "mot": "long",
+   "debut": 0.465,
+   "fin": 0.625
+  },
+  {
+   "mot": "des",
+   "debut": 0.625,
+   "fin": 0.765
+  },
+  {
+   "mot": "limites,",
+   "debut": 0.765,
+   "fin": 1.254
+  },
+  {
+   "mot": "on",
+   "debut": 1.373,
+   "fin": 1.485
+  },
+  {
+   "mot": "cherche",
+   "debut": 1.485,
+   "fin": 1.745
+  },
+  {
+   "mot": "les",
+   "debut": 1.745,
+   "fin": 1.905
+  },
+  {
+   "mot": "bornes,",
+   "debut": 1.905,
+   "fin": 2.285
+  },
+  {
+   "mot": "on",
+   "debut": 2.285,
+   "fin": 2.415
+  },
+  {
+   "mot": "regarde",
+   "debut": 2.561,
+   "fin": 2.865
+  },
+  {
+   "mot": "ce",
+   "debut": 2.865,
+   "fin": 3.085
+  },
+  {
+   "mot": "qui",
+   "debut": 3.085,
+   "fin": 3.245
+  },
+  {
+   "mot": "est",
+   "debut": 3.245,
+   "fin": 3.345
+  },
+  {
+   "mot": "construit.",
+   "debut": 3.345,
+   "fin": 3.826
+  }
+ ]
+}
