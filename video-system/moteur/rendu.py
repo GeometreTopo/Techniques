@@ -112,7 +112,7 @@ class Video(Interfaces, ChantierElements, Reel, Geant, Fige, Carnet):
         """Résout un instant : nombre (s depuis début de scène) ou '@mot', '@mot+0.3', '@mot#2' (deuxième fois que le mot est dit)."""
         if spec is None: return defaut
         if isinstance(spec, (int, float)): return float(spec)
-        m = re.match(r"@([^+\-#]+)(?:#(\d+))?([+\-][\d.]+)?$", str(spec).strip())
+        m = re.match(r"@(.+?)(?:#(\d+))?([+\-]\d[\d.]*)?$", str(spec).strip())      # « @dites-le-0.15 » : le trait d'union appartient au mot
         if not m: return defaut
         cible, rang, dec = normalise(m.group(1)), int(m.group(2) or 1), float(m.group(3) or 0)
         for mot, d, _ in sc["_mots"]:              # le mot exact d'abord : « @ça » ne doit pas tomber sur « cadastre »

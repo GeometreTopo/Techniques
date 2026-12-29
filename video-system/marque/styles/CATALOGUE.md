@@ -154,11 +154,11 @@ Une succession de photographies réalistes du géomètre, de ses instruments et 
 - Moteur : ChatGPT ImageGen pour les images ; mouvement par Wan 2.2 (docs/VIDEO-IA.md) ; montage par le fond `video` (moteur/reel.py). Commande des images : atelier/README.md.
 
 ## 16. Filmé
-*Modèle : 023 à 028*
+*Modèle : 029 à 034*
 
-Uniquement des plans que vous avez filmés au téléphone, montés court. Une question dès la première image, la réponse montrée par la caméra. Le seul texte est une étiquette blanche, comme sur vos propres publications.
+Vos plans filmés au téléphone, et une voix qui explique : une journée que vous avez racontée, ou une voie du titre foncier (directe, indirecte, morcellement, mutation). Chaque phrase est dite sur l'image qui la montre ; les mots s'écrivent au milieu de l'écran et chaque étape porte son numéro et son article de loi.
 
-- **Pourquoi le choisir** : C'est vrai, et cela se voit. Trois de vos quatre vidéos les plus vues sur Facebook sont des vidéos brutes de 11 à 23 secondes (5 200 à 9 900 vues).
-- **Pour quels sujets** : Bornes, limites, murs, chantiers, gestes du métier, départs en mission.
-- **À savoir** : Rien de dessiné, aucune image de synthèse, aucune voix artificielle, donc pas d'étiquette « contenu IA ». Jamais un rush déjà publié : comparer à l'œil avec les vidéos en ligne. Couper les conversations, les plaques, les enseignes et les visages.
-- Moteur : `medias.py` (preparer, son), élément `legende`, `musique_terrain.py` ; modèle : projets/026-ce-mur-n-est-pas-la-limite/storyboard.json
+- **Pourquoi le choisir** : On voit le vrai travail et l'on repart avec une réponse utile. Trois de vos quatre vidéos les plus vues sur Facebook sont vos propres images (5 200 à 9 900 vues).
+- **Pour quels sujets** : Une journée de travail racontée, immatriculation directe et indirecte, morcellement, mutation, lotissement, bornage.
+- **À savoir** : Rien de dessiné, aucune image de synthèse. La voix est créée par ordinateur, donc étiquette « contenu IA ». Les six premières (023 à 028), sans voix ni message, vous ont déplu le 29 décembre : ne pas y revenir. Jamais un rush déjà publié : comparer à l'œil avec les vidéos en ligne. Couper les conversations, les plaques, les enseignes et les visages.
+- Moteur : `medias.py` (preparer, son), sous-titres `mots`, éléments `accroche` et `point`, `musique_terrain.py` ; modèle : projets/029-il-voulait-juste-un-leve/storyboard.json

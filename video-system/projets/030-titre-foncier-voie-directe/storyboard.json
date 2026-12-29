@@ -243,7 +243,7 @@
    ]
   },
   {
-   "sous_titre": "Un géomètre assermenté du cadastre *borne* le terrain, en présence des voisins.",
+   "sous_titre": "Le géomètre assermenté du cadastre *borne* le terrain, en présence des voisins.",
    "fond": "video",
    "transition": "coupe",
    "plans": [
@@ -298,8 +298,8 @@
    ]
   },
   {
-   "sous_titre": "Un avis est publié. Pendant *30* *jours*, toute personne intéressée peut encore s'opposer.",
-   "texte_voix": "Un avis est publié. Pendant trente jours, toute personne intéressée peut encore s'opposer.",
+   "sous_titre": "L'avis de fin de bornage est publié. Pendant *30* *jours*, toute personne intéressée peut encore s'opposer.",
+   "texte_voix": "L'avis de fin de bornage est publié. Pendant trente jours, toute personne intéressée peut encore s'opposer.",
    "fond": "video",
    "transition": "coupe",
    "plans": [

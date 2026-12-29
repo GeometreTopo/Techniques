@@ -1,0 +1,27 @@
+[
+ {
+  "date": "2026-12-29T21:15:11+01:00",
+  "reseau": "facebook",
+  "type": "reel",
+  "etat": "SCHEDULED",
+  "video_id": "1549273633732770",
+  "lien": "https://www.facebook.com/reel/1549273633732770/",
+  "heure": "2027-01-03T18:00:00+01:00",
+  "empreinte": "e278925a540407f3",
+  "fichier": "sortie/029-il-voulait-juste-un-leve/publication-meta.mp4"
+ },
+ {
+  "date": "2026-12-29T21:16:04+01:00",
+  "reseau": "instagram",
+  "etat": "PROGRAMME_BUFFER",
+  "buffer": "6b32e9dcb998d6803b05e69c",
+  "heure": "2027-01-03T21:00:00+01:00"
+ },
+ {
+  "date": "2026-12-29T21:16:04+01:00",
+  "reseau": "tiktok",
+  "etat": "PROGRAMME_BUFFER",
+  "buffer": "6b32e9ff5a6ad1030a0319c3",
+  "heure": "2027-01-03T10:00:00+01:00"
+ }
+]

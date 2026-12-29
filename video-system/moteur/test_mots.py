@@ -19,4 +19,7 @@ if __name__ == "__main__":
     assert "5 août 1974" in " | ".join(groupes("une exploitation d'avant le *5* *août* *1974*, et la nationalité camerounaise."))
     assert all("Géomètre" not in g or "Géomètre Topo" in g for g in groupes("Dites-le à Géomètre Topo, sur WhatsApp."))
     g = groupes("Votre famille occupe cette terre depuis longtemps ? La voie *directe* vers le titre foncier existe.")
+    from rendu import Video
+    sc = {"_mots": [("Dites-le", 1.0, 1.4), ("à", 1.4, 1.5), ("30", 2.0, 2.4), ("à", 3.0, 3.1)]}
+    assert [round(Video.instant(None, sc, s, None), 2) for s in ("@dites-le-0.15", "@30+0.1", "@à#2-0.2", "@dites-le")] == [0.85, 2.1, 2.8, 1.0]
     assert "longtemps ?" in g and any("titre foncier" in x for x in g) and not any(x.split()[-1] in ("le", "la", "vers", "un") for x in g); print("sous-titres mot à mot : bon")
