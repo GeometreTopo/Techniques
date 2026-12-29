@@ -21,9 +21,12 @@ def chrono(projet):
     """Film avec voix : instants des scènes, de la voix et des étapes (audio/chrono.json), à refaire après un changement de voix ou de texte."""
     import rendu
     v = rendu.Video(projet); S = v.scenes
+    def quand(s, spec):                                        # un bruit posé sur un mot absent partirait à zéro, sous la voix : on s'arrête
+        t = v.instant(s, spec, None)
+        return s["_debut"] + t if t is not None else sys.exit(f"bruit : déclencheur introuvable {spec}")
     json.dump({"total": v.total, "scenes": [[s["_debut"], s["_duree"]] for s in S], "voix": [[os.path.relpath(s["_audio"], projet), s["_debut"] + s["_voix"]] for s in S],
                "etapes": [s["_debut"] for s in S if any(e["type"] == "point" for e in s["elements"])],
-               "bruits": [[b["fichier"], s["_debut"] + v.instant(s, b["debut"], 0.0), b.get("gain", 0.5), b.get("silence", 0)] for s in S for b in s.get("bruits", [])]}, open(os.path.join(projet, "audio", "chrono.json"), "w")); print("total", round(v.total, 2), "s")
+               "bruits": [[b["fichier"], quand(s, b["debut"]), b.get("gain", 0.5), b.get("silence", 0)] for s in S for b in s.get("bruits", [])]}, open(os.path.join(projet, "audio", "chrono.json"), "w")); print("total", round(v.total, 2), "s")
 
 
 def accompagner(projet):

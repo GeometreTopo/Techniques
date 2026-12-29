@@ -26,7 +26,7 @@
 | 032 | 11 janv. | Acheter une partie d'un terrain titré : votre lot doit recevoir son propre titre (morcellement). | Filmé | E | programmée |
 | 025 | 18 janv. | Une pierre blanche n'est pas une borne. Un doute ? Envoyez-nous la photo. | Filmé | aucune (son du terrain, musique) | programmée |
 | 033 | 25 janv. | Acheter tout le terrain : le titre existe déjà, il doit changer de nom (mutation totale). | Filmé | E | programmée |
-| 024 | 1er févr. | Une limite ne se devine pas : elle va d'une borne à l'autre. | Filmé | aucune (son du terrain, musique) | programmée |
+| 034 | 1er févr. | Un lot à vendre ? Pas de bornes, pas de rue tracée : attendez avant de payer. | Filmé | E | programmée |
 | 027 | 8 févr. | Un plan de terrain montre aussi la maison et le puits, pas seulement les limites. | Filmé | aucune (son du terrain, musique) | programmée |
 | 016 | réserve | Un arbre, un mur, un chemin : aucun n'est une limite sûre ; une borne, si | Terrain et Illustrepolice | Manon (non publiable) | à redire avec la voix E |
 | 013, 015 | non publiées | essais : même texte que la 012 ; bande-annonce du thème de la 014 | Maquette ; Bande-annonce | E ; Nord | non validées |

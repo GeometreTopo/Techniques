@@ -1,0 +1,24 @@
+[
+ {
+  "date": "2026-12-29T21:51:24+01:00",
+  "reseau": "facebook",
+  "type": "reel",
+  "etat": "PROGRAMME_BUFFER",
+  "buffer": "6b32ea32f01cea63a0b70031",
+  "heure": "2027-02-01T12:30:00+01:00"
+ },
+ {
+  "date": "2026-12-29T21:51:24+01:00",
+  "reseau": "instagram",
+  "etat": "BROUILLON_BUFFER",
+  "buffer": "6b32ea331d477da4c74d3b68",
+  "heure": "2027-02-01T18:00:00+01:00"
+ },
+ {
+  "date": "2026-12-29T21:51:24+01:00",
+  "reseau": "tiktok",
+  "etat": "BROUILLON_BUFFER",
+  "buffer": "6b32ea345a6ad1030a036027",
+  "heure": "2027-02-01T21:00:00+01:00"
+ }
+]

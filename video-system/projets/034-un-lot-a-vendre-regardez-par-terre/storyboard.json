@@ -90,8 +90,8 @@
    "bruits": [
     {
      "fichier": "audio/grillons.flac",
-     "debut": "@annonce+0.3",
-     "gain": 0.5,
+     "debut": "@l'annonce+0.35",
+     "gain": 1.2,
      "silence": 1.6
     }
    ]

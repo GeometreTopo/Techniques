@@ -105,7 +105,7 @@
     {
      "fichier": "audio/moustique.flac",
      "debut": "@occupée+0.45",
-     "gain": 0.5,
+     "gain": 1.2,
      "silence": 1.5
     }
    ]
