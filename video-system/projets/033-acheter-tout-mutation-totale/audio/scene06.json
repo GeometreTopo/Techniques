@@ -1,0 +1,74 @@
+{
+ "mots": [
+  {
+   "mot": "Tant",
+   "debut": 0.06,
+   "fin": 0.208
+  },
+  {
+   "mot": "que",
+   "debut": 0.208,
+   "fin": 0.308
+  },
+  {
+   "mot": "la",
+   "debut": 0.308,
+   "fin": 0.428
+  },
+  {
+   "mot": "mutation",
+   "debut": 0.428,
+   "fin": 0.688
+  },
+  {
+   "mot": "n'est",
+   "debut": 0.688,
+   "fin": 1.028
+  },
+  {
+   "mot": "pas",
+   "debut": 1.028,
+   "fin": 1.148
+  },
+  {
+   "mot": "faite,",
+   "debut": 1.148,
+   "fin": 1.508
+  },
+  {
+   "mot": "le",
+   "debut": 1.568,
+   "fin": 1.808
+  },
+  {
+   "mot": "titre",
+   "debut": 1.808,
+   "fin": 2.128
+  },
+  {
+   "mot": "reste",
+   "debut": 2.128,
+   "fin": 2.448
+  },
+  {
+   "mot": "au",
+   "debut": 2.448,
+   "fin": 2.668
+  },
+  {
+   "mot": "nom",
+   "debut": 2.668,
+   "fin": 2.848
+  },
+  {
+   "mot": "du",
+   "debut": 2.848,
+   "fin": 3.008
+  },
+  {
+   "mot": "vendeur.",
+   "debut": 3.008,
+   "fin": 3.528
+  }
+ ]
+}

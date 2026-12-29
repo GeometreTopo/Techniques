@@ -253,7 +253,8 @@ def envoyer(url, fichier):
 
 def attendre_facebook(vid, brouillon):
     for _ in range(90):
-        st = graph("GET", vid, params={"fields": "status"}).get("status", {})
+        try: st = graph("GET", vid, params={"fields": "status"}).get("status", {})
+        except ErreurMeta: st = {}                       # vidéo déjà reçue et programmée, pas encore lisible (code 100/33) : s'arrêter ici la laisserait non notée, donc un doublon au prochain essai
         if st.get("video_status") == "error":
             raise ErreurMeta(f"Facebook n'a pas pu traiter la vidéo : {json.dumps(st, ensure_ascii=False)[:400]}")
         fini = st.get("processing_phase", {}).get("status") == "complete"
@@ -290,7 +291,8 @@ def facebook(page, fichier, duree, texte, etat, quand, couverture):
             graph("POST", f"{vid}/thumbnails", data={"is_preferred": "true"}, files={"source": ("couverture.jpg", fh, "image/jpeg")})
     except (ErreurMeta, OSError) as e:
         print(f"miniature Facebook non posée ({e}) : Facebook garde la sienne")
-    lien = graph("GET", vid, params={"fields": "permalink_url"}).get("permalink_url", "")
+    try: lien = graph("GET", vid, params={"fields": "permalink_url"}).get("permalink_url", "")
+    except ErreurMeta: lien = f"/reel/{vid}/"
     if lien.startswith("/"): lien = "https://www.facebook.com" + lien
     return {"reseau": "facebook", "type": sorte, "etat": etat, "video_id": vid, "lien": lien,
             **({"heure": quand.isoformat()} if etat == "SCHEDULED" else {})}

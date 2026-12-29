@@ -36,6 +36,8 @@ La limite d'usage hebdomadaire de Claude a été atteinte le 26 décembre à 5 h
    `mode: customScheduled`, même date, `metadata.tiktok.isBrandOrganic: true`.
    **Vidéos « Filmé »** (029 à 034) : les brouillons marqués `"BROUILLON_BUFFER"` dans leur `publications.json` se basculent de la même façon, la sortie la plus proche d'abord, avec `isAiGenerated: true` (la voix est créée par IA), puis on écrit
    `"PROGRAMME_BUFFER"`. `grep -l BROUILLON_BUFFER projets/*/publications.json` dit ce qui reste.
+   **Facebook des 034 (1er février) et 030 (8 février)** : programmées chez Buffer, car Meta refuse plus de 29 jours ; mais Buffer ne sait pas poser l'étiquette « contenu IA » sur Facebook. Donc, au cycle du **3 janvier** (034) puis du **10 janvier** (030) :
+   `get_post` donne l'adresse de la vidéo (`assets[].source`), la télécharger en `sortie/<p>/video.mp4`, `publier.py projets/<p> --reseaux facebook --quand "…"` (étiquette posée), puis repasser la publication Facebook de Buffer en brouillon (`saveToDraft: true`).
 4. `python3 moteur/statistiques.py --elan` (la règle de l'élan, section 6), puis `--jours 5` ; `TIKTOK_LIST_VIDEOS` (Composio) une fois par semaine, le dimanche : vues, durée regardée, part des gens encore là à 3 s et à 10 s, partages, commentaires.
    Écrire **une leçon** dans le compte rendu : pourquoi cela a marché, ou non, et ce qu'on change. Ne pas recopier une vidéo qui a marché.
 5. `moteur/veille-h3.sh` : l'alerte que le propriétaire a demandée sur la licence de MiniMax H3. S'il répond « ALERTE », le lui dire en premier dans le message du jour (`docs/VIDEO-IA.md`).
@@ -86,6 +88,7 @@ Affaires en justice et personnes nommées : rester sur le fait public et la leç
 Skill `video-motion-geometre-topo`. En plus :
 - **20 à 35 s.** Mesuré sur la Page : les vidéos de 15 à 30 s sont les plus vues, et la moitié du public part entre 4 et 9 s. **L'essentiel se montre dans les 8 premières secondes.**
 - Titre lisible dès la première image, sans couverture en ouverture.
+- **La plaisanterie d'ouverture** : si `planning.py jour` en donne une (« Pour ouvrir, avec le sourire »), la relire avec les règles de `docs/METHODE.md` ; un doute, on l'enlève. Sinon, ne pas en ajouter.
 - Voix **E** (`voxcpm-femme`) pour expliquer, voix **F** (`voxcpm-femme-percutante`) pour frapper (GTA, Bande-annonce, Illustrepolice) : gratuites et publiables. **VoxCPM2 tourne seul** (10,8 Go de mémoire). Les voix Fish et ElevenLabs restent interdites de publication tant que leur offre est gratuite.
 - Un nouveau personnage ou décor se garde dans `marque/personnages/` : il servira encore.
 

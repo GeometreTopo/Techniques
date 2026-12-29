@@ -6,6 +6,7 @@ juste avant la réponse, puis tout l'ensemble et un dernier accord.
     ~/lemo-opuscar/.venv/bin/python moteur/musique_terrain.py projets/<p>           audio/mixage.mp3 (« mixage » du storyboard)
 
 Avec une voix (vidéos 029 à 034) : python3 moteur/musique_terrain.py projets/<p> chrono, puis la même commande ; la musique passe sous la voix.
+Une plaisanterie : « bruits » dans la scène ([{"fichier": "audio/grillons.flac" (48 kHz), "debut": "@mot+0.3", "gain", "silence" : secondes sans musique}]) et « pause ».
 Sans voix, lit storyboard.json : durée, coupes des plans, « revele » (seconde de la réponse, le temps fort tombe dessus). Le numéro du projet choisit l'air."""
 import json, math, os, subprocess, sys
 
@@ -21,7 +22,8 @@ def chrono(projet):
     import rendu
     v = rendu.Video(projet); S = v.scenes
     json.dump({"total": v.total, "scenes": [[s["_debut"], s["_duree"]] for s in S], "voix": [[os.path.relpath(s["_audio"], projet), s["_debut"] + s["_voix"]] for s in S],
-               "etapes": [s["_debut"] for s in S if any(e["type"] == "point" for e in s["elements"])]}, open(os.path.join(projet, "audio", "chrono.json"), "w")); print("total", round(v.total, 2), "s")
+               "etapes": [s["_debut"] for s in S if any(e["type"] == "point" for e in s["elements"])],
+               "bruits": [[b["fichier"], s["_debut"] + v.instant(s, b["debut"], 0.0), b.get("gain", 0.5), b.get("silence", 0)] for s in S for b in s.get("bruits", [])]}, open(os.path.join(projet, "audio", "chrono.json"), "w")); print("total", round(v.total, 2), "s")
 
 
 def accompagner(projet):
@@ -32,12 +34,14 @@ def accompagner(projet):
     x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(projet, "audio", "terrain.mp3"), "-f", "f32le", "-ac", "2", "-ar", str(o.SR), "-"], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
     k = int(1.2 * o.SR); r = np.linspace(0, 1, k)[:, None]; x[:k] *= r; x[-k:] *= r[::-1]
     for i in range(math.ceil(tot * o.SR / (len(x) - k))): o.pose("ambiance", x, i * (len(x) - k) / o.SR, 1.0)          # le passage se répète, fondu sur lui-même
+    bruits = C.get("bruits", [])                                                          # une plaisanterie : son petit bruit, et la musique se tait pour le laisser entendre
+    for f, t, g, _ in bruits: y, _sr = o.sf.read(os.path.join(projet, f), always_2d=True); o.pose("sons", np.repeat(y, 2, 1)[:, :2] if y.shape[1] == 1 else y, t, g)
     kal = lambda p, t, v: (o.pose("musique", o.note("kalimba", p, 1.4, v), t, 0.8, 0.25), o.pose("salle", o.note("kalimba", p, 1.4, v), t, 0.25, 0.25))
     mar = lambda p, t, v, pan=-0.2, d=0.9: o.pose("musique", o.note("marimba", p, d, v), t, 0.6, pan)
     fin = math.floor((tot - 1.3) / B) * B; o.pied(0.02, 0.7, 0.6)
     for i in range(round(fin / B)):
         t = i * B; r1, r5, acc = air[(i // 4) % 4]; acc = acc.split()
-        if R - 1.2 * B < t < R - 0.01: continue
+        if R - 1.2 * B < t < R - 0.01 or any(a - 0.05 <= t < a + z for _, a, _, z in bruits): continue
         for j, q in enumerate(((0, 2), (3, 1), (2, 3), (1, 2))[i % 4]): kal(acc[q], t + j * B / 2, 0.55 if j == 0 else 0.42)
         if t >= deb[1]:
             o.grain(t, 0.34, 0.26); o.grain(t + B / 2, 0.24, 0.20)

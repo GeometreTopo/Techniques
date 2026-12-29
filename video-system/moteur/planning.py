@@ -53,6 +53,7 @@ def controler(cal, faits, styles, textes):
         if e["format"] not in ("motion", "filmee", "mixte") or prevue and (e["format"] != "motion") != bool(e.get("film")): P.append(f"{q} : format et tournage ne vont pas ensemble")
         if a and prevue and a["styles"][0] == e["styles"][0]: P.append(f"{q} : même style que la vidéo précédente")
         if a and prevue and a["theme"] == e["theme"]: P.append(f"{q} : même thème que la vidéo précédente")
+        if a and a.get("blague") and e.get("blague"): P.append(f"{q} : deux plaisanteries de suite")
         if re.search(r"\bconformes?\b", json.dumps(e, ensure_ascii=False), re.I): P.append(f"{q} : mot « conforme »")
     return P
 
@@ -74,7 +75,7 @@ def fiche(cal, faits, date):
     e = next((e for e in cal if (e["date"] == date if date else e["statut"] == "prevue")), None)
     if not e: sys.exit("aucune vidéo à ce jour dans le calendrier")
     print(f"{e['date']} · {' + '.join(e['styles'])} · {e['format']} · {e['theme']} · {', '.join(f'{r} {h}' for r, h in (e.get('heures') or heures(e['date'], cal)).items())}\n{e['titre']}\nMessage : {e['message']}")
-    for k, t in (("scene", "Mise en scène"), ("film", "À filmer par le propriétaire"), ("repli", "Si rien n'est arrivé"), ("vu", "Vu ailleurs"), ("fort", "Temps fort")):
+    for k, t in (("blague", "Pour ouvrir, avec le sourire"), ("scene", "Mise en scène"), ("film", "À filmer par le propriétaire"), ("repli", "Si rien n'est arrivé"), ("vu", "Vu ailleurs"), ("fort", "Temps fort")):
         if e.get(k): print(f"{t} : {e[k]}")
     for i in e["faits"]: f = faits[i]; print(f"\n[{i}] {f['dit']}\n  {f['source']}, {f['article']} : « {f['citation']} »\n  à relire dans calendrier/textes/{f.get('texte', '(calcul ou site)')} {f['lien']}")
 

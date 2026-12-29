@@ -536,10 +536,13 @@ class Reel:
 
     def mots_centre(self, c, sc, t):
         """« sous_titres »: "mots" : la voix, trois mots au plus à la fois, au centre ; le mot clé en jaune."""
-        U, G, g = [], [], []                                                                                # unités : mots clés qui se suivent, « titre foncier », « Géomètre Topo » restent ensemble
+        U, G, g, ouvre = [], [], [], ""                                                                     # unités : mots clés qui se suivent, « titre foncier », « Géomètre Topo » restent ensemble
         for (m, d, f), acc in zip(sc["_mots"], sc["_accent"]):
-            if not any(x.isalnum() for x in m): U[-1][0] += "\u00a0?" if m == "?" else ""; U[-1][4] = True; continue          # « : », « ? » isolés
-            nu = m.strip(",.;:!"); lie = U and not U[-1][4] and (acc and U[-1][3] or (U[-1][0].split("\u00a0")[-1] + " " + nu).lower() in INSEPARABLES)
+            if not any(x.isalnum() for x in m):                                                             # « : », « ? » isolés ; un guillemet ouvrant va avec le mot suivant
+                s = m.strip(",.;:"); ouvre = "«\u00a0" if s == "«" else ouvre
+                if U and s != "«": U[-1][0] += "\u00a0" + s if s in ("?", "!", "»") else ""; U[-1][4] = True
+                continue
+            nu = ouvre + m.strip(",.;:!"); ouvre = ""; lie = U and not U[-1][4] and (acc and U[-1][3] or (U[-1][0].split("\u00a0")[-1] + " " + nu).lower() in INSEPARABLES)
             if lie: U[-1] = [U[-1][0] + "\u00a0" + nu, U[-1][1], f, acc or U[-1][3], m[-1] in ",.;:!?"]
             else: U.append([nu, d, f, acc, m[-1] in ",.;:!?"])
         for u, suite in zip(U, U[1:] + [["", 0, 0, 0, 0]]):

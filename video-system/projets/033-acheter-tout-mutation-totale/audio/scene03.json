@@ -1,0 +1,104 @@
+{
+ "mots": [
+  {
+   "mot": "Vérifiez",
+   "debut": 0.06,
+   "fin": 0.504
+  },
+  {
+   "mot": "d'abord",
+   "debut": 0.504,
+   "fin": 0.804
+  },
+  {
+   "mot": "que",
+   "debut": 0.804,
+   "fin": 1.024
+  },
+  {
+   "mot": "le",
+   "debut": 1.024,
+   "fin": 1.144
+  },
+  {
+   "mot": "terrain",
+   "debut": 1.144,
+   "fin": 1.384
+  },
+  {
+   "mot": "montré",
+   "debut": 1.384,
+   "fin": 1.724
+  },
+  {
+   "mot": "est",
+   "debut": 1.724,
+   "fin": 1.944
+  },
+  {
+   "mot": "bien",
+   "debut": 1.944,
+   "fin": 2.144
+  },
+  {
+   "mot": "celui",
+   "debut": 2.144,
+   "fin": 2.364
+  },
+  {
+   "mot": "du",
+   "debut": 2.364,
+   "fin": 2.604
+  },
+  {
+   "mot": "titre",
+   "debut": 2.604,
+   "fin": 3.047
+  },
+  {
+   "mot": ":",
+   "debut": 3.047,
+   "fin": 3.376
+  },
+  {
+   "mot": "on",
+   "debut": 3.376,
+   "fin": 3.426
+  },
+  {
+   "mot": "retrouve",
+   "debut": 3.486,
+   "fin": 3.724
+  },
+  {
+   "mot": "les",
+   "debut": 3.724,
+   "fin": 3.944
+  },
+  {
+   "mot": "bornes,",
+   "debut": 3.944,
+   "fin": 4.344
+  },
+  {
+   "mot": "on",
+   "debut": 4.344,
+   "fin": 4.544
+  },
+  {
+   "mot": "compare",
+   "debut": 4.544,
+   "fin": 4.864
+  },
+  {
+   "mot": "au",
+   "debut": 4.864,
+   "fin": 5.064
+  },
+  {
+   "mot": "plan.",
+   "debut": 5.064,
+   "fin": 5.343
+  }
+ ]
+}

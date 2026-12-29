@@ -32,7 +32,7 @@
   "degrades": 0.35,
   "plans": [
    {
-    "fichier": "medias/sol.mp4",
+    "fichier": "medias/prairie.jpg",
     "debut": 0,
     "fondu": 0,
     "zoom": [
@@ -41,7 +41,7 @@
     ],
     "centre": [
      0.5,
-     0.5
+     0.55
     ]
    }
   ],
@@ -57,13 +57,67 @@
  },
  "scenes": [
   {
-   "sous_titre": "On vous propose un lot dans un *lotissement* ? Regardez d'abord par terre.",
+   "sous_titre": "« Quartier très *calme* », dit l'annonce.",
+   "texte_voix": "Quartier très calme, dit l'annonce.",
    "fond": "video",
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/sol.mp4",
+     "fichier": "medias/prairie.jpg",
      "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.13
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "accroche",
+     "haut": "Un lot à vendre ?",
+     "bas": "regardez par terre",
+     "y": 440,
+     "debut": -1,
+     "fin": 2.7
+    }
+   ],
+   "pause": 1.1,
+   "bruits": [
+    {
+     "fichier": "audio/grillons.flac",
+     "debut": "@annonce+0.3",
+     "gain": 0.5,
+     "silence": 1.6
+    }
+   ]
+  },
+  {
+   "sous_titre": "Normal : il n'y a pas encore de *rue* ! Avant de payer un lot, regardez d'abord par terre.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/brousse.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "depart": 0.5
+    },
+    {
+     "fichier": "medias/sol.mp4",
+     "debut": "@avant-0.1",
      "fondu": 0,
      "zoom": [
       1.0,
@@ -88,16 +142,7 @@
      ]
     }
    ],
-   "elements": [
-    {
-     "type": "accroche",
-     "haut": "Un lot à vendre ?",
-     "bas": "regardez par terre",
-     "y": 440,
-     "debut": -1,
-     "fin": 2.7
-    }
-   ]
+   "elements": []
   },
   {
    "sous_titre": "Avant de vendre, le lotisseur doit avoir *borné* les parcelles et les voies.",

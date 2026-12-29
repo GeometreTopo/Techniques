@@ -1,0 +1,84 @@
+{
+ "mots": [
+  {
+   "mot": "Le",
+   "debut": 0.06,
+   "fin": 0.144
+  },
+  {
+   "mot": "notaire",
+   "debut": 0.17,
+   "fin": 0.504
+  },
+  {
+   "mot": "rédige",
+   "debut": 0.504,
+   "fin": 0.884
+  },
+  {
+   "mot": "l'acte,",
+   "debut": 0.884,
+   "fin": 1.304
+  },
+  {
+   "mot": "puis",
+   "debut": 1.304,
+   "fin": 1.544
+  },
+  {
+   "mot": "envoie",
+   "debut": 1.544,
+   "fin": 1.804
+  },
+  {
+   "mot": "au",
+   "debut": 1.804,
+   "fin": 1.884
+  },
+  {
+   "mot": "conservateur",
+   "debut": 1.884,
+   "fin": 2.524
+  },
+  {
+   "mot": "l'acte,",
+   "debut": 2.524,
+   "fin": 2.964
+  },
+  {
+   "mot": "le",
+   "debut": 2.964,
+   "fin": 3.164
+  },
+  {
+   "mot": "plan",
+   "debut": 3.164,
+   "fin": 3.444
+  },
+  {
+   "mot": "et",
+   "debut": 3.444,
+   "fin": 3.549
+  },
+  {
+   "mot": "la",
+   "debut": 3.681,
+   "fin": 3.824
+  },
+  {
+   "mot": "copie",
+   "debut": 3.824,
+   "fin": 4.204
+  },
+  {
+   "mot": "du",
+   "debut": 4.204,
+   "fin": 4.324
+  },
+  {
+   "mot": "titre.",
+   "debut": 4.324,
+   "fin": 5.406
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "mots": [
+  {
+   "mot": "Sans",
+   "debut": 0.06,
+   "fin": 0.178
+  },
+  {
+   "mot": "acte",
+   "debut": 0.178,
+   "fin": 0.558
+  },
+  {
+   "mot": "notarié,",
+   "debut": 0.558,
+   "fin": 1.118
+  },
+  {
+   "mot": "la",
+   "debut": 1.158,
+   "fin": 1.378
+  },
+  {
+   "mot": "vente",
+   "debut": 1.378,
+   "fin": 1.638
+  },
+  {
+   "mot": "est",
+   "debut": 1.638,
+   "fin": 1.778
+  },
+  {
+   "mot": "nulle.",
+   "debut": 1.778,
+   "fin": 2.163
+  }
+ ]
+}

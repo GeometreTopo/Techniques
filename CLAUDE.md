@@ -32,6 +32,7 @@ Claude lit ce fichier au début de chaque session. Il contient le protocole de t
 - **« Le catalogue de styles »** : quand il le demande, `python3 video-system/moteur/styles.py`, puis lui envoyer la planche, le film (`sortie/styles/`) et la liste
   avec le « pourquoi » de chacun (`marque/styles/CATALOGUE.md`). Il a nommé **Figé**, **Carte**, **Classique**, **Illustrepolice** (lettres géantes, vidéo 014) et **GTA** (Blender réaliste, vidéo 020) ; nous avons
   nommé Drone, Terrain, Bande-annonce, Maquette, Épuré, Dossier, Dessin animé, Guide, Pas à pas et **Filmé** (ses rushes, une voix, un vrai message). S'il cite un style avec son texte, la vidéo se fait dans ce style.
+- **Des blagues « dans certaines vidéos, pas toutes, dans les premières phrases »** (29 décembre 2026) : « rien de péjoratif […] rien qui peut attaquer la sensibilité des gens ». Règles et liste : `docs/METHODE.md`, « Ouvrir avec le sourire » ; champ `blague` du calendrier.
 - Quand une version lui plaît, ne changer que ce qu'il demande. **Ajouter ne veut jamais dire retirer** (28 décembre, vidéos de l'accueil du site : « je n'ai pas dit que tu les retires »).
 - Quand il corrige un mot (par exemple « éléments » au lieu de « documents »), appliquer la correction partout : voix, sous-titres,
   titres, couverture, texte de publication.

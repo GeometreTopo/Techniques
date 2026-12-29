@@ -40,6 +40,17 @@
     2.4
    ]
   },
+  "brousse": {
+   "source": "20260718_120101.mp4",
+   "debut": 0.0,
+   "fin": 2.45,
+   "recadrage": [
+    500,
+    0,
+    608,
+    1080
+   ]
+  },
   "carnet3": {
    "source": "album2-24.jpg"
   },
@@ -80,6 +91,10 @@
   },
   "planter2": {
    "source": "album2-31.jpg"
+  },
+  "prairie": {
+   "source": "album2-01.jpg",
+   "gamma": 1.35
   },
   "recepteurv": {
    "source": "album2-21.mp4",

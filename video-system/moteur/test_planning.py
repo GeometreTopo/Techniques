@@ -1,6 +1,7 @@
 """Alerte de fin de calendrier et heures de sortie : python3 moteur/test_planning.py"""
 import datetime as dt
-from planning import HEURES, fin, heures
+import json
+from planning import HEURES, PC, controler, fin, heures, lire
 cal = [{"date": "2027-03-28"}, {"date": "2027-03-30"}]; J = dt.date
 assert not fin(cal, J(2027, 2, 26))[0] and fin(cal, J(2027, 2, 28))[0] and fin(cal, J(2027, 3, 21))[0]      # un mois avant, puis chaque semaine
 assert not fin(cal + [{"date": "2027-06-29"}], J(2027, 3, 21))[0]                                         # la suite est écrite : plus d'alerte
@@ -10,4 +11,6 @@ assert all(len(set(x.values())) == 3 for x in h)                                
 for r in ("facebook", "instagram", "tiktok"):
     for d in range(4): assert {h[4 * s + d][r] for s in range(4)} == set(HEURES)                          # un même jour passe par les quatre heures en quatre semaines
     for s in range(4): assert {h[4 * s + d][r] for d in range(4)} == set(HEURES)                          # et une semaine aussi
+cal = json.loads(lire(PC)); blagues = lambda: [p for p in controler(cal, {}, {}, {}) if "plaisanterie" in p]
+assert any(e.get("blague") for e in cal) and not blagues(); cal[10]["blague"] = cal[11]["blague"] = "…"; assert blagues()      # certaines vidéos, jamais deux de suite
 print("calendrier : bon")

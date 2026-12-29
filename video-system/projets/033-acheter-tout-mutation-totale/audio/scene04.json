@@ -1,0 +1,84 @@
+{
+ "mots": [
+  {
+   "mot": "Demandez",
+   "debut": 0.06,
+   "fin": 0.448
+  },
+  {
+   "mot": "le",
+   "debut": 0.448,
+   "fin": 0.588
+  },
+  {
+   "mot": "certificat",
+   "debut": 0.588,
+   "fin": 1.288
+  },
+  {
+   "mot": "de",
+   "debut": 1.288,
+   "fin": 1.368
+  },
+  {
+   "mot": "propriété",
+   "debut": 1.368,
+   "fin": 1.968
+  },
+  {
+   "mot": "à",
+   "debut": 1.968,
+   "fin": 2.228
+  },
+  {
+   "mot": "la",
+   "debut": 2.228,
+   "fin": 2.348
+  },
+  {
+   "mot": "conservation",
+   "debut": 2.348,
+   "fin": 2.808
+  },
+  {
+   "mot": "foncière",
+   "debut": 2.808,
+   "fin": 3.91
+  },
+  {
+   "mot": ":",
+   "debut": 3.91,
+   "fin": 4.055
+  },
+  {
+   "mot": "48",
+   "debut": 4.055,
+   "fin": 4.328
+  },
+  {
+   "mot": "heures",
+   "debut": 4.328,
+   "fin": 4.648
+  },
+  {
+   "mot": "maximum,",
+   "debut": 4.648,
+   "fin": 4.948
+  },
+  {
+   "mot": "dit",
+   "debut": 5.268,
+   "fin": 5.408
+  },
+  {
+   "mot": "le",
+   "debut": 5.408,
+   "fin": 5.528
+  },
+  {
+   "mot": "texte.",
+   "debut": 5.528,
+   "fin": 6.072
+  }
+ ]
+}

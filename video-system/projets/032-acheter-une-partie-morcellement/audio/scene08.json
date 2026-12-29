@@ -11,33 +11,33 @@
    "fin": 0.324
   },
   {
-   "mot": "demander,",
+   "mot": "payer,",
    "debut": 0.324,
-   "fin": 0.837
+   "fin": 0.544
   },
   {
    "mot": "faites",
-   "debut": 0.962,
-   "fin": 1.012
+   "debut": 0.764,
+   "fin": 1.224
   },
   {
    "mot": "mesurer",
-   "debut": 1.186,
-   "fin": 1.704
+   "debut": 1.224,
+   "fin": 1.744
   },
   {
-   "mot": "le",
-   "debut": 1.704,
-   "fin": 1.824
+   "mot": "votre",
+   "debut": 1.744,
+   "fin": 1.904
   },
   {
-   "mot": "terrain.",
-   "debut": 1.824,
-   "fin": 2.34
+   "mot": "lot.",
+   "debut": 1.904,
+   "fin": 2.307
   },
   {
    "mot": "Géomètre",
-   "debut": 2.599,
+   "debut": 2.524,
    "fin": 3.064
   },
   {
@@ -53,7 +53,7 @@
   {
    "mot": "WhatsApp.",
    "debut": 3.744,
-   "fin": 4.024
+   "fin": 4.064
   }
  ]
 }

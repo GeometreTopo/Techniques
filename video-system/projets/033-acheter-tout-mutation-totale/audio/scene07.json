@@ -1,0 +1,59 @@
+{
+ "mots": [
+  {
+   "mot": "Avant",
+   "debut": 0.06,
+   "fin": 0.174
+  },
+  {
+   "mot": "de",
+   "debut": 0.174,
+   "fin": 0.334
+  },
+  {
+   "mot": "payer,",
+   "debut": 0.334,
+   "fin": 0.782
+  },
+  {
+   "mot": "faites",
+   "debut": 0.895,
+   "fin": 1.194
+  },
+  {
+   "mot": "retrouver",
+   "debut": 1.194,
+   "fin": 1.494
+  },
+  {
+   "mot": "les",
+   "debut": 1.494,
+   "fin": 1.754
+  },
+  {
+   "mot": "bornes.",
+   "debut": 1.754,
+   "fin": 2.34
+  },
+  {
+   "mot": "Géomètre",
+   "debut": 2.603,
+   "fin": 3.074
+  },
+  {
+   "mot": "Topo,",
+   "debut": 3.074,
+   "fin": 3.554
+  },
+  {
+   "mot": "sur",
+   "debut": 3.554,
+   "fin": 3.754
+  },
+  {
+   "mot": "WhatsApp.",
+   "debut": 3.754,
+   "fin": 4.054
+  }
+ ]
+}

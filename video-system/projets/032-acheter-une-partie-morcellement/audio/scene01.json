@@ -1,0 +1,74 @@
+{
+ "mots": [
+  {
+   "mot": "Vous",
+   "debut": 0.0,
+   "fin": 0.08
+  },
+  {
+   "mot": "n'achetez",
+   "debut": 0.08,
+   "fin": 0.44
+  },
+  {
+   "mot": "qu'une",
+   "debut": 0.44,
+   "fin": 0.6
+  },
+  {
+   "mot": "partie",
+   "debut": 0.6,
+   "fin": 0.9
+  },
+  {
+   "mot": "d'un",
+   "debut": 0.9,
+   "fin": 1.1
+  },
+  {
+   "mot": "grand",
+   "debut": 1.1,
+   "fin": 1.32
+  },
+  {
+   "mot": "terrain",
+   "debut": 1.32,
+   "fin": 1.6
+  },
+  {
+   "mot": "titré",
+   "debut": 1.6,
+   "fin": 2.286
+  },
+  {
+   "mot": "?",
+   "debut": 2.286,
+   "fin": 2.4
+  },
+  {
+   "mot": "Il",
+   "debut": 2.4,
+   "fin": 2.66
+  },
+  {
+   "mot": "vous",
+   "debut": 2.66,
+   "fin": 2.78
+  },
+  {
+   "mot": "faut",
+   "debut": 2.78,
+   "fin": 2.98
+  },
+  {
+   "mot": "un",
+   "debut": 2.98,
+   "fin": 3.1
+  },
+  {
+   "mot": "morcellement.",
+   "debut": 3.1,
+   "fin": 3.79
+  }
+ ]
+}

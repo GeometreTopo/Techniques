@@ -20,6 +20,20 @@
   « Contactez Géomètre Topo sur WhatsApp. »
 - Nombres en chiffres. Une scène = une phrase = un MP3.
 
+## Ouvrir avec le sourire (sa demande du 29 décembre 2026)
+« Comment intégrer des blagues dans certaines vidéos, pas toutes, dans les premières phrases, rien de péjoratif […] rien qui peut attaquer la sensibilité des gens. »
+- **Lesquelles** : une vidéo sur quatre environ, jamais deux de suite. Champ `blague` de `calendrier.json` ; `planning.py` refuse deux plaisanteries qui se suivent. **Jamais quand le sujet fait mal** : décès, héritage, dispute de famille,
+  escroquerie, prison, expulsion, inondation, droits des femmes.
+- **De quoi on rit** : d'une situation que tout le monde a vécue, d'un objet, d'un animal, ou **de nous** (la boue, les bottes, « c'est juste là »). **Jamais d'une personne ni d'un groupe** : ni ethnie, région, pays, langue ou accent, religion,
+  homme ou femme, âge, corps, santé, argent, métier, chef, administration, client.
+- **La forme** : deux phrases courtes, cinq secondes. La première est normale, un temps, puis la chute. **La chute est déjà le sujet** : si l'on peut l'enlever sans rien perdre, elle ne sert à rien. Ensuite on parle sérieusement tout de suite, sans « plus sérieusement ».
+- **L'image et le son** : la chute se voit (la chèvre, le champ vide) ; une seconde sans musique et un petit bruit (grillons, moustique) : `pause` et `bruits` de la scène (`moteur/musique_terrain.py`, modèle : projets 031 et 034). Ni rires enregistrés, ni grimace.
+- **Jamais** dans une citation de loi, ni sur le numéro de téléphone, ni dans une réponse à un commentaire.
+- **L'épreuve** : la lire en pensant à la personne la plus touchée par le sujet. Elle sourit, on la garde. Un doute, on l'enlève.
+- **Mesurer** : fin janvier, comparer la part du public encore là à 3 s et à 10 s, avec et sans plaisanterie, et garder ce qui marche.
+- **Réserve** : « D'après votre téléphone, votre lit est chez le voisin. » (le GPS du téléphone) ; « Quand deux motos se croisent dans votre rue, il y en a une qui rentre le ventre. » (la rue de 7 mètres) ;
+  « Vous avez mesuré les quatre côtés. Pendant ce temps, le terrain a penché. » (la diagonale).
+
 ## Mise en scène (v2)
 - 1 effet signature + 2–3 effets de soutien + 2–3 idées de mise en scène, notés dans `"intentions"` du storyboard.
   Le choix se fait dans `references/selection-geometre-topo.md` (correspondance catalogues → éléments du moteur),

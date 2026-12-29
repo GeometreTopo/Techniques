@@ -233,6 +233,7 @@ function ouvrir(i) {
   $("#corps").innerHTML = `<div class="entete">${image(e)}<div><h2 class="titre">${esc(e.titre)}</h2><p>${e.styles.map(esc).join(" + ")}<br>${FORMATS[e.format]}<br>${THEMES[e.theme]}${e.fort ? "<br>" + esc(e.fort) : ""}</p></div></div>
     <p class="message">${esc(e.message)}</p>
     ${e.statut === "programmee" ? `<p>Vidéo prête, programmée sur ${liste(["Facebook", "Instagram", "TikTok"].filter(r => !e.attente.includes(r)))}.${e.attente.length ? ` ${liste(e.attente)} : même date, en attente d'une place chez Buffer (dix par compte) ; le studio s'en charge.` : ""}</p>` : ""}
+    ${bloc("Pour ouvrir, avec le sourire", e.blague)}
     ${bloc("Mise en scène", e.scene)}
     ${aFilmer(e) && e.statut === "prevue" ? `<div class="filmer"><h3>À filmer, à déposer avant le ${dire(veille, false)}</h3><p>${esc(e.film)}</p>${e.repli ? `<p>Si rien n'est arrivé : ${esc(e.repli)}</p>` : ""}</div>` : bloc("Images", e.film)}
     ${bloc("Pourquoi ce sujet", e.vu)}

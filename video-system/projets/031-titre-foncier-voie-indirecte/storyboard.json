@@ -58,7 +58,7 @@
  },
  "scenes": [
   {
-   "sous_titre": "Cette terre est libre, personne ne l'a jamais occupée ? La voie directe vous est *fermée*.",
+   "sous_titre": "Cette terre est libre : personne ne l'a jamais occupée.",
    "fond": "video",
    "transition": "coupe",
    "plans": [
@@ -77,7 +77,7 @@
     },
     {
      "fichier": "medias/herbes.jpg",
-     "debut": "@voie-0.2",
+     "debut": "@personne-0.1",
      "fondu": 0,
      "zoom": [
       1.0,
@@ -99,7 +99,51 @@
      "debut": -1,
      "fin": 2.7
     }
+   ],
+   "pause": 1.0,
+   "bruits": [
+    {
+     "fichier": "audio/moustique.flac",
+     "debut": "@occupée+0.45",
+     "gain": 0.5,
+     "silence": 1.5
+    }
    ]
+  },
+  {
+   "sous_titre": "À part les *moustiques*. La voie directe vous est donc *fermée*.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/champ.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "depart": 0.9
+    },
+    {
+     "fichier": "medias/mur.mp4",
+     "debut": "@voie-0.2",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": []
   },
   {
    "sous_titre": "Il reste la voie indirecte : la *concession*.",

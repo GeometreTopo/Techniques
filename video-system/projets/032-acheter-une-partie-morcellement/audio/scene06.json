@@ -1,0 +1,69 @@
+{
+ "mots": [
+  {
+   "mot": "Enfin,",
+   "debut": 0.06,
+   "fin": 0.414
+  },
+  {
+   "mot": "la",
+   "debut": 0.595,
+   "fin": 0.667
+  },
+  {
+   "mot": "conservation",
+   "debut": 0.778,
+   "fin": 1.313
+  },
+  {
+   "mot": "foncière",
+   "debut": 1.313,
+   "fin": 2.073
+  },
+  {
+   "mot": "établit",
+   "debut": 2.073,
+   "fin": 2.473
+  },
+  {
+   "mot": "un",
+   "debut": 2.473,
+   "fin": 2.613
+  },
+  {
+   "mot": "titre",
+   "debut": 2.613,
+   "fin": 2.873
+  },
+  {
+   "mot": "et",
+   "debut": 2.873,
+   "fin": 3.073
+  },
+  {
+   "mot": "un",
+   "debut": 3.073,
+   "fin": 3.173
+  },
+  {
+   "mot": "plan",
+   "debut": 3.173,
+   "fin": 3.393
+  },
+  {
+   "mot": "à",
+   "debut": 3.393,
+   "fin": 3.533
+  },
+  {
+   "mot": "votre",
+   "debut": 3.533,
+   "fin": 3.653
+  },
+  {
+   "mot": "nom.",
+   "debut": 3.653,
+   "fin": 4.02
+  }
+ ]
+}

@@ -38,6 +38,7 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
 - Durée : **15 à 25 s** pour un post court, jusqu'à 2 min 40 pour un sujet pédagogique. Un texte dense peut dépasser : on
   garde tout le fond. Statistiques du 19 décembre 2026 : ses vidéos brutes de 12 à 23 s ont été montrées 5 000 à 10 000 fois,
   les vidéos longues de décembre s'arrêtent vers 250 lectures et sont regardées 2 à 7 s en moyenne.
+- **Certaines vidéos s'ouvrent avec le sourire** (sa demande du 29 décembre 2026) : une sur quatre environ, une plaisanterie sur une situation, jamais sur une personne ni sur un sujet qui fait mal : `docs/METHODE.md`, « Ouvrir avec le sourire ».
 - Reformuler quand on part d'un post existant. Garder les mots que le propriétaire impose.
 - Écrire aussi `publication.txt`, le texte du post : **court, un bref aperçu qui incite à regarder la vidéo**, sans en reprendre
   tout le contenu (ni la liste complète, ni les citations de loi). Dans l'ordre : titre en capitales ; accroche (1 phrase) ;

@@ -50,6 +50,11 @@
    ],
    "stabiliser": true
   },
+  "champ": {
+   "source": "album2-21.mp4",
+   "debut": 9.6,
+   "fin": 12.6
+  },
   "colline": {
    "source": "album1-12.mp4",
    "debut": 0.05,
@@ -102,6 +107,17 @@
    "fin": 4.55,
    "recadrage": [
     900,
+    0,
+    608,
+    1080
+   ]
+  },
+  "mur": {
+   "source": "album1-01.mp4",
+   "debut": 0.4,
+   "fin": 2.6,
+   "recadrage": [
+    700,
     0,
     608,
     1080

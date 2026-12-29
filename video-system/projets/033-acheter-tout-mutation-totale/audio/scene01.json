@@ -1,0 +1,74 @@
+{
+ "mots": [
+  {
+   "mot": "Vous",
+   "debut": 0.0,
+   "fin": 0.1
+  },
+  {
+   "mot": "achetez",
+   "debut": 0.1,
+   "fin": 0.48
+  },
+  {
+   "mot": "tout",
+   "debut": 0.48,
+   "fin": 0.555
+  },
+  {
+   "mot": "le",
+   "debut": 0.68,
+   "fin": 0.82
+  },
+  {
+   "mot": "terrain,",
+   "debut": 0.82,
+   "fin": 1.12
+  },
+  {
+   "mot": "d'une",
+   "debut": 1.26,
+   "fin": 1.62
+  },
+  {
+   "mot": "borne",
+   "debut": 1.62,
+   "fin": 1.94
+  },
+  {
+   "mot": "à",
+   "debut": 1.94,
+   "fin": 2.06
+  },
+  {
+   "mot": "l'autre",
+   "debut": 2.06,
+   "fin": 2.26
+  },
+  {
+   "mot": "?",
+   "debut": 2.26,
+   "fin": 2.42
+  },
+  {
+   "mot": "C'est",
+   "debut": 2.42,
+   "fin": 2.76
+  },
+  {
+   "mot": "une",
+   "debut": 2.76,
+   "fin": 2.9
+  },
+  {
+   "mot": "mutation",
+   "debut": 2.9,
+   "fin": 3.18
+  },
+  {
+   "mot": "totale.",
+   "debut": 3.18,
+   "fin": 3.962
+  }
+ ]
+}

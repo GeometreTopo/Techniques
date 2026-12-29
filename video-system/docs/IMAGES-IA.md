@@ -44,6 +44,12 @@ le gilet et la terre deviennent vrais. Le juge indépendant passe de 3 à 5 sur 
 - Avec Blender en même temps, suspendre l'un des deux (`kill -STOP`, puis `-CONT`) : la mémoire suffit (modèle lu directement sur le disque, `--mmap`), le processeur non.
 - Jamais sur la photo d'une vraie personne : seulement des personnages de synthèse.
 
+## Le plus rapide : Z-Image-Turbo, en ligne et gratuit (29 décembre 2026)
+Connecteur « Huggingface_MCP », `gr3_z_image_turbo_generate` (Tongyi, **Apache 2.0**, lu à la source) : **20 à 30 s par image, sans charger notre machine** ; six images de suite sans refus. Deux usages vérifiés :
+- **personnages « figé »** (dessin plat) : même graine et mêmes vêtements décrits mot pour mot, les visages restent les mêmes d'une planche à l'autre (035, `marque/personnages/SOURCE.md`) ;
+- **« Figé réel »** : photo verticale 1152 × 2048 d'une femme en pagne sous un manguier, terre rouge, mur de parpaings : crédible au premier regard. À prendre pour les scènes **sans le propriétaire** (voisins, vendeurs, décors), sans attendre GPT.
+Il ne prend **pas d'image de référence** : pour l'avatar du propriétaire et son matériel, garder Qwen-Image-Edit 2511 (plus bas). Vérifier la logique de la scène (de quel côté du mur est l'arbre ?), les mains, et l'étiquette « contenu IA » à la publication.
+
 ## Remplacer GPT pour les images fidèles (28 décembre 2026)
 Sa demande : « Recherche une alternative à GPT dans GitHub, à partir des notes données par le public ». Le besoin : partir d'une image du géomètre et le garder **identique** dans une autre scène. On regarde donc le classement « retouche d'image » d'Artificial
 Analysis (votes à l'aveugle), modèles téléchargeables seulement, relevé du 3 novembre 2026.

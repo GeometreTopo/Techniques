@@ -25,7 +25,7 @@
 | 012 | 6 janv. | L'argent ne suffit pas : il faut de bons conseils | Drone | grand-père | programmée |
 | 026 | 11 janv. | Un mur ne dit pas où passe la limite. La borne, si. | Filmé | aucune (son du terrain, musique) | programmée |
 | 025 | 18 janv. | Une pierre blanche n'est pas une borne. Un doute ? Envoyez-nous la photo. | Filmé | aucune (son du terrain, musique) | programmée |
-| 028 | 25 janv. | Avant de mesurer, on marche : pistes, herbes, collines, chantiers. | Filmé | aucune (son du terrain, musique) | programmée |
+| 033 | 25 janv. | Acheter tout le terrain : le titre existe déjà, il doit changer de nom (mutation totale). | Filmé | E | programmée |
 | 024 | 1er févr. | Une limite ne se devine pas : elle va d'une borne à l'autre. | Filmé | aucune (son du terrain, musique) | programmée |
 | 027 | 8 févr. | Un plan de terrain montre aussi la maison et le puits, pas seulement les limites. | Filmé | aucune (son du terrain, musique) | programmée |
 | 016 | réserve | Un arbre, un mur, un chemin : aucun n'est une limite sûre ; une borne, si | Terrain et Illustrepolice | Manon (non publiable) | à redire avec la voix E |
