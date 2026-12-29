@@ -1,0 +1,49 @@
+{
+ "mots": [
+  {
+   "mot": "Géomètre",
+   "debut": 0.06,
+   "fin": 0.533
+  },
+  {
+   "mot": "Topo",
+   "debut": 0.533,
+   "fin": 0.973
+  },
+  {
+   "mot": "le",
+   "debut": 0.973,
+   "fin": 1.053
+  },
+  {
+   "mot": "vérifie",
+   "debut": 1.053,
+   "fin": 1.493
+  },
+  {
+   "mot": "avec",
+   "debut": 1.493,
+   "fin": 1.693
+  },
+  {
+   "mot": "vous.",
+   "debut": 1.693,
+   "fin": 2.049
+  },
+  {
+   "mot": "Écrivez-nous",
+   "debut": 2.161,
+   "fin": 2.773
+  },
+  {
+   "mot": "sur",
+   "debut": 2.773,
+   "fin": 2.933
+  },
+  {
+   "mot": "WhatsApp.",
+   "debut": 2.933,
+   "fin": 3.153
+  }
+ ]
+}

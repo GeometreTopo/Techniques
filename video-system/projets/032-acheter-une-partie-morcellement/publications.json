@@ -1,0 +1,27 @@
+[
+ {
+  "date": "2026-12-29T21:47:32+01:00",
+  "reseau": "facebook",
+  "type": "reel",
+  "etat": "SCHEDULED",
+  "video_id": "1736111871362844",
+  "lien": "https://www.facebook.com/reel/1736111871362844/",
+  "heure": "2027-01-11T18:00:00+01:00",
+  "empreinte": "9373797f29c17acc",
+  "fichier": "sortie/032-acheter-une-partie-morcellement/publication-meta.mp4"
+ },
+ {
+  "date": "2026-12-29T21:47:33+01:00",
+  "reseau": "instagram",
+  "etat": "BROUILLON_BUFFER",
+  "buffer": "6b32e9ec7cf40506c85a0db9",
+  "heure": "2027-01-11T21:00:00+01:00"
+ },
+ {
+  "date": "2026-12-29T21:47:33+01:00",
+  "reseau": "tiktok",
+  "etat": "BROUILLON_BUFFER",
+  "buffer": "6b32ea0813c76ae062ff5c59",
+  "heure": "2027-01-11T10:00:00+01:00"
+ }
+]

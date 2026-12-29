@@ -23,7 +23,7 @@
 | 029 | 3 janv. | Une journée : le client voulait juste un levé, il lui fallait aussi un dossier technique. Dites toujours à quoi doit servir le levé. | Filmé | E | programmée |
 | 011 | 4 janv. | L'immatriculation directe, étape par étape | Guide | la sienne | programmée |
 | 012 | 6 janv. | L'argent ne suffit pas : il faut de bons conseils | Drone | grand-père | programmée |
-| 026 | 11 janv. | Un mur ne dit pas où passe la limite. La borne, si. | Filmé | aucune (son du terrain, musique) | programmée |
+| 032 | 11 janv. | Acheter une partie d'un terrain titré : votre lot doit recevoir son propre titre (morcellement). | Filmé | E | programmée |
 | 025 | 18 janv. | Une pierre blanche n'est pas une borne. Un doute ? Envoyez-nous la photo. | Filmé | aucune (son du terrain, musique) | programmée |
 | 033 | 25 janv. | Acheter tout le terrain : le titre existe déjà, il doit changer de nom (mutation totale). | Filmé | E | programmée |
 | 024 | 1er févr. | Une limite ne se devine pas : elle va d'une borne à l'autre. | Filmé | aucune (son du terrain, musique) | programmée |

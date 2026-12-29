@@ -1,0 +1,39 @@
+{
+ "mots": [
+  {
+   "mot": "«",
+   "debut": 0.0,
+   "fin": 0.0
+  },
+  {
+   "mot": "Quartier",
+   "debut": 0.0,
+   "fin": 0.4
+  },
+  {
+   "mot": "très",
+   "debut": 0.4,
+   "fin": 0.6
+  },
+  {
+   "mot": "calme",
+   "debut": 0.6,
+   "fin": 1.184
+  },
+  {
+   "mot": "»,",
+   "debut": 1.184,
+   "fin": 1.367
+  },
+  {
+   "mot": "dit",
+   "debut": 1.367,
+   "fin": 1.44
+  },
+  {
+   "mot": "l'annonce.",
+   "debut": 1.477,
+   "fin": 1.993
+  }
+ ]
+}

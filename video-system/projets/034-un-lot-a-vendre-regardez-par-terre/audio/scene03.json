@@ -1,0 +1,69 @@
+{
+ "mots": [
+  {
+   "mot": "Avant",
+   "debut": 0.06,
+   "fin": 0.185
+  },
+  {
+   "mot": "de",
+   "debut": 0.185,
+   "fin": 0.345
+  },
+  {
+   "mot": "vendre,",
+   "debut": 0.345,
+   "fin": 0.705
+  },
+  {
+   "mot": "le",
+   "debut": 0.725,
+   "fin": 0.865
+  },
+  {
+   "mot": "lotisseur",
+   "debut": 0.865,
+   "fin": 1.365
+  },
+  {
+   "mot": "doit",
+   "debut": 1.365,
+   "fin": 1.565
+  },
+  {
+   "mot": "avoir",
+   "debut": 1.565,
+   "fin": 1.685
+  },
+  {
+   "mot": "borné",
+   "debut": 1.685,
+   "fin": 2.225
+  },
+  {
+   "mot": "les",
+   "debut": 2.225,
+   "fin": 2.305
+  },
+  {
+   "mot": "parcelles",
+   "debut": 2.305,
+   "fin": 2.825
+  },
+  {
+   "mot": "et",
+   "debut": 2.825,
+   "fin": 2.905
+  },
+  {
+   "mot": "les",
+   "debut": 2.905,
+   "fin": 2.985
+  },
+  {
+   "mot": "voies.",
+   "debut": 2.985,
+   "fin": 3.296
+  }
+ ]
+}

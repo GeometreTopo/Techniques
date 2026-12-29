@@ -1,0 +1,54 @@
+{
+ "mots": [
+  {
+   "mot": "Au-delà",
+   "debut": 0.06,
+   "fin": 0.324
+  },
+  {
+   "mot": "de",
+   "debut": 0.324,
+   "fin": 0.464
+  },
+  {
+   "mot": "4",
+   "debut": 0.464,
+   "fin": 0.684
+  },
+  {
+   "mot": "lots,",
+   "debut": 0.684,
+   "fin": 1.004
+  },
+  {
+   "mot": "sans",
+   "debut": 1.124,
+   "fin": 1.364
+  },
+  {
+   "mot": "approbation,",
+   "debut": 1.364,
+   "fin": 2.024
+  },
+  {
+   "mot": "les",
+   "debut": 2.104,
+   "fin": 2.364
+  },
+  {
+   "mot": "actes",
+   "debut": 2.364,
+   "fin": 2.764
+  },
+  {
+   "mot": "sont",
+   "debut": 2.764,
+   "fin": 2.924
+  },
+  {
+   "mot": "nuls.",
+   "debut": 2.924,
+   "fin": 3.416
+  }
+ ]
+}

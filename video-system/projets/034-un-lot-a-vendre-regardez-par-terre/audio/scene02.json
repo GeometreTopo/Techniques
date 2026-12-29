@@ -1,0 +1,99 @@
+{
+ "mots": [
+  {
+   "mot": "Normal",
+   "debut": 0.06,
+   "fin": 0.374
+  },
+  {
+   "mot": ":",
+   "debut": 0.374,
+   "fin": 0.634
+  },
+  {
+   "mot": "il",
+   "debut": 0.634,
+   "fin": 0.934
+  },
+  {
+   "mot": "n'y",
+   "debut": 0.934,
+   "fin": 1.114
+  },
+  {
+   "mot": "a",
+   "debut": 1.114,
+   "fin": 1.174
+  },
+  {
+   "mot": "pas",
+   "debut": 1.174,
+   "fin": 1.274
+  },
+  {
+   "mot": "encore",
+   "debut": 1.274,
+   "fin": 1.534
+  },
+  {
+   "mot": "de",
+   "debut": 1.534,
+   "fin": 1.754
+  },
+  {
+   "mot": "rue",
+   "debut": 1.754,
+   "fin": 2.133
+  },
+  {
+   "mot": "!",
+   "debut": 2.133,
+   "fin": 2.438
+  },
+  {
+   "mot": "Avant",
+   "debut": 2.438,
+   "fin": 2.554
+  },
+  {
+   "mot": "de",
+   "debut": 2.554,
+   "fin": 2.714
+  },
+  {
+   "mot": "payer",
+   "debut": 2.714,
+   "fin": 2.934
+  },
+  {
+   "mot": "un",
+   "debut": 2.934,
+   "fin": 3.114
+  },
+  {
+   "mot": "lot,",
+   "debut": 3.114,
+   "fin": 3.254
+  },
+  {
+   "mot": "regardez",
+   "debut": 3.374,
+   "fin": 3.834
+  },
+  {
+   "mot": "d'abord",
+   "debut": 3.834,
+   "fin": 4.214
+  },
+  {
+   "mot": "par",
+   "debut": 4.214,
+   "fin": 4.414
+  },
+  {
+   "mot": "terre.",
+   "debut": 4.414,
+   "fin": 4.841
+  }
+ ]
+}
