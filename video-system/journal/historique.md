@@ -27,7 +27,7 @@
 | 031 | 18 janv. | Une terre libre se demande par la voie indirecte : la concession, provisoire puis définitive. | Filmé | E | programmée |
 | 033 | 25 janv. | Acheter tout le terrain : le titre existe déjà, il doit changer de nom (mutation totale). | Filmé | E | programmée |
 | 034 | 1er févr. | Un lot à vendre ? Pas de bornes, pas de rue tracée : attendez avant de payer. | Filmé | E | programmée |
-| 027 | 8 févr. | Un plan de terrain montre aussi la maison et le puits, pas seulement les limites. | Filmé | aucune (son du terrain, musique) | programmée |
+| 030 | 8 févr. | Occupée avant le 5 août 1974, une terre peut recevoir son titre par la voie directe, étape par étape. | Filmé | E | programmée |
 | 016 | réserve | Un arbre, un mur, un chemin : aucun n'est une limite sûre ; une borne, si | Terrain et Illustrepolice | Manon (non publiable) | à redire avec la voix E |
 | 013, 015 | non publiées | essais : même texte que la 012 ; bande-annonce du thème de la 014 | Maquette ; Bande-annonce | E ; Nord | non validées |
 

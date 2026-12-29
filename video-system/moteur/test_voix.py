@@ -19,4 +19,6 @@ assert controler("Dites-le.", dits("Dites-le. Voilà.")) == (1.0, 0)
 # les nombres dits en lettres et réécoutés en chiffres
 assert [en_lettres(n) for n in (0, 21, 71, 80, 91, 200, 1974, 2027)] == ["zero", "vingt et un", "soixante et onze", "quatre-vingt", "quatre-vingt-onze", "deux cent", "mille neuf cent soixante-quatorze", "deux mille vingt-sept"]
 assert controler("avant le cinq août mille neuf cent soixante-quatorze, sous quarante-huit heures.", dits("avant le 5 août 1974, sous 48 heures.")) == (1.0, 7)
+# « eux quatre » réécouté « E4 » : la fin de la phrase n'est pas un surplus à couper
+assert controler("il est à eux quatre.", dits("il est à E4.")) == (0.8, 3)
 print("calage des mots : bon")

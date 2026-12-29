@@ -188,9 +188,9 @@ def en_lettres(n):
 
 
 def morceaux(mot):
-    """Un mot en morceaux comparables à l'oreille : « procès-verbal » = « procès verbal », « 48 » = « quarante-huit »."""
+    """Un mot en morceaux comparables à l'oreille : « procès-verbal » = « procès verbal », « 48 » = « quarante-huit », « E4 » = « e quatre »."""
     r = []
-    for n in (_norm(p) for p in mot.split("-")): r += re.split(r"[ -]", en_lettres(int(n))) if n.isdigit() and len(n) < 7 else [n] if n else []
+    for n in (_norm(p) for p in re.split(r"-|(?<=[^\W\d])(?=\d)|(?<=\d)(?=[^\W\d])", mot)): r += re.split(r"[ -]", en_lettres(int(n))) if n.isdigit() and len(n) < 7 else [n] if n else []
     return [_son(n) for n in r]
 
 
