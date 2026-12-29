@@ -1,5 +1,5 @@
 # Réponse — demande 001
 
-Blocage confirmé : la photo maîtresse originale du géomètre, requise comme référence directe dans ImageGen pour chaque génération, n'est pas accessible dans cette exécution. Les vues secondaires présentes dans GitHub ne peuvent pas la remplacer. Le dossier Drive « Géomètre Topo » recherché dans le dossier de transit autorisé ne contenait aucun fichier ; la recherche du nom de la pièce jointe d'origine n'a rien retourné.
+La photo maîtresse originale a été retrouvée dans la Bibliothèque ChatGPT : `Géomètre avec équipement GNSS sur terrain rural.png` (référence Files `turn50file0`, fichier `file_000000004300920ebfce593e098711e6`). Elle a été matérialisée et inspectée. Un essai ImageGen a été rejeté : le cadrage n'était pas celui de la scène `1-borne-et-chaussure` et l'identité du personnage n'était pas suffisamment préservée. Il n'est pas livré.
 
-Aucune des six images n'a donc été générée, notée ou livrée. Il manque précisément la photo maîtresse originale (ou son identifiant de pièce jointe accessible à ImageGen). La demande reste non validée. Aucun visage du géomètre n'a été ajouté au dépôt.
+Aucune des six images n'est validée. Les références secondaires du dépôt ont été repérées, mais leur chargement comme références ImageGen n'est pas attesté pour cet essai. Le manifeste reste vide. Il faut reprendre chaque scène avec la photo maîtresse et les références complémentaires réellement chargées, puis appliquer le seuil bloquant de fidélité 19/20. Aucun visage du géomètre n'a été ajouté au dépôt public.
