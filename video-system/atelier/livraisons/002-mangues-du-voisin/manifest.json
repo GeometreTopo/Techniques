@@ -1,0 +1,19 @@
+[
+  {
+    "filename": "0-fiche-voisine.jpg",
+    "source_tool": "OpenAI ImageGen",
+    "prompt": "Fiche personnage en quatre vues cohérentes sur fond gris clair : femme camerounaise fictive d'environ 50 ans, silhouette ronde, peau brun foncé, visage rond avec petites rides de sourire, pagne wax bleu à grands motifs ronds jaunes (haut à manches courtes et jupe longue), foulard du même tissu noué sur le front, petites boucles d'oreilles dorées, sandales de cuir marron ; deux bustes en haut (face et profil gauche), deux corps entiers en bas (face et dos), bras le long du corps, léger sourire, lumière douce égale, rendu photographique réaliste.",
+    "fidelite": 19,
+    "sous_notes": {
+      "visage_fictif_coherence_interne_sur_5": 4.5,
+      "silhouette_tenue_sur_3": 3,
+      "accessoires_sur_3": 2.5,
+      "conformite_fiche_sur_3": 3,
+      "composition_sur_2": 2,
+      "realisme_sur_2": 2,
+      "qualite_technique_sur_2": 2
+    },
+    "reference_asset_ids": ["158749bf-0e1c-4171-8b98-7118e8b020b2"],
+    "defects": ["Fichier local non encore déposé dans Drive ou GitHub ; note provisoire à confirmer par Opus."]
+  }
+]
