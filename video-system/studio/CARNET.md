@@ -15,3 +15,8 @@ Trois lignes par séance : fait, mesuré, à reprendre. La plus récente en bas.
 - **Fait** : `plan.py image.jpg avancee --duree 3 -o plan.mp4 --planche planche.jpg` ; `--force` (0,15) et `--centre` au choix. Le fond découvert derrière un objet est le reflet du fond voisin, perpendiculaire au bord : aucun modèle n'invente rien.
 - **Mesuré** : environ 30 s de calcul pour 3 s de plan ; `python3 video-system/studio/test_plan.py` : 5 points sur 5 (12 s). Dernière image regardée sur quatre photos (canne, borne, layon, canne vue d'en haut) : ni trou ni bord déchiré à taille réelle.
 - **À reprendre** : étape 4, dix mouvements ; `lu()` dans le nuanceur est le seul endroit à généraliser (translation, orbite), et le recul demandera une marge autour de la photo. Agrandi, il reste de fines traces sous le récepteur du layon ; à force 0,2, elles se voient davantage : étape 5.
+
+## 30 décembre 2026 (mercredi, à la demande du propriétaire) : étape 7 en avance, ElevenLabs ; Astra et Google Flow
+- **Fait** : `ANALYSE.md`, à la suite de Higgsfield, sur les pages officielles ; « Astra » séparé en deux produits (OpenAI, Topaz Labs) ; feuille de route : étapes 11 et 15 précisées.
+- **Mesuré** : prix, crédits et limites relevés ce jour ; aucun de ces outils n'a été essayé, rien n'a été dépensé.
+- **À reprendre** : étape 4, les dix mouvements. Usage commercial de Google Flow gratuit : non tranché, lire ses conditions avant toute publication.

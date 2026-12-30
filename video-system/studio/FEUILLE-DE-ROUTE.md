@@ -33,17 +33,17 @@ Voix : `docs/VOIX-LIBRE.md` (VoxCPM2, Qwen3-TTS, Chatterbox, prises réécoutée
   s'en servir par un mot.
 
 ## Semaine 2 : la voix (comme ElevenLabs)
-- [ ] 7. **Analyse d'ElevenLabs**, même méthode, à la suite de `studio/ANALYSE.md`.
+- [x] 7. **Analyse d'ElevenLabs**, même méthode, à la suite de `studio/ANALYSE.md`.
 - [ ] 8. **Le banc d'essai** : dix phrases de notre métier dites par chaque voix du catalogue ; mots justes (Whisper large-v3), débit, niveau, souffle, blancs. *Fini quand* `studio/voix-mesures.json` classe les voix, et qu'on peut relancer le banc sur une nouvelle.
 - [ ] 9. **Le dictionnaire de prononciation** : Géomètre Topo, MINDCAF, FCFA, m², nombres, articles de loi, villes. *Fini quand* les dix phrases difficiles passent sans une faute sur les deux voix les plus employées (E et F).
 - [ ] 10. **Le jeu** : pauses, mots appuyés, ton d'une phrase, écrits dans le script et traduits pour chaque moteur.
-- [ ] 11. **La meilleure de trois prises**, choisie par les mesures, puis le mastering : souffle, sifflantes, niveau à −16 LUFS, crête à −1,5 dB.
+- [ ] 11. **La meilleure de trois prises**, choisie par les mesures, puis le mastering : souffle, sifflantes, niveau à −16 LUFS, crête à −1,5 dB. Y joindre le nettoyage du vent et du bruit de ses rushes parlés.
 - [ ] 12. *(dimanche)* **L'écoute à l'aveugle** : le même texte par nos cinq meilleures voix, sans leur nom, envoyé au propriétaire. Sa préférée devient la voix par défaut.
 
 ## Semaine 3 : les plans générés
 - [ ] 13. **Wan 2.2 en série** : une liste d'images et de mouvements, le quota du jour tenu dans un fichier, reprise le lendemain sans rien perdre.
 - [ ] 14. **Le même personnage d'un plan à l'autre** : ressemblance mesurée entre l'image de départ et la dernière image ; un plan qui dérive est refusé.
-- [ ] 15. **La finition** : agrandissement et images intermédiaires, pour que 480 × 832 à 16 i/s tienne à côté de nos plans 1080 × 1920.
+- [ ] 15. **La finition** : agrandissement et images intermédiaires, pour que 480 × 832 à 16 i/s tienne à côté de nos plans 1080 × 1920. Essayer d’abord SeedVR2 3B (Apache 2.0), équivalent libre de Topaz Astra 2.
 - [ ] 16. **Les effets de coupe** : cinq raccords (balayage, zoom à travers, éclat de lumière, masque d'objet, arrêt net), commandés par un mot.
 - [ ] 17. **Essai en vraie grandeur** : une vidéo du calendrier en « Figé réel », images de GPT animées par le studio. Comparer sa durée regardée aux autres.
 - [ ] 18. *(dimanche)* **Un texte, un clip** : `studio/clip.py` prend cinq phrases, une image par phrase, un mouvement, une voix, et rend une vidéo finie avec sous-titres.
