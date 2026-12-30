@@ -5,6 +5,8 @@ Relié par Composio, vérifié le 24 décembre 2026 à sa demande (« Connecte-t
 
 Dernière lecture du Drive : **30 décembre 2026** (aucun nouveau dossier), 3 vidéos et 86 photos, rien de nouveau depuis le 24. Deux **albums Google Photos** reçus le 28 décembre : 56 fichiers, inventaire plus bas.
 
+**À quel film appartient chaque rush, et ce qui reste libre : `references/rushes.json`** (30 décembre 2026, un rush pour une seule vidéo ; vérifié par `moteur/test_rushes.py`). Les mentions « employé (0xx) » plus bas datent d'avant : c'est ce fichier qui compte.
+
 ## Lire et télécharger
 1. `COMPOSIO_MULTI_EXECUTE_TOOL`, `GOOGLEDRIVE_FIND_FILE` : `q` = `name = 'Geometre topo' and mimeType = 'application/vnd.google-apps.folder'`, puis `'<ID du dossier>' in parents and
    trashed = false` pour ses sous-dossiers (VIDEO1, VIDEO2, VIDEO3, photo drive 1, photo drive 2). `corpora: user`, `orderBy: createdTime desc`.

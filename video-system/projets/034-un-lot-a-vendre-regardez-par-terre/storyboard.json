@@ -41,7 +41,7 @@
     ],
     "centre": [
      0.5,
-     0.55
+     0.5
     ]
    }
   ],
@@ -67,12 +67,12 @@
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.13
+      1,
+      1.08
      ],
      "centre": [
       0.5,
-      0.55
+      0.5
      ]
     }
    ],
@@ -102,26 +102,25 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/brousse.mp4",
+     "fichier": "medias/vallee.mp4",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1.03
      ],
      "centre": [
       0.5,
       0.5
-     ],
-     "depart": 0.5
+     ]
     },
     {
      "fichier": "medias/sol.mp4",
      "debut": "@avant-0.1",
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1.03
      ],
      "centre": [
       0.5,
@@ -133,8 +132,8 @@
      "debut": "@par-0.4",
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1.03
      ],
      "centre": [
       0.5,
@@ -150,25 +149,25 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/planter2.jpg",
+     "fichier": "medias/borne.mp4",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.13
+      1,
+      1.03
      ],
      "centre": [
       0.5,
-      0.55
+      0.5
      ]
     },
     {
-     "fichier": "medias/site.mp4",
+     "fichier": "medias/passage.mp4",
      "debut": "@voies-0.4",
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1.03
      ],
      "centre": [
       0.5,
@@ -182,7 +181,8 @@
      "numero": 1,
      "texte": "Des bornes, des voies",
      "source": "Loi n° 2004/003, article 64",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
     }
    ]
   },
@@ -192,12 +192,12 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/verte.mp4",
+     "fichier": "medias/sol3.mp4",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1.03
      ],
      "centre": [
       0.5,
@@ -205,25 +205,12 @@
      ]
     },
     {
-     "fichier": "medias/chemin.mp4",
-     "debut": "@rue-0.2",
-     "fondu": 0,
-     "zoom": [
-      1.0,
-      1.04
-     ],
-     "centre": [
-      0.5,
-      0.5
-     ]
-    },
-    {
-     "fichier": "medias/troncs.mp4",
+     "fichier": "medias/bananiers.mp4",
      "debut": "@attendez-0.1",
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1.03
      ],
      "centre": [
       0.5,
@@ -239,12 +226,12 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/terrain.mp4",
+     "fichier": "medias/vue.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1.05
      ],
      "centre": [
       0.5,
@@ -252,16 +239,16 @@
      ]
     },
     {
-     "fichier": "medias/route.jpg",
-     "debut": "@cahier-0.2",
+     "fichier": "medias/vue.jpg",
+     "debut": "@décision-0.25",
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.13
+      1,
+      1
      ],
      "centre": [
       0.5,
-      0.55
+      0.5
      ]
     }
    ],
@@ -271,7 +258,28 @@
      "numero": 2,
      "texte": "Deux papiers",
      "source": "Décret n° 2008/0740, article 11",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "DÉCISION\nD'APPROBATION",
+     "x": 490,
+     "y": 770,
+     "echelle": 0.8,
+     "angle": -5,
+     "debut": "@décision-0.15",
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "CAHIER\nDES CHARGES",
+     "x": 580,
+     "y": 770,
+     "echelle": 0.8,
+     "angle": 4,
+     "debut": "@cahier-0.15",
+     "reste": true
     }
    ]
   },
@@ -282,25 +290,12 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/cendre.mp4",
+     "fichier": "medias/vue.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
-     ],
-     "centre": [
-      0.5,
-      0.5
-     ]
-    },
-    {
-     "fichier": "medias/batir.mp4",
-     "debut": "@actes-0.3",
-     "fondu": 0,
-     "zoom": [
-      1.0,
-      1.04
+      1,
+      1
      ],
      "centre": [
       0.5,
@@ -314,7 +309,31 @@
      "numero": "!",
      "texte": "Plus de quatre lots",
      "source": "Loi n° 2004/003, article 59",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "ACTE\nDE VENTE",
+     "x": 540,
+     "y": 770,
+     "echelle": 0.8,
+     "angle": -3,
+     "debut": 0.05,
+     "sceau": false,
+     "reste": true
+    },
+    {
+     "type": "tampon",
+     "texte": "NUL",
+     "x": 540,
+     "y": 860,
+     "taille": 150,
+     "couleur": "rouge",
+     "angle": -9,
+     "fond": "blanc",
+     "debut": "@nuls-0.05",
+     "reste": true
     }
    ]
   },
@@ -324,12 +343,39 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/borne.mp4",
+     "fichier": "medias/dome.mp4",
      "debut": 0,
      "fondu": 0,
      "zoom": [
+      1,
+      1.03
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "depart": 0.6
+    },
+    {
+     "fichier": "medias/bornefixe.jpg",
+     "debut": "@bornes-0.15",
+     "fondu": 0,
+     "zoom": [
       1.0,
-      1.04
+      1.1
+     ],
+     "centre": [
+      0.4,
+      0.45
+     ]
+    },
+    {
+     "fichier": "medias/vue.jpg",
+     "debut": "@superficie-0.2",
+     "fondu": 0,
+     "zoom": [
+      1,
+      1.03
      ],
      "centre": [
       0.5,
@@ -337,25 +383,12 @@
      ]
     },
     {
-     "fichier": "medias/carnet3.jpg",
-     "debut": "@superficie-0.2",
+     "fichier": "medias/passage.mp4",
+     "debut": "@accès-0.35",
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.13
-     ],
-     "centre": [
-      0.5,
-      0.55
-     ]
-    },
-    {
-     "fichier": "medias/piste.mp4",
-     "debut": "@accès-0.4",
-     "fondu": 0,
-     "zoom": [
-      1.0,
-      1.04
+      1,
+      1.03
      ],
      "centre": [
       0.5,
@@ -369,7 +402,40 @@
      "numero": 3,
      "texte": "Votre lot, mesuré",
      "source": "",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
+    },
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.0,
+       0.62
+      ],
+      [
+       0.55,
+       0.5
+      ],
+      [
+       1.02,
+       0.58
+      ],
+      [
+       0.98,
+       0.88
+      ],
+      [
+       0.0,
+       0.96
+      ]
+     ],
+     "ferme": true,
+     "remplir": 0.28,
+     "couleur": "accent",
+     "epaisseur": 9,
+     "duree": 0.7,
+     "debut": "@superficie-0.1",
+     "fin": "@accès-0.35"
     }
    ]
   },
@@ -379,31 +445,30 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/station.jpg",
+     "fichier": "medias/jaune.mp4",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.13
-     ],
-     "centre": [
-      0.5,
-      0.55
-     ]
-    },
-    {
-     "fichier": "medias/recepteurv.mp4",
-     "debut": "@vous+0.35",
-     "fondu": 0,
-     "zoom": [
-      1.0,
-      1.04
+      1,
+      1.03
      ],
      "centre": [
       0.5,
       0.5
+     ]
+    },
+    {
+     "fichier": "medias/bornefixe.jpg",
+     "debut": "@vous+0.35",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.08
      ],
-     "depart": 0.5
+     "centre": [
+      0.4,
+      0.45
+     ]
     }
    ],
    "elements": [
@@ -413,7 +478,8 @@
      "petit": "+237 697 813 446",
      "taille_petit": 88,
      "y": 480,
-     "debut": "@géomètre-0.05"
+     "debut": "@géomètre-0.05",
+     "reste": true
     }
    ]
   }

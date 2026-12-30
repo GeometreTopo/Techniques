@@ -126,7 +126,8 @@
      "halo": 0.3,
      "debut": -1.2,
      "duree": 1.3,
-     "depart": "@cinq-0.1"
+     "depart": "@cinq-0.1",
+     "reste": true
     },
     {
      "type": "regle_sol",
@@ -143,7 +144,8 @@
      "longueur": 5,
      "zero": 0.55,
      "debut": "@cinq-0.1",
-     "duree": 1.3
+     "duree": 1.3,
+     "reste": true
     },
     {
      "type": "accroche",
@@ -157,7 +159,8 @@
      "type": "source",
      "texte": "Source : GPS.gov, téléphones, à ciel ouvert (4,9 m)",
      "y": 1262,
-     "debut": "@mètres"
+     "debut": "@mètres",
+     "reste": true
     }
    ],
    "pause": 0.4,
@@ -253,7 +256,8 @@
      ],
      "halo": 1.4,
      "tremble": 0.9,
-     "debut": "@sous-0.1"
+     "debut": "@sous-0.1",
+     "reste": true
     }
    ],
    "pause": 0.3,
@@ -291,18 +295,17 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/seule.jpg",
+     "fichier": "medias/feuilles.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
       1.0,
-      1.0
+      1.05
      ],
      "centre": [
       0.5,
-      0.5
-     ],
-     "flou": 20
+      0.7
+     ]
     }
    ],
    "elements": [
@@ -328,7 +331,8 @@
      ],
      "couleur": "papier",
      "entree": "fixe",
-     "debut": 0.0
+     "debut": 0.0,
+     "reste": true
     },
     {
      "type": "papier",
@@ -353,7 +357,8 @@
      "couleur": "vert",
      "entree": "fixe",
      "debut": 0.0,
-     "bord": 0
+     "bord": 0,
+     "reste": true
     },
     {
      "type": "papier",
@@ -378,7 +383,8 @@
      "couleur": "nuit",
      "entree": "fixe",
      "debut": 0.0,
-     "bord": 8
+     "bord": 8,
+     "reste": true
     },
     {
      "type": "contour",
@@ -403,7 +409,8 @@
      "couleur": "blanc",
      "epaisseur": 4,
      "duree": 0.01,
-     "debut": -1
+     "debut": -1,
+     "reste": true
     },
     {
      "type": "contour",
@@ -420,7 +427,8 @@
      "couleur": "blanc",
      "epaisseur": 4,
      "duree": 0.01,
-     "debut": -1
+     "debut": -1,
+     "reste": true
     },
     {
      "type": "contour",
@@ -437,7 +445,8 @@
      "couleur": "blanc",
      "epaisseur": 4,
      "duree": 0.01,
-     "debut": -1
+     "debut": -1,
+     "reste": true
     },
     {
      "type": "contour",
@@ -464,7 +473,8 @@
      "couleur": "rouge",
      "epaisseur": 7,
      "duree": 0.6,
-     "debut": "@cinq-0.1"
+     "debut": "@cinq-0.1",
+     "reste": true
     },
     {
      "type": "limite",
@@ -482,7 +492,8 @@
      "epaisseur": 9,
      "bornes": 0.6,
      "debut": 0.0,
-     "duree": 0.5
+     "duree": 0.5,
+     "reste": true
     },
     {
      "type": "etiquette",
@@ -492,7 +503,8 @@
      "taille": 54,
      "style": "clair",
      "pointe": false,
-     "debut": "@vingt-0.1"
+     "debut": "@vingt-0.1",
+     "reste": true
     },
     {
      "type": "etiquette",
@@ -502,13 +514,15 @@
      "taille": 36,
      "style": "clair",
      "pointe": false,
-     "debut": 0.1
+     "debut": 0.1,
+     "reste": true
     },
     {
      "type": "source",
      "texte": "Exemple",
      "y": 1262,
-     "debut": 0.1
+     "debut": 0.1,
+     "reste": true
     },
     {
      "type": "etiquette",
@@ -518,7 +532,8 @@
      "taille": 42,
      "style": "rouge",
      "pointe": false,
-     "debut": "@cinq+0.3"
+     "debut": "@cinq+0.3",
+     "reste": true
     },
     {
      "type": "etiquette",
@@ -528,7 +543,8 @@
      "taille": 32,
      "style": "clair",
      "pointe": false,
-     "debut": 0.1
+     "debut": 0.1,
+     "reste": true
     },
     {
      "type": "etiquette",
@@ -538,7 +554,8 @@
      "taille": 84,
      "style": "rouge",
      "pointe": false,
-     "debut": "@cent-0.1"
+     "debut": "@cent-0.1",
+     "reste": true
     }
    ],
    "pause": 0.5
@@ -607,13 +624,15 @@
      "haut": "Le géomètre :",
      "bas": "quelques centimètres",
      "y": 470,
-     "debut": "@précis-0.1"
+     "debut": "@précis-0.1",
+     "reste": true
     },
     {
      "type": "source",
      "texte": "Source : GPS.gov, récepteurs professionnels, en temps réel",
      "y": 1262,
-     "debut": "@centimètres-0.2"
+     "debut": "@centimètres-0.2",
+     "reste": true
     }
    ],
    "pause": 0.3,
@@ -644,7 +663,7 @@
      ]
     },
     {
-     "fichier": "medias/seule.jpg",
+     "fichier": "medias/limite.jpg",
      "debut": "@pas-0.15",
      "fondu": 0,
      "zoom": [
@@ -652,8 +671,8 @@
       1.08
      ],
      "centre": [
-      0.5,
-      0.5
+      0.6,
+      0.4
      ]
     }
    ],
@@ -710,7 +729,8 @@
      "haut": "La limite,",
      "bas": "non",
      "y": 430,
-     "debut": "@pas-0.1"
+     "debut": "@pas-0.1",
+     "reste": true
     }
    ],
    "pause": 0.4
@@ -721,16 +741,29 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/trepied.mp4",
+     "fichier": "medias/mur.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
       1.0,
-      1.05
+      1.04
+     ],
+     "centre": [
+      0.6,
+      0.4
+     ]
+    },
+    {
+     "fichier": "medias/pointe.jpg",
+     "debut": "@faites-0.12",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.08
      ],
      "centre": [
       0.5,
-      0.5
+      0.6
      ]
     }
    ],
@@ -741,7 +774,8 @@
      "petit": "+237 697 813 446",
      "taille_petit": 88,
      "y": 480,
-     "debut": "@géomètre-0.05"
+     "debut": "@géomètre-0.05",
+     "reste": true
     }
    ]
   }

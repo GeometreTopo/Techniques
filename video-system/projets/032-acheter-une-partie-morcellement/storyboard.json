@@ -32,7 +32,7 @@
   "degrades": 0.35,
   "plans": [
    {
-    "fichier": "medias/terrain.mp4",
+    "fichier": "medias/lot.jpg",
     "debut": 0,
     "fondu": 0,
     "zoom": [
@@ -62,12 +62,12 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/terrain.mp4",
+     "fichier": "medias/vaste.mp4",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1.02
      ],
      "centre": [
       0.5,
@@ -75,12 +75,12 @@
      ]
     },
     {
-     "fichier": "medias/verte.mp4",
+     "fichier": "medias/lot.jpg",
      "debut": "@il-0.15",
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1.03
      ],
      "centre": [
       0.5,
@@ -96,6 +96,34 @@
      "y": 440,
      "debut": -1,
      "fin": 2.7
+    },
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.14,
+       0.675
+      ],
+      [
+       0.6,
+       0.65
+      ],
+      [
+       0.92,
+       0.9
+      ],
+      [
+       0.08,
+       0.935
+      ]
+     ],
+     "ferme": true,
+     "remplir": 0.28,
+     "couleur": "accent",
+     "epaisseur": 9,
+     "duree": 0.7,
+     "debut": "@morcellement-0.3",
+     "reste": true
     }
    ]
   },
@@ -105,12 +133,12 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/ruban.mp4",
+     "fichier": "medias/lot.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1.03,
+      1.06
      ],
      "centre": [
       0.5,
@@ -118,7 +146,57 @@
      ]
     }
    ],
-   "elements": []
+   "elements": [
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.14,
+       0.675
+      ],
+      [
+       0.6,
+       0.65
+      ],
+      [
+       0.92,
+       0.9
+      ],
+      [
+       0.08,
+       0.935
+      ]
+     ],
+     "ferme": true,
+     "remplir": 0.28,
+     "couleur": "accent",
+     "epaisseur": 9,
+     "duree": 0.01,
+     "debut": -1,
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "TITRE DU\nVENDEUR",
+     "x": 300,
+     "y": 640,
+     "echelle": 0.6,
+     "angle": -5,
+     "debut": "@titre-0.3",
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "VOTRE\nTITRE",
+     "x": 780,
+     "y": 640,
+     "echelle": 0.6,
+     "angle": 4,
+     "debut": "@reçoit-0.1",
+     "couleur": "vert",
+     "reste": true
+    }
+   ]
   },
   {
    "sous_titre": "On commence par *borner* le lot. Vendeur, acheteur et géomètre signent le procès-verbal.",
@@ -126,42 +204,29 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/planter.jpg",
+     "fichier": "medias/canne.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.13
+      1,
+      1.1
      ],
      "centre": [
-      0.5,
-      0.55
+      0.65,
+      0.75
      ]
     },
     {
-     "fichier": "medias/carnet.jpg",
+     "fichier": "medias/canne.jpg",
      "debut": "@vendeur-0.2",
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.13
+      1,
+      1
      ],
      "centre": [
       0.5,
-      0.55
-     ]
-    },
-    {
-     "fichier": "medias/prisme.jpg",
-     "debut": "@signent-0.2",
-     "fondu": 0,
-     "zoom": [
-      1.0,
-      1.13
-     ],
-     "centre": [
-      0.5,
-      0.55
+      0.5
      ]
     }
    ],
@@ -171,7 +236,19 @@
      "numero": 1,
      "texte": "Borner le lot",
      "source": "Décret n° 2016/1431, articles 3 et 4",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "PROCÈS-VERBAL\nDE BORNAGE",
+     "x": 540,
+     "y": 770,
+     "echelle": 0.8,
+     "angle": -3,
+     "debut": "@vendeur-0.1",
+     "signature": true,
+     "reste": true
     }
    ]
   },
@@ -181,42 +258,16 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/rover.mp4",
+     "fichier": "medias/champ.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1
      ],
      "centre": [
       0.5,
       0.5
-     ]
-    },
-    {
-     "fichier": "medias/maison2.mp4",
-     "debut": "@certificat-0.2",
-     "fondu": 0,
-     "zoom": [
-      1.0,
-      1.04
-     ],
-     "centre": [
-      0.5,
-      0.5
-     ]
-    },
-    {
-     "fichier": "medias/carnet2.jpg",
-     "debut": "@copie-0.3",
-     "fondu": 0,
-     "zoom": [
-      1.0,
-      1.13
-     ],
-     "centre": [
-      0.5,
-      0.55
      ]
     }
    ],
@@ -226,7 +277,49 @@
      "numero": 2,
      "texte": "Chez le notaire",
      "source": "Décret n° 2016/1431, article 6",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "LES PLANS",
+     "x": 500,
+     "y": 770,
+     "echelle": 0.8,
+     "angle": -6,
+     "debut": "@plans-0.2",
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "CERTIFICAT\nD'URBANISME",
+     "x": 560,
+     "y": 770,
+     "echelle": 0.8,
+     "angle": 3,
+     "debut": "@certificat-0.1",
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "CERTIFICAT\nDE PROPRIÉTÉ",
+     "x": 520,
+     "y": 770,
+     "echelle": 0.8,
+     "angle": -3,
+     "debut": "@certificat#2-0.1",
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "COPIE\nDU TITRE",
+     "x": 560,
+     "y": 770,
+     "echelle": 0.8,
+     "angle": 5,
+     "debut": "@copie-0.1",
+     "couleur": "vert",
+     "reste": true
     }
    ]
   },
@@ -236,18 +329,17 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/bornemur.mp4",
+     "fichier": "medias/champ.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1
      ],
      "centre": [
       0.5,
       0.5
-     ],
-     "depart": 1.2
+     ]
     }
    ],
    "elements": [
@@ -256,7 +348,31 @@
      "numero": "!",
      "texte": "L'acte notarié",
      "source": "Ordonnance n° 74-1, article 8",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "ACTE\nDE VENTE",
+     "x": 540,
+     "y": 770,
+     "echelle": 0.8,
+     "angle": -3,
+     "debut": 0.05,
+     "sceau": false,
+     "reste": true
+    },
+    {
+     "type": "tampon",
+     "texte": "NULLE",
+     "x": 540,
+     "y": 860,
+     "taille": 150,
+     "couleur": "rouge",
+     "angle": -9,
+     "fond": "blanc",
+     "debut": "@nulle-0.05",
+     "reste": true
     }
    ]
   },
@@ -266,25 +382,12 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/colline.mp4",
+     "fichier": "medias/lot.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
-     ],
-     "centre": [
-      0.5,
-      0.5
-     ]
-    },
-    {
-     "fichier": "medias/terrain2.mp4",
-     "debut": "@titre-0.2",
-     "fondu": 0,
-     "zoom": [
-      1.0,
-      1.04
+      1,
+      1
      ],
      "centre": [
       0.5,
@@ -298,7 +401,40 @@
      "numero": 3,
      "texte": "Votre titre, votre plan",
      "source": "Décret n° 76/165, article 26",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "PLAN",
+     "x": 760,
+     "y": 790,
+     "echelle": 0.62,
+     "angle": 5,
+     "debut": "@plan-0.15",
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "TITRE\nFONCIER",
+     "x": 340,
+     "y": 770,
+     "echelle": 0.7,
+     "angle": -4,
+     "debut": "@titre-0.2",
+     "couleur": "vert",
+     "reste": true
+    },
+    {
+     "type": "etiquette",
+     "texte": "à votre nom",
+     "x": 540,
+     "y": 1060,
+     "taille": 54,
+     "style": "vert",
+     "pointe": false,
+     "debut": "@votre-0.1",
+     "reste": true
     }
    ]
   },
@@ -309,25 +445,12 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/chemin.mp4",
+     "fichier": "medias/lots.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
-     ],
-     "centre": [
-      0.5,
-      0.5
-     ]
-    },
-    {
-     "fichier": "medias/site.mp4",
-     "debut": "@lotissement-0.4",
-     "fondu": 0,
-     "zoom": [
-      1.0,
-      1.04
+      1,
+      1.03
      ],
      "centre": [
       0.5,
@@ -341,7 +464,160 @@
      "numero": "!",
      "texte": "Plus de quatre lots",
      "source": "Loi n° 2004/003, article 59",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
+    },
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.06,
+       0.655
+      ],
+      [
+       0.224,
+       0.653
+      ],
+      [
+       0.208,
+       0.82
+      ],
+      [
+       0.03,
+       0.83
+      ]
+     ],
+     "ferme": true,
+     "remplir": 0.22,
+     "couleur": "accent",
+     "epaisseur": 9,
+     "duree": 0.7,
+     "debut": "@plus-0.05",
+     "reste": true
+    },
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.236,
+       0.653
+      ],
+      [
+       0.4,
+       0.651
+      ],
+      [
+       0.398,
+       0.82
+      ],
+      [
+       0.22,
+       0.83
+      ]
+     ],
+     "ferme": true,
+     "remplir": 0.22,
+     "couleur": "accent",
+     "epaisseur": 9,
+     "duree": 0.7,
+     "debut": "@plus+0.2",
+     "reste": true
+    },
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.412,
+       0.651
+      ],
+      [
+       0.576,
+       0.649
+      ],
+      [
+       0.588,
+       0.82
+      ],
+      [
+       0.41,
+       0.83
+      ]
+     ],
+     "ferme": true,
+     "remplir": 0.22,
+     "couleur": "accent",
+     "epaisseur": 9,
+     "duree": 0.7,
+     "debut": "@lots-0.05",
+     "reste": true
+    },
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.588,
+       0.649
+      ],
+      [
+       0.752,
+       0.647
+      ],
+      [
+       0.778,
+       0.82
+      ],
+      [
+       0.6,
+       0.83
+      ]
+     ],
+     "ferme": true,
+     "remplir": 0.22,
+     "couleur": "accent",
+     "epaisseur": 9,
+     "duree": 0.7,
+     "debut": "@lots+0.05",
+     "reste": true
+    },
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.764,
+       0.647
+      ],
+      [
+       0.928,
+       0.645
+      ],
+      [
+       0.968,
+       0.82
+      ],
+      [
+       0.79,
+       0.83
+      ]
+     ],
+     "ferme": true,
+     "remplir": 0.22,
+     "couleur": "accent",
+     "epaisseur": 9,
+     "duree": 0.7,
+     "debut": "@lots+0.2",
+     "reste": true
+    },
+    {
+     "type": "tampon",
+     "texte": "APPROUVÉ",
+     "x": 540,
+     "y": 900,
+     "taille": 120,
+     "couleur": "vert",
+     "angle": -9,
+     "fond": "blanc",
+     "debut": "@approuvé-0.05",
+     "reste": true
     }
    ]
   },
@@ -351,16 +627,16 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/recepteur.jpg",
+     "fichier": "medias/prisme.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.13
+      1,
+      1.08
      ],
      "centre": [
-      0.5,
-      0.55
+      0.4,
+      0.3
      ]
     },
     {
@@ -368,11 +644,11 @@
      "debut": "@géomètre-0.15",
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.13
+      1.05,
+      1.12
      ],
      "centre": [
-      0.6,
+      0.65,
       0.75
      ]
     }
@@ -384,7 +660,8 @@
      "petit": "+237 697 813 446",
      "taille_petit": 88,
      "y": 480,
-     "debut": "@géomètre-0.05"
+     "debut": "@géomètre-0.05",
+     "reste": true
     }
    ]
   }

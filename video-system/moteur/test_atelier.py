@@ -25,7 +25,7 @@ with tempfile.TemporaryDirectory() as t:
     assert defauts({"type": "idees", "nombre": 2}, t)[1] == ["2 idées"]                 # REPONSE.md n'est pas une idée
 soirs = {}
 for cle, x in demandes().items():                                                       # chaque demande du dépôt se lit, et chaque image est décrite en entier
-    assert x["statut"] in ("ouverte", "reçue", "à refaire") and x["pour"] and x["titre"] and (x.get("images") or x.get("nombre")), cle
+    assert x["statut"] in ("ouverte", "reçue", "à refaire", "en attente") and x["pour"] and x["titre"] and (x.get("images") or x.get("nombre")), cle
     assert sum(x.get("jours", {}).values()) in (0, x.get("nombre")), cle
     for i in x.get("images", []):
         assert all(i.get(k) for k in ("raconte", "camera", "cadre", "personnages", "lumiere", "mouvement")) and i["jour"] <= x["pour"], (cle, i["nom"])

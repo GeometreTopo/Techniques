@@ -144,14 +144,14 @@ Un homme de dos fait le tour du terrain ; dans un coin, le carnet trace le plan 
 - Moteur : élément `carnet`, plans animés (`docs/VIDEO-IA.md`), borne et récepteur posés par `projets/019-le-tour-du-terrain-en-foret/borne.py`
 
 ## 15. Figé réel
-*Modèle : première vidéo le 7 janvier*
+*Modèle : en attente : aucune vidéo pour l’instant*
 
 Une succession de photographies réalistes du géomètre, de ses instruments et de situations foncières camerounaises. Chaque plan est fixe ou animé avec retenue au montage ; l’identité du personnage et le matériel restent cohérents d’une scène à l’autre.
 
 - **Pourquoi le choisir** : Le spectateur reconnaît le métier dans un univers documentaire crédible, proche du terrain et des situations qu’il rencontre.
 - **Pour quels sujets** : Levés GNSS, bornage, implantation, lotissement, cadastre, immatriculation foncière, conseils et sensibilisation.
 - **À savoir** : Images générées avec ChatGPT ImageGen à partir de références validées. Garder le même géomètre : homme africain, casquette noire, polo gris clair, gilet jaune fluorescent à bandes réfléchissantes grises, jean bleu et chaussures de sécurité. Respecter le GNSS Hi-Target blanc/jaune/gris, la canne et le contrôleur. Ne pas présenter les images synthétiques comme des photos de chantiers réels.
-- Moteur : ChatGPT ImageGen pour les images ; mouvement par Wan 2.2 (docs/VIDEO-IA.md) ; montage par le fond `video` (moteur/reel.py). Commande des images : atelier/README.md.
+- Moteur : EN ATTENTE depuis le 30 décembre 2026 : le propriétaire refuse les images de Wan et de Klein et veut « un autre moyen ». Piste : les images de ChatGPT ImageGen, à lui montrer d'abord ; montage par le fond `video` (moteur/reel.py). Commande des images : atelier/README.md.
 
 ## 16. Filmé
 *Modèle : 029 à 034*

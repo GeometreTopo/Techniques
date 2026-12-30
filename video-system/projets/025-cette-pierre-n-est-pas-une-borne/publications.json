@@ -9,7 +9,8 @@
   "heure": "2027-01-27T03:00:00+01:00",
   "empreinte": "052820828bb4d2d1",
   "fichier": "sortie/025-cette-pierre-n-est-pas-une-borne/publication-meta.mp4",
-  "attente": "refusée par le propriétaire le 29 décembre 2026, remplacée ; garée chez Meta au 27 janvier 2027 (jamais publiée) : à supprimer avec son accord, sinon à repousser avant cette date"
+  "attente": "refusée par le propriétaire le 29 décembre 2026, remplacée ; garée chez Meta au 27 janvier 2027 (jamais publiée) : à supprimer avec son accord, sinon à repousser avant cette date",
+  "garee": true
  },
  {
   "date": "2026-12-29T00:01:27+01:00",

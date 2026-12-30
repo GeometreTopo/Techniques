@@ -19,7 +19,7 @@ Les images employées passent ensuite dans le dossier de la vidéo, et les perso
   Chaque image sera **animée** : personnages entiers ou franchement coupés, mains visibles et justes, même visage et même tenue d'une image à l'autre.
 - **`manifeste.json`** : une liste, un objet par fichier, avec `filename`, `source_tool`, `prompt`, `fidelite` (un nombre, 19 au moins), `sous_notes`, et au besoin `reference_asset_ids` et `defects` (défauts connus). Dimensions, durée et codec : le contrôle les mesure.
 - **`README.md`** : le numéro de la demande, les fichiers réellement présents, ceux qui passent par le Drive, les notes et ce qui reste à corriger.
-- **Rushes** : c'est le studio qui les fait, avec Wan 2.2, libre et gratuit : trois secondes de mouvement à partir de vos images, environ 45 plans par jour.
+- **Rushes** : aucun pour l'instant. Le propriétaire a refusé les plans de Wan 2.2 et les images de Klein (30 décembre 2026) ; le style « Figé réel » attend, et **vos images sont la piste pour le relancer** : elles lui seront montrées avant tout film.
   **Aucune vidéo de l'offre gratuite de HeyGen** : elle reste la propriété de HeyGen et n'a droit qu'à un usage personnel (conditions, section 3 c, lues le 28 décembre 2026). Elle permet aussi à HeyGen de réutiliser ce qu'on y dépose :
   ne plus y ranger nos images. Avec un outil dont la licence permet la publication par une entreprise : MP4 vertical, 5 à 10 secondes, un seul plan, sans texte ni musique.
 - **Pas de planche ni de variantes**, sauf demande. Une image approuvée ne change plus. Une image refusée revient dans la demande : `"statut": "à refaire"`, et dans `retours` la date, l'image, notre note, l'écart et la correction attendue. Ne refaire qu'elle.

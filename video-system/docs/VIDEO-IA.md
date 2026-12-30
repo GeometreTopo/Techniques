@@ -1,5 +1,7 @@
 # Vidéo générée par des modèles libres (alternative à Kling et Higgsfield)
 
+**30 décembre 2026, décision du propriétaire** : « Les image de wan et Klein sont inacceptables donc pour le moment inutilisable ». Plus aucun plan de Wan 2.2 dans un film. Un autre modèle se montre à lui d'abord, sur un seul plan, avant tout emploi.
+
 Demande du propriétaire (24 décembre 2026) : trouver sur GitHub une alternative à Kling et Higgsfield, comparer, installer la
 meilleure et l'essayer. Outil : `moteur/video_ia.py`.
 
