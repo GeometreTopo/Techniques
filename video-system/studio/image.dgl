@@ -1,0 +1,31 @@
+# version: 0.0.0
+# L'image clé (étape 13 b) : Ming-Image 0.2 dans stable-diffusion.cpp. Lancé par image.py, qui donne chaque valeur.
+# D'après l'exemple de Xylolabs/Ming-Image-0.2-Design-GGUF (licence MIT) : 11 étapes, flow shift 6.
+var {
+    dit_path = "Ming-Image-0.2-Design-Q6_K.gguf"
+    text_path = "Ming-Image-0.2-Design-TE-Q3_K_M.gguf"
+    tokenizer_path = "tokenizer.json"
+    vae_path = "ming_image_vae_bf16.safetensors"
+    output_path = "image.png"
+    prompt = "A small raw concrete boundary marker on red soil."
+    seed = 7
+    width = 576
+    height = 1024
+    steps = 11
+}
+
+fn main() {
+    model = load_dit(dit_path, family = "ming_image")
+    text = load_text_encoder(text_path, family = "ming_image", tokenizer = tokenizer_path)
+    vae = load_vae(vae_path, family = "ming_image")
+    base = tensor::zeros(latent_shape(vae, width = width, height = height))
+    condition = encode_prompt(text, prompt, width = width, height = height)
+    predict = predictor(model, condition)
+    sigmas = make_sigmas(predict, latent = base, steps = steps, scheduler = "discrete", flow_shift = 6)
+    rng = make_rng("cpu", seed = seed)
+    start = add_noise(predict, base, tensor::randn_like(base, rng = rng), sigma = sigmas[0])
+    latent = sample(start, sigmas, predict = predict, method = "euler", rng = rng)
+    image = vae_decode(vae, dit_to_vae_latents(vae, latent))
+    image::save(output_path, image)
+    return {image = image}
+}

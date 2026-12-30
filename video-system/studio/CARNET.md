@@ -26,4 +26,6 @@ Trois lignes par séance : fait, mesuré, à reprendre. La plus récente en bas.
 - **Mesuré** : notes d'Artificial Analysis relevées ce jour (45 modèles vidéo, 87 modèles d'images) ; prix et limites sur les pages officielles. Quota Hugging Face du jour épuisé : aucun essai en ligne.
 - **Essai** : Ming-Image 0.2 sur notre machine (stable-diffusion.cpp, `--mmap`, 6,9 Go de mémoire au plus), 576 × 1024, 11 étapes, 22 à 27 min par image. Même graine : phrase courte 5 sur 20, consigne tirée de `atelier/FIDELITE.md` 14 sur 20
   (`essais/13a-consigne.jpg`, note du studio, non aveugle). Défauts : borne deux fois trop haute, canne double, récepteur bombé, fausses lettres.
-- **À reprendre** : la consigne corrigée par le juge et l'agrandissement SeedVR2, en cours. `docs/IMAGES-IA.md` et `CLAUDE.md` disent encore que Muse n'a pas d'API : c'est faux depuis le 16 décembre (API officielle, payante).
+- **Refusé** : SeedVR2 3B sur notre machine, 20 min par image et il repeint la terre et le béton (`essais/15-seedvr2.jpg`) ; Real-ESRGAN et une version en ligne restent à comparer (étape 15).
+- **Outil** : `installer-image.sh`, `image.py`, `image.dgl`, `test_image.py` écrits ; installation complète et petit test lancés, pas encore vérifiés.
+- **À reprendre** : la consigne corrigée par le juge, en cours. `docs/IMAGES-IA.md` et `CLAUDE.md` disent encore que Muse n'a pas d'API : c'est faux depuis le 16 décembre (API officielle, payante).

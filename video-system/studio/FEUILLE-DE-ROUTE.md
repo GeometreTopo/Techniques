@@ -48,7 +48,7 @@ La chaîne complète et ses preuves : `ANALYSE.md`, « Notre système : six atel
   20 ou plus, et que sa durée est notée.
 - [ ] 13. **Wan 2.2 en série** : une liste d'images et de mouvements, le quota du jour tenu dans un fichier, reprise le lendemain sans rien perdre.
 - [ ] 14. **Le même personnage d'un plan à l'autre** : ressemblance mesurée entre l'image de départ et la dernière image ; un plan qui dérive est refusé. Avec **le juge** : une note sur 20 et une correction écrite à chaque essai, trois reprises au plus, la meilleure gardée.
-- [ ] 15. **La finition** : agrandissement et images intermédiaires, pour que 480 × 832 à 16 i/s tienne à côté de nos plans 1080 × 1920. Essayer d’abord SeedVR2 3B (Apache 2.0), équivalent libre de Topaz Astra 2.
+- [ ] 15. **La finition** : agrandissement et images intermédiaires, pour que 480 × 832 à 16 i/s tienne à côté de nos plans 1080 × 1920. SeedVR2 3B refusé sur notre machine le 30 décembre (20 min par image, repeint le réel : `essais/15-seedvr2.jpg`) : comparer Real-ESRGAN, déjà au dépôt, et une version en ligne ; jamais sur une photo réelle.
 - [ ] 16. **Les effets de coupe** : cinq raccords (balayage, zoom à travers, éclat de lumière, masque d'objet, arrêt net), commandés par un mot.
 - [ ] 17. **Essai en vraie grandeur** : une vidéo du calendrier en « Figé réel », images de GPT animées par le studio. Comparer sa durée regardée aux autres.
 - [ ] 18. *(dimanche)* **Un texte, un clip** : `studio/clip.py` prend cinq phrases, une image par phrase, un mouvement, une voix, et rend une vidéo finie avec sous-titres.

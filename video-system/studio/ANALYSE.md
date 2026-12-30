@@ -69,7 +69,7 @@ Les manques, du plus utile au moins utile : **1.** prononciation (9) ; **2.** je
 - **GPT-6.3 Astra** (OpenAI, page officielle du modèle) : il écrit du texte ; image et son **en entrée seulement**. Il peut appeler un outil d'images à part ; aucune vidéo en sortie. 8 $ et 40 $ le million de jetons. Il ne donne pas d'images ultra-réalistes lui-même.
 - **Astra 2** (Topaz Labs) : c'est lui, le rendu « ultra-réaliste ». Il ne crée pas la vidéo, il **agrandit et enrichit** une vidéo générée, jusqu'en 4K, en ajoutant matière et détails. 29 $ par mois pour 200 crédits ; à 10 images par crédit en 1080p (tarif de l'API),
   environ 67 s de vidéo à 30 i/s. Usage commercial permis sous 1 million de dollars de revenus. Il **invente** des détails : jamais sur une borne, un plan ou un écran d'appareil présentés comme réels.
-- **Équivalent libre à essayer** : SeedVR2 3B (ByteDance, Apache 2.0, fiche Hugging Face), démonstration gratuite déjà repérée dans `docs/VIDEO-IA.md`. Pas encore essayé : c'est l'étape 15.
+- **Équivalent libre** : SeedVR2 3B (ByteDance, Apache 2.0, fiche Hugging Face), démonstration gratuite déjà repérée dans `docs/VIDEO-IA.md`. Essayé chez nous le jour même et refusé (« Les deux essais », plus bas).
 
 **Google Flow** (`support.google.com/flow`, pages 16526234, 16352836, 16353544, 16353333) : le studio vidéo de Google, **ouvert au Cameroun**, sans connecteur ni API officiels : il s'emploie à la main.
 - **Gratuit : 50 crédits par jour**, soit environ 16 s d'Omni Flash 1.2 (3 crédits la seconde, 720p, plans de 3 à 10 s), ou cinq plans Veo 3.1 Lite de 8 s (10 crédits le plan). **Images, sans abonnement et sans crédit : 20 par jour avec Nano Banana 3, jusqu'à 400 avec Nano Banana 2.1** (page 16729550) ; jusqu'à 14 images de référence.
@@ -82,7 +82,7 @@ Les manques, du plus utile au moins utile : **1.** prononciation (9) ; **2.** je
 |---|---|---|
 | Plan réaliste depuis une photo de terrain | relief (`plan.py`, étape 3), rien d'inventé | |
 | Plan généré, en série | Wan 2.2 (Apache 2.0), étape 13 | Higgsfield, payant |
-| Netteté d'un plan généré | SeedVR2, étape 15 | Topaz Astra 2, payant |
+| Netteté d'un plan généré | à choisir, étape 15 | Topaz Astra 2, payant ; SeedVR2 chez nous, refusé |
 | Un plan difficile, de temps en temps | Google Flow, lancé par le propriétaire, si ses conditions le permettent | |
 | Voix publiable | VoxCPM2, Qwen3-TTS, étapes 8 à 12 | ElevenLabs gratuit, non commercial |
 
@@ -121,7 +121,7 @@ conditions (version États-Unis, la seule lue) interdisent un usage commercial :
 | 1. **Des données triées et décrites finement** : plans courts, défauts retirés, chaque action et chaque mouvement de caméra décrits | Seedance 1.0 (arXiv 2506.09113), Kling-Omni (2512.16776), Wan (2503.20314 : « billions of images and videos ») | **non** : hors de portée. On prend un modèle ouvert déjà entraîné |
 | 2. **Le goût humain** : des personnes choisissent la meilleure version, le modèle apprend | Seedance (trois juges : fidélité, mouvement, beauté), Kling | en partie : pas d'entraînement, mais **un juge qui refuse et choisit** |
 | 3. **La consigne réécrite** avant de générer, dans la langue du modèle | Kling (« significantly boosts »), Seedance, Wan, Ming | **oui, tout de suite** : c'est du texte |
-| 4. **Deux étages** : d'abord petit (480p), puis un second modèle ajoute les détails | Seedance (480p → 1080p), Kling | **oui** : Wan 480p, puis SeedVR2 |
+| 4. **Deux étages** : d'abord petit (480p), puis un second modèle ajoute les détails | Seedance (480p → 1080p), Kling | **oui** en principe : Wan 480p, puis un agrandisseur ; SeedVR2 refusé sur notre machine (essai ci-dessous) |
 | 5. **Des références** : visage, lieu, objet, mouvement montrés au lieu d'être décrits | Seedance 2.6 (50), Muse (30) | en partie : première et dernière images, retouche Qwen |
 | 6. **Réfléchir, regarder son résultat, corriger** | Muse Image (blog de Meta, 7 juillet 2026) : la note monte avec le temps de réflexion ; tirer plusieurs essais aide au début, puis plafonne | **oui** : c'est Claude qui regarde et corrige |
 | 7. Son et image créés ensemble | Seedance 1.5 et 2.0, Muse, MAGI-2 | non, sans besoin : voix off et bruitages posés au montage |
@@ -136,7 +136,13 @@ conditions (version États-Unis, la seule lue) interdisent un usage commercial :
 | 2. L'image clé | la fiche → une image nette ; même personnage par retouche | Ming-Image 0.2, Qwen-Image-Edit 2511 ; Nano Banana 3 à la main dans Flow | à brancher : 13 b |
 | 3. Le juge | regarde, note sur 20, dit quoi corriger ; trois reprises au plus | Claude, `atelier/FIDELITE.md` | à faire : 14 |
 | 4. Le mouvement | photo réelle → relief ; scène générée → Wan 2.2 ou LTX-2.5 | `plan.py` (fait), Wan en série | 4 à 6, 13 |
-| 5. La finition | 480p → 1080p, 30 images par seconde, grain | SeedVR2, `cinema.py` | 15 |
+| 5. La finition | 480p → 1080p, 30 images par seconde, grain | `cinema.py` ; agrandisseur à choisir | 15 |
 | 6. Le son et le montage | voix, bruitages, sous-titres | étapes 8 à 12, moteur | en cours |
 
 **Ce que nous n'aurons pas** : la qualité de Kling 4.5 ou de Seedance 2.6 sur une scène de foule, d'eau ou de visage qui parle. **Ce que nous aurons** : des plans de terrain vrais, animés sans rien inventer, et des scènes illustrées correctes, sans abonnement, publiables.
+
+## Les deux essais du 30 décembre, sur notre machine (4 processeurs, 15 Go, sans carte graphique)
+| Essai | Résultat | Décision |
+|---|---|---|
+| **Ming-Image 0.2** (`essais/13a-consigne.jpg`) : même graine, phrase courte puis consigne tirée de `atelier/FIDELITE.md` | 5 sur 20, puis **14 sur 20** (notes du studio, non aveugles) ; 22 à 27 min par image de 576 × 1024 ; 6,9 Go de mémoire au plus | **retenu** : la consigne compte plus que le modèle (13 a, 13 b) |
+| **SeedVR2 3B** allégé (`essais/15-seedvr2.jpg`) : deux images réduites à 480 × 832, agrandies deux fois, comparées à l'original | plus loin du vrai qu'un simple agrandissement (18 contre 27 dB sur la borne, 27 contre 41 sur l'image générée) ; repeint la terre et le béton, change les couleurs ; **20 min par image**, soit 18 h pour un plan de 3,4 s | **refusé chez nous**, et jamais sur une photo réelle ; la version complète, en ligne, reste à juger sur une scène générée |
