@@ -1,5 +1,7 @@
 # Images générées (Qwen-Image)
 
+**30 décembre 2026, décision du propriétaire** : les images de FLUX Klein sont « inacceptables […] pour le moment inutilisables », et le style « Figé réel » « peut attendre ». Pas de fausse photographie dans un film. Les dessins et les personnages de papier découpé restent permis.
+
 Demande du propriétaire (20 décembre 2026) : générer des images pour **garnir les montages** et mieux illustrer les
 **détails des scènes** (quand la voix parle d'argent, de bureau, de documents, de terrain…). À utiliser dans l'avenir,
 pour chaque vidéo qui en a besoin.

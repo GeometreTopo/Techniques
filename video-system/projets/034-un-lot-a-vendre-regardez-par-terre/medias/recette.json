@@ -1,5 +1,5 @@
 {
- "note": "Rushes et photos de terrain du propriétaire (albums envoyés le 28 décembre 2026 et Drive). Originaux non versionnés, aucun visage. Préparer : python3 -I moteur/medias.py preparer projets/034-un-lot-a-vendre-regardez-par-terre --sources DOSSIER",
+ "note": "Rushes et photos de terrain du propriétaire (albums envoyés le 28 décembre 2026 et Drive). Originaux non versionnés. Préparer : python3 -I moteur/medias.py preparer projets/034-un-lot-a-vendre-regardez-par-terre --sources DOSSIER Montage du 30 décembre 2026 : ces rushes ne servent qu'à cette vidéo (références : banque-images.md).",
  "etalonnage": "eq=contrast=1.05:saturation=1.10:gamma=1.02",
  "crf": 21,
  "son": [
@@ -8,26 +8,42 @@
   27.7
  ],
  "plans": {
-  "batir": {
-   "source": "album1-05.mp4",
-   "debut": 4.7,
-   "fin": 7.3,
-   "recadrage": [
-    300,
-    0,
-    608,
-    1080
-   ],
-   "glisse": [
-    1220,
-    0.3,
-    2.4
-   ]
+  "prairie": {
+   "source": "album2-01.jpg"
+  },
+  "vallee": {
+   "source": "album2-21.mp4",
+   "debut": 0.5,
+   "fin": 2.75
+  },
+  "sol": {
+   "source": "album2-21.mp4",
+   "debut": 9.4,
+   "fin": 11.8
+  },
+  "sol2": {
+   "source": "album2-21.mp4",
+   "debut": 19.8,
+   "fin": 22.0
+  },
+  "sol3": {
+   "source": "album2-21.mp4",
+   "debut": 14.6,
+   "fin": 17.2
+  },
+  "bananiers": {
+   "source": "album2-21.mp4",
+   "debut": 17.4,
+   "fin": 19.4
+  },
+  "vue": {
+   "source": "album2-21.mp4",
+   "instant": 13.75
   },
   "borne": {
    "source": "album2-02.mp4",
-   "debut": 4.3,
-   "fin": 6.9,
+   "debut": 4.2,
+   "fin": 7.0,
    "recadrage": [
     330,
     0,
@@ -40,161 +56,36 @@
     2.4
    ]
   },
-  "brousse": {
-   "source": "20260718_120101.mp4",
-   "debut": 0.0,
-   "fin": 2.45,
-   "recadrage": [
-    500,
-    0,
-    608,
-    1080
-   ]
-  },
-  "carnet3": {
-   "source": "album2-24.jpg"
-  },
-  "cendre": {
-   "source": "album1-02.mp4",
-   "debut": 9.9,
-   "fin": 13.6,
-   "recadrage": [
-    656,
-    0,
-    608,
-    1080
-   ],
-   "stabiliser": true
-  },
-  "chemin": {
-   "source": "album2-05.mp4",
-   "debut": 1.5,
-   "fin": 3.3,
-   "recadrage": [
-    1300,
-    0,
-    608,
-    1080
-   ],
-   "etalonnage": "eq=contrast=1.03:saturation=1.15:gamma=1.3"
-  },
-  "piste": {
-   "source": "album1-08.mp4",
-   "debut": 0.1,
-   "fin": 2.7,
-   "recadrage": [
-    760,
-    0,
-    608,
-    1080
-   ]
-  },
-  "planter2": {
-   "source": "album2-31.jpg"
-  },
-  "prairie": {
-   "source": "album2-01.jpg",
-   "gamma": 1.35
-  },
-  "recepteurv": {
-   "source": "album2-21.mp4",
-   "debut": 8.12,
-   "fin": 10.6
-  },
-  "route": {
-   "source": "20260719_125744.jpg",
-   "recadrage": [
-    480,
-    0,
-    1276,
-    2268
-   ],
-   "gamma": 1.25
-  },
-  "site": {
-   "source": "album1-22.mp4",
-   "debut": 3.4,
-   "fin": 5.05
-  },
-  "sol": {
-   "source": "album1-02.mp4",
+  "passage": {
+   "source": "album2-02.mp4",
    "debut": 0.2,
-   "fin": 4.6,
+   "fin": 2.9,
    "recadrage": [
-    656,
-    0,
-    608,
-    1080
-   ],
-   "stabiliser": true
-  },
-  "sol2": {
-   "source": "album1-02.mp4",
-   "debut": 5.0,
-   "fin": 9.4,
-   "recadrage": [
-    656,
-    0,
-    608,
-    1080
-   ],
-   "stabiliser": true
-  },
-  "station": {
-   "source": "20260311_103059.jpg",
-   "recadrage": [
-    260,
-    300,
-    2099,
-    3732
-   ],
-   "flouter": [
-    [
-     492,
-     350,
-     72,
-     98
-    ],
-    [
-     548,
-     488,
-     36,
-     24
-    ]
-   ]
-  },
-  "terrain": {
-   "source": "album1-04.mp4",
-   "debut": 1.9,
-   "fin": 4.5,
-   "recadrage": [
-    656,
+    860,
     0,
     608,
     1080
    ]
   },
-  "troncs": {
-   "source": "album1-05.mp4",
-   "debut": 1.6,
-   "fin": 4.6,
+  "bornefixe": {
+   "source": "album2-02.mp4",
+   "instant": 5.95,
    "recadrage": [
-    656,
+    431,
     0,
     608,
     1080
    ]
   },
-  "verte": {
-   "source": "album2-05.mp4",
-   "debut": 0.0,
-   "fin": 1.9,
-   "recadrage": [
-    620,
-    0,
-    608,
-    1080
-   ]
+  "dome": {
+   "source": "album2-21.mp4",
+   "debut": 2.4,
+   "fin": 4.7
+  },
+  "jaune": {
+   "source": "album2-21.mp4",
+   "debut": 22.3,
+   "fin": 25.2
   }
  }
 }

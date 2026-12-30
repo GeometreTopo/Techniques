@@ -91,15 +91,21 @@ est la plus naturelle ; avec `fondu`, la scène suivante joue déjà pendant le 
 une photo ou un arrêt sur image (`gel`), pas sur une vidéo qui bouge.
 
 ### Vidéo « Filmé » (vidéos 029 à 034, 29 décembre 2026)
+**Un rush, une vidéo** (sa correction du 30 décembre : « je n'apprécie pas vraiment qu'il les même rushes partout, tu peux soit utiliser 3 à 4 même environnement pour une vidéo, mais pas 9 »). Avant d'écrire une ligne de montage :
+1. choisir **deux à quatre lieux** dans « libres » (`references/rushes.json`), les passer dans « films », relancer `python3 moteur/test_rushes.py` ; un lieu entier appartient à un seul film ; plus rien de libre qui dise le message : le film se fait dans un autre style ;
+2. pour chaque phrase, l'image qui la **montre** : « un client nous appelle », un téléphone à la main ; « la limite », un mur ; « ce que vous avez fait », le bâtiment. Rien ne la montre ? Un papier (`document`), une étiquette ou un tracé au sol (`contour`) posé sur le lieu, jamais une image quelconque ;
+3. **aucun flou**, ni sur un visage ni derrière un papier : « soit tu utilises les rush tel quel soit tu ne les utilise pas ». Les papiers se lisent très bien sur l'image nette ;
+4. `"reste": true` sur ce qui doit tenir jusqu'à la coupe (sinon l'élément s'efface 0,3 s avant).
+
 Ses rushes **portent un message**, ils ne se suffisent pas. Les six premières (023 à 028 : une image, une question, une petite musique) lui ont déplu : « Je n'aime pas la façon avec laquelle vous avez utilisé les rushes […] avoir des messages
 pertinents comme l'immatriculation directe et indirecte, le morcellement et toutes les autres approches […] je vous donne un message spécifique, je vous raconte une journée ». Donc deux familles :
 - **le sujet expliqué** : une voie du titre foncier, un geste du métier, en 30 à 40 s ; étapes numérotées, chacune avec son article (`point`) ;
 - **la journée racontée** : ce qu'il nous a dit, avec ses mots, et ce que l'on en apprend. Rien d'inventé : on ne raconte que ce qu'il a raconté.
 
 Chaque phrase se dit **sur l'image qui la montre** (« on cherche les bornes » : un homme penché, sa canne au sol), deux plans par phrase, voix E, ses images seulement, texte de la vidéo 020 (qu'il a validée). La voix est créée par IA : étiquette
-« contenu IA » partout. Modèle : `projets/030-titre-foncier-voie-directe/`.
+« contenu IA » partout. Modèles : `projets/029-il-voulait-juste-un-leve/` (une journée), `projets/030-titre-foncier-voie-directe/` (une voie du titre foncier).
 ```bash
-python3 -I moteur/medias.py preparer projets/<p> --sources DOSSIER    # recette.json ; `glisse` : le cadre se déplace ; `flouter` : un visage reconnaissable ; `gamma` : photo sombre
+python3 -I moteur/medias.py preparer projets/<p> --sources DOSSIER    # recette.json ; `glisse` : le cadre se déplace ; `gamma` : photo sombre
 python3 -I moteur/medias.py son projets/<p> --sources DOSSIER         # « son » : [rush, début, fin], un passage sans aucune parole -> audio/terrain.mp3
 .venv-voix/bin/python moteur/voix_libre.py projets/<p> --modele voxcpm-femme ; puis voix.py aligner, comme d'habitude
 python3 moteur/musique_terrain.py projets/<p> chrono && ~/lemo-opuscar/.venv/bin/python moteur/musique_terrain.py projets/<p>      # musique sous la voix, deux notes à chaque étape

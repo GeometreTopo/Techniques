@@ -1,5 +1,5 @@
 {
- "note": "Rushes et photos de terrain du propriétaire (album du 28 décembre 2026 et Drive). Originaux non versionnés, aucun visage, plaque de la voiture hors cadre, écran du carnet hors cadre. Préparer : python3 -I moteur/medias.py preparer projets/037-votre-telephone-se-trompe --sources DOSSIER",
+ "note": "Rushes et photos de terrain du propriétaire (album du 28 décembre 2026 et Drive). Originaux non versionnés, aucun visage, plaque de la voiture hors cadre, écran du carnet hors cadre. Préparer : python3 -I moteur/medias.py preparer projets/037-votre-telephone-se-trompe --sources DOSSIER Montage du 30 décembre 2026 : quatre lieux, aucun flou ; ces rushes ne servent qu'à cette vidéo (références : banque-images.md).",
  "etalonnage": "eq=contrast=1.05:saturation=1.10:gamma=1.02",
  "crf": 21,
  "son": [
@@ -75,20 +75,23 @@
    ],
    "gamma": 1.12
   },
-  "seule": {
-   "source": "album2-02.mp4",
-   "instant": 5.95,
+  "feuilles": {
+   "source": "20260313_110943.jpg",
    "recadrage": [
-    431,
     0,
-    608,
-    1080
+    1500,
+    1424,
+    2532
    ]
   },
-  "trepied": {
-   "source": "20261023_135652.mp4",
-   "debut": 0.2,
-   "fin": 3.2
+  "limite": {
+   "source": "20260313_110943.jpg",
+   "recadrage": [
+    1180,
+    560,
+    1844,
+    3278
+   ]
   }
  }
 }

@@ -6,9 +6,10 @@
   "etat": "SCHEDULED",
   "video_id": "1150360607899670",
   "lien": "https://www.facebook.com/reel/1150360607899670/",
-  "heure": "2027-01-09T12:30:00+01:00",
+  "heure": "2027-01-27T01:00:00+01:00",
   "empreinte": "df2e43a6bc8881de",
-  "fichier": "sortie/037-votre-telephone-se-trompe/publication-meta.mp4"
+  "fichier": "sortie/037-votre-telephone-se-trompe/publication-meta.mp4",
+  "garee": true
  },
  {
   "date": "2026-12-30T03:23:07+01:00",
@@ -23,5 +24,16 @@
   "etat": "BROUILLON_BUFFER",
   "buffer": "6b346afc929979eff78f7352",
   "heure": "2027-01-09T21:00:00+01:00"
+ },
+ {
+  "date": "2026-12-30T16:14:24+01:00",
+  "reseau": "facebook",
+  "type": "reel",
+  "etat": "SCHEDULED",
+  "video_id": "1063911129300931",
+  "lien": "https://www.facebook.com/reel/1063911129300931/",
+  "heure": "2027-01-09T12:30:00+01:00",
+  "empreinte": "1e006d95a719ef8c",
+  "fichier": "sortie/037-votre-telephone-se-trompe/publication-meta.mp4"
  }
 ]

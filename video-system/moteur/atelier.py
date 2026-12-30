@@ -51,7 +51,7 @@ def programme():
     """Le tableau de PROGRAMME.md : soir par soir, ce que chaque demande encore ouverte attend."""
     jours = {}
     for cle, d in demandes().items():
-        if d["statut"] == "reçue": continue
+        if d["statut"] in ("reçue", "en attente"): continue
         for i in d.get("images", []): jours.setdefault(i["jour"], {}).setdefault(cle, []).append(f"`{i['nom']}`")
         for j, n in d.get("jours", {}).items(): jours.setdefault(j, {})[cle] = [f"{n} idées"]
     if not jours: return "Rien d'ouvert.\n"

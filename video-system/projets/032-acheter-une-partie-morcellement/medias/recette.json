@@ -1,5 +1,5 @@
 {
- "note": "Rushes et photos de terrain du propriétaire (albums envoyés le 28 décembre 2026 et Drive). Originaux non versionnés, aucun visage. Préparer : python3 -I moteur/medias.py preparer projets/032-acheter-une-partie-morcellement --sources DOSSIER",
+ "note": "Rushes et photos de terrain du propriétaire (albums envoyés le 28 décembre 2026 et Drive). Originaux non versionnés. Préparer : python3 -I moteur/medias.py preparer projets/032-acheter-une-partie-morcellement --sources DOSSIER Montage du 30 décembre 2026 : ces rushes ne servent qu'à cette vidéo (références : banque-images.md).",
  "etalonnage": "eq=contrast=1.05:saturation=1.10:gamma=1.02",
  "crf": 21,
  "son": [
@@ -8,104 +8,10 @@
   27.7
  ],
  "plans": {
-  "bornemur": {
-   "source": "album2-02.mp4",
-   "debut": 1.45,
-   "fin": 6.9,
-   "recadrage": [
-    1190,
-    0,
-    608,
-    1080
-   ],
-   "glisse": [
-    450,
-    1.7,
-    2.8
-   ]
-  },
-  "canne": {
-   "source": "album2-13.jpg"
-  },
-  "carnet": {
-   "source": "album2-27.jpg"
-  },
-  "carnet2": {
-   "source": "album2-26.jpg"
-  },
-  "chemin": {
+  "vaste": {
    "source": "album2-05.mp4",
-   "debut": 1.5,
-   "fin": 3.3,
-   "recadrage": [
-    1300,
-    0,
-    608,
-    1080
-   ],
-   "etalonnage": "eq=contrast=1.03:saturation=1.15:gamma=1.3"
-  },
-  "colline": {
-   "source": "album1-12.mp4",
-   "debut": 0.05,
-   "fin": 1.35,
-   "recadrage": [
-    560,
-    0,
-    608,
-    1080
-   ],
-   "vitesse": 0.6,
-   "etalonnage": "eq=contrast=1.03:saturation=1.12:gamma=1.12"
-  },
-  "maison2": {
-   "source": "album2-18.mp4",
-   "debut": 4.75,
-   "fin": 6.0,
-   "etalonnage": "eq=contrast=1.04:saturation=1.12:gamma=1.15"
-  },
-  "planter": {
-   "source": "album2-30.jpg"
-  },
-  "prisme": {
-   "source": "album2-34.jpg",
-   "recadrage": [
-    170,
-    250,
-    2000,
-    3556
-   ]
-  },
-  "recepteur": {
-   "source": "album2-21.mp4",
-   "instant": 8.12
-  },
-  "rover": {
-   "source": "20261023_135652.mp4",
    "debut": 0.2,
-   "fin": 4.4
-  },
-  "ruban": {
-   "source": "album1-05.mp4",
-   "debut": 0.42,
-   "fin": 1.25,
-   "recadrage": [
-    626,
-    0,
-    608,
-    1080
-   ],
-   "vitesse": 0.38
-  },
-  "site": {
-   "source": "album1-22.mp4",
-   "debut": 3.4,
-   "fin": 5.05
-  },
-  "terrain": {
-   "source": "album1-04.mp4",
-   "debut": 1.9,
-   "fin": 4.5,
+   "fin": 3.3,
    "recadrage": [
     656,
     0,
@@ -113,32 +19,38 @@
     1080
    ]
   },
-  "terrain2": {
-   "source": "album1-04.mp4",
-   "debut": 6.7,
-   "fin": 8.7,
+  "lot": {
+   "source": "album2-08.jpg",
    "recadrage": [
-    330,
+    1330,
     0,
-    608,
-    1080
-   ],
-   "glisse": [
-    620,
-    0.2,
-    1.9
+    1276,
+    2268
    ]
   },
-  "verte": {
-   "source": "album2-05.mp4",
-   "debut": 0.0,
-   "fin": 1.9,
+  "lots": {
+   "source": "album2-07.jpg",
    "recadrage": [
-    620,
+    1150,
     0,
-    608,
-    1080
+    1276,
+    2268
    ]
+  },
+  "champ": {
+   "source": "album2-09.jpg",
+   "recadrage": [
+    2300,
+    0,
+    1276,
+    2268
+   ]
+  },
+  "canne": {
+   "source": "album2-13.jpg"
+  },
+  "prisme": {
+   "source": "album2-34.jpg"
   }
  }
 }

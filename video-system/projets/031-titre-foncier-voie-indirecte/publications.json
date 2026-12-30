@@ -20,8 +20,20 @@
   "etat": "SCHEDULED",
   "video_id": "4735368106742152",
   "lien": "https://www.facebook.com/reel/4735368106742152/",
-  "heure": "2027-01-18T21:00:00+01:00",
+  "heure": "2027-01-27T01:00:00+01:00",
   "empreinte": "7c229faf0079e468",
+  "fichier": "sortie/031-titre-foncier-voie-indirecte/publication-meta.mp4",
+  "garee": true
+ },
+ {
+  "date": "2026-12-30T16:06:31+01:00",
+  "reseau": "facebook",
+  "type": "reel",
+  "etat": "SCHEDULED",
+  "video_id": "1712821196965037",
+  "lien": "https://www.facebook.com/reel/1712821196965037/",
+  "heure": "2027-01-18T21:00:00+01:00",
+  "empreinte": "6c91e413fc0609df",
   "fichier": "sortie/031-titre-foncier-voie-indirecte/publication-meta.mp4"
  }
 ]

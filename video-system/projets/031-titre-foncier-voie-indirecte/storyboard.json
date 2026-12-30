@@ -32,7 +32,7 @@
   "degrades": 0.35,
   "plans": [
    {
-    "fichier": "medias/fleurs.mp4",
+    "fichier": "medias/brousse.mp4",
     "debut": 0,
     "fondu": 0,
     "zoom": [
@@ -67,8 +67,8 @@
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1.03
      ],
      "centre": [
       0.5,
@@ -76,16 +76,16 @@
      ]
     },
     {
-     "fichier": "medias/herbes.jpg",
+     "fichier": "medias/brousse.mp4",
      "debut": "@personne-0.1",
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.13
+      1,
+      1.03
      ],
      "centre": [
       0.5,
-      0.55
+      0.5
      ]
     }
    ],
@@ -116,34 +116,46 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/champ.mp4",
+     "fichier": "medias/feuilles.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1.12
      ],
      "centre": [
       0.5,
-      0.5
-     ],
-     "depart": 0.9
+      0.6
+     ]
     },
     {
-     "fichier": "medias/mur.mp4",
-     "debut": "@voie-0.2",
+     "fichier": "medias/canne.jpg",
+     "debut": "@voie-0.15",
      "fondu": 0,
      "zoom": [
-      1.0,
+      1,
       1.04
      ],
      "centre": [
-      0.5,
+      0.3,
       0.5
      ]
     }
    ],
-   "elements": []
+   "elements": [
+    {
+     "type": "tampon",
+     "texte": "FERMÉE",
+     "x": 540,
+     "y": 760,
+     "taille": 140,
+     "couleur": "rouge",
+     "angle": -9,
+     "fond": "blanc",
+     "debut": "@fermée-0.05",
+     "reste": true
+    }
+   ]
   },
   {
    "sous_titre": "Il reste la voie indirecte : la *concession*.",
@@ -151,16 +163,16 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/prairie.jpg",
+     "fichier": "medias/fleurs2.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.13
+      1,
+      1.08
      ],
      "centre": [
-      0.5,
-      0.55
+      0.6,
+      0.45
      ]
     }
    ],
@@ -172,42 +184,29 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/plaine.jpg",
+     "fichier": "medias/canne.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.13
+      1,
+      1.05
      ],
      "centre": [
-      0.5,
-      0.55
+      0.25,
+      0.5
      ]
     },
     {
-     "fichier": "medias/carnet3.jpg",
-     "debut": "@croquis-0.2",
+     "fichier": "medias/canne.jpg",
+     "debut": "@croquis-0.25",
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.13
+      1,
+      1
      ],
      "centre": [
       0.5,
-      0.55
-     ]
-    },
-    {
-     "fichier": "medias/toit.jpg",
-     "debut": "@programme-0.2",
-     "fondu": 0,
-     "zoom": [
-      1.0,
-      1.13
-     ],
-     "centre": [
-      0.5,
-      0.55
+      0.5
      ]
     }
    ],
@@ -217,7 +216,28 @@
      "numero": 1,
      "texte": "Concession provisoire",
      "source": "Décret n° 76/166, article 5",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "CROQUIS\nDU TERRAIN",
+     "x": 490,
+     "y": 770,
+     "echelle": 0.8,
+     "angle": -5,
+     "debut": "@croquis-0.15",
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "PROGRAMME DE\nMISE EN VALEUR",
+     "x": 580,
+     "y": 770,
+     "echelle": 0.8,
+     "angle": 4,
+     "debut": "@programme-0.15",
+     "reste": true
     }
    ]
   },
@@ -228,29 +248,16 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/site2.mp4",
+     "fichier": "medias/chantier.mp4",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1.03
      ],
      "centre": [
       0.5,
       0.5
-     ]
-    },
-    {
-     "fichier": "medias/terre.jpg",
-     "debut": "@réaliser-0.2",
-     "fondu": 0,
-     "zoom": [
-      1.0,
-      1.13
-     ],
-     "centre": [
-      0.5,
-      0.55
      ]
     }
    ],
@@ -260,7 +267,8 @@
      "numero": 2,
      "texte": "Cinq ans maximum",
      "source": "Décret n° 76/166, article 3 ; prolongation exceptionnelle",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
     }
    ]
   },
@@ -270,29 +278,16 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/bottes.mp4",
+     "fichier": "medias/constat.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1.14
      ],
      "centre": [
-      0.5,
-      0.5
-     ]
-    },
-    {
-     "fichier": "medias/roverpied.mp4",
-     "debut": "@constater-0.2",
-     "fondu": 0,
-     "zoom": [
-      1.0,
-      1.04
-     ],
-     "centre": [
-      0.5,
-      0.5
+      0.7,
+      0.25
      ]
     }
    ],
@@ -302,7 +297,8 @@
      "numero": 3,
      "texte": "Le constat",
      "source": "Décret n° 76/166, article 9",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
     }
    ]
   },
@@ -312,25 +308,25 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/colline.mp4",
+     "fichier": "medias/immeuble.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1.1
      ],
      "centre": [
-      0.5,
-      0.5
+      0.6,
+      0.35
      ]
     },
     {
-     "fichier": "medias/maison.mp4",
-     "debut": "@définitive-0.2",
+     "fichier": "medias/immeuble.jpg",
+     "debut": "@titre-0.3",
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1
      ],
      "centre": [
       0.5,
@@ -344,7 +340,19 @@
      "numero": 4,
      "texte": "Définitive, puis titre",
      "source": "Décrets n° 76/166, art. 10 et 76/165, art. 3",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "TITRE\nFONCIER",
+     "x": 540,
+     "y": 770,
+     "echelle": 0.8,
+     "angle": -3,
+     "debut": "@titre-0.15",
+     "couleur": "vert",
+     "reste": true
     }
    ]
   },
@@ -354,29 +362,16 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/cendre.mp4",
+     "fichier": "medias/feuilles.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
       1.0,
-      1.04
+      1.35
      ],
      "centre": [
-      0.5,
-      0.5
-     ]
-    },
-    {
-     "fichier": "medias/brousse.mp4",
-     "debut": "@terrain-0.3",
-     "fondu": 0,
-     "zoom": [
-      1.0,
-      1.04
-     ],
-     "centre": [
-      0.5,
-      0.5
+      0.45,
+      0.7
      ]
     }
    ],
@@ -386,7 +381,8 @@
      "numero": "!",
      "texte": "Sinon, la déchéance",
      "source": "Décret n° 76/166, article 9",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
     }
    ]
   },
@@ -396,28 +392,28 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/gnss.mp4",
+     "fichier": "medias/recepteur.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1.06
      ],
      "centre": [
       0.5,
-      0.5
+      0.7
      ]
     },
     {
-     "fichier": "medias/visite.jpg",
+     "fichier": "medias/canne.jpg",
      "debut": "@géomètre-0.15",
      "fondu": 0,
      "zoom": [
       1.0,
-      1.13
+      1.1
      ],
      "centre": [
-      0.62,
+      0.25,
       0.5
      ]
     }
@@ -429,7 +425,8 @@
      "petit": "+237 697 813 446",
      "taille_petit": 88,
      "y": 480,
-     "debut": "@géomètre-0.05"
+     "debut": "@géomètre-0.05",
+     "reste": true
     }
    ]
   }

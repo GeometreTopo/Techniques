@@ -391,15 +391,39 @@ def heure_sortie(texte, sur_facebook):
     return quand
 
 
+def heure_meta(video_id, quand):
+    """Change l'heure d'une vidéo programmée chez Meta, puis la relit."""
+    graph("POST", video_id, data={"scheduled_publish_time": str(int(quand.timestamp()))})
+    v = graph("GET", video_id, params={"fields": "scheduled_publish_time,published"}); lu = v.get("scheduled_publish_time")
+    if v.get("published") or not lu or datetime.datetime.strptime(lu, "%Y-%m-%dT%H:%M:%S%z") != quand: raise ErreurMeta(f"heure inchangée chez Meta : {lu}")
+
+
 def deplacer(projet, quand):
     """Change l'heure d'une vidéo déjà programmée sur Facebook, relue chez Meta avant d'être notée."""
     f, j = journal(projet); e = next((e for e in reversed(j) if e["reseau"] == "facebook" and e["etat"] == "SCHEDULED"), None)
     if not e: raise ErreurMeta("aucune vidéo programmée sur Facebook pour ce projet")
-    graph("POST", e["video_id"], data={"scheduled_publish_time": str(int(quand.timestamp()))})
-    v = graph("GET", e["video_id"], params={"fields": "scheduled_publish_time,published"}); lu = v.get("scheduled_publish_time")
-    if v.get("published") or not lu or datetime.datetime.strptime(lu, "%Y-%m-%dT%H:%M:%S%z") != quand: raise ErreurMeta(f"heure inchangée chez Meta : {lu}")
+    heure_meta(e["video_id"], quand)
     e["heure"] = quand.isoformat(); json.dump(j, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"facebook : {os.path.basename(projet)} sortira le {quand:%d/%m/%Y à %H h %M}")
+
+
+def garer(projet=None):
+    """Ancienne version remplacée : un reel programmé ne redevient pas un brouillon chez Meta et ne se supprime qu'avec l'accord du propriétaire. On
+    l'éloigne donc de 28 jours, la nuit. Sans projet : éloigne de nouveau celles dont la date approche (moins de 12 jours)."""
+    maintenant = datetime.datetime.now(FUSEAU); loin = (maintenant + datetime.timedelta(days=28)).replace(hour=1, minute=0, second=0, microsecond=0)
+    dossiers = [projet] if projet else sorted(os.path.dirname(f) for f in glob.glob(os.path.join(RACINE, "projets", "*", "publications.json")))
+    n = 0
+    for d in dossiers:
+        f, j = journal(d); programmees = [e for e in j if e["reseau"] == "facebook" and e["etat"] == "SCHEDULED"]
+        cibles = [e for e in programmees if not e.get("garee")][-1:] if projet else \
+                 [e for e in programmees if e.get("garee") and datetime.datetime.fromisoformat(e["heure"]) - maintenant < datetime.timedelta(days=12)]
+        if projet and not cibles: raise ErreurMeta("aucune vidéo programmée sur Facebook pour ce projet")
+        for e in cibles:
+            quand = loin + datetime.timedelta(minutes=10 * n); n += 1
+            heure_meta(e["video_id"], quand)
+            e.update(heure=quand.isoformat(), garee=True); json.dump(j, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            print(f"facebook : {os.path.basename(d)} garée au {quand:%d/%m/%Y à %H h %M}, jamais publiée")
+    if not n: print("facebook : aucune ancienne version à éloigner")
 
 
 def empreinte(fichier, texte):
@@ -440,6 +464,7 @@ def main():
     ap.add_argument("--essai", action="store_true", help="Facebook en brouillon, Instagram envoyé sans publication")
     ap.add_argument("--quand", help="« AAAA-MM-JJ HH:MM », heure du Cameroun")
     ap.add_argument("--deplacer", action="store_true", help="Facebook : changer l'heure d'une vidéo déjà programmée (avec --quand)")
+    ap.add_argument("--garer", action="store_true", help="Facebook : éloigner une version remplacée (avec un projet), ou toutes celles dont la date approche (sans projet)")
     ap.add_argument("--conteneur", help="publier sur Instagram une vidéo déjà envoyée (id du conteneur)")
     ap.add_argument("--reseaux", default="facebook,instagram")
     ap.add_argument("--video", help="vidéo source (défaut : sortie/<projet>/video.mp4, la pleine qualité)")
@@ -460,6 +485,9 @@ def main():
             if lien: noter(p, {"reseau": "instagram", "etat": "DEJA_SUR_LE_COMPTE", "lien": lien})
             else: echec |= bool(subprocess.run([sys.executable, __file__, p, "--reseaux", "instagram"]).returncode)
         sys.exit(echec)
+    if a.garer:
+        try: return garer(a.projet and os.path.abspath(a.projet))
+        except ErreurMeta as e: sys.exit(f"publication arrêtée : {e}")
     if not a.projet: ap.error("indiquer un projet, ou --rattrapage")
     projet = os.path.abspath(a.projet); reseaux = {r.strip() for r in a.reseaux.split(",") if r.strip()}
     nom = os.path.basename(projet.rstrip("/"))

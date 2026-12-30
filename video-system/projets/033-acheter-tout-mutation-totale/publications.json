@@ -6,9 +6,10 @@
   "etat": "SCHEDULED",
   "video_id": "1220143894270373",
   "lien": "https://www.facebook.com/reel/1220143894270373/",
-  "heure": "2027-01-25T10:00:00+01:00",
+  "heure": "2027-01-27T01:00:00+01:00",
   "empreinte": "10dad8cdbb4a62cc",
-  "fichier": "sortie/033-acheter-tout-mutation-totale/publication-meta.mp4"
+  "fichier": "sortie/033-acheter-tout-mutation-totale/publication-meta.mp4",
+  "garee": true
  },
  {
   "date": "2026-12-29T21:42:31+01:00",
@@ -23,5 +24,16 @@
   "etat": "BROUILLON_BUFFER",
   "buffer": "6b32ea327cf40506c85a6eca",
   "heure": "2027-01-25T18:00:00+01:00"
+ },
+ {
+  "date": "2026-12-30T16:16:06+01:00",
+  "reseau": "facebook",
+  "type": "reel",
+  "etat": "SCHEDULED",
+  "video_id": "1169679098986447",
+  "lien": "https://www.facebook.com/reel/1169679098986447/",
+  "heure": "2027-01-25T10:00:00+01:00",
+  "empreinte": "4896e44cbb54116d",
+  "fichier": "sortie/033-acheter-tout-mutation-totale/publication-meta.mp4"
  }
 ]

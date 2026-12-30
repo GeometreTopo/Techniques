@@ -29,9 +29,9 @@ Un jour sans ligne : les reprises, puis une avance sur le lendemain. **Il y a to
 |---|---|---|
 | lundi 28 décembre | [001-references-du-geometre](demandes/001-references-du-geometre.json) | `1-borne-et-chaussure`, `2-mesure` |
 | mardi 29 décembre | [001-references-du-geometre](demandes/001-references-du-geometre.json) | `3-accroupi`, `4-carnet`, `5-dos-debout`, `6-recepteur` |
-| mercredi 30 décembre | [002-mangues-du-voisin](demandes/002-mangues-du-voisin.json) | `0-fiche-voisine`, `0-fiche-voisin`, `0-decor` |
-| jeudi 31 décembre | [002-mangues-du-voisin](demandes/002-mangues-du-voisin.json) | `1-mur`, `2-chute`, `3-regards` |
-| vendredi 1er janvier | [002-mangues-du-voisin](demandes/002-mangues-du-voisin.json) | `4-branche`, `5-racine`, `6-limite`, `7-partage` |
+| mercredi 30 décembre |  | reprises : toutes les images « à refaire », puis l'avance sur le lendemain |
+| jeudi 31 décembre |  | reprises : toutes les images « à refaire », puis l'avance sur le lendemain |
+| vendredi 1er janvier |  | reprises : toutes les images « à refaire », puis l'avance sur le lendemain |
 | samedi 2 janvier |  | reprises : toutes les images « à refaire », puis l'avance sur le lendemain |
 | dimanche 3 janvier | [003-idees-du-trimestre](demandes/003-idees-du-trimestre.json) | 3 idées |
 
@@ -55,10 +55,10 @@ Un jour sans ligne : les reprises, puis une avance sur le lendemain. **Il y a to
 | lundi 11 janvier | [007-vendu-deux-fois](demandes/007-vendu-deux-fois.json) | `4-face-a-face`, `5-vendeur`, `6-deux-clotures`, `7-porte` |
 | mardi 12 janvier | [010-decors-du-pays](demandes/010-decors-du-pays.json) | `2-piste-du-village` |
 | mercredi 13 janvier | [010-decors-du-pays](demandes/010-decors-du-pays.json) | `3-parcelle-nue`, `4-bureau` |
-| jeudi 14 janvier | [008-titre-foncier-perdu](demandes/008-titre-foncier-perdu.json) | `0-fiche-proprietaire`, `0-fiche-chevre`, `0-decor` |
-| vendredi 15 janvier | [008-titre-foncier-perdu](demandes/008-titre-foncier-perdu.json) | `1-chevre`, `2-tiroir` |
-| samedi 16 janvier | [008-titre-foncier-perdu](demandes/008-titre-foncier-perdu.json) | `3-recherche`, `4-tribunal` |
-| dimanche 17 janvier | [008-titre-foncier-perdu](demandes/008-titre-foncier-perdu.json) | `5-ordonnance`, `6-guichet`, `7-coffre` |
+| jeudi 14 janvier |  | reprises : toutes les images « à refaire », puis l'avance sur le lendemain |
+| vendredi 15 janvier |  | reprises : toutes les images « à refaire », puis l'avance sur le lendemain |
+| samedi 16 janvier |  | reprises : toutes les images « à refaire », puis l'avance sur le lendemain |
+| dimanche 17 janvier |  | reprises : toutes les images « à refaire », puis l'avance sur le lendemain |
 
 ### Semaine du 18 janvier 2027
 

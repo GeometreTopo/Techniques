@@ -32,7 +32,7 @@
   "degrades": 0.35,
   "plans": [
    {
-    "fichier": "medias/borne.mp4",
+    "fichier": "medias/mur.jpg",
     "debut": 0,
     "fondu": 0,
     "zoom": [
@@ -40,8 +40,8 @@
      1
     ],
     "centre": [
-     0.5,
-     0.5
+     0.6,
+     0.4
     ]
    }
   ],
@@ -50,7 +50,7 @@
     "type": "accroche",
     "haut": "Acheter tout",
     "bas": "mutation totale",
-    "y": 440,
+    "y": 770,
     "debut": -1
    }
   ]
@@ -62,31 +62,30 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/borne.mp4",
+     "fichier": "medias/mur.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1.06
+     ],
+     "centre": [
+      0.6,
+      0.4
+     ]
+    },
+    {
+     "fichier": "medias/cour.jpg",
+     "debut": "@borne-0.2",
+     "fondu": 0,
+     "zoom": [
+      1,
+      1.03
      ],
      "centre": [
       0.5,
       0.5
      ]
-    },
-    {
-     "fichier": "medias/arrivee.mp4",
-     "debut": "@l'autre-0.35",
-     "fondu": 0,
-     "zoom": [
-      1.0,
-      1.04
-     ],
-     "centre": [
-      0.5,
-      0.5
-     ],
-     "depart": 2.2
     }
    ],
    "elements": [
@@ -94,9 +93,41 @@
      "type": "accroche",
      "haut": "Acheter tout",
      "bas": "mutation totale",
-     "y": 440,
+     "y": 770,
      "debut": -1,
-     "fin": 2.7
+     "fin": "@borne-0.1"
+    },
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.06,
+       0.53
+      ],
+      [
+       0.5,
+       0.435
+      ],
+      [
+       0.95,
+       0.47
+      ],
+      [
+       0.97,
+       0.8
+      ],
+      [
+       0.1,
+       0.9
+      ]
+     ],
+     "ferme": true,
+     "remplir": 0.28,
+     "couleur": "accent",
+     "epaisseur": 9,
+     "duree": 0.7,
+     "debut": "@borne-0.05",
+     "reste": true
     }
    ]
   },
@@ -106,25 +137,12 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/plaine.jpg",
+     "fichier": "medias/cour.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.13
-     ],
-     "centre": [
-      0.5,
-      0.55
-     ]
-    },
-    {
-     "fichier": "medias/terrain2.mp4",
-     "debut": "@change#2-0.2",
-     "fondu": 0,
-     "zoom": [
-      1.0,
-      1.04
+      1.03,
+      1.06
      ],
      "centre": [
       0.5,
@@ -138,7 +156,73 @@
      "numero": "=",
      "texte": "Même terrain, autre nom",
      "source": "Décret n° 76/165, article 22",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
+    },
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.06,
+       0.53
+      ],
+      [
+       0.5,
+       0.435
+      ],
+      [
+       0.95,
+       0.47
+      ],
+      [
+       0.97,
+       0.8
+      ],
+      [
+       0.1,
+       0.9
+      ]
+     ],
+     "ferme": true,
+     "remplir": 0.28,
+     "couleur": "accent",
+     "epaisseur": 9,
+     "duree": 0.01,
+     "debut": -1,
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "TITRE\nFONCIER",
+     "x": 540,
+     "y": 700,
+     "echelle": 0.62,
+     "angle": -3,
+     "debut": "@titre-0.15",
+     "couleur": "vert",
+     "reste": true
+    },
+    {
+     "type": "etiquette",
+     "texte": "au nom du vendeur",
+     "x": 540,
+     "y": 975,
+     "taille": 50,
+     "style": "rouge",
+     "pointe": false,
+     "debut": "@existe-0.1",
+     "fin": "@nom-0.3"
+    },
+    {
+     "type": "etiquette",
+     "texte": "à votre nom",
+     "x": 540,
+     "y": 975,
+     "taille": 54,
+     "style": "vert",
+     "pointe": false,
+     "debut": "@nom-0.2",
+     "reste": true
     }
    ]
   },
@@ -148,12 +232,12 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/marche2.mp4",
+     "fichier": "medias/cour.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1.06,
+      1.1
      ],
      "centre": [
       0.5,
@@ -161,29 +245,16 @@
      ]
     },
     {
-     "fichier": "medias/carnet2.jpg",
-     "debut": "@retrouve-0.1",
+     "fichier": "medias/trepied.mp4",
+     "debut": "@retrouve-0.15",
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.13
+      1,
+      1.03
      ],
      "centre": [
       0.5,
-      0.55
-     ]
-    },
-    {
-     "fichier": "medias/carnet.jpg",
-     "debut": "@compare-0.2",
-     "fondu": 0,
-     "zoom": [
-      1.0,
-      1.13
-     ],
-     "centre": [
-      0.5,
-      0.55
+      0.5
      ]
     }
    ],
@@ -193,7 +264,18 @@
      "numero": 1,
      "texte": "Retrouver les bornes",
      "source": "",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "PLAN",
+     "x": 540,
+     "y": 800,
+     "echelle": 0.7,
+     "angle": 4,
+     "debut": "@compare-0.1",
+     "reste": true
     }
    ]
   },
@@ -204,29 +286,16 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/maison.mp4",
+     "fichier": "medias/mur.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1.15,
+      1.25
      ],
      "centre": [
-      0.5,
-      0.5
-     ]
-    },
-    {
-     "fichier": "medias/route.jpg",
-     "debut": "@conservation-0.2",
-     "fondu": 0,
-     "zoom": [
-      1.0,
-      1.13
-     ],
-     "centre": [
-      0.5,
-      0.55
+      0.7,
+      0.35
      ]
     }
    ],
@@ -236,7 +305,29 @@
      "numero": 2,
      "texte": "Certificat de propriété",
      "source": "Décret n° 2016/1431, article 6",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "CERTIFICAT\nDE PROPRIÉTÉ",
+     "x": 540,
+     "y": 770,
+     "echelle": 0.8,
+     "angle": -3,
+     "debut": "@certificat-0.15",
+     "reste": true
+    },
+    {
+     "type": "etiquette",
+     "texte": "48 heures maximum",
+     "x": 540,
+     "y": 1060,
+     "taille": 54,
+     "style": "vert",
+     "pointe": false,
+     "debut": "@48-0.15",
+     "reste": true
     }
    ]
   },
@@ -246,29 +337,16 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/mur.mp4",
+     "fichier": "medias/mur.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
       1.0,
-      1.04
+      1.06
      ],
      "centre": [
-      0.5,
-      0.5
-     ]
-    },
-    {
-     "fichier": "medias/station.jpg",
-     "debut": "@envoie-0.2",
-     "fondu": 0,
-     "zoom": [
-      1.0,
-      1.13
-     ],
-     "centre": [
-      0.5,
-      0.55
+      0.3,
+      0.6
      ]
     }
    ],
@@ -278,7 +356,39 @@
      "numero": 3,
      "texte": "Notaire, conservateur",
      "source": "Décret n° 76/165, article 23",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "ACTE\nDE VENTE",
+     "x": 490,
+     "y": 770,
+     "echelle": 0.8,
+     "angle": -6,
+     "debut": "@rédige-0.1",
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "PLAN",
+     "x": 560,
+     "y": 770,
+     "echelle": 0.8,
+     "angle": 3,
+     "debut": "@plan-0.15",
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "COPIE\nDU TITRE",
+     "x": 530,
+     "y": 770,
+     "echelle": 0.8,
+     "angle": -2,
+     "debut": "@copie-0.15",
+     "couleur": "vert",
+     "reste": true
     }
    ]
   },
@@ -288,29 +398,16 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/maison2.mp4",
+     "fichier": "medias/cour.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1.1,
+      1.16
      ],
      "centre": [
-      0.5,
-      0.5
-     ]
-    },
-    {
-     "fichier": "medias/fenetre.mp4",
-     "debut": "@reste-0.2",
-     "fondu": 0,
-     "zoom": [
-      1.0,
-      1.04
-     ],
-     "centre": [
-      0.5,
-      0.5
+      0.8,
+      0.3
      ]
     }
    ],
@@ -320,7 +417,30 @@
      "numero": "!",
      "texte": "Pas de mutation ?",
      "source": "Décret n° 76/165, article 22",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
+    },
+    {
+     "type": "document",
+     "titre": "TITRE\nFONCIER",
+     "x": 540,
+     "y": 770,
+     "echelle": 0.8,
+     "angle": -3,
+     "debut": "@titre-0.2",
+     "couleur": "vert",
+     "reste": true
+    },
+    {
+     "type": "etiquette",
+     "texte": "au nom du vendeur",
+     "x": 540,
+     "y": 1060,
+     "taille": 54,
+     "style": "rouge",
+     "pointe": false,
+     "debut": "@vendeur-0.35",
+     "reste": true
     }
    ]
   },
@@ -330,28 +450,28 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/penche.jpg",
+     "fichier": "medias/trepied3.mp4",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.13
+      1,
+      1.03
      ],
      "centre": [
       0.5,
-      0.55
+      0.5
      ]
     },
     {
-     "fichier": "medias/rover.mp4",
+     "fichier": "medias/trepied2.jpg",
      "debut": "@géomètre-0.15",
      "fondu": 0,
      "zoom": [
-      1.0,
-      1.04
+      1,
+      1.06
      ],
      "centre": [
-      0.5,
+      0.4,
       0.5
      ]
     }
@@ -363,7 +483,8 @@
      "petit": "+237 697 813 446",
      "taille_petit": 88,
      "y": 480,
-     "debut": "@géomètre-0.05"
+     "debut": "@géomètre-0.05",
+     "reste": true
     }
    ]
   }
