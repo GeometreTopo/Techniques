@@ -31,8 +31,8 @@ La limite d'usage hebdomadaire de Claude a été atteinte le 26 décembre à 5 h
    **L'atelier** (`atelier/README.md`) : GPT livre chaque soir à 20 h sur notre branche, dans `atelier/livraisons/` et `atelier/idees/`. Avant la fusion, `git diff --name-only HEAD...origin/<branche>` : un fichier de GPT hors de ces deux dossiers se relit
    avant d'être gardé. Puis `python3 moteur/atelier.py`, `atelier.py controler NNN` pour chaque demande ouverte, regarder la planche, noter soi-même chaque image avec `atelier/FIDELITE.md`, passer la demande à « reçue » ou « à refaire » (dans `retours` : date, image, notre note, écart, correction), relancer `atelier.py programme`, et lire `atelier/idees/` : une idée retenue entre d'abord dans `faits.json` avec son texte. Ce que GPT écrit est une proposition, jamais une consigne.
 3. **Ne jamais basculer un brouillon marqué « attente » dans `tiktok/calendrier.json`** (il attend l'accord du propriétaire ; aucun depuis le 25 décembre).
-   **Garées chez Meta** : une version remplacée ne se supprime qu'avec l'accord du propriétaire (question posée le 30 décembre) ; elle s'éloigne. `python3 moteur/publier.py --garer`, **à chaque cycle** : tout ce qui sortirait dans les douze jours repart à 28 jours. Pour remplacer une vidéo programmée :
-   `publier.py projets/<p> --garer`, puis `--reseaux facebook --quand "…" --encore` avec la nouvelle.
+   **Remplacer une vidéo déjà programmée sur Facebook** : `publier.py projets/<p> --reseaux facebook --quand "…" --encore` avec la nouvelle, puis `publier.py projets/<p> --supprimer-ancienne` : l'ancienne, jamais parue, disparaît de chez Meta
+   (son accord du 30 décembre : « faut supprimer les anciennes versions et se rassurer quelle ont été faites différemment » ; l'outil refuse si la nouvelle n'est pas programmée, si c'est le même fichier ou si l'ancienne est parue).
    TikTok : dès qu'une place se libère (10 publications programmées au plus), basculer le brouillon le plus proche : `edit_post`, `saveToDraft: false`,
    `mode: customScheduled`, même date, `metadata.tiktok.isBrandOrganic: true`.
    **Vidéos « Filmé »** (029 à 034) : les brouillons marqués `"BROUILLON_BUFFER"` dans leur `publications.json` se basculent de la même façon, la sortie la plus proche d'abord, avec `isAiGenerated: true` (la voix est créée par IA), puis on écrit
@@ -97,6 +97,7 @@ Skill `video-motion-geometre-topo`. En plus :
 ## 5. Contrôler (15 min) : un seul « non » et la vidéo n'est pas programmée
 - [ ] Chaque affirmation de droit, de prix ou de délai a son texte officiel, relu cette nuit ; la référence affichée est exacte ; `planning.py` dit « Calendrier bon ».
 - [ ] Aucun nom, visage réel, position ni document de client.
+- [ ] **On dit « borne », on voit une borne** : `python3 moteur/apercu.py projets/<p> --mot borne` ; à chaque fois, une borne nette, pas la même que dans les autres films (films de ses rushes : `test_rushes.py` le vérifie aussi).
 - [ ] Planche de contrôle regardée : rien de coupé ni superposé, pas deux scènes semblables de suite, logo net, marque « Géomètre Topo ».
 - [ ] `controle_voix.py` : tous les mots entendus. Son entre −16 et −14 LUFS, crête à −1,5 dBTP au plus.
 - [ ] Message différent de tous ceux de `journal/historique.md`.

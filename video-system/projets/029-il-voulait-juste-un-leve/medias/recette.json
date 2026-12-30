@@ -1,5 +1,5 @@
 {
- "note": "Rushes et photos de terrain du propriétaire (albums envoyés le 28 décembre 2026 et Drive). Originaux non versionnés. Préparer : python3 -I moteur/medias.py preparer projets/029-il-voulait-juste-un-leve --sources DOSSIER Montage du 30 décembre 2026 : ces rushes ne servent qu'à cette vidéo (références : banque-images.md).",
+ "note": "Rushes et photos de terrain du propriétaire (albums envoyés le 28 décembre 2026 et Drive). Originaux non versionnés. Préparer : python3 -I moteur/medias.py preparer projets/029-il-voulait-juste-un-leve --sources DOSSIER Montage du 30 décembre 2026 : ces rushes ne servent qu'à cette vidéo (références : banque-images.md). « Lorsqu'on parle de borne ou de borner, il faut une image de borne bien visible » (30 décembre 2026) : les plans « borne… » montrent une vraie borne, propre à ce film.",
  "etalonnage": "eq=contrast=1.05:saturation=1.10:gamma=1.02",
  "crf": 21,
  "son": [
@@ -120,22 +120,6 @@
     1080
    ]
   },
-  "ruban": {
-   "source": "album1-05.mp4",
-   "debut": 0.25,
-   "fin": 1.75,
-   "recadrage": [
-    250,
-    0,
-    608,
-    1080
-   ],
-   "glisse": [
-    640,
-    0.0,
-    0.85
-   ]
-  },
   "bananiers": {
    "source": "album1-05.mp4",
    "debut": 2.4,
@@ -145,6 +129,15 @@
     0,
     608,
     1080
+   ]
+  },
+  "borneseule": {
+   "source": "album2-26.jpg",
+   "recadrage": [
+    620,
+    1830,
+    1040,
+    1849
    ]
   }
  }

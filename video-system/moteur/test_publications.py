@@ -38,15 +38,17 @@ with tempfile.TemporaryDirectory() as t:
         except publier.ErreurMeta: assert not bon
         assert json.load(open(f))[0]['heure'] == (quand.isoformat() if bon else demain)
 
-heures = {}                                                  # versions remplacées : garées à 28 jours, puis éloignées de nouveau quand la date approche, jamais celle qui sort
-def graph(m, v, data=None, **k):
-    if data: heures[v] = datetime.datetime.fromtimestamp(int(data['scheduled_publish_time']), datetime.timezone.utc)
-    return {'published': False, 'scheduled_publish_time': heures[v].strftime('%Y-%m-%dT%H:%M:%S%z')}
-publier.graph = graph
+chez, sup = {}, []                                            # version remplacée : supprimée après la nouvelle, jamais sans elle, jamais si elle est parue ou si c'est le même fichier
+def graph(m, v, **k):
+    if m == 'DELETE': sup.append(v); return {'success': True}
+    return chez[v]
+publier.graph = graph; prog = {'published': False, 'scheduled_publish_time': 'x'}
 with tempfile.TemporaryDirectory() as t:
-    p = os.path.join(t, 'projets', 'x'); os.makedirs(p); f = os.path.join(p, 'publications.json'); json.dump([fb(demain, 'v1')], open(f, 'w')); publier.RACINE = t
-    publier.garer(p); j = json.load(open(f)); assert j[0]['garee'] and list(heures) == ['v1'] and 27 < (heures['v1'] - datetime.datetime.now(datetime.timezone.utc)).days + 1 < 30
-    j[0]['heure'] = demain; json.dump(j + [fb(demain, 'v2')], open(f, 'w')); publier.garer(); assert list(heures) == ['v1'] and json.load(open(f))[1]['heure'] == demain
-    try: publier.garer(p); assert list(heures) == ['v1', 'v2']
-    except publier.ErreurMeta: assert False
+    f = os.path.join(t, 'publications.json'); v1, v2 = dict(fb(demain, 'v1'), empreinte='a'), dict(fb(demain, 'v2'), empreinte='b')
+    for j, etats, bon in (([v1], [prog], False), ([v1, dict(v2, empreinte='a')], [prog, prog], False), ([v1, v2], [{'published': True}, prog], False), ([v1, v2], [prog, {}], False), ([v1, v2], [prog, prog], True)):
+        json.dump(j, open(f, 'w')); chez.update(zip(('v1', 'v2'), etats)); sup.clear()
+        try: publier.supprimer_ancienne(t); assert bon, j
+        except publier.ErreurMeta: assert not bon, j
+        assert sup == (['v1'] if bon else []) and [e['etat'] for e in json.load(open(f))][-1] == 'SCHEDULED'
+    assert json.load(open(f))[0]['etat'] == 'SUPPRIMEE'
 print('publications : tout est bon')

@@ -40,6 +40,8 @@
   puis dans les catalogues complets « 1000 idées de mise en scène » et « 10 000 effets » (`references/`).
 - Un seul espace continu : la ville des administrations (ou le plan cadastral). La caméra voyage de lieu en lieu au
   lieu de couper ; les interfaces et les personnages passent devant un décor flouté.
+- **On dit « borne », on voit une borne** (30 décembre 2026) : « lorsque qu'on parle de borne ou de borner, il faut une image de borne bien visible, celà ne veut pas dire maintenant que c'est la même images pour toute les vidéo ». Dans tous les styles, à la seconde où le mot est dit (borne, borner, bornage),
+  et une borne différente d'un film à l'autre. Contrôle : `python3 moteur/apercu.py projets/<p> --mot borne`. Seule exception : la phrase dit qu'il n'y en a pas.
 - Pas deux mises en page identiques de suite ; rien dans les 250 premiers pixels ni sous y 1400 (sous-titres).
 - Faire mieux que les exemples (`references/exemples/`) : garder personnages, cartes, mots surlignés, CTA en boutons ;
   éviter l'effet diaporama, les styles disparates et les sous-titres coupés.

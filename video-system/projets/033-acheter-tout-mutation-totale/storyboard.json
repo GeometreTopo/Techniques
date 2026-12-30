@@ -75,8 +75,34 @@
      ]
     },
     {
-     "fichier": "medias/cour.jpg",
+     "fichier": "medias/bornepoteau.jpg",
      "debut": "@borne-0.2",
+     "fondu": 0,
+     "zoom": [
+      1,
+      1.05
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/borneplanche.jpg",
+     "debut": "@l'autre-0.1",
+     "fondu": 0,
+     "zoom": [
+      1,
+      1.06
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/cour.jpg",
+     "debut": "@mutation-0.15",
      "fondu": 0,
      "zoom": [
       1,
@@ -95,7 +121,7 @@
      "bas": "mutation totale",
      "y": 770,
      "debut": -1,
-     "fin": "@borne-0.1"
+     "fin": "@borne-0.6"
     },
     {
      "type": "contour",
@@ -126,7 +152,7 @@
      "couleur": "accent",
      "epaisseur": 9,
      "duree": 0.7,
-     "debut": "@borne-0.05",
+     "debut": "@mutation-0.1",
      "reste": true
     }
    ]
@@ -245,8 +271,21 @@
      ]
     },
     {
-     "fichier": "medias/trepied.mp4",
+     "fichier": "medias/bornepoteaularge.jpg",
      "debut": "@retrouve-0.15",
+     "fondu": 0,
+     "zoom": [
+      1,
+      1.1
+     ],
+     "centre": [
+      0.55,
+      0.43
+     ]
+    },
+    {
+     "fichier": "medias/trepied.mp4",
+     "debut": "@compare-0.1",
      "fondu": 0,
      "zoom": [
       1,
@@ -456,6 +495,19 @@
      "zoom": [
       1,
       1.03
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/borneplanche.jpg",
+     "debut": "@retrouver-0.1",
+     "fondu": 0,
+     "zoom": [
+      1.06,
+      1
      ],
      "centre": [
       0.5,

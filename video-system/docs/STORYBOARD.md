@@ -93,7 +93,8 @@ une photo ou un arrêt sur image (`gel`), pas sur une vidéo qui bouge.
 ### Vidéo « Filmé » (vidéos 029 à 034, 29 décembre 2026)
 **Un rush, une vidéo** (sa correction du 30 décembre : « je n'apprécie pas vraiment qu'il les même rushes partout, tu peux soit utiliser 3 à 4 même environnement pour une vidéo, mais pas 9 »). Avant d'écrire une ligne de montage :
 1. choisir **deux à quatre lieux** dans « libres » (`references/rushes.json`), les passer dans « films », relancer `python3 moteur/test_rushes.py` ; un lieu entier appartient à un seul film ; plus rien de libre qui dise le message : le film se fait dans un autre style ;
-2. pour chaque phrase, l'image qui la **montre** : « un client nous appelle », un téléphone à la main ; « la limite », un mur ; « ce que vous avez fait », le bâtiment. Rien ne la montre ? Un papier (`document`), une étiquette ou un tracé au sol (`contour`) posé sur le lieu, jamais une image quelconque ;
+2. pour chaque phrase, l'image qui la **montre** : « un client nous appelle », un téléphone à la main ; « la limite », un mur ; « ce que vous avez fait », le bâtiment. Rien ne la montre ? Un papier (`document`), une étiquette ou un tracé au sol (`contour`) posé sur le lieu, jamais une image quelconque.
+   « Borne », « borner », « bornage » : toujours une vraie borne, nette, au-dessus des mots (y vers 800), propre à ce film ; la liste des rushes où l'on en voit une est dans `rushes.json` (« bornes ») et `test_rushes.py` refuse un film qui l'oublie ;
 3. **aucun flou**, ni sur un visage ni derrière un papier : « soit tu utilises les rush tel quel soit tu ne les utilise pas ». Les papiers se lisent très bien sur l'image nette ;
 4. `"reste": true` sur ce qui doit tenir jusqu'à la coupe (sinon l'élément s'efface 0,3 s avant).
 

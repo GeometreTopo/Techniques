@@ -280,6 +280,32 @@
       0.5,
       0.5
      ]
+    },
+    {
+     "fichier": "medias/borneherbe.jpg",
+     "debut": "@borne-0.2",
+     "fondu": 0,
+     "zoom": [
+      1,
+      1.06
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/bornevoisins.jpg",
+     "debut": "@présence-0.2",
+     "fondu": 0,
+     "zoom": [
+      1,
+      1.04
+     ],
+     "centre": [
+      0.6,
+      0.7
+     ]
     }
    ],
    "elements": [
@@ -320,8 +346,8 @@
      "couleur": "accent",
      "epaisseur": 9,
      "duree": 0.7,
-     "debut": "@borne-0.15",
-     "reste": true
+     "debut": 0.1,
+     "fin": "@borne-0.6"
     }
    ]
   },
@@ -332,16 +358,16 @@
    "transition": "coupe",
    "plans": [
     {
-     "fichier": "medias/routevide.jpg",
+     "fichier": "medias/bornevoisins.jpg",
      "debut": 0,
      "fondu": 0,
      "zoom": [
-      1,
-      1.12
+      1.04,
+      1.14
      ],
      "centre": [
-      0.35,
-      0.55
+      0.6,
+      0.7
      ]
     }
    ],

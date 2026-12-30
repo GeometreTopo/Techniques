@@ -2,16 +2,22 @@
  "note": "Un rush, une vidéo (demande du propriétaire, 30 décembre 2026) : « rassure toi de repartir les rush par vidéo ». Trois ou quatre lieux par film, jamais neuf. Un lieu entier appartient à un seul film, même par un autre rush. moteur/test_rushes.py le vérifie. Un film nouveau prend ses lieux dans « libres », puis les déplace dans « films ».",
  "films": {
   "029": {"cour cimentée, bottes": ["20260731_071342"], "champ sous les maisons": ["album1-01", "album1-02", "album1-04", "album1-05"], "station totale sur la piste rouge": ["album2-11", "album2-12"], "borne et carnet, herbes sèches": ["album2-26", "album2-27"]},
-  "030": {"terre aux palmiers": ["20260719_110323"], "piste au marcheur": ["20260718_114137"], "route du village": ["album1-07"]},
+  "030": {"terre aux palmiers": ["20260719_110323"], "piste au marcheur": ["20260718_114137"], "route du village": ["album1-07"], "borne et jalons, herbe haute": ["jalons-borne-existante"]},
   "031": {"fleurs rouges": ["20260731_162825"], "brousse": ["20260718_120101"], "champ à la canne": ["20260117_120111"], "immeuble en chantier": ["album1-20", "album1-21", "album1-22"]},
   "032": {"parcelle verte": ["album2-05", "album2-06", "album2-07", "album2-08", "album2-09"], "canne sur la borne": ["album2-13"], "prisme au mur": ["album2-34"]},
-  "033": {"maison et cour": ["album2-17", "album2-18"], "mur au trépied": ["20261023_135652"]},
+  "033": {"maison et cour": ["album2-17", "album2-18"], "mur au trépied": ["20261023_135652"], "borne au pied du poteau": ["20260329_181536"], "borne derrière la planche": ["20260411121859"]},
   "034": {"prairie": ["album2-01"], "borne et passage": ["album2-02"], "vallée": ["album2-21", "20260918_144500"]},
   "037": {"voiture": ["album2-19"], "mur et arbres": ["20260313_110816", "20260313_110943", "20260313_112828"], "flaque ocre": ["album2-22", "album2-23", "album2-24", "album2-25", "album1-13"], "route au ciel gris": ["20260719_125744"]}
  },
  "tolere": {"20260718_120101": "déjà vu quelques secondes dans la 018 : « je peux encore tolérer que une rush qui passe inaperçu apparaîsse dans une autre vidéo mais alors une seule »"},
  "reserves": {"30 janvier, planter une borne": ["album2-29", "album2-30", "album2-31"]},
+ "bornes": {
+  "pourquoi": "« Lorsque qu'on parle de borne ou de borner, il faut une image de borne bien visible, celà ne veut pas dire maintenant que c'est la même images pour toute les vidéo » (30 décembre 2026). Rushes où une borne se voit nettement ; chaque film a la sienne.",
+  "visibles": ["album1-02", "album2-02", "album2-13", "album2-19", "album2-22", "album2-23", "album2-26", "album2-27", "album2-30", "album2-31", "jalons-borne-existante", "20260329_181536", "20260411121859", "bornes-beton-avant-pose"],
+  "sans_borne": {"034-4": "« Pas de bornes, pas de rue tracée ? » : l'image montre justement un terrain nu"}
+ },
  "libres": {
+  "quatre bornes en tas, avant la pose": ["bornes-beton-avant-pose"],
   "chemin et herbes (un homme en bleu à 2,7 s)": ["album1-08"],
   "chemin derrière le mur": ["album1-11", "album2-14", "album2-15", "album2-16"],
   "colline et maison en parpaings": ["album1-12", "album2-20"],

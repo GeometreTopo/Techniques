@@ -3,13 +3,13 @@
   "date": "2026-12-30T03:22:30+01:00",
   "reseau": "facebook",
   "type": "reel",
-  "etat": "SCHEDULED",
+  "etat": "SUPPRIMEE",
   "video_id": "1150360607899670",
   "lien": "https://www.facebook.com/reel/1150360607899670/",
   "heure": "2027-01-27T01:00:00+01:00",
   "empreinte": "df2e43a6bc8881de",
   "fichier": "sortie/037-votre-telephone-se-trompe/publication-meta.mp4",
-  "garee": true
+  "attente": "supprimée chez Meta le 31 décembre 2026, jamais parue, après relecture de son remplaçant (« Oui faut supprimer les anciennes versions et se rassurer quelle ont été faites différemment »)"
  },
  {
   "date": "2026-12-30T03:23:07+01:00",

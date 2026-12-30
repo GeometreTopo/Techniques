@@ -3,14 +3,13 @@
   "date": "2026-12-28T23:58:24+01:00",
   "reseau": "facebook",
   "type": "reel",
-  "etat": "SCHEDULED",
+  "etat": "SUPPRIMEE",
   "video_id": "2418458972288112",
   "lien": "https://www.facebook.com/reel/2418458972288112/",
   "heure": "2027-01-27T02:00:00+01:00",
   "empreinte": "9596c4ce757a9844",
   "fichier": "sortie/026-ce-mur-n-est-pas-la-limite/publication-meta.mp4",
-  "attente": "refusée par le propriétaire le 29 décembre 2026, remplacée ; garée chez Meta au 27 janvier 2027 (jamais publiée) : à supprimer avec son accord, sinon à repousser avant cette date",
-  "garee": true
+  "attente": "supprimée chez Meta le 31 décembre 2026, jamais parue, après relecture de son remplaçant (« Oui faut supprimer les anciennes versions et se rassurer quelle ont été faites différemment »)"
  },
  {
   "date": "2026-12-29T00:01:27+01:00",

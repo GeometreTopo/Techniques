@@ -65,6 +65,7 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
      (`commentaire`), boutons (`bouton`), comparaison en barres (`barres`), liste finale cochée (`checklist`).
    - **Étapes visibles** pour les listes (« 5 éléments ») : `"progression"` en haut de l'écran.
    - **Mots-clés surlignés** dans les titres (`"surligne": true`) et dans les sous-titres (`*mot*`).
+   - **On dit « borne », on voit une borne** nette à cette seconde, différente d'un film à l'autre (`apercu.py … --mot borne`).
    - Jamais deux mises en page identiques de suite. Rien de coupé : textes dans la zone sûre (y 250 à 1400), sous-titres au-dessus de 1530.
    - Bruitages automatiques (pop, tampon, coche, frappe, clic) : rien à faire, le moteur les place.
    - **Sujets BTP** (implantation, terrassement, pente, nivellement, construction) : décor `chantier` dans la même ville

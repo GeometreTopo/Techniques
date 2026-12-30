@@ -39,7 +39,9 @@ VIDEO1 est vide : le propriétaire a peut-être commencé un envoi qui n'a pas a
 | `20260313_112828` | branche et grandes feuilles devant la pente | « sous les arbres » ; employée (037) |
 | `20260313_110813` à `110818`, `110908` | terre rouge remuée devant une maison | terrassement, doute sur l'occupation |
 | `20260313_111017`, `111029` | fouille et poteau en béton | construction, « avant de couler » |
-| `20260329_181510`, `181536` | bloc de béton tenu à la main, pied d'arbre et ciment au sol | borne, repère |
+| `20260329_181536` | **vraie borne** au pied d'un poteau de clôture, barbelé, ciment frais, sa chaussure | 033 |
+| `257-20260411121859` | **vraie borne**, son fer au milieu, derrière une planche (720 pixels ; la position GPS écrite en haut disparaît au recadrage, à partir de y 240) | 033 |
+| `20260329_181510` | bloc de béton de près devant la brousse, flou | éviter |
 | `20260117_120111`, `20260428_1401xx`, `20260501_144529`, `20260329_1815xx` | canne dans les herbes, brousse, bananiers | terrain difficile, limite introuvable |
 
 ## Albums reçus le 28 décembre 2026 (téléphone, 1920 × 1080 et 1080 × 1920)
@@ -79,4 +81,4 @@ Déjà publiés, parmi ses envois plus anciens : `20261023_132504`, `20261110_15
 ## À ne jamais montrer
 - Dossiers techniques, plans et calques (`20260305_143432`, `20260329_1753xx`, `20260329_1941xx`, `20260423_*`, `20260708_102212`) : noms, coordonnées, cachets.
 - Écrans d'ordinateur ou de carnet (`20260321_*`, `20260330_*`, `20260718_120342`) : noms de rues, coordonnées.
-- `257-20260411121859` : position GPS écrite dans l'image. `20260313_111349`, `111350` : visage.
+- `257-20260411121859` : la bande du haut, où la position GPS est écrite (le bas sert à la 033). `20260313_111349`, `111350` : visage.

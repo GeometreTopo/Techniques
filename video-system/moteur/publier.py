@@ -407,23 +407,19 @@ def deplacer(projet, quand):
     print(f"facebook : {os.path.basename(projet)} sortira le {quand:%d/%m/%Y à %H h %M}")
 
 
-def garer(projet=None):
-    """Ancienne version remplacée : un reel programmé ne redevient pas un brouillon chez Meta et ne se supprime qu'avec l'accord du propriétaire. On
-    l'éloigne donc de 28 jours, la nuit. Sans projet : éloigne de nouveau celles dont la date approche (moins de 12 jours)."""
-    maintenant = datetime.datetime.now(FUSEAU); loin = (maintenant + datetime.timedelta(days=28)).replace(hour=1, minute=0, second=0, microsecond=0)
-    dossiers = [projet] if projet else sorted(os.path.dirname(f) for f in glob.glob(os.path.join(RACINE, "projets", "*", "publications.json")))
-    n = 0
-    for d in dossiers:
-        f, j = journal(d); programmees = [e for e in j if e["reseau"] == "facebook" and e["etat"] == "SCHEDULED"]
-        cibles = [e for e in programmees if not e.get("garee")][-1:] if projet else \
-                 [e for e in programmees if e.get("garee") and datetime.datetime.fromisoformat(e["heure"]) - maintenant < datetime.timedelta(days=12)]
-        if projet and not cibles: raise ErreurMeta("aucune vidéo programmée sur Facebook pour ce projet")
-        for e in cibles:
-            quand = loin + datetime.timedelta(minutes=10 * n); n += 1
-            heure_meta(e["video_id"], quand)
-            e.update(heure=quand.isoformat(), garee=True); json.dump(j, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-            print(f"facebook : {os.path.basename(d)} garée au {quand:%d/%m/%Y à %H h %M}, jamais publiée")
-    if not n: print("facebook : aucune ancienne version à éloigner")
+def supprimer_ancienne(projet):
+    """Version remplacée et jamais parue : supprimée chez Meta une fois la nouvelle programmée (accord du propriétaire, 30 décembre 2026 : « faut
+    supprimer les anciennes versions et se rassurer quelle ont été faites différemment »). Une vidéo parue ne se supprime jamais ici."""
+    f, j = journal(projet); P = [e for e in j if e["reseau"] == "facebook" and e["etat"] == "SCHEDULED"]
+    if len(P) < 2: raise ErreurMeta("programmer d'abord la nouvelle version (--encore)")
+    lire = lambda e: graph("GET", e["video_id"], params={"fields": "published,scheduled_publish_time"})
+    if not lire(P[-1]).get("scheduled_publish_time"): raise ErreurMeta("la nouvelle version n'est pas programmée chez Meta")
+    for e in P[:-1]:
+        if e["empreinte"] == P[-1]["empreinte"]: raise ErreurMeta("les deux versions sont le même fichier")
+        if lire(e).get("published") is not False: raise ErreurMeta(f"{e['video_id']} est déjà parue : elle reste")
+        graph("DELETE", e["video_id"])
+        e.update(etat="SUPPRIMEE"); json.dump(j, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"facebook : ancienne version {e['video_id']} supprimée, jamais parue")
 
 
 def empreinte(fichier, texte):
@@ -447,7 +443,7 @@ def en_retard():
         if any(e["reseau"] == "instagram" and e["etat"] in ("PUBLISHED", "DEJA_SUR_LE_COMPTE") for e in j): continue
         ig = next((e["heure"] for e in reversed(j) if e["reseau"] == "instagram" and e.get("heure")), None)
         if ig and datetime.datetime.fromisoformat(ig) >= limite: continue
-        echues = [e for e in j if e["reseau"] == "facebook" and e.get("video_id") and e.get("heure") and datetime.datetime.fromisoformat(e["heure"]) < limite]
+        echues = [e for e in j if e["reseau"] == "facebook" and e["etat"] != "SUPPRIMEE" and e.get("video_id") and e.get("heure") and datetime.datetime.fromisoformat(e["heure"]) < limite]
         if not echues: continue
         try:
             if graph("GET", echues[-1]["video_id"], params={"fields": "published"}).get("published"): yield projet
@@ -464,7 +460,7 @@ def main():
     ap.add_argument("--essai", action="store_true", help="Facebook en brouillon, Instagram envoyé sans publication")
     ap.add_argument("--quand", help="« AAAA-MM-JJ HH:MM », heure du Cameroun")
     ap.add_argument("--deplacer", action="store_true", help="Facebook : changer l'heure d'une vidéo déjà programmée (avec --quand)")
-    ap.add_argument("--garer", action="store_true", help="Facebook : éloigner une version remplacée (avec un projet), ou toutes celles dont la date approche (sans projet)")
+    ap.add_argument("--supprimer-ancienne", action="store_true", help="Facebook : supprimer la version remplacée et jamais parue, une fois la nouvelle programmée")
     ap.add_argument("--conteneur", help="publier sur Instagram une vidéo déjà envoyée (id du conteneur)")
     ap.add_argument("--reseaux", default="facebook,instagram")
     ap.add_argument("--video", help="vidéo source (défaut : sortie/<projet>/video.mp4, la pleine qualité)")
@@ -485,14 +481,12 @@ def main():
             if lien: noter(p, {"reseau": "instagram", "etat": "DEJA_SUR_LE_COMPTE", "lien": lien})
             else: echec |= bool(subprocess.run([sys.executable, __file__, p, "--reseaux", "instagram"]).returncode)
         sys.exit(echec)
-    if a.garer:
-        try: return garer(a.projet and os.path.abspath(a.projet))
-        except ErreurMeta as e: sys.exit(f"publication arrêtée : {e}")
     if not a.projet: ap.error("indiquer un projet, ou --rattrapage")
     projet = os.path.abspath(a.projet); reseaux = {r.strip() for r in a.reseaux.split(",") if r.strip()}
     nom = os.path.basename(projet.rstrip("/"))
     try:
         if a.deplacer: return deplacer(projet, heure_sortie(a.quand, True))
+        if a.supprimer_ancienne: return supprimer_ancienne(projet)
         if a.conteneur:
             _, ig = comptes()
             pret = next((e for e in journal(projet)[1] if e.get("conteneur") == a.conteneur), {})

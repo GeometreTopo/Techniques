@@ -1,5 +1,5 @@
 {
- "note": "Rushes et photos de terrain du propriétaire (albums envoyés le 28 décembre 2026 et Drive). Originaux non versionnés. Préparer : python3 -I moteur/medias.py preparer projets/033-acheter-tout-mutation-totale --sources DOSSIER Montage du 30 décembre 2026 : ces rushes ne servent qu'à cette vidéo (références : banque-images.md). Montage du 30 décembre 2026 : ces rushes ne servent qu'à cette vidéo (références : banque-images.md).",
+ "note": "Rushes et photos de terrain du propriétaire (albums envoyés le 28 décembre 2026 et Drive). Originaux non versionnés. Préparer : python3 -I moteur/medias.py preparer projets/033-acheter-tout-mutation-totale --sources DOSSIER Montage du 30 décembre 2026 : ces rushes ne servent qu'à cette vidéo (références : banque-images.md). Montage du 30 décembre 2026 : ces rushes ne servent qu'à cette vidéo (références : banque-images.md). « Lorsqu'on parle de borne ou de borner, il faut une image de borne bien visible » (30 décembre 2026) : les plans « borne… » montrent une vraie borne, propre à ce film.",
  "etalonnage": "eq=contrast=1.05:saturation=1.10:gamma=1.02",
  "crf": 21,
  "son": [
@@ -29,6 +29,34 @@
    "source": "20261023_135652.mp4",
    "debut": 3.0,
    "fin": 5.6
+  },
+  "bornepoteau": {
+   "source": "20260329_181536.jpg",
+   "recadrage": [
+    860,
+    760,
+    1350,
+    2400
+   ]
+  },
+  "bornepoteaularge": {
+   "source": "20260329_181536.jpg",
+   "recadrage": [
+    680,
+    560,
+    1700,
+    3022
+   ]
+  },
+  "borneplanche": {
+   "source": "20260411121859.jpg",
+   "recadrage": [
+    110,
+    320,
+    540,
+    960
+   ],
+   "gamma": 1.3
   }
  }
 }
