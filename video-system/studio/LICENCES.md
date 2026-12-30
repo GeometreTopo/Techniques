@@ -7,3 +7,4 @@ Usage commercial permis pour le code **et** pour le modèle, sinon on ne prend p
 | Depth Anything V2 Base, Large, Giant | CC BY-NC 4.0 | même README | interdit : non commercial |
 | Conversion ONNX du Small, `onnx-community/depth-anything-v2-small` | Apache 2.0 | fiche Hugging Face, même jour | retenue, version et empreinte figées dans `relief.py` |
 | onnxruntime (calcul sur processeur) | MIT | fiche du paquet installé, 29 décembre 2026 | retenu |
+| moderngl (calcul des images, par Mesa sur processeur) | MIT | fiche du paquet installé, 30 décembre 2026 | retenu, déjà dans le moteur |

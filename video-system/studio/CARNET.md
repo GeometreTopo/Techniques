@@ -10,3 +10,8 @@ Trois lignes par séance : fait, mesuré, à reprendre. La plus récente en bas.
 - **Fait** : `relief.py photo.jpg -o relief.png --apercu planche.jpg` (Depth Anything V2 Small, Apache 2.0, sans PyTorch) ; dépendances : `installer.sh` ; licences lues : `LICENCES.md`.
 - **Mesuré** : 0,9 à 1,4 s par photo 1080 × 1920, modèle chargé ; `python3 video-system/studio/test_relief.py` : 4 cas sur 4. Sept images regardées : borne, canne et feuilles bien séparées, dessin plat compris.
 - **À reprendre** : étape 3, l'avancée, avec `from relief import relief`. Le filtre guidé hérisse les contours : retiré. Sur `borne.jpg` (026), le pied de la borne se fond dans le sol : c'est juste, elle y est plantée.
+
+## 30 décembre 2026 (mercredi) : étape 3, l'avancée
+- **Fait** : `plan.py image.jpg avancee --duree 3 -o plan.mp4 --planche planche.jpg` ; `--force` (0,15) et `--centre` au choix. Le fond découvert derrière un objet est le reflet du fond voisin, perpendiculaire au bord : aucun modèle n'invente rien.
+- **Mesuré** : environ 30 s de calcul pour 3 s de plan ; `python3 video-system/studio/test_plan.py` : 5 points sur 5 (12 s). Dernière image regardée sur quatre photos (canne, borne, layon, canne vue d'en haut) : ni trou ni bord déchiré à taille réelle.
+- **À reprendre** : étape 4, dix mouvements ; `lu()` dans le nuanceur est le seul endroit à généraliser (translation, orbite), et le recul demandera une marge autour de la photo. Agrandi, il reste de fines traces sous le récepteur du layon ; à force 0,2, elles se voient davantage : étape 5.
