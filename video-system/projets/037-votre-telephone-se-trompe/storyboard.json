@@ -1,0 +1,749 @@
+{
+ "titre": "Votre téléphone peut se tromper de cinq mètres",
+ "graine": 37,
+ "style": "Terrain",
+ "sous_titres": "mots",
+ "mots_y": 1190,
+ "vignettage": 0.16,
+ "degrades": 0.35,
+ "avant": 0.15,
+ "ecart": 0.1,
+ "fin": 1.5,
+ "mixage": "audio/mixage.mp3",
+ "intentions": {
+  "signature": "Une règle peinte au sol, en vraie perspective, sur son image : l'erreur d'un téléphone va plus loin que la voiture",
+  "soutien": [
+   "L'épingle bleue quitte la borne et change d'avis sous les arbres",
+   "La même borne, sans puis avec la pointe du récepteur"
+  ],
+  "idees": [
+   "Calendrier du 9 janvier 2027 ; aucun plan reçu de lui pour ce jour : ses rushes suffisent"
+  ]
+ },
+ "voix": {
+  "fournisseur": "VoiceStudio (local)",
+  "voix": "E",
+  "modele": "voxcpm-femme",
+  "moteur": "voxcpm",
+  "fichier": "audio/voix-complete.mp3"
+ },
+ "couverture": {
+  "fond": "video",
+  "degrades": 0.35,
+  "plans": [
+   {
+    "fichier": "medias/voiture.jpg",
+    "debut": 0,
+    "fondu": 0,
+    "zoom": [
+     1,
+     1
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  ],
+  "elements": [
+   {
+    "type": "position_sol",
+    "sol": {
+     "hauteur": 1.55,
+     "focale": 0.793,
+     "horizon": -0.074,
+     "fuite": 0.565
+    },
+    "de": [
+     -0.33,
+     6.0
+    ],
+    "halo": 0.3,
+    "debut": -3
+   },
+   {
+    "type": "regle_sol",
+    "sol": {
+     "hauteur": 1.55,
+     "focale": 0.793,
+     "horizon": -0.074,
+     "fuite": 0.565
+    },
+    "de": [
+     -0.33,
+     1.0
+    ],
+    "longueur": 5,
+    "zero": 0.55,
+    "debut": -3
+   },
+   {
+    "type": "accroche",
+    "haut": "Votre téléphone",
+    "bas": "peut se tromper",
+    "y": 1080,
+    "debut": -1
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "sous_titre": "Votre téléphone peut se tromper de *cinq* *mètres*. C'est plus long que cette voiture.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/voiture.jpg",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.05
+     ],
+     "centre": [
+      0.5,
+      0.6
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "position_sol",
+     "sol": {
+      "hauteur": 1.55,
+      "focale": 0.793,
+      "horizon": -0.074,
+      "fuite": 0.565
+     },
+     "de": [
+      0.29,
+      0.86
+     ],
+     "vers": [
+      -0.33,
+      6.0
+     ],
+     "halo": 0.3,
+     "debut": -1.2,
+     "duree": 1.3,
+     "depart": "@cinq-0.1"
+    },
+    {
+     "type": "regle_sol",
+     "sol": {
+      "hauteur": 1.55,
+      "focale": 0.793,
+      "horizon": -0.074,
+      "fuite": 0.565
+     },
+     "de": [
+      -0.33,
+      1.0
+     ],
+     "longueur": 5,
+     "zero": 0.55,
+     "debut": "@cinq-0.1",
+     "duree": 1.3
+    },
+    {
+     "type": "accroche",
+     "haut": "Votre téléphone",
+     "bas": "peut se tromper",
+     "y": 430,
+     "debut": -1,
+     "fin": "@cinq-0.1"
+    },
+    {
+     "type": "source",
+     "texte": "Source : GPS.gov, téléphones, à ciel ouvert (4,9 m)",
+     "y": 1262,
+     "debut": "@mètres"
+    }
+   ],
+   "pause": 0.4,
+   "bruits": [
+    {
+     "fichier": "audio/tic.flac",
+     "debut": "@cinq+0.27",
+     "gain": 0.5
+    },
+    {
+     "fichier": "audio/tic.flac",
+     "debut": "@cinq+0.46",
+     "gain": 0.5
+    },
+    {
+     "fichier": "audio/tic.flac",
+     "debut": "@cinq+0.64",
+     "gain": 0.5
+    },
+    {
+     "fichier": "audio/tic.flac",
+     "debut": "@cinq+0.83",
+     "gain": 0.5
+    },
+    {
+     "fichier": "audio/punaise.flac",
+     "debut": "@cinq+1.2",
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "sous_titre": "Près des maisons et sous les arbres, c'est encore *pire*.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/mur.jpg",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/arbres.jpg",
+     "debut": "@sous-0.1",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "position_sol",
+     "sol": {
+      "hauteur": 1.5,
+      "focale": 0.722,
+      "horizon": 0.18,
+      "fuite": 0.4
+     },
+     "de": [
+      -0.1,
+      3.4
+     ],
+     "halo": 1.0,
+     "tremble": 0.55,
+     "debut": 0.0,
+     "fin": "@sous-0.35"
+    },
+    {
+     "type": "position_sol",
+     "sol": {
+      "hauteur": 1.5,
+      "focale": 0.963,
+      "horizon": 0.47,
+      "fuite": 0.5
+     },
+     "de": [
+      0.0,
+      6.0
+     ],
+     "halo": 1.4,
+     "tremble": 0.9,
+     "debut": "@sous-0.1"
+    }
+   ],
+   "pause": 0.3,
+   "bruits": [
+    {
+     "fichier": "audio/tic.flac",
+     "debut": 0.75,
+     "gain": 0.35
+    },
+    {
+     "fichier": "audio/tic.flac",
+     "debut": 1.3,
+     "gain": 0.35
+    },
+    {
+     "fichier": "audio/tic.flac",
+     "debut": "@sous+0.45",
+     "gain": 0.35
+    },
+    {
+     "fichier": "audio/tic.flac",
+     "debut": "@sous+1.0",
+     "gain": 0.35
+    },
+    {
+     "fichier": "audio/tic.flac",
+     "debut": "@sous+1.55",
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "sous_titre": "Sur un côté de vingt mètres, cinq mètres d'écart, c'est *cent* *mètres* *carrés*.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/seule.jpg",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "flou": 20
+    }
+   ],
+   "elements": [
+    {
+     "type": "papier",
+     "points": [
+      [
+       60,
+       330
+      ],
+      [
+       1020,
+       330
+      ],
+      [
+       1020,
+       1080
+      ],
+      [
+       60,
+       1080
+      ]
+     ],
+     "couleur": "papier",
+     "entree": "fixe",
+     "debut": 0.0
+    },
+    {
+     "type": "papier",
+     "points": [
+      [
+       110,
+       410
+      ],
+      [
+       600,
+       410
+      ],
+      [
+       600,
+       1030
+      ],
+      [
+       110,
+       1030
+      ]
+     ],
+     "couleur": "vert",
+     "entree": "fixe",
+     "debut": 0.0,
+     "bord": 0
+    },
+    {
+     "type": "papier",
+     "points": [
+      [
+       655,
+       570
+      ],
+      [
+       945,
+       570
+      ],
+      [
+       945,
+       860
+      ],
+      [
+       655,
+       860
+      ]
+     ],
+     "couleur": "nuit",
+     "entree": "fixe",
+     "debut": 0.0,
+     "bord": 8
+    },
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.6064814814814815,
+       0.296875
+      ],
+      [
+       0.6805555555555556,
+       0.3723958333333333
+      ],
+      [
+       0.8009259259259259,
+       0.3723958333333333
+      ],
+      [
+       0.875,
+       0.296875
+      ]
+     ],
+     "couleur": "blanc",
+     "epaisseur": 4,
+     "duree": 0.01,
+     "debut": -1
+    },
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.6064814814814815,
+       0.4479166666666667
+      ],
+      [
+       0.6805555555555556,
+       0.3723958333333333
+      ]
+     ],
+     "couleur": "blanc",
+     "epaisseur": 4,
+     "duree": 0.01,
+     "debut": -1
+    },
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.875,
+       0.4479166666666667
+      ],
+      [
+       0.8009259259259259,
+       0.3723958333333333
+      ]
+     ],
+     "couleur": "blanc",
+     "epaisseur": 4,
+     "duree": 0.01,
+     "debut": -1
+    },
+    {
+     "type": "contour",
+     "points": [
+      [
+       0.5555555555555556,
+       0.21354166666666666
+      ],
+      [
+       0.6944444444444444,
+       0.21354166666666666
+      ],
+      [
+       0.6944444444444444,
+       0.5364583333333334
+      ],
+      [
+       0.5555555555555556,
+       0.5364583333333334
+      ]
+     ],
+     "ferme": true,
+     "remplir": 0.55,
+     "couleur": "rouge",
+     "epaisseur": 7,
+     "duree": 0.6,
+     "debut": "@cinq-0.1"
+    },
+    {
+     "type": "limite",
+     "points": [
+      [
+       600,
+       410
+      ],
+      [
+       600,
+       1030
+      ]
+     ],
+     "plein": true,
+     "epaisseur": 9,
+     "bornes": 0.6,
+     "debut": 0.0,
+     "duree": 0.5
+    },
+    {
+     "type": "etiquette",
+     "texte": "20 m",
+     "x": 470,
+     "y": 720,
+     "taille": 54,
+     "style": "clair",
+     "pointe": false,
+     "debut": "@vingt-0.1"
+    },
+    {
+     "type": "etiquette",
+     "texte": "votre terrain",
+     "x": 300,
+     "y": 470,
+     "taille": 36,
+     "style": "clair",
+     "pointe": false,
+     "debut": 0.1
+    },
+    {
+     "type": "source",
+     "texte": "Exemple",
+     "y": 1262,
+     "debut": 0.1
+    },
+    {
+     "type": "etiquette",
+     "texte": "5 m",
+     "x": 675,
+     "y": 455,
+     "taille": 42,
+     "style": "rouge",
+     "pointe": false,
+     "debut": "@cinq+0.3"
+    },
+    {
+     "type": "etiquette",
+     "texte": "chez le voisin",
+     "x": 885,
+     "y": 510,
+     "taille": 32,
+     "style": "clair",
+     "pointe": false,
+     "debut": 0.1
+    },
+    {
+     "type": "etiquette",
+     "texte": "100 m²",
+     "x": 675,
+     "y": 950,
+     "taille": 84,
+     "style": "rouge",
+     "pointe": false,
+     "debut": "@cent-0.1"
+    }
+   ],
+   "pause": 0.5
+  },
+  {
+   "sous_titre": "Le géomètre, lui, pose son récepteur sur la borne : c'est précis à quelques *centimètres*.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/recepteur.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.03
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "fichier": "medias/borne.jpg",
+     "debut": "@pose-0.1",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "centre": [
+      0.504,
+      0.742
+     ]
+    },
+    {
+     "fichier": "medias/pointe.jpg",
+     "debut": "@borne-0.15",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "centre": [
+      0.504,
+      0.742
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "cible",
+     "point": [
+      0.504,
+      0.742
+     ],
+     "rayon": [
+      92,
+      58
+     ],
+     "couleur": "vert",
+     "debut": "@précis-0.1"
+    },
+    {
+     "type": "accroche",
+     "haut": "Le géomètre :",
+     "bas": "quelques centimètres",
+     "y": 470,
+     "debut": "@précis-0.1"
+    },
+    {
+     "type": "source",
+     "texte": "Source : GPS.gov, récepteurs professionnels, en temps réel",
+     "y": 1262,
+     "debut": "@centimètres-0.2"
+    }
+   ],
+   "pause": 0.3,
+   "bruits": [
+    {
+     "fichier": "audio/punaise.flac",
+     "debut": "@borne-0.13",
+     "gain": 0.7
+    }
+   ]
+  },
+  {
+   "sous_titre": "Le téléphone, c'est pour trouver le *chemin*. Pas la *limite*.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/route.jpg",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.08
+     ],
+     "centre": [
+      0.48,
+      0.62
+     ]
+    },
+    {
+     "fichier": "medias/seule.jpg",
+     "debut": "@pas-0.15",
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.08
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "regle_sol",
+     "trajet": true,
+     "sol": {
+      "hauteur": 1.55,
+      "focale": 1.284,
+      "horizon": 0.6,
+      "fuite": 0.484
+     },
+     "de": [
+      0.3,
+      4.5
+     ],
+     "longueur": 45,
+     "debut": 0.0,
+     "duree": 2.2,
+     "fin": "@pas-0.4"
+    },
+    {
+     "type": "position_sol",
+     "sol": {
+      "hauteur": 1.55,
+      "focale": 1.284,
+      "horizon": 0.6,
+      "fuite": 0.484
+     },
+     "de": [
+      0.3,
+      8
+     ],
+     "vers": [
+      0.3,
+      40
+     ],
+     "halo": 0.7,
+     "debut": 0.0,
+     "duree": 2.2,
+     "fin": "@pas-0.4"
+    },
+    {
+     "type": "accroche",
+     "haut": "Le chemin,",
+     "bas": "oui",
+     "y": 430,
+     "debut": "@chemin-0.1",
+     "fin": "@pas-0.4"
+    },
+    {
+     "type": "accroche",
+     "haut": "La limite,",
+     "bas": "non",
+     "y": 430,
+     "debut": "@pas-0.1"
+    }
+   ],
+   "pause": 0.4
+  },
+  {
+   "sous_titre": "Avant de clôturer, faites *mesurer*. Géomètre Topo, sur WhatsApp.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/trepied.mp4",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1.0,
+      1.05
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "accroche",
+     "haut": "Géomètre Topo",
+     "petit": "+237 697 813 446",
+     "taille_petit": 88,
+     "y": 480,
+     "debut": "@géomètre-0.05"
+    }
+   ]
+  }
+ ]
+}

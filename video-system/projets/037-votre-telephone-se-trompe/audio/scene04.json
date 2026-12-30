@@ -1,0 +1,79 @@
+{
+ "mots": [
+  {
+   "mot": "Le",
+   "debut": 0.06,
+   "fin": 0.134
+  },
+  {
+   "mot": "géomètre,",
+   "debut": 0.17,
+   "fin": 0.754
+  },
+  {
+   "mot": "lui,",
+   "debut": 0.794,
+   "fin": 1.034
+  },
+  {
+   "mot": "pose",
+   "debut": 1.174,
+   "fin": 1.291
+  },
+  {
+   "mot": "son",
+   "debut": 1.411,
+   "fin": 1.634
+  },
+  {
+   "mot": "récepteur",
+   "debut": 1.634,
+   "fin": 2.154
+  },
+  {
+   "mot": "sur",
+   "debut": 2.154,
+   "fin": 2.314
+  },
+  {
+   "mot": "la",
+   "debut": 2.314,
+   "fin": 2.454
+  },
+  {
+   "mot": "borne",
+   "debut": 2.454,
+   "fin": 2.834
+  },
+  {
+   "mot": ":",
+   "debut": 2.834,
+   "fin": 2.854
+  },
+  {
+   "mot": "c'est",
+   "debut": 2.854,
+   "fin": 3.214
+  },
+  {
+   "mot": "précis",
+   "debut": 3.214,
+   "fin": 3.534
+  },
+  {
+   "mot": "à",
+   "debut": 3.534,
+   "fin": 3.694
+  },
+  {
+   "mot": "quelques",
+   "debut": 3.694,
+   "fin": 3.874
+  },
+  {
+   "mot": "centimètres.",
+   "debut": 3.874,
+   "fin": 4.707
+  }
+ ]
+}

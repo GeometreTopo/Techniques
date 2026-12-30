@@ -1,0 +1,74 @@
+{
+ "mots": [
+  {
+   "mot": "Votre",
+   "debut": 0.0,
+   "fin": 0.26
+  },
+  {
+   "mot": "téléphone",
+   "debut": 0.26,
+   "fin": 0.58
+  },
+  {
+   "mot": "peut",
+   "debut": 0.58,
+   "fin": 0.96
+  },
+  {
+   "mot": "se",
+   "debut": 0.96,
+   "fin": 1.08
+  },
+  {
+   "mot": "tromper",
+   "debut": 1.08,
+   "fin": 1.44
+  },
+  {
+   "mot": "de",
+   "debut": 1.44,
+   "fin": 1.58
+  },
+  {
+   "mot": "cinq",
+   "debut": 1.58,
+   "fin": 1.78
+  },
+  {
+   "mot": "mètres.",
+   "debut": 1.78,
+   "fin": 2.202
+  },
+  {
+   "mot": "C'est",
+   "debut": 2.323,
+   "fin": 2.6
+  },
+  {
+   "mot": "plus",
+   "debut": 2.6,
+   "fin": 2.72
+  },
+  {
+   "mot": "long",
+   "debut": 2.72,
+   "fin": 2.94
+  },
+  {
+   "mot": "que",
+   "debut": 2.94,
+   "fin": 3.08
+  },
+  {
+   "mot": "cette",
+   "debut": 3.08,
+   "fin": 3.24
+  },
+  {
+   "mot": "voiture.",
+   "debut": 3.24,
+   "fin": 3.752
+  }
+ ]
+}

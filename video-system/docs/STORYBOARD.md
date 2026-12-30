@@ -109,6 +109,18 @@ python3 moteur/musique_terrain.py projets/<p> chrono && ~/lemo-opuscar/.venv/bin
 - Avant de choisir un rush : le comparer **à l'œil** aux vidéos déjà en ligne, et regarder chaque photo agrandie : un visage lointain se reconnaît quand même.
 - Pas de ralenti par images fondues dans l'herbe (elle se dédouble) : vitesse réelle, ou une image fixe avec un zoom lent.
 
+### Mesurer sur une image réelle (vidéo 037, `moteur/reel.py`)
+Une règle, une épingle ou un itinéraire **posés au sol, en vraie perspective**, sur une photo ou un arrêt sur image. Modèle : `projets/037-votre-telephone-se-trompe/`.
+```json
+{"type": "regle_sol", "sol": {"hauteur": 1.55, "focale": 0.793, "horizon": -0.074, "fuite": 0.565}, "de": [-0.33, 1.0], "longueur": 5, "zero": 0.55, "debut": "@cinq-0.1", "duree": 1.3}
+```
+- `sol` (le même pour tous les éléments d'une image) : `hauteur` de l'appareil photo en mètres (1,5 debout), `focale` (0,72 à 0,8 pour un téléphone tenu droit et une image entière ; 1,28 pour la hauteur d'une photo horizontale 16:9 ; diviser par la part gardée si l'on
+  recadre), `horizon` : la hauteur des yeux dans l'image, négative si elle est au-dessus du cadre (une personne debout au loin : ses yeux sont sur l'horizon), `fuite` : l'abscisse où se rejoignent les bords d'une route ou d'un mur.
+  **Vérifier avec un objet connu** : une borne couchée fait 40 cm, une voiture un peu plus de 4 m, un pas 70 cm.
+- `de` : [mètres vers la droite, mètres devant]. `regle_sol` : un trait et un chiffre par mètre, le dernier en jaune ; `zero` prolonge le premier trait jusqu'à l'objet ; `"trajet": true` : le ruban bleu d'un itinéraire.
+- `position_sol` : l'épingle bleue d'un téléphone dans son cercle d'incertitude (`halo`, en mètres) ; `vers`, `depart`, `duree` : elle se déplace ; `tremble` : elle change d'avis toutes les 0,55 s. `source` : la source en petit sous les mots (`y` 1262).
+- Deux photos du même objet se superposent à la coupe : même taille de `recadrage`, l'objet au même endroit du cadre (la borne, puis la pointe posée dessus).
+
 ### Lettres géantes (style « titres américains », vidéo 014, `moteur/geant.py`, `lettres.py`, `lettres3d.py`)
 Chaque mot fait ce qu'il dit : l'argent est barré, le titre est arraché, la dette s'allonge, la borne quitte son mot. Les textes
 portent toute la phrase (`"sous_titres": false` à la racine) ; coupes franches (`"transition": "coupe"`, `"degrades": 0`).

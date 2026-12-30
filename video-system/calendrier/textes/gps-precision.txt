@@ -1,0 +1,16 @@
+GPS.gov, site officiel du GPS (gouvernement des États-Unis, domaine public), page « GPS Accuracy »
+https://archive.gps.gov/systems/gps/performance/accuracy/ , lue le 30 décembre 2026
+
+How accurate is GPS?
+Why does GPS sometimes show me in the wrong place?
+What is the government's commitment to GPS accuracy?
+How accurate is GPS for speed measurement?
+How accurate is GPS for timing?
+Is military GPS more accurate than civilian GPS?
+Doesn't the government degrade civilian GPS accuracy?
+How accurate is GPS?
+It depends. GPS satellites broadcast their signals in space with a certain accuracy, but what you receive depends on additional factors, including satellite geometry, signal blockage, atmospheric conditions, and receiver design features/quality.
+For example, GPS-enabled smartphones are typically accurate to within a 4.9 m (16 ft.) radius under open sky (view source at ION.org). However, their accuracy worsens near buildings, bridges, and trees.
+High-end users boost GPS accuracy with dual-frequency receivers and/or augmentation systems. These can enable real-time positioning within a few centimeters, and long-term measurements at the millimeter level.
+Recent FAA data shows their high quality, single-frequency GPS receivers attaining horizontal accuracy of ≤1.82 m (5.97 ft.), 95% of the time.
+Download source (10.5 MB PDF)

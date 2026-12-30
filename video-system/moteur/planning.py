@@ -12,7 +12,7 @@ import datetime as dt, json, math, os, re, sys, unicodedata
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(R, "calendrier"); PC = os.path.join(D, "calendrier.json")
 CALCULS = {"M1": round(20 * 25 * math.sin(math.radians(60))) == 433, "M2": round(100 / math.hypot(1, 0.2), 1) == 98.1, "M3": round(200 * math.sin(math.radians(1)), 1) == 3.5, "M4": 3 ** 2 + 4 ** 2 == 5 ** 2,
-           "M5": 100 * 100 == 10_000 == 100 * 10 * 10, "M6": 500 * 6 // 10 == 300, "M8": (50_000 + 250 * 2_500, 50_000 + 250 * 5_000) == (675_000, 1_300_000)}
+           "M5": 100 * 100 == 10_000 == 100 * 10 * 10, "M6": 500 * 6 // 10 == 300, "M8": (50_000 + 250 * 2_500, 50_000 + 250 * 5_000) == (675_000, 1_300_000), "M9": 20 * 5 == 100, "M10": (10_000_000 * 5 // 100, 10_000_000 * 3 // 100) == (500_000, 300_000)}
 
 HEURES = ("10:00", "12:30", "18:00", "21:00")
 

@@ -1,0 +1,94 @@
+{
+ "note": "Rushes et photos de terrain du propriétaire (album du 28 décembre 2026 et Drive). Originaux non versionnés, aucun visage, plaque de la voiture hors cadre, écran du carnet hors cadre. Préparer : python3 -I moteur/medias.py preparer projets/037-votre-telephone-se-trompe --sources DOSSIER",
+ "etalonnage": "eq=contrast=1.05:saturation=1.10:gamma=1.02",
+ "crf": 21,
+ "son": [
+  "album2-21.mp4",
+  0.0,
+  27.7
+ ],
+ "plans": {
+  "voiture": {
+   "source": "album2-19.mp4",
+   "instant": 2.45,
+   "recadrage": [
+    0,
+    0,
+    1064,
+    1892
+   ]
+  },
+  "recepteur": {
+   "source": "album2-19.mp4",
+   "debut": 2.35,
+   "fin": 3.45,
+   "recadrage": [
+    0,
+    89,
+    1030,
+    1831
+   ]
+  },
+  "mur": {
+   "source": "20260313_110943.jpg",
+   "recadrage": [
+    756,
+    0,
+    2268,
+    4032
+   ]
+  },
+  "arbres": {
+   "source": "20260313_112828.jpg",
+   "recadrage": [
+    665,
+    0,
+    1701,
+    3024
+   ]
+  },
+  "borne": {
+   "source": "album2-22.jpg",
+   "recadrage": [
+    322,
+    480,
+    1430,
+    2543
+   ]
+  },
+  "pointe": {
+   "source": "album2-23.jpg",
+   "recadrage": [
+    557,
+    1233,
+    1430,
+    2543
+   ]
+  },
+  "route": {
+   "source": "20260719_125744.jpg",
+   "recadrage": [
+    497,
+    0,
+    1276,
+    2268
+   ],
+   "gamma": 1.12
+  },
+  "seule": {
+   "source": "album2-02.mp4",
+   "instant": 5.95,
+   "recadrage": [
+    431,
+    0,
+    608,
+    1080
+   ]
+  },
+  "trepied": {
+   "source": "20261023_135652.mp4",
+   "debut": 0.2,
+   "fin": 3.2
+  }
+ }
+}

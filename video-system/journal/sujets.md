@@ -6,13 +6,10 @@
 **Dates limites** : la 017 (fêtes) et la 018 (vendeur pressé) doivent être en ligne sur les trois comptes avant le 31 décembre 2026 ; à contrôler les nuits du 25 et du 28.
 
 ## Actualité et idées
-0. **Payez par virement : vos droits d'enregistrement baissent en 2027** (loi de finances 2027, article 543 du Code général des impôts). Si **tout** le prix est payé par virement
-   ou par un autre moyen électronique : 6 % au lieu de 10 % (immeuble urbain bâti), 3 % au lieu de 5 % (terrain urbain nu, immeuble rural bâti), 1,5 % au lieu de 2 % (terrain rural nu).
-   Sinon, les anciens taux restent (exposé des motifs, § 272). Notre calcul, à signaler comme exemple : un terrain urbain nu de 10 millions, 300 000 FCFA au lieu de 500 000.
-   Sources lues : projet de loi de finances 2027, version finale (dgb.cm, déc. 2026) et exposé des motifs (plateformeparlementaire.cm). Voté le 9 décembre 2026.
-   **Promulguée : loi n° 2026/006 du 24 décembre 2026** (prc.cm, lu le 28 décembre). Le fichier de la Présidence n'a que la première et la dernière page : 91 articles, comme le projet, mais une phrase de la dernière page a changé. Le texte
-   voté de l'article 543 n'est donc **pas encore lu**. À chaque cycle, chercher le texte complet : `curl -s "https://www.dgb.cm/wp-json/wp/v2/media?search=finances%202027&per_page=10&_fields=date,source_url"`, prc.cm (actes, lois), impots.cm
-   (circulaire LF 2027). **Dès qu'il est en ligne : relire l'article 543 et les faits `F1` à `F5`, puis sortir la vidéo au premier jour libre.** Suite naturelle de la 018. Style : Illustrepolice.
+0. **Payez par virement : vos droits d'enregistrement baissent en 2027. PRÊTE À PRODUIRE, la première au cycle du 2 janvier.** Le texte promulgué est en ligne depuis le 29 décembre (loi n° 2026/006 du 24 décembre 2026, scannée) ; article 543 lu à l'œil,
+   page 44, recopié dans `calendrier/textes/loi-de-finances-2027-extrait.txt`, faits `F6`, `F7`, `F8`, calcul `M10`. Si le prix est payé par virement ou par un autre moyen électronique : 6 % au lieu de 10 % (maison en ville), 3 % au lieu de 5 % (terrain
+   nu en ville, maison à la campagne), 1,5 % au lieu de 2 % (terrain nu à la campagne). Exemple : terrain nu en ville de 10 millions, 300 000 FCFA au lieu de 500 000. **Jour : lundi 4 janvier** (premier jour ouvré de l'année ; l'ancienne 011 passe au
+   mercredi 13), sinon le premier jour libre. Style : Illustrepolice, voix F. Suite naturelle de la 018. Ne pas dire « tout le prix » : le texte promulgué ne le dit pas. À dire : l'acte passe chez le notaire (fait `O2`).
 1. *(Le droit de bornage à 2 500 F l'are : vérifié dans la loi promulguée n° 2025/012, article 33, page 64 ; au calendrier le 19 janvier.)*
 2. *(Japoma, « 700 titres annulés » : **retiré le 25 décembre**. Une lettre du ministère du 17 novembre 2026 rétablit les titres en cause, d'après la presse et la page Le Notaire. Ne rien en dire sans le communiqué officiel.)*
 3. **Les « certificats d'abandon de droits coutumiers »** ne sont plus admis pour immatriculer (lettre-circulaire du 20 février 2026, point 2 ; fait `A5`). Style : Dossier.

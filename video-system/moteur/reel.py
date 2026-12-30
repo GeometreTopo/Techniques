@@ -579,6 +579,52 @@ class Reel:
         p.setAlphaf(a * clamp(k / 0.1)); q.setAlphaf(a * clamp(k / 0.1)); c.drawPath(P, p)
         for i, l in enumerate(L): c.drawString(l, (W - f.measureText(l)) / 2, y + i * pas + t * 1.05, f, q)
 
+    # -------- mesures posées au sol, en perspective
+    def au_sol(self, s):
+        """Perspective du sol dans l'image du plan : « sol » = {"hauteur" : de l'appareil photo (m), "focale" et "horizon" : fractions de la hauteur de l'image,
+        "fuite" : où se rejoignent les lignes qui s'éloignent, fraction de la largeur}. Rend (x à droite, d devant, en mètres) -> écran."""
+        w0, h0 = getattr(self, "_tf", (1.0, 0.0, 0.0, W, H))[3:]; h, f = s["hauteur"], s["focale"] * h0
+        th = math.atan((0.5 - s["horizon"]) * h0 / f); ph = math.atan((s.get("fuite", 0.5) - 0.5) * w0 * math.cos(th) / f)
+        def p(x, d):
+            X, D = x * math.cos(ph) + d * math.sin(ph), d * math.cos(ph) - x * math.sin(ph); z = max(0.05, D * math.cos(th) + h * math.sin(th))
+            return self.vers_ecran(w0 / 2 + f * X / z, h0 / 2 + f * (h * math.cos(th) - D * math.sin(th)) / z)
+        return p
+
+    def el_regle_sol(self, c, sc, el, k, a, cam):
+        """Règle peinte au sol, un trait et un chiffre par mètre, qui s'allonge : « sol » (au_sol), « de » [x, d] en mètres, « longueur » (m), « duree », « zero » (le premier trait
+        s'étire de tant de mètres vers la droite, jusqu'à la borne). "trajet": true : un simple ruban bleu, l'itinéraire d'un téléphone."""
+        p = self.au_sol(el["sol"]); x, d = el["de"]; L = el["longueur"] * ease_in_out(clamp(k / el.get("duree", 1.2))); tr = el.get("trajet"); e = 0.16 if tr else 0.035; pa = skia.Path(); n = 0 if tr else int(L + 1e-6) + 1
+        for x0, d0, x1, d1 in [(x - e, d, x + e, d + L)] + [(x - 0.2, d + i - e, x + max(0.2, 0 if i else el.get("zero", 0)), d + i + e) for i in range(n)]:
+            pa.addPoly([skia.Point(*p(*q)) for q in ((x0, d0), (x1, d0), (x1, d1), (x0, d1))], True)
+        for coul, flou, al in ((skia.ColorBLACK, 7, 0.45), (skia.Color(26, 115, 232) if tr else self.C["accent"], 0, 1)):
+            q = skia.Paint(AntiAlias=True, Color=coul); q.setAlphaf(a * al)
+            if flou: q.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, flou))
+            c.drawPath(pa, q)
+        for i in range(1, n):
+            bout = i == el["longueur"]; u = 1 if bout else clamp((L - i) * 5 + 0.2); m = p(x - (0.85 if bout else 0.36), d + i); t = 84 if bout else min(88, max(38, 0.24 * math.dist(p(x, d + i), p(x + 1, d + i)))); f = skia.Font(_typo("TeXGyreHeros-Bold.otf"), t); s = f"{i} m" if bout else str(i)
+            for coul, flou in ((skia.ColorBLACK, 6), (self.C["accent"] if bout else skia.ColorWHITE, 0)):
+                q = skia.Paint(AntiAlias=True, Color=coul); q.setAlphaf(a * u)
+                if flou: q.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, flou))
+                c.drawString(s, m[0] - f.measureText(s), m[1] + t * 0.35, f, q)
+
+    def el_position_sol(self, c, sc, el, k, a, cam):
+        """L'épingle bleue d'un téléphone, debout sur le sol, dans son cercle d'incertitude : « sol » (au_sol), « de » [x, d], « vers » [x, d] en « duree » s à partir de « depart », « halo » (rayon, m),
+        « tremble » (m : elle change d'avis toutes les 0,55 s), « texte » au-dessus."""
+        p = self.au_sol(el["sol"]); u = ease_in_out(clamp((self._t - self.instant(sc, el.get("depart", el.get("debut")), 0.0)) / el.get("duree", 1.2))); (x, d), (x1, d1) = el["de"], el.get("vers", el["de"]); x, d = lerp(x, x1, clamp(u * 4)), lerp(d, d1, u)          # elle se range d'abord sur la règle
+        if el.get("tremble"):
+            pas = k / 0.55; i = int(pas); r = lambda n: random.Random(f"{el['tremble']}-{n}"); j = lambda n: ((g := r(n)).uniform(-1, 1), g.uniform(-1, 1)) if n else (0, 0); v = ease_in_out(clamp((pas - i) / 0.45)); (x2, d2), (x3, d3) = j(i), j(i + 1)
+            x, d = x + el["tremble"] * lerp(x2, x3, v), d + el["tremble"] * lerp(d2, d3, v)
+        h = el.get("halo", 0.7) * (1 + 0.06 * math.sin(k * 5)) * ease_out(clamp(k / 0.3)); pa = skia.Path(); pa.addPoly([skia.Point(*p(x + h * math.cos(i * math.pi / 24), d + h * math.sin(i * math.pi / 24))) for i in range(48)], True); bleu = skia.Color(26, 115, 232)
+        q = skia.Paint(AntiAlias=True, Color=bleu); q.setAlphaf(a * 0.42); c.drawPath(pa, q); q = skia.Paint(AntiAlias=True, Color=skia.ColorWHITE, Style=skia.Paint.kStroke_Style, StrokeWidth=5); q.setAlphaf(a * 0.85); c.drawPath(pa, q)
+        X, Y = p(x, d); s = min(150, max(62, 0.34 * math.dist(p(x, d), p(x + 1, d)))) * overshoot(clamp(k / 0.35)); e = skia.Path(); e.moveTo(X, Y); e.cubicTo(X - 0.25 * s, Y - 0.6 * s, X - 0.62 * s, Y - 0.85 * s, X - 0.62 * s, Y - 1.28 * s)
+        e.arcTo(skia.Rect.MakeXYWH(X - 0.62 * s, Y - 1.9 * s, 1.24 * s, 1.24 * s), 180, 180, False); e.cubicTo(X + 0.62 * s, Y - 0.85 * s, X + 0.25 * s, Y - 0.6 * s, X, Y); e.close()
+        q = skia.Paint(AntiAlias=True, Color=bleu, ImageFilter=skia.ImageFilters.DropShadow(0, 6, 9, 9, skia.Color(0, 0, 0, 130))); q.setAlphaf(a); c.drawPath(e, q); q = skia.Paint(AntiAlias=True, Color=skia.ColorWHITE); q.setAlphaf(a); c.drawCircle(X, Y - 1.28 * s, 0.27 * s, q)
+        if el.get("texte"): self.el_etiquette(c, sc, {"texte": el["texte"], "style": "clair", "x": X + el.get("decalage", 0), "y": Y - 1.9 * s - 62, "taille": 42}, k - 0.2, a, cam)
+
+    def el_source(self, c, sc, el, k, a, cam):
+        """La source, en petit : « texte », « y »."""
+        self.ecrire_serre(c, el["texte"], "Inter-SemiBold.otf", el.get("taille", 34), el.get("y", 1010), a * clamp(k / 0.2), serre=0)
+
     # -------- repère au sol
     def el_cible(self, c, sc, el, k, a, cam):
         """Cercle tireté posé au sol (ellipse) qui se trace et pulse ; "symbole" au centre ; "texte" dans une étiquette au-dessus."""

@@ -24,6 +24,7 @@
 | 011 | 4 janv. | L'immatriculation directe, étape par étape | Guide | la sienne | programmée |
 | 035 | 5 janv. | Tant que le terrain de famille n'est pas partagé, une vente est nulle. D'abord le partage, ensuite chacun vend sa part. | Figé | E | programmée |
 | 012 | 6 janv. | L'argent ne suffit pas : il faut de bons conseils | Drone | grand-père | programmée |
+| 037 | 9 janv. | Votre téléphone peut se tromper de cinq mètres : sur un côté de 20 mètres, c'est 100 m². Il sert à trouver le chemin, pas la limite. | Terrain | E | programmée |
 | 032 | 11 janv. | Acheter une partie d'un terrain titré : votre lot doit recevoir son propre titre (morcellement). | Filmé | E | programmée |
 | 031 | 18 janv. | Une terre libre se demande par la voie indirecte : la concession, provisoire puis définitive. | Filmé | E | programmée |
 | 033 | 25 janv. | Acheter tout le terrain : le titre existe déjà, il doit changer de nom (mutation totale). | Filmé | E | programmée |

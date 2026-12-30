@@ -1,0 +1,69 @@
+{
+ "mots": [
+  {
+   "mot": "Sur",
+   "debut": 0.06,
+   "fin": 0.175
+  },
+  {
+   "mot": "un",
+   "debut": 0.175,
+   "fin": 0.355
+  },
+  {
+   "mot": "côté",
+   "debut": 0.355,
+   "fin": 0.575
+  },
+  {
+   "mot": "de",
+   "debut": 0.575,
+   "fin": 0.815
+  },
+  {
+   "mot": "vingt",
+   "debut": 0.815,
+   "fin": 1.055
+  },
+  {
+   "mot": "mètres,",
+   "debut": 1.055,
+   "fin": 1.455
+  },
+  {
+   "mot": "cinq",
+   "debut": 1.455,
+   "fin": 1.675
+  },
+  {
+   "mot": "mètres",
+   "debut": 1.675,
+   "fin": 2.075
+  },
+  {
+   "mot": "d'écart,",
+   "debut": 2.075,
+   "fin": 2.535
+  },
+  {
+   "mot": "c'est",
+   "debut": 2.575,
+   "fin": 2.795
+  },
+  {
+   "mot": "cent",
+   "debut": 2.795,
+   "fin": 2.915
+  },
+  {
+   "mot": "mètres",
+   "debut": 2.915,
+   "fin": 3.215
+  },
+  {
+   "mot": "carrés.",
+   "debut": 3.215,
+   "fin": 3.644
+  }
+ ]
+}
