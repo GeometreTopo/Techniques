@@ -74,7 +74,8 @@ Les manques, du plus utile au moins utile : **1.** prononciation (9) ; **2.** je
 **Google Flow** (`support.google.com/flow`, pages 16526234, 16352836, 16353544, 16353333) : le studio vidéo de Google, **ouvert au Cameroun**, sans connecteur ni API officiels : il s'emploie à la main.
 - **Gratuit : 50 crédits par jour**, soit environ 16 s d'Omni Flash 1.2 (3 crédits la seconde, 720p, plans de 3 à 10 s), ou cinq plans Veo 3.1 Lite de 8 s (10 crédits le plan). Images : Nano Banana 3, jusqu'à 14 images de référence.
 - Omni Flash part d'une phrase, d'images, ou **transforme une vidéo fournie**. Agrandissement en 1080p et plans de 15 s : abonnés seulement. Filigrane invisible SynthID toujours présent ; filigrane visible réglable.
-- **Non tranché** : ses pages d'aide ne disent rien de l'usage commercial de l'offre gratuite. À lire dans les conditions avant toute publication.
+- **Non tranché** : ses pages d'aide ne disent rien de l'usage commercial de l'offre gratuite. Les conditions générales de Google (`policies.google.com/terms`, lues ce jour) disent
+  qu'il ne revendique pas la propriété de ce qui est créé, et prévoient des utilisateurs professionnels ; je n'y ai pas vu d'interdiction, ni d'autorisation écrite noir sur blanc pour Flow.
 
 ## Ce que nous en faisons
 | Besoin | Voie retenue, gratuite | Écarté |
