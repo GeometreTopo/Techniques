@@ -41,8 +41,13 @@ Voix : `docs/VOIX-LIBRE.md` (VoxCPM2, Qwen3-TTS, Chatterbox, prises réécoutée
 - [ ] 12. *(dimanche)* **L'écoute à l'aveugle** : le même texte par nos cinq meilleures voix, sans leur nom, envoyé au propriétaire. Sa préférée devient la voix par défaut.
 
 ## Semaine 3 : les plans générés
+La chaîne complète et ses preuves : `ANALYSE.md`, « Notre système : six ateliers en ligne ». Les deux premières étapes servent à toutes les suivantes.
+- [ ] 13 a. **La consigne enrichie** : `studio/consigne.py` prend une phrase et une fiche (sujet, action, décor, caméra, lumière, matières), y ajoute nos règles (`atelier/FIDELITE.md` : tenue, matériel, borne ; aucun texte) et rend la consigne en anglais. *Fini quand* la
+  même scène, même graine, gagne au moins 3 points sur 20 par rapport à la phrase seule, sur trois scènes.
+- [ ] 13 b. **L'image clé, chez nous** : Ming-Image 0.2 (licence MIT, premier des modèles ouverts) dans notre moteur stable-diffusion.cpp ; sans quota, fond transparent possible pour les personnages « Figé ». *Fini quand* `studio/image.py` rend une image verticale jugée à 16 sur
+  20 ou plus, et que sa durée est notée.
 - [ ] 13. **Wan 2.2 en série** : une liste d'images et de mouvements, le quota du jour tenu dans un fichier, reprise le lendemain sans rien perdre.
-- [ ] 14. **Le même personnage d'un plan à l'autre** : ressemblance mesurée entre l'image de départ et la dernière image ; un plan qui dérive est refusé.
+- [ ] 14. **Le même personnage d'un plan à l'autre** : ressemblance mesurée entre l'image de départ et la dernière image ; un plan qui dérive est refusé. Avec **le juge** : une note sur 20 et une correction écrite à chaque essai, trois reprises au plus, la meilleure gardée.
 - [ ] 15. **La finition** : agrandissement et images intermédiaires, pour que 480 × 832 à 16 i/s tienne à côté de nos plans 1080 × 1920. Essayer d’abord SeedVR2 3B (Apache 2.0), équivalent libre de Topaz Astra 2.
 - [ ] 16. **Les effets de coupe** : cinq raccords (balayage, zoom à travers, éclat de lumière, masque d'objet, arrêt net), commandés par un mot.
 - [ ] 17. **Essai en vraie grandeur** : une vidéo du calendrier en « Figé réel », images de GPT animées par le studio. Comparer sa durée regardée aux autres.
