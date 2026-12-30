@@ -27,5 +27,6 @@ Trois lignes par séance : fait, mesuré, à reprendre. La plus récente en bas.
 - **Essai** : Ming-Image 0.2 sur notre machine (stable-diffusion.cpp, `--mmap`, 6,9 Go de mémoire au plus), 576 × 1024, 11 étapes, 22 à 27 min par image. Même graine : phrase courte 5 sur 20, consigne tirée de `atelier/FIDELITE.md` 14 sur 20
   (`essais/13a-consigne.jpg`, note du studio, non aveugle). Défauts : borne deux fois trop haute, canne double, récepteur bombé, fausses lettres.
 - **Refusé** : SeedVR2 3B sur notre machine, 20 min par image et il repeint la terre et le béton (`essais/15-seedvr2.jpg`) ; Real-ESRGAN et une version en ligne restent à comparer (étape 15).
-- **Outil** : `installer-image.sh`, `image.py`, `image.dgl`, `test_image.py` écrits ; installation complète et petit test lancés, pas encore vérifiés.
-- **À reprendre** : la consigne corrigée par le juge, en cours. `docs/IMAGES-IA.md` et `CLAUDE.md` disent encore que Muse n'a pas d'API : c'est faux depuis le 16 décembre (API officielle, payante).
+- **Outil** : `installer-image.sh` (vérifié de bout en bout, 18 min de compilation, modèles déjà là), `image.py` ; `python3 video-system/studio/test_image.py` : ok, 140 s.
+- **La chaîne sur une scène** : 5, 14, refusée, puis 17 sur 20 après reprise et une retouche ; leçons à la fin d'`ANALYSE.md`. Le texte de `essais/13a-consigne.txt` a été corrigé après coup pour le récepteur : pas encore redessiné.
+- **À reprendre** : étape 4, les dix mouvements ; puis 13 a sur deux autres scènes. `docs/IMAGES-IA.md` et `CLAUDE.md` disent encore que Muse n'a pas d'API : c'est faux depuis le 16 décembre (API officielle, payante).

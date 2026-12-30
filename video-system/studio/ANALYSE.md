@@ -132,9 +132,9 @@ conditions (version États-Unis, la seule lue) interdisent un usage commercial :
 ## Notre système : six ateliers en ligne
 | Atelier | Ce qu'il fait | Outil | État |
 |---|---|---|---|
-| 1. La consigne | une phrase → une fiche complète : sujet, action, décor, caméra, lumière, matières, nos règles (borne, terre rouge, aucun texte) | Claude, modèle de fiche | à faire : 13 a |
-| 2. L'image clé | la fiche → une image nette ; même personnage par retouche | Ming-Image 0.2, Qwen-Image-Edit 2511 ; Nano Banana 3 à la main dans Flow | à brancher : 13 b |
-| 3. Le juge | regarde, note sur 20, dit quoi corriger ; trois reprises au plus | Claude, `atelier/FIDELITE.md` | à faire : 14 |
+| 1. La consigne | une phrase → une fiche complète : sujet, action, décor, caméra, lumière, matières, nos règles (borne, terre rouge, aucun texte) | Claude, modèle de fiche (`essais/13a-consigne.txt`) | prouvé sur une scène ; 13 a |
+| 2. L'image clé | la fiche → une image nette ; même personnage par retouche | Ming-Image 0.2, Qwen-Image-Edit 2511 ; Nano Banana 3 à la main dans Flow | outil prêt (`image.py`), qualité à finir : 13 b |
+| 3. Le juge | regarde, note sur 20, dit quoi corriger ; trois reprises au plus | Claude, `atelier/FIDELITE.md` | prouvé sur une scène ; 14 |
 | 4. Le mouvement | photo réelle → relief ; scène générée → Wan 2.2 ou LTX-2.5 | `plan.py` (fait), Wan en série | 4 à 6, 13 |
 | 5. La finition | 480p → 1080p, 30 images par seconde, grain | `cinema.py` ; agrandisseur à choisir | 15 |
 | 6. Le son et le montage | voix, bruitages, sous-titres | étapes 8 à 12, moteur | en cours |
@@ -144,5 +144,12 @@ conditions (version États-Unis, la seule lue) interdisent un usage commercial :
 ## Les deux essais du 30 décembre, sur notre machine (4 processeurs, 15 Go, sans carte graphique)
 | Essai | Résultat | Décision |
 |---|---|---|
-| **Ming-Image 0.2** (`essais/13a-consigne.jpg`) : même graine, phrase courte puis consigne tirée de `atelier/FIDELITE.md` | 5 sur 20, puis **14 sur 20** (notes du studio, non aveugles) ; 22 à 27 min par image de 576 × 1024 ; 6,9 Go de mémoire au plus | **retenu** : la consigne compte plus que le modèle (13 a, 13 b) |
+| **Ming-Image 0.2** (`essais/13a-consigne.jpg`) : même graine, quatre tours de la chaîne consigne, image, juge | phrase courte 5 sur 20 ; consigne tirée de `atelier/FIDELITE.md` **14** ; corrigée : refusée (un second récepteur sur la casquette) ; reprise et retouchée **17** (notes du studio, non aveugles ; il faut 19 pour publier) ; 22 à 28 min par image de 576 × 1024 ; 7,3 Go de mémoire au plus | **retenu** : la consigne compte plus que le modèle (13 a, 13 b) |
 | **SeedVR2 3B** allégé (`essais/15-seedvr2.jpg`) : deux images réduites à 480 × 832, agrandies deux fois, comparées à l'original | plus loin du vrai qu'un simple agrandissement (18 contre 27 dB sur la borne, 27 contre 41 sur l'image générée) ; repeint la terre et le béton, change les couleurs ; **20 min par image**, soit 18 h pour un plan de 3,4 s | **refusé chez nous**, et jamais sur une photo réelle ; la version complète, en ligne, reste à juger sur une scène générée |
+
+**Leçons pour écrire une consigne** (à reprendre dans `consigne.py`) :
+- donner la taille en la comparant à ce qui est déjà dans l'image (« lower than his ankle boots »), avec la mesure ;
+- ne jamais situer un objet par rapport à un autre qu'il ne touche pas : « just above his cap » a posé un second récepteur sur la casquette ;
+- dire la position dans l'espace : sans « lying horizontally », le disque s'est dressé comme un panneau ;
+- compter les objets (« one single ») ; ne nommer que ce que l'on veut voir ;
+- quand un seul détail est faux, **retoucher** à partir d'un autre essai (une minute) au lieu de redessiner (26 min).

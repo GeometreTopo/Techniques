@@ -45,7 +45,7 @@ La chaîne complète et ses preuves : `ANALYSE.md`, « Notre système : six atel
 - [ ] 13 a. **La consigne enrichie** : `studio/consigne.py` prend une phrase et une fiche (sujet, action, décor, caméra, lumière, matières), y ajoute nos règles (`atelier/FIDELITE.md` : tenue, matériel, borne ; aucun texte) et rend la consigne en anglais. *Fini quand* la
   même scène, même graine, gagne au moins 3 points sur 20 par rapport à la phrase seule, sur trois scènes.
 - [ ] 13 b. **L'image clé, chez nous** : Ming-Image 0.2 (licence MIT, premier des modèles ouverts) dans notre moteur stable-diffusion.cpp ; sans quota, fond transparent possible pour les personnages « Figé ». *Fini quand* `studio/image.py` rend une image verticale jugée à 16 sur
-  20 ou plus, et que sa durée est notée.
+  20 ou plus sans retouche, et que sa durée est notée. *Le 30 décembre* : outil écrit et vérifié (`installer-image.sh`, `image.py`, `test_image.py`), 26 min par image ; 17 sur 20 atteint, mais avec une retouche du récepteur.
 - [ ] 13. **Wan 2.2 en série** : une liste d'images et de mouvements, le quota du jour tenu dans un fichier, reprise le lendemain sans rien perdre.
 - [ ] 14. **Le même personnage d'un plan à l'autre** : ressemblance mesurée entre l'image de départ et la dernière image ; un plan qui dérive est refusé. Avec **le juge** : une note sur 20 et une correction écrite à chaque essai, trois reprises au plus, la meilleure gardée.
 - [ ] 15. **La finition** : agrandissement et images intermédiaires, pour que 480 × 832 à 16 i/s tienne à côté de nos plans 1080 × 1920. SeedVR2 3B refusé sur notre machine le 30 décembre (20 min par image, repeint le réel : `essais/15-seedvr2.jpg`) : comparer Real-ESRGAN, déjà au dépôt, et une version en ligne ; jamais sur une photo réelle.
