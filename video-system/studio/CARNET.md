@@ -24,4 +24,6 @@ Trois lignes par séance : fait, mesuré, à reprendre. La plus récente en bas.
 ## 30 décembre 2026 (mercredi, à la demande du propriétaire) : les meilleurs modèles comparés, et notre chaîne
 - **Fait** : `ANALYSE.md`, dernière partie : Seedance, Muse, Nano Banana, Veo et Grok face à Kling ; ce qui fait leur force, d'après leurs rapports techniques ; notre système en six ateliers ; étapes 13 a et 13 b ajoutées, juge joint à la 14.
 - **Mesuré** : notes d'Artificial Analysis relevées ce jour (45 modèles vidéo, 87 modèles d'images) ; prix et limites sur les pages officielles. Quota Hugging Face du jour épuisé : aucun essai en ligne.
-- **À reprendre** : essai de Ming-Image 0.2 sur notre machine, lancé ce jour (phrase courte contre consigne enrichie, même graine). `docs/IMAGES-IA.md` et `CLAUDE.md` disent encore que Muse n'a pas d'API : c'est faux depuis le 16 décembre (API officielle, payante).
+- **Essai** : Ming-Image 0.2 sur notre machine (stable-diffusion.cpp, `--mmap`, 6,9 Go de mémoire au plus), 576 × 1024, 11 étapes, 22 à 27 min par image. Même graine : phrase courte 5 sur 20, consigne tirée de `atelier/FIDELITE.md` 14 sur 20
+  (`essais/13a-consigne.jpg`, note du studio, non aveugle). Défauts : borne deux fois trop haute, canne double, récepteur bombé, fausses lettres.
+- **À reprendre** : la consigne corrigée par le juge et l'agrandissement SeedVR2, en cours. `docs/IMAGES-IA.md` et `CLAUDE.md` disent encore que Muse n'a pas d'API : c'est faux depuis le 16 décembre (API officielle, payante).
