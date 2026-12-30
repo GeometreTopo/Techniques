@@ -141,7 +141,7 @@ Un homme de dos fait le tour du terrain ; dans un coin, le carnet trace le plan 
 - **Pourquoi le choisir** : On suit quelqu'un et on attend la fin du tracé : une raison de rester, même sans le son.
 - **Pour quels sujets** : Montrer le métier : levé, bornage, surface, implantation. Aucun texte à dire.
 - **À savoir** : Images réalistes générées par IA : étiquette obligatoire sur les trois réseaux. Le quota vidéo gratuit est limité chaque jour.
-- Moteur : élément `carnet`, plans animés (`docs/VIDEO-IA.md`), borne et récepteur posés par `projets/019-le-tour-du-terrain-en-foret/borne.py`
+- Moteur : élément `carnet`, l'homme en papier découpé (`marque/personnages/`) ; plus aucun plan de Wan 2.2, refusé par le propriétaire le 30 décembre 2026 ; borne et récepteur posés par `projets/019-le-tour-du-terrain-en-foret/borne.py`
 
 ## 15. Figé réel
 *Modèle : en attente : aucune vidéo pour l’instant*
