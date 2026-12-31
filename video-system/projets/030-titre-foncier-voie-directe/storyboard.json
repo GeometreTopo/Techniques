@@ -316,38 +316,6 @@
      "source": "Décret n° 76/165, article 13",
      "debut": 0.05,
      "reste": true
-    },
-    {
-     "type": "contour",
-     "points": [
-      [
-       0.05,
-       0.69
-      ],
-      [
-       0.6,
-       0.655
-      ],
-      [
-       0.97,
-       0.7
-      ],
-      [
-       0.93,
-       0.93
-      ],
-      [
-       0.03,
-       0.955
-      ]
-     ],
-     "ferme": true,
-     "remplir": 0.28,
-     "couleur": "accent",
-     "epaisseur": 9,
-     "duree": 0.7,
-     "debut": 0.1,
-     "fin": "@borne-0.6"
     }
    ]
   },
@@ -432,47 +400,16 @@
      "reste": true
     },
     {
-     "type": "contour",
-     "points": [
-      [
-       0.05,
-       0.69
-      ],
-      [
-       0.6,
-       0.655
-      ],
-      [
-       0.97,
-       0.7
-      ],
-      [
-       0.93,
-       0.93
-      ],
-      [
-       0.03,
-       0.955
-      ]
-     ],
-     "ferme": true,
-     "remplir": 0.28,
-     "couleur": "accent",
-     "epaisseur": 9,
-     "duree": 0.01,
-     "debut": -1,
-     "reste": true
-    },
-    {
      "type": "document",
      "titre": "TITRE\nFONCIER",
      "x": 540,
-     "y": 710,
-     "echelle": 0.62,
+     "y": 770,
+     "echelle": 0.8,
      "angle": -3,
-     "debut": "@titre-0.25",
+     "debut": "@immatricule-0.2",
      "couleur": "vert",
-     "reste": true
+     "reste": true,
+     "signature": true
     }
    ]
   },

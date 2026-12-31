@@ -122,38 +122,6 @@
      "y": 770,
      "debut": -1,
      "fin": "@borne-0.6"
-    },
-    {
-     "type": "contour",
-     "points": [
-      [
-       0.06,
-       0.53
-      ],
-      [
-       0.5,
-       0.435
-      ],
-      [
-       0.95,
-       0.47
-      ],
-      [
-       0.97,
-       0.8
-      ],
-      [
-       0.1,
-       0.9
-      ]
-     ],
-     "ferme": true,
-     "remplir": 0.28,
-     "couleur": "accent",
-     "epaisseur": 9,
-     "duree": 0.7,
-     "debut": "@mutation-0.1",
-     "reste": true
     }
    ]
   },
@@ -186,43 +154,11 @@
      "reste": true
     },
     {
-     "type": "contour",
-     "points": [
-      [
-       0.06,
-       0.53
-      ],
-      [
-       0.5,
-       0.435
-      ],
-      [
-       0.95,
-       0.47
-      ],
-      [
-       0.97,
-       0.8
-      ],
-      [
-       0.1,
-       0.9
-      ]
-     ],
-     "ferme": true,
-     "remplir": 0.28,
-     "couleur": "accent",
-     "epaisseur": 9,
-     "duree": 0.01,
-     "debut": -1,
-     "reste": true
-    },
-    {
      "type": "document",
      "titre": "TITRE\nFONCIER",
      "x": 540,
-     "y": 700,
-     "echelle": 0.62,
+     "y": 770,
+     "echelle": 0.8,
      "angle": -3,
      "debut": "@titre-0.15",
      "couleur": "vert",
@@ -232,7 +168,7 @@
      "type": "etiquette",
      "texte": "au nom du vendeur",
      "x": 540,
-     "y": 975,
+     "y": 1060,
      "taille": 50,
      "style": "rouge",
      "pointe": false,
@@ -243,7 +179,7 @@
      "type": "etiquette",
      "texte": "à votre nom",
      "x": 540,
-     "y": 975,
+     "y": 1060,
      "taille": 54,
      "style": "vert",
      "pointe": false,
@@ -314,7 +250,8 @@
      "echelle": 0.7,
      "angle": 4,
      "debut": "@compare-0.1",
-     "reste": true
+     "reste": true,
+     "plan": "parcelle"
     }
    ]
   },
@@ -416,7 +353,8 @@
      "echelle": 0.8,
      "angle": 3,
      "debut": "@plan-0.15",
-     "reste": true
+     "reste": true,
+     "plan": "parcelle"
     },
     {
      "type": "document",

@@ -53,7 +53,7 @@ Charte : `docs/METHODE.md` et `references/skill-v1/references/charte-voix-et-scr
 1. Lire `references/selection-geometre-topo.md` : les idées et effets retenus, avec l'élément du moteur qui les réalise.
 2. Chercher dans les catalogues par mots-clés du sujet (ils sont longs, ne pas tout lire) :
    `grep -n -i "tampon\|notaire\|enquête" references/1000-idees-mise-en-scene.md | head -40`
-3. Retenir **1 effet signature** (en général le tracé de parcelle avec bornes, ou la caméra qui voyage dans la ville),
+3. Retenir **1 effet signature** (en général le tracé de parcelle avec bornes, jamais sur une vraie image : sur une feuille, `document` avec `"plan"` ; ou la caméra qui voyage dans la ville),
    **2 ou 3 effets de soutien** et **2 ou 3 idées de mise en scène**. Les noter dans `"intentions"` du storyboard.
 4. Principes v2 (ce qui fait mieux que les exemples) :
    - **Un seul espace continu** : la ville isométrique des administrations (`"monde": {"style": "iso"}`). Chaque élément ou étape a son

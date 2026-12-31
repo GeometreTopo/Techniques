@@ -16,6 +16,10 @@
   "visibles": ["album1-02", "album2-02", "album2-13", "album2-19", "album2-22", "album2-23", "album2-26", "album2-27", "album2-30", "album2-31", "jalons-borne-existante", "20260329_181536", "20260411121859", "bornes-beton-avant-pose"],
   "sans_borne": {"034-4": "« Pas de bornes, pas de rue tracée ? » : l'image montre justement un terrain nu"}
  },
+ "contour": {
+  "pourquoi": "« Je n'aime pas le fait que tu dessine la parcelle le contour de la parcelle comme tu le fais […] modifiez cela partout » (31 décembre 2026) : aucune parcelle tracée sur une vraie image ; elle se dessine sur une feuille (document, plan).",
+  "schemas": {"037-3": "schéma vu de dessus, dessiné sur une carte de papier, pas sur la photo"}
+ },
  "libres": {
   "quatre bornes en tas, avant la pose": ["bornes-beton-avant-pose"],
   "chemin et herbes (un homme en bleu à 2,7 s)": ["album1-08"],

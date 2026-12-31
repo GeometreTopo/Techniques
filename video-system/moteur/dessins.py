@@ -159,6 +159,35 @@ def dessine_icone(c, nom, x, y, taille, coul, k=1.0, epaisseur=7.5, coul_plein=N
     c.restore()
 
 
+# Parcelles vues de dessus, en fractions de la feuille : contour de borne à borne, (lot en vert, son décalage quand il se détache), ce que l'on numérote : "bornes", "lots" ou rien
+PLANS = {
+    "parcelle": ([[(.14, .30), (.70, .10), (.90, .58), (.56, .90), (.10, .74)]], None, "bornes"),
+    "part": ([[(.04, .26), (.54, .18), (.54, .92), (.04, .84)], [(.54, .18), (.84, .13), (.84, .97), (.54, .92)]], (1, .09), None),
+    "lots": ([[(.03 + .3 * i, y), (.33 + .3 * i, y), (.33 + .3 * i, y + .36), (.03 + .3 * i, y + .36)] for y in (.1, .6) for i in range(3)], None, "lots"),
+}
+
+
+def dessine_plan(c, nom, x, y, w, h, k):
+    """La parcelle comme sur un plan de géomètre : traits fins de borne à borne, bornes en petits carrés, nord. k de 0 à 1. « Je n'aime pas le fait que tu dessine la parcelle […] comme tu le fais »
+    (le propriétaire, 31 décembre 2026) : une parcelle se dessine sur une feuille, jamais sur une image du terrain."""
+    lots, detache, noms = PLANS[nom]; nuit, f = _hex("#0a1c4a"), police(30, "ExtraBold")
+    trait = lambda ep: skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=ep, StrokeJoin=skia.Paint.kMiter_Join, Color=nuit)
+    for i, lot in enumerate(lots):
+        kk = _ease(k * 1.5 - i * .5 / len(lots)); dx = 0
+        if detache and i == detache[0]: dx = detache[1] * _ease((k - .7) / .3)
+        pts = [(x + (u + dx) * w, y + v * h) for u, v in lot]
+        if detache and i == detache[0]: c.drawPath(_poly(pts, True), skia.Paint(AntiAlias=True, Color=_hex("#4fd273", int(200 * _ease((k - .5) / .2)))))
+        p = trait(5); rogne(p, kk); c.drawPath(_poly(pts, True), p)
+        cx, cy = sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts)
+        for j, (px, py) in enumerate(pts):
+            if kk * len(pts) <= j: continue
+            c.drawRect(skia.Rect.MakeXYWH(px - 8, py - 8, 16, 16), skia.Paint(Color=skia.ColorWHITE)); c.drawRect(skia.Rect.MakeXYWH(px - 8, py - 8, 16, 16), trait(4))
+            if noms == "bornes":
+                d = math.dist((px, py), (cx, cy)); c.drawString(f"B{j + 1}", px + (px - cx) / d * 34 - 17, py + (py - cy) / d * 34 + 11, f, skia.Paint(AntiAlias=True, Color=nuit))
+        if noms == "lots" and kk == 1: c.drawString(str(i + 1), cx - 9, cy + 11, f, skia.Paint(AntiAlias=True, Color=nuit))
+    nx, ny = x + w - 6, y - 8; c.drawPath(_poly([(nx, ny - 34), (nx + 13, ny + 6), (nx, ny - 4), (nx - 13, ny + 6)], True), skia.Paint(AntiAlias=True, Color=nuit)); c.drawString("N", nx - 11, ny + 36, f, skia.Paint(AntiAlias=True, Color=nuit))
+
+
 def dessine_curseur(c, x, y, taille=56, presse=False):
     """Pointeur de souris (pointe en x, y)."""
     s = taille / 42.0 * (0.88 if presse else 1.0)

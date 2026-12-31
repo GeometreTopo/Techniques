@@ -406,36 +406,26 @@
      "reste": true
     },
     {
-     "type": "contour",
-     "points": [
-      [
-       0.0,
-       0.62
-      ],
-      [
-       0.55,
-       0.5
-      ],
-      [
-       1.02,
-       0.58
-      ],
-      [
-       0.98,
-       0.88
-      ],
-      [
-       0.0,
-       0.96
-      ]
-     ],
-     "ferme": true,
-     "remplir": 0.28,
-     "couleur": "accent",
-     "epaisseur": 9,
-     "duree": 0.7,
-     "debut": "@superficie-0.1",
-     "fin": "@accès-0.35"
+     "type": "document",
+     "titre": "PLAN",
+     "x": 540,
+     "y": 740,
+     "echelle": 0.72,
+     "angle": -3,
+     "plan": "parcelle",
+     "debut": "@superficie-0.35",
+     "fin": "@accès-0.55"
+    },
+    {
+     "type": "etiquette",
+     "texte": "m²",
+     "x": 540,
+     "y": 820,
+     "taille": 54,
+     "style": "vert",
+     "pointe": false,
+     "debut": "@superficie+0.25",
+     "fin": "@accès-0.55"
     }
    ]
   },

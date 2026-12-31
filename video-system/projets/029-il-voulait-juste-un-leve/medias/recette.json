@@ -99,16 +99,6 @@
     1080
    ]
   },
-  "parcelle": {
-   "source": "album1-04.mp4",
-   "instant": 7.6,
-   "recadrage": [
-    656,
-    0,
-    608,
-    1080
-   ]
-  },
   "maison": {
    "source": "album1-01.mp4",
    "debut": 2.6,

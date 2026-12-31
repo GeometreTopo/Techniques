@@ -29,11 +29,22 @@
   "date": "2026-12-30T16:03:41+01:00",
   "reseau": "facebook",
   "type": "reel",
-  "etat": "SCHEDULED",
+  "etat": "SUPPRIMEE",
   "video_id": "1755088496332239",
   "lien": "https://www.facebook.com/reel/1755088496332239/",
   "heure": "2027-01-11T18:00:00+01:00",
   "empreinte": "b5d5e39006b498bf",
+  "fichier": "sortie/032-acheter-une-partie-morcellement/publication-meta.mp4"
+ },
+ {
+  "date": "2026-12-31T03:32:09+01:00",
+  "reseau": "facebook",
+  "type": "reel",
+  "etat": "SCHEDULED",
+  "video_id": "1917192829470835",
+  "lien": "https://www.facebook.com/reel/1917192829470835/",
+  "heure": "2027-01-11T18:00:00+01:00",
+  "empreinte": "8f89e85c887dbfd1",
   "fichier": "sortie/032-acheter-une-partie-morcellement/publication-meta.mp4"
  }
 ]

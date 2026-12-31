@@ -13,7 +13,7 @@ import skia
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from monde import Monde, centre, chemin, perimetre_partiel, LARGEUR, HAUTEUR
-from dessins import police, POLICES, dessine_icone, dessine_personne, dessine_curseur, rogne
+from dessins import police, POLICES, dessine_icone, dessine_personne, dessine_curseur, dessine_plan, rogne
 from ville import Projection, dessine_ville, enseigne
 from interfaces import Interfaces
 from chantier import ChantierElements
@@ -602,7 +602,8 @@ class Video(Interfaces, ChantierElements, Reel, Geant, Fige, Carnet):
 
     def el_document(self, c, sc, el, k, a, cam):
         """Fiche document illustrée (aucune imitation de document officiel) : bandeau titre, lignes, sceau, numéro.
-        "depuis": lieu ou parcelle -> la fiche sort du bâtiment ; "signature": true -> une signature se trace ; "sceau": couleur de la coche (false : aucune)."""
+        "depuis": lieu ou parcelle -> la fiche sort du bâtiment ; "signature": true -> une signature se trace ; "sceau": couleur de la coche (false : aucune).
+        "plan": "parcelle" | "part" | "lots" -> au lieu des lignes de texte, la parcelle dessinée comme sur un plan de géomètre."""
         x, y = self.position(el, cam, (W / 2, 820)); e = el.get("echelle", 1.0)
         kk = ease_out(k / 0.6)
         if el.get("depuis"):
@@ -621,7 +622,8 @@ class Video(Interfaces, ChantierElements, Reel, Geant, Fige, Carnet):
         lw, lh, _ = mesure_texte(el["titre"], 50, maxw=w - 90)
         dessine_texte(c, el["titre"], 0, -h / 2 + 95 - lh / 2 + 50 * 0.86, 50, self.C["blanc"], self.C["accent"], maxw=w - 90, ombre=False)
         gris = skia.Paint(AntiAlias=True, Color=skia.Color(205, 212, 228))
-        for i, f in enumerate([0.86, 0.7, 0.8, 0.55, 0.82, 0.64, 0.74]):
+        if el.get("plan"): dessine_plan(c, el["plan"], -w / 2 + 50, -h / 2 + 250, w - 100, h - 300, clamp((k - 0.2) / 0.6))
+        for i, f in enumerate([] if el.get("plan") else [0.86, 0.7, 0.8, 0.55, 0.82, 0.64, 0.74]):
             kl = clamp((k - 0.35 - i * 0.05) / 0.25)
             if kl > 0:
                 c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-w / 2 + 50, -h / 2 + 250 + i * 56, (w - 100) * f * kl, 20), 10, 10), gris)
@@ -637,7 +639,7 @@ class Video(Interfaces, ChantierElements, Reel, Geant, Fige, Carnet):
                 sg.cubicTo(-w / 2 + 175, h / 2 - 170, -w / 2 + 200, h / 2 - 60, -w / 2 + 240, h / 2 - 120)
                 sg.cubicTo(-w / 2 + 255, h / 2 - 140, -w / 2 + 270, h / 2 - 100, -w / 2 + 300, h / 2 - 115)
                 c.drawPath(sg, p)
-        sx, sy = w / 2 - 120, h / 2 - 120; ks = overshoot((k - 0.55) / 0.4); sceau = el.get("sceau", "vert")
+        sx, sy = w / 2 - 120, h / 2 - 120; ks = overshoot((k - 0.55) / 0.4); sceau = el.get("sceau", not el.get("plan") and "vert")
         if ks > 0 and sceau:
             cs = self.C[sceau]
             c.drawCircle(sx, sy, 72 * ks, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=8, Color=cs))
