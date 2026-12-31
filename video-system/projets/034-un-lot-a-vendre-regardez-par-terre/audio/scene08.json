@@ -3,47 +3,47 @@
   {
    "mot": "Géomètre",
    "debut": 0.06,
-   "fin": 0.533
+   "fin": 0.553
   },
   {
    "mot": "Topo",
-   "debut": 0.533,
-   "fin": 0.973
+   "debut": 0.553,
+   "fin": 0.893
   },
   {
    "mot": "le",
-   "debut": 0.973,
-   "fin": 1.053
+   "debut": 0.893,
+   "fin": 0.973
   },
   {
    "mot": "vérifie",
-   "debut": 1.053,
-   "fin": 1.493
+   "debut": 0.973,
+   "fin": 1.453
   },
   {
    "mot": "avec",
-   "debut": 1.493,
-   "fin": 1.693
+   "debut": 1.453,
+   "fin": 1.633
   },
   {
    "mot": "vous.",
-   "debut": 1.693,
-   "fin": 2.049
+   "debut": 1.633,
+   "fin": 1.873
   },
   {
    "mot": "Écrivez-nous",
-   "debut": 2.161,
-   "fin": 2.773
+   "debut": 2.093,
+   "fin": 2.693
   },
   {
    "mot": "sur",
-   "debut": 2.773,
-   "fin": 2.933
+   "debut": 2.693,
+   "fin": 2.893
   },
   {
    "mot": "WhatsApp.",
-   "debut": 2.933,
-   "fin": 3.153
+   "debut": 2.893,
+   "fin": 3.133
   }
  ]
 }

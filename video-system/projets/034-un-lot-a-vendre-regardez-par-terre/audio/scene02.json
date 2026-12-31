@@ -3,97 +3,97 @@
   {
    "mot": "Normal",
    "debut": 0.06,
-   "fin": 0.374
+   "fin": 0.302
   },
   {
    "mot": ":",
-   "debut": 0.374,
-   "fin": 0.634
+   "debut": 0.302,
+   "fin": 0.502
   },
   {
    "mot": "il",
-   "debut": 0.634,
-   "fin": 0.934
+   "debut": 0.502,
+   "fin": 0.842
   },
   {
    "mot": "n'y",
-   "debut": 0.934,
-   "fin": 1.114
+   "debut": 0.842,
+   "fin": 1.022
   },
   {
    "mot": "a",
-   "debut": 1.114,
-   "fin": 1.174
+   "debut": 1.022,
+   "fin": 1.122
   },
   {
    "mot": "pas",
-   "debut": 1.174,
-   "fin": 1.274
+   "debut": 1.242,
+   "fin": 1.292
   },
   {
    "mot": "encore",
-   "debut": 1.274,
-   "fin": 1.534
+   "debut": 1.352,
+   "fin": 1.502
   },
   {
    "mot": "de",
-   "debut": 1.534,
-   "fin": 1.754
+   "debut": 1.502,
+   "fin": 1.742
   },
   {
    "mot": "rue",
-   "debut": 1.754,
-   "fin": 2.133
+   "debut": 1.742,
+   "fin": 2.042
   },
   {
    "mot": "!",
-   "debut": 2.133,
-   "fin": 2.438
+   "debut": 2.042,
+   "fin": 2.163
   },
   {
    "mot": "Avant",
-   "debut": 2.438,
-   "fin": 2.554
+   "debut": 2.163,
+   "fin": 2.562
   },
   {
    "mot": "de",
-   "debut": 2.554,
-   "fin": 2.714
+   "debut": 2.562,
+   "fin": 2.742
   },
   {
    "mot": "payer",
-   "debut": 2.714,
-   "fin": 2.934
+   "debut": 2.742,
+   "fin": 2.982
   },
   {
    "mot": "un",
-   "debut": 2.934,
-   "fin": 3.114
+   "debut": 2.982,
+   "fin": 3.182
   },
   {
    "mot": "lot,",
-   "debut": 3.114,
-   "fin": 3.254
+   "debut": 3.182,
+   "fin": 3.342
   },
   {
    "mot": "regardez",
-   "debut": 3.374,
-   "fin": 3.834
+   "debut": 3.442,
+   "fin": 3.982
   },
   {
    "mot": "d'abord",
-   "debut": 3.834,
-   "fin": 4.214
+   "debut": 3.982,
+   "fin": 4.442
   },
   {
    "mot": "par",
-   "debut": 4.214,
-   "fin": 4.414
+   "debut": 4.442,
+   "fin": 4.722
   },
   {
    "mot": "terre.",
-   "debut": 4.414,
-   "fin": 4.841
+   "debut": 4.722,
+   "fin": 5.187
   }
  ]
 }

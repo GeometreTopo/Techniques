@@ -3,82 +3,82 @@
   {
    "mot": "Le",
    "debut": 0.06,
-   "fin": 0.154
+   "fin": 0.147
   },
   {
    "mot": "titre",
    "debut": 0.17,
-   "fin": 0.354
+   "fin": 0.427
   },
   {
    "mot": "foncier",
-   "debut": 0.354,
-   "fin": 0.854
+   "debut": 0.427,
+   "fin": 0.987
   },
   {
    "mot": "existe",
-   "debut": 0.854,
-   "fin": 1.194
+   "debut": 0.987,
+   "fin": 1.287
   },
   {
    "mot": "déjà.",
-   "debut": 1.194,
-   "fin": 1.754
+   "debut": 1.287,
+   "fin": 2.035
   },
   {
    "mot": "Il",
-   "debut": 1.934,
-   "fin": 2.194
+   "debut": 2.161,
+   "fin": 2.467
   },
   {
    "mot": "ne",
-   "debut": 2.194,
-   "fin": 2.274
+   "debut": 2.467,
+   "fin": 2.607
   },
   {
    "mot": "change",
-   "debut": 2.274,
-   "fin": 2.534
+   "debut": 2.607,
+   "fin": 2.907
   },
   {
    "mot": "pas",
-   "debut": 2.534,
-   "fin": 2.714
+   "debut": 2.907,
+   "fin": 3.107
   },
   {
    "mot": "de",
-   "debut": 2.714,
-   "fin": 2.834
+   "debut": 3.107,
+   "fin": 3.227
   },
   {
    "mot": "limites",
-   "debut": 2.834,
-   "fin": 3.094
+   "debut": 3.227,
+   "fin": 3.767
   },
   {
    "mot": ":",
-   "debut": 3.094,
-   "fin": 3.314
+   "debut": 3.767,
+   "fin": 4.149
   },
   {
    "mot": "il",
-   "debut": 3.314,
-   "fin": 3.514
+   "debut": 4.149,
+   "fin": 4.199
   },
   {
    "mot": "change",
-   "debut": 3.514,
-   "fin": 3.734
+   "debut": 4.259,
+   "fin": 4.467
   },
   {
    "mot": "de",
-   "debut": 3.734,
-   "fin": 3.934
+   "debut": 4.467,
+   "fin": 4.667
   },
   {
    "mot": "nom.",
-   "debut": 3.934,
-   "fin": 4.167
+   "debut": 4.667,
+   "fin": 4.969
   }
  ]
 }

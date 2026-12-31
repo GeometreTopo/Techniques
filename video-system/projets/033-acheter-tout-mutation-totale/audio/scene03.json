@@ -3,102 +3,102 @@
   {
    "mot": "Vérifiez",
    "debut": 0.06,
-   "fin": 0.504
+   "fin": 0.412
   },
   {
    "mot": "d'abord",
-   "debut": 0.504,
-   "fin": 0.804
+   "debut": 0.412,
+   "fin": 0.692
   },
   {
    "mot": "que",
-   "debut": 0.804,
-   "fin": 1.024
+   "debut": 0.692,
+   "fin": 0.852
   },
   {
    "mot": "le",
-   "debut": 1.024,
-   "fin": 1.144
+   "debut": 0.852,
+   "fin": 0.972
   },
   {
    "mot": "terrain",
-   "debut": 1.144,
-   "fin": 1.384
+   "debut": 0.972,
+   "fin": 1.252
   },
   {
    "mot": "montré",
-   "debut": 1.384,
-   "fin": 1.724
+   "debut": 1.252,
+   "fin": 1.632
   },
   {
    "mot": "est",
-   "debut": 1.724,
-   "fin": 1.944
+   "debut": 1.632,
+   "fin": 1.766
   },
   {
    "mot": "bien",
-   "debut": 1.944,
-   "fin": 2.144
+   "debut": 1.885,
+   "fin": 2.132
   },
   {
    "mot": "celui",
-   "debut": 2.144,
-   "fin": 2.364
+   "debut": 2.132,
+   "fin": 2.332
   },
   {
    "mot": "du",
-   "debut": 2.364,
-   "fin": 2.604
+   "debut": 2.332,
+   "fin": 2.572
   },
   {
    "mot": "titre",
-   "debut": 2.604,
-   "fin": 3.047
+   "debut": 2.572,
+   "fin": 2.852
   },
   {
    "mot": ":",
-   "debut": 3.047,
-   "fin": 3.376
+   "debut": 2.852,
+   "fin": 2.912
   },
   {
    "mot": "on",
-   "debut": 3.376,
-   "fin": 3.426
+   "debut": 2.912,
+   "fin": 3.332
   },
   {
    "mot": "retrouve",
-   "debut": 3.486,
-   "fin": 3.724
+   "debut": 3.332,
+   "fin": 3.652
   },
   {
    "mot": "les",
-   "debut": 3.724,
-   "fin": 3.944
+   "debut": 3.652,
+   "fin": 3.852
   },
   {
    "mot": "bornes,",
-   "debut": 3.944,
-   "fin": 4.344
+   "debut": 3.852,
+   "fin": 4.232
   },
   {
    "mot": "on",
-   "debut": 4.344,
-   "fin": 4.544
+   "debut": 4.252,
+   "fin": 4.572
   },
   {
    "mot": "compare",
-   "debut": 4.544,
-   "fin": 4.864
+   "debut": 4.572,
+   "fin": 4.912
   },
   {
    "mot": "au",
-   "debut": 4.864,
-   "fin": 5.064
+   "debut": 4.912,
+   "fin": 5.092
   },
   {
    "mot": "plan.",
-   "debut": 5.064,
-   "fin": 5.343
+   "debut": 5.092,
+   "fin": 5.37
   }
  ]
 }

@@ -3,72 +3,72 @@
   {
    "mot": "Vous",
    "debut": 0.0,
-   "fin": 0.1
+   "fin": 0.08
   },
   {
    "mot": "achetez",
-   "debut": 0.1,
-   "fin": 0.48
+   "debut": 0.08,
+   "fin": 0.42
   },
   {
    "mot": "tout",
-   "debut": 0.48,
-   "fin": 0.555
+   "debut": 0.42,
+   "fin": 0.56
   },
   {
    "mot": "le",
-   "debut": 0.68,
-   "fin": 0.82
+   "debut": 0.56,
+   "fin": 0.68
   },
   {
    "mot": "terrain,",
-   "debut": 0.82,
-   "fin": 1.12
+   "debut": 0.68,
+   "fin": 1.092
   },
   {
    "mot": "d'une",
-   "debut": 1.26,
-   "fin": 1.62
+   "debut": 1.256,
+   "fin": 1.36
   },
   {
    "mot": "borne",
-   "debut": 1.62,
-   "fin": 1.94
+   "debut": 1.366,
+   "fin": 1.64
   },
   {
    "mot": "à",
-   "debut": 1.94,
-   "fin": 2.06
+   "debut": 1.64,
+   "fin": 1.72
   },
   {
    "mot": "l'autre",
-   "debut": 2.06,
-   "fin": 2.26
+   "debut": 1.72,
+   "fin": 2.092
   },
   {
    "mot": "?",
-   "debut": 2.26,
-   "fin": 2.42
+   "debut": 2.092,
+   "fin": 2.668
   },
   {
    "mot": "C'est",
-   "debut": 2.42,
-   "fin": 2.76
+   "debut": 2.668,
+   "fin": 2.82
   },
   {
    "mot": "une",
-   "debut": 2.76,
-   "fin": 2.9
+   "debut": 2.82,
+   "fin": 2.96
   },
   {
    "mot": "mutation",
-   "debut": 2.9,
-   "fin": 3.18
+   "debut": 2.96,
+   "fin": 3.566
   },
   {
    "mot": "totale.",
-   "debut": 3.18,
-   "fin": 3.962
+   "debut": 3.77,
+   "fin": 4.202
   }
  ]
 }

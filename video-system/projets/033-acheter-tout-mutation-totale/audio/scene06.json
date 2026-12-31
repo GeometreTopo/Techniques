@@ -3,72 +3,72 @@
   {
    "mot": "Tant",
    "debut": 0.06,
-   "fin": 0.208
+   "fin": 0.142
   },
   {
    "mot": "que",
-   "debut": 0.208,
-   "fin": 0.308
+   "debut": 0.17,
+   "fin": 0.222
   },
   {
    "mot": "la",
-   "debut": 0.308,
-   "fin": 0.428
+   "debut": 0.222,
+   "fin": 0.342
   },
   {
    "mot": "mutation",
-   "debut": 0.428,
-   "fin": 0.688
+   "debut": 0.342,
+   "fin": 0.682
   },
   {
    "mot": "n'est",
-   "debut": 0.688,
-   "fin": 1.028
+   "debut": 0.682,
+   "fin": 1.062
   },
   {
    "mot": "pas",
-   "debut": 1.028,
-   "fin": 1.148
+   "debut": 1.062,
+   "fin": 1.112
   },
   {
    "mot": "faite,",
-   "debut": 1.148,
-   "fin": 1.508
+   "debut": 1.199,
+   "fin": 1.582
   },
   {
    "mot": "le",
-   "debut": 1.568,
-   "fin": 1.808
+   "debut": 1.622,
+   "fin": 1.902
   },
   {
    "mot": "titre",
-   "debut": 1.808,
-   "fin": 2.128
+   "debut": 1.902,
+   "fin": 2.202
   },
   {
    "mot": "reste",
-   "debut": 2.128,
-   "fin": 2.448
+   "debut": 2.202,
+   "fin": 2.502
   },
   {
    "mot": "au",
-   "debut": 2.448,
-   "fin": 2.668
+   "debut": 2.502,
+   "fin": 2.682
   },
   {
    "mot": "nom",
-   "debut": 2.668,
-   "fin": 2.848
+   "debut": 2.682,
+   "fin": 2.822
   },
   {
    "mot": "du",
-   "debut": 2.848,
-   "fin": 3.008
+   "debut": 2.822,
+   "fin": 2.982
   },
   {
    "mot": "vendeur.",
-   "debut": 3.008,
-   "fin": 3.528
+   "debut": 2.982,
+   "fin": 3.492
   }
  ]
 }

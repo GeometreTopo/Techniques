@@ -3,62 +3,62 @@
   {
    "mot": "Demandez-lui",
    "debut": 0.06,
-   "fin": 0.575
+   "fin": 0.542
   },
   {
    "mot": "deux",
-   "debut": 0.575,
-   "fin": 0.755
+   "debut": 0.542,
+   "fin": 0.722
   },
   {
    "mot": "papiers",
-   "debut": 0.755,
-   "fin": 1.195
+   "debut": 0.722,
+   "fin": 1.225
   },
   {
    "mot": ":",
-   "debut": 1.195,
-   "fin": 1.255
+   "debut": 1.225,
+   "fin": 1.439
   },
   {
    "mot": "la",
-   "debut": 1.255,
-   "fin": 1.575
+   "debut": 1.439,
+   "fin": 1.702
   },
   {
    "mot": "décision",
-   "debut": 1.575,
-   "fin": 2.055
+   "debut": 1.702,
+   "fin": 2.262
   },
   {
    "mot": "d'approbation,",
-   "debut": 2.055,
-   "fin": 2.715
+   "debut": 2.262,
+   "fin": 3.002
   },
   {
    "mot": "et",
-   "debut": 2.715,
-   "fin": 3.015
+   "debut": 3.002,
+   "fin": 3.32
   },
   {
    "mot": "le",
-   "debut": 3.015,
-   "fin": 3.135
+   "debut": 3.453,
+   "fin": 3.673
   },
   {
    "mot": "cahier",
-   "debut": 3.135,
-   "fin": 3.475
+   "debut": 3.785,
+   "fin": 4.002
   },
   {
    "mot": "des",
-   "debut": 3.475,
-   "fin": 3.575
+   "debut": 4.002,
+   "fin": 4.142
   },
   {
    "mot": "charges.",
-   "debut": 3.575,
-   "fin": 4.085
+   "debut": 4.142,
+   "fin": 4.699
   }
  ]
 }

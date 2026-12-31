@@ -3,62 +3,62 @@
   {
    "mot": "Puis",
    "debut": 0.06,
-   "fin": 0.141
+   "fin": 0.116
   },
   {
    "mot": "faites",
    "debut": 0.17,
-   "fin": 0.401
+   "fin": 0.416
   },
   {
    "mot": "mesurer",
-   "debut": 0.401,
-   "fin": 0.861
+   "debut": 0.416,
+   "fin": 0.956
   },
   {
    "mot": "votre",
-   "debut": 0.861,
-   "fin": 1.021
+   "debut": 0.956,
+   "fin": 1.116
   },
   {
    "mot": "lot",
-   "debut": 1.021,
-   "fin": 1.467
+   "debut": 1.116,
+   "fin": 1.436
   },
   {
    "mot": ":",
-   "debut": 1.467,
-   "fin": 1.625
+   "debut": 1.436,
+   "fin": 1.436
   },
   {
    "mot": "ses",
-   "debut": 1.625,
-   "fin": 1.675
+   "debut": 1.436,
+   "fin": 1.503
   },
   {
    "mot": "bornes,",
-   "debut": 1.746,
-   "fin": 2.349
+   "debut": 1.717,
+   "fin": 2.376
   },
   {
    "mot": "sa",
-   "debut": 2.502,
-   "fin": 2.581
+   "debut": 2.376,
+   "fin": 2.616
   },
   {
    "mot": "superficie,",
-   "debut": 2.612,
+   "debut": 2.616,
    "fin": 3.456
   },
   {
    "mot": "son",
-   "debut": 3.612,
-   "fin": 3.701
+   "debut": 3.456,
+   "fin": 3.696
   },
   {
    "mot": "accès.",
-   "debut": 3.722,
-   "fin": 4.202
+   "debut": 3.696,
+   "fin": 4.255
   }
  ]
 }

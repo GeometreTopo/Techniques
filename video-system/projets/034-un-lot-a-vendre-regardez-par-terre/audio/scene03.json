@@ -3,67 +3,67 @@
   {
    "mot": "Avant",
    "debut": 0.06,
-   "fin": 0.185
+   "fin": 0.18
   },
   {
    "mot": "de",
-   "debut": 0.185,
-   "fin": 0.345
+   "debut": 0.18,
+   "fin": 0.36
   },
   {
    "mot": "vendre,",
-   "debut": 0.345,
-   "fin": 0.705
+   "debut": 0.36,
+   "fin": 0.8
   },
   {
    "mot": "le",
-   "debut": 0.725,
-   "fin": 0.865
+   "debut": 0.82,
+   "fin": 1.1
   },
   {
    "mot": "lotisseur",
-   "debut": 0.865,
-   "fin": 1.365
+   "debut": 1.1,
+   "fin": 1.7
   },
   {
    "mot": "doit",
-   "debut": 1.365,
-   "fin": 1.565
+   "debut": 1.7,
+   "fin": 1.96
   },
   {
    "mot": "avoir",
-   "debut": 1.565,
-   "fin": 1.685
+   "debut": 1.96,
+   "fin": 2.12
   },
   {
    "mot": "borné",
-   "debut": 1.685,
-   "fin": 2.225
+   "debut": 2.12,
+   "fin": 2.78
   },
   {
    "mot": "les",
-   "debut": 2.225,
-   "fin": 2.305
+   "debut": 2.78,
+   "fin": 2.88
   },
   {
    "mot": "parcelles",
-   "debut": 2.305,
-   "fin": 2.825
+   "debut": 2.88,
+   "fin": 3.5
   },
   {
    "mot": "et",
-   "debut": 2.825,
-   "fin": 2.905
+   "debut": 3.5,
+   "fin": 3.6
   },
   {
    "mot": "les",
-   "debut": 2.905,
-   "fin": 2.985
+   "debut": 3.6,
+   "fin": 3.68
   },
   {
    "mot": "voies.",
-   "debut": 2.985,
-   "fin": 3.296
+   "debut": 3.68,
+   "fin": 4.044
   }
  ]
 }

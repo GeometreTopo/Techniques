@@ -3,82 +3,82 @@
   {
    "mot": "Demandez",
    "debut": 0.06,
-   "fin": 0.448
+   "fin": 0.332
   },
   {
    "mot": "le",
-   "debut": 0.448,
-   "fin": 0.588
+   "debut": 0.332,
+   "fin": 0.472
   },
   {
    "mot": "certificat",
-   "debut": 0.588,
-   "fin": 1.288
+   "debut": 0.472,
+   "fin": 1.172
   },
   {
    "mot": "de",
-   "debut": 1.288,
-   "fin": 1.368
+   "debut": 1.172,
+   "fin": 1.252
   },
   {
    "mot": "propriété",
-   "debut": 1.368,
-   "fin": 1.968
+   "debut": 1.252,
+   "fin": 1.852
   },
   {
    "mot": "à",
-   "debut": 1.968,
-   "fin": 2.228
+   "debut": 1.852,
+   "fin": 2.072
   },
   {
    "mot": "la",
-   "debut": 2.228,
-   "fin": 2.348
+   "debut": 2.182,
+   "fin": 2.312
   },
   {
    "mot": "conservation",
-   "debut": 2.348,
-   "fin": 2.808
+   "debut": 2.312,
+   "fin": 2.772
   },
   {
    "mot": "foncière",
-   "debut": 2.808,
-   "fin": 3.91
+   "debut": 2.772,
+   "fin": 4.086
   },
   {
    "mot": ":",
-   "debut": 3.91,
-   "fin": 4.055
+   "debut": 4.086,
+   "fin": 4.287
   },
   {
    "mot": "48",
-   "debut": 4.055,
-   "fin": 4.328
+   "debut": 4.287,
+   "fin": 4.532
   },
   {
    "mot": "heures",
-   "debut": 4.328,
-   "fin": 4.648
+   "debut": 4.532,
+   "fin": 4.872
   },
   {
    "mot": "maximum,",
-   "debut": 4.648,
-   "fin": 4.948
+   "debut": 4.872,
+   "fin": 5.665
   },
   {
    "mot": "dit",
-   "debut": 5.268,
-   "fin": 5.408
+   "debut": 5.845,
+   "fin": 5.895
   },
   {
    "mot": "le",
-   "debut": 5.408,
-   "fin": 5.528
+   "debut": 5.954,
+   "fin": 6.032
   },
   {
    "mot": "texte.",
-   "debut": 5.528,
-   "fin": 6.072
+   "debut": 6.032,
+   "fin": 6.504
   }
  ]
 }

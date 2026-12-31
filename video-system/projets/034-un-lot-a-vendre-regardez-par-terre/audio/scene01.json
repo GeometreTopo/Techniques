@@ -13,27 +13,27 @@
   {
    "mot": "très",
    "debut": 0.4,
-   "fin": 0.6
+   "fin": 0.58
   },
   {
    "mot": "calme",
-   "debut": 0.6,
-   "fin": 1.184
+   "debut": 0.58,
+   "fin": 1.199
   },
   {
    "mot": "»,",
-   "debut": 1.184,
-   "fin": 1.367
+   "debut": 1.199,
+   "fin": 1.412
   },
   {
    "mot": "dit",
-   "debut": 1.367,
-   "fin": 1.44
+   "debut": 1.412,
+   "fin": 1.462
   },
   {
    "mot": "l'annonce.",
-   "debut": 1.477,
-   "fin": 1.993
+   "debut": 1.522,
+   "fin": 2.034
   }
  ]
 }

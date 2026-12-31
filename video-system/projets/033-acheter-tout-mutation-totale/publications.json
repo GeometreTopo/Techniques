@@ -51,11 +51,22 @@
   "date": "2026-12-31T03:32:10+01:00",
   "reseau": "facebook",
   "type": "reel",
-  "etat": "SCHEDULED",
+  "etat": "SUPPRIMEE",
   "video_id": "2619247505221279",
   "lien": "https://www.facebook.com/reel/2619247505221279/",
   "heure": "2027-01-25T10:00:00+01:00",
   "empreinte": "4a38fd4660420712",
+  "fichier": "sortie/033-acheter-tout-mutation-totale/publication-meta.mp4"
+ },
+ {
+  "date": "2026-12-31T13:57:29+01:00",
+  "reseau": "facebook",
+  "type": "reel",
+  "etat": "SCHEDULED",
+  "video_id": "1498244261734467",
+  "lien": "https://www.facebook.com/reel/1498244261734467/",
+  "heure": "2027-01-25T10:00:00+01:00",
+  "empreinte": "ed02841f10c72f50",
   "fichier": "sortie/033-acheter-tout-mutation-totale/publication-meta.mp4"
  }
 ]

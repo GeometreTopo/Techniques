@@ -22,8 +22,8 @@
  },
  "voix": {
   "fournisseur": "VoiceStudio (local)",
-  "voix": "E",
-  "modele": "voxcpm-femme",
+  "voix": "H",
+  "modele": "voxcpm-femme-chaude",
   "moteur": "voxcpm",
   "fichier": "audio/voix-complete.mp3"
  },

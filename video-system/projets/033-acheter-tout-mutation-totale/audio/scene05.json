@@ -3,82 +3,82 @@
   {
    "mot": "Le",
    "debut": 0.06,
-   "fin": 0.144
+   "fin": 0.136
   },
   {
    "mot": "notaire",
    "debut": 0.17,
-   "fin": 0.504
+   "fin": 0.596
   },
   {
    "mot": "rédige",
-   "debut": 0.504,
-   "fin": 0.884
+   "debut": 0.596,
+   "fin": 0.956
   },
   {
    "mot": "l'acte,",
-   "debut": 0.884,
-   "fin": 1.304
+   "debut": 0.956,
+   "fin": 1.416
   },
   {
    "mot": "puis",
-   "debut": 1.304,
-   "fin": 1.544
+   "debut": 1.416,
+   "fin": 1.876
   },
   {
    "mot": "envoie",
-   "debut": 1.544,
-   "fin": 1.804
+   "debut": 1.876,
+   "fin": 2.376
   },
   {
    "mot": "au",
-   "debut": 1.804,
-   "fin": 1.884
+   "debut": 2.376,
+   "fin": 2.476
   },
   {
    "mot": "conservateur",
-   "debut": 1.884,
-   "fin": 2.524
+   "debut": 2.476,
+   "fin": 3.156
   },
   {
    "mot": "l'acte,",
-   "debut": 2.524,
-   "fin": 2.964
+   "debut": 3.156,
+   "fin": 3.736
   },
   {
    "mot": "le",
-   "debut": 2.964,
-   "fin": 3.164
+   "debut": 3.736,
+   "fin": 4.016
   },
   {
    "mot": "plan",
-   "debut": 3.164,
-   "fin": 3.444
+   "debut": 4.016,
+   "fin": 4.356
   },
   {
    "mot": "et",
-   "debut": 3.444,
-   "fin": 3.549
+   "debut": 4.356,
+   "fin": 4.7
   },
   {
    "mot": "la",
-   "debut": 3.681,
-   "fin": 3.824
+   "debut": 4.82,
+   "fin": 5.032
   },
   {
    "mot": "copie",
-   "debut": 3.824,
-   "fin": 4.204
+   "debut": 5.17,
+   "fin": 5.416
   },
   {
    "mot": "du",
-   "debut": 4.204,
-   "fin": 4.324
+   "debut": 5.416,
+   "fin": 5.516
   },
   {
    "mot": "titre.",
-   "debut": 4.324,
-   "fin": 5.406
+   "debut": 5.516,
+   "fin": 5.955
   }
  ]
 }

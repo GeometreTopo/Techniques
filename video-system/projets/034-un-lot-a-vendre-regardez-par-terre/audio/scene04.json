@@ -3,62 +3,62 @@
   {
    "mot": "Pas",
    "debut": 0.06,
-   "fin": 0.11
+   "fin": 0.128
   },
   {
    "mot": "de",
    "debut": 0.17,
-   "fin": 0.17
+   "fin": 0.208
   },
   {
    "mot": "bornes,",
-   "debut": 0.164,
-   "fin": 0.705
+   "debut": 0.208,
+   "fin": 0.668
   },
   {
    "mot": "pas",
-   "debut": 0.832,
-   "fin": 1.024
+   "debut": 0.688,
+   "fin": 0.738
   },
   {
    "mot": "de",
-   "debut": 1.024,
-   "fin": 1.104
+   "debut": 0.997,
+   "fin": 1.128
   },
   {
    "mot": "rue",
-   "debut": 1.104,
-   "fin": 1.304
+   "debut": 1.128,
+   "fin": 1.348
   },
   {
    "mot": "tracée",
-   "debut": 1.304,
-   "fin": 1.9
+   "debut": 1.348,
+   "fin": 1.768
   },
   {
    "mot": "?",
-   "debut": 1.9,
-   "fin": 2.014
+   "debut": 1.768,
+   "fin": 2.188
   },
   {
    "mot": "Attendez",
-   "debut": 2.014,
-   "fin": 2.424
+   "debut": 2.188,
+   "fin": 2.668
   },
   {
    "mot": "avant",
-   "debut": 2.424,
-   "fin": 2.564
+   "debut": 2.668,
+   "fin": 2.928
   },
   {
    "mot": "de",
-   "debut": 2.564,
-   "fin": 2.684
+   "debut": 2.928,
+   "fin": 3.128
   },
   {
    "mot": "payer.",
-   "debut": 2.684,
-   "fin": 2.998
+   "debut": 3.128,
+   "fin": 3.563
   }
  ]
 }
