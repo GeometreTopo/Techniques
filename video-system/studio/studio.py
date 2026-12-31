@@ -134,7 +134,7 @@ def mesurer(video):
 
 def manque_image():
     import image
-    return fichiers(image.D / "sdcpp/build/bin/sd-cli", *(image.D / "modeles" / f for f in image.MODELES.values()))
+    return image.manque()
 
 
 # commande : (geste, extension, ce qu'elle imite, notre outil et sa licence, ce qui manque ici, installation, secondes habituelles, un seul à la fois ?)

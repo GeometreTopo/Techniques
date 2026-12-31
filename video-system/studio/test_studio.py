@@ -29,6 +29,11 @@ citees = {c.split()[0] for c in re.findall(r"`([a-z]+(?: [^`]*)?)`", " ".join(v[
 vrai("toute commande citée dans SERVICES.md existe", citees <= connues and {"film", "plan", "voix"} <= citees)
 vrai("catalogues", len(studio("catalogue", "mouvements")) == 11 and "voxcpm-femme" in studio("catalogue", "voix") and "@borne" in studio("catalogue", "elements"))
 
+sys.path.insert(0, str(ICI)); import image
+image.D = T / "faux-moteur"; [(q.parent.mkdir(parents=True, exist_ok=True), q.touch()) for q in (image.D / "sdcpp/build/bin/sd-cli", *(image.D / "modeles" / f for f in image.MODELES.values()))]
+(image.D / "processeur.txt").write_text(image.processeur()); bon = image.manque(); (image.D / "processeur.txt").write_text("avx amx_tile")
+vrai("moteur d'images : compilé pour un autre processeur, il est dit absent", bon == [] and "autre processeur" in image.manque()[0])
+
 # ---- la consigne
 c = studio("consigne", "@geometre measures @borne. The man looks at @borne", "--pour", "muse", "--mouvement", "orbite")
 vrai("consigne : fiche de l'élément, nommé une seule fois, un seul plan, images jointes qui existent", "truncated pyramid" in c["consigne"] and c["consigne"].count("one tiny raw concrete") == 1 and "single continuous" in c["consigne"]
