@@ -36,6 +36,8 @@ Claude lit ce fichier au début de chaque session. Il contient le protocole de t
   réelles. Je veux des vidéos réelles […] Je ne veux pas des vidéos IA montées là, non »), **le même nom de domaine** (« Je ne veux pas un nouveau nom de domaine »), **un bipeur** qui le garde éveillé jour et nuit. Par « animation », il entend
   « l'animation du site entier […] les textes, les sections, les divisions […] tout bouge d'une certaine façon et c'est cohérent ». Règles qui valent aussi pour les vidéos : jamais le mot « cabinet » (statut réglementé que la jeune
   entreprise n'a pas), aucun agrément non vérifié, le nom du responsable sur aucune page indexée, aucun lien avec son profil personnel.
+  **Jamais deux fois le même bouton, jamais un bouton posé sur la page** (31 décembre) : « la superposition des boutons... on trouve aussi deux même bouton à la page d'accueille pas bon. de plus la présentation sur pc n'est pas belle » : il juge aussi la « version ordinateur »
+  de son téléphone, 980 px de large ; contrôle de toutes les pages par `scripts/controle-ecrans.cjs` du dépôt du site.
 - **« Le catalogue de styles »** : quand il le demande, `python3 video-system/moteur/styles.py`, puis lui envoyer la planche, le film (`sortie/styles/`) et la liste
   avec le « pourquoi » de chacun (`marque/styles/CATALOGUE.md`). Il a nommé **Figé**, **Carte**, **Classique**, **Illustrepolice** (lettres géantes, vidéo 014) et **GTA** (Blender réaliste, vidéo 020) ; nous avons
   nommé Drone, Terrain, Bande-annonce, Maquette, Épuré, Dossier, Dessin animé, Guide, Pas à pas et **Filmé** (ses rushes, une voix, un vrai message). S'il cite un style avec son texte, la vidéo se fait dans ce style.
