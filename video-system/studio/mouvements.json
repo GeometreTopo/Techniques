@@ -1,0 +1,13 @@
+{
+  "avancee":  {"dit": "la caméra avance vers le sujet",                       "avance": [0, 0.15]},
+  "recul":    {"dit": "elle recule et découvre le lieu",                      "avance": [0.15, 0]},
+  "gauche":   {"dit": "elle glisse vers la gauche",                           "glisse": [[0.036, 0], [-0.036, 0]]},
+  "droite":   {"dit": "elle glisse vers la droite",                           "glisse": [[-0.036, 0], [0.036, 0]]},
+  "montee":   {"dit": "elle monte",                                           "glisse": [[0, 0.03], [0, -0.03]]},
+  "descente": {"dit": "elle descend",                                         "glisse": [[0, -0.03], [0, 0.03]]},
+  "orbite":   {"dit": "elle tourne de quelques degrés, le sujet reste en place", "tourne": [[0.045, 0], [-0.045, 0]], "avance": [0, 0.03]},
+  "plongee":  {"dit": "elle fonce sur le sujet, puis s'arrête",               "zoom": [1, 1.4], "avance": [0, 0.1], "courbe": "brusque"},
+  "vertige":  {"dit": "le sujet garde sa taille, le fond enfle derrière lui", "vertige": [0, 0.3]},
+  "main":     {"dit": "la main qui tient la caméra tremble un peu",           "tremble": 1.8, "avance": [0, 0.03]},
+  "regard":   {"dit": "elle cherche, puis se pose sur le sujet, sans flou",   "regard": 0.2, "zoom": [1.3, 1.36], "courbe": "pose"}
+}

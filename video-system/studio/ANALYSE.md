@@ -9,7 +9,7 @@ La leçon : sa force est **le mot qui suffit** (« Crash Zoom In »), plus que l
 | Higgsfield | Ce que cela fait | Chez nous | État |
 |---|---|---|---|
 | Camera Controls (`camera-controls`) | plus de 50 mouvements par leur nom, sur une image | `reel.py` : zoom et panoramique à plat ; vraie caméra 3D seulement dans nos décors dessinés | en partie : 2 à 6 |
-| Image → vidéo (`ai-video`) | la scène bouge vraiment (personnes, eau, feuilles) | Wan 2.2, Cosmos 3, un plan à la fois | en partie : 13 |
+| Image → vidéo (`ai-video`) | la scène bouge vraiment (personnes, eau, feuilles) | Cosmos 3, à montrer au propriétaire d'abord ; Wan 2.2 refusé par lui le 30 décembre | en attente : 13 |
 | Cinema Studio (`cinematic-video-generator`) | genre, rythme et caméra au choix ; 1080p, 30 s d'un coup | nos plans générés : 480 × 832, 3,4 s ; étalonnage et grain dans `cinema.py` | en partie : 15 |
 | Soul Cast (`soul-cast-intro`) | le même acteur dans toutes les scènes | personnages « figé » en poses fixes ; rien ne mesure la ressemblance | en partie : 14 |
 | Popcorn (`storyboard-generator`) | une idée → 8 images de scènes cohérentes | storyboard écrit par Claude, images Qwen-Image une par une | en partie : 14, 18 |
@@ -81,7 +81,7 @@ Les manques, du plus utile au moins utile : **1.** prononciation (9) ; **2.** je
 | Besoin | Voie retenue, gratuite | Écarté |
 |---|---|---|
 | Plan réaliste depuis une photo de terrain | relief (`plan.py`, étape 3), rien d'inventé | |
-| Plan généré, en série | Wan 2.2 (Apache 2.0), étape 13 | Higgsfield, payant |
+| Plan généré, en série | en attente d'un modèle qui plaise au propriétaire (Wan 2.2 refusé par lui le 30 décembre), étape 13 | Higgsfield, payant |
 | Netteté d'un plan généré | à choisir, étape 15 | Topaz Astra 2, payant ; SeedVR2 chez nous, refusé |
 | Un plan difficile, de temps en temps | Google Flow, lancé par le propriétaire, si ses conditions le permettent | |
 | Voix publiable | VoxCPM2, Qwen3-TTS, étapes 8 à 12 | ElevenLabs gratuit, non commercial |
@@ -121,7 +121,7 @@ conditions (version États-Unis, la seule lue) interdisent un usage commercial :
 | 1. **Des données triées et décrites finement** : plans courts, défauts retirés, chaque action et chaque mouvement de caméra décrits | Seedance 1.0 (arXiv 2506.09113), Kling-Omni (2512.16776), Wan (2503.20314 : « billions of images and videos ») | **non** : hors de portée. On prend un modèle ouvert déjà entraîné |
 | 2. **Le goût humain** : des personnes choisissent la meilleure version, le modèle apprend | Seedance (trois juges : fidélité, mouvement, beauté), Kling | en partie : pas d'entraînement, mais **un juge qui refuse et choisit** |
 | 3. **La consigne réécrite** avant de générer, dans la langue du modèle | Kling (« significantly boosts »), Seedance, Wan, Ming | **oui, tout de suite** : c'est du texte |
-| 4. **Deux étages** : d'abord petit (480p), puis un second modèle ajoute les détails | Seedance (480p → 1080p), Kling | **oui** en principe : Wan 480p, puis un agrandisseur ; SeedVR2 refusé sur notre machine (essai ci-dessous) |
+| 4. **Deux étages** : d'abord petit (480p), puis un second modèle ajoute les détails | Seedance (480p → 1080p), Kling | **oui** en principe : un plan en 480p, puis un agrandisseur ; SeedVR2 refusé sur notre machine (essai ci-dessous) |
 | 5. **Des références** : visage, lieu, objet, mouvement montrés au lieu d'être décrits | Seedance 2.6 (50), Muse (30) | en partie : première et dernière images, retouche Qwen |
 | 6. **Réfléchir, regarder son résultat, corriger** | Muse Image (blog de Meta, 7 juillet 2026) : la note monte avec le temps de réflexion ; tirer plusieurs essais aide au début, puis plafonne | **oui** : c'est Claude qui regarde et corrige |
 | 7. Son et image créés ensemble | Seedance 1.5 et 2.0, Muse, MAGI-2 | non, sans besoin : voix off et bruitages posés au montage |
@@ -135,7 +135,7 @@ conditions (version États-Unis, la seule lue) interdisent un usage commercial :
 | 1. La consigne | une phrase → une fiche complète : sujet, action, décor, caméra, lumière, matières, nos règles (borne, terre rouge, aucun texte) | Claude, modèle de fiche (`essais/13a-consigne.txt`) | prouvé sur une scène ; 13 a |
 | 2. L'image clé | la fiche → une image nette ; même personnage par retouche | Ming-Image 0.2, Qwen-Image-Edit 2511 ; Nano Banana 3 à la main dans Flow | outil prêt (`image.py`), qualité à finir : 13 b |
 | 3. Le juge | regarde, note sur 20, dit quoi corriger ; trois reprises au plus | Claude, `atelier/FIDELITE.md` | prouvé sur une scène ; 14 |
-| 4. Le mouvement | photo réelle → relief ; scène générée → Wan 2.2 ou LTX-2.5 | `plan.py` (fait), Wan en série | 4 à 6, 13 |
+| 4. Le mouvement | photo réelle → relief, onze mouvements ; scène générée → en attente d'un modèle (Wan 2.2 refusé par le propriétaire) | `plan.py`, `mouvements.json` | fait : 3 et 4 ; 13 en attente |
 | 5. La finition | 480p → 1080p, 30 images par seconde, grain | `cinema.py` ; agrandisseur à choisir | 15 |
 | 6. Le son et le montage | voix, bruitages, sous-titres | étapes 8 à 12, moteur | en cours |
 
