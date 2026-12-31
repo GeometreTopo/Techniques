@@ -3,67 +3,67 @@
   {
    "mot": "Enfin,",
    "debut": 0.06,
-   "fin": 0.414
+   "fin": 0.436
   },
   {
    "mot": "la",
-   "debut": 0.595,
-   "fin": 0.667
+   "debut": 0.559,
+   "fin": 0.609
   },
   {
    "mot": "conservation",
-   "debut": 0.778,
-   "fin": 1.313
+   "debut": 0.669,
+   "fin": 1.013
   },
   {
    "mot": "foncière",
-   "debut": 1.313,
-   "fin": 2.073
+   "debut": 1.013,
+   "fin": 1.733
   },
   {
    "mot": "établit",
-   "debut": 2.073,
-   "fin": 2.473
+   "debut": 1.733,
+   "fin": 2.193
   },
   {
    "mot": "un",
-   "debut": 2.473,
-   "fin": 2.613
+   "debut": 2.193,
+   "fin": 2.333
   },
   {
    "mot": "titre",
-   "debut": 2.613,
-   "fin": 2.873
+   "debut": 2.333,
+   "fin": 2.673
   },
   {
    "mot": "et",
-   "debut": 2.873,
-   "fin": 3.073
+   "debut": 2.673,
+   "fin": 2.808
   },
   {
    "mot": "un",
-   "debut": 3.073,
-   "fin": 3.173
+   "debut": 2.936,
+   "fin": 3.053
   },
   {
    "mot": "plan",
-   "debut": 3.173,
-   "fin": 3.393
+   "debut": 3.053,
+   "fin": 3.333
   },
   {
    "mot": "à",
-   "debut": 3.393,
-   "fin": 3.533
+   "debut": 3.333,
+   "fin": 3.473
   },
   {
    "mot": "votre",
-   "debut": 3.533,
-   "fin": 3.653
+   "debut": 3.473,
+   "fin": 3.613
   },
   {
    "mot": "nom.",
-   "debut": 3.653,
-   "fin": 4.02
+   "debut": 3.613,
+   "fin": 3.944
   }
  ]
 }

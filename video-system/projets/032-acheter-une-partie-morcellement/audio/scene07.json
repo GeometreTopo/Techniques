@@ -3,57 +3,57 @@
   {
    "mot": "Plus",
    "debut": 0.06,
-   "fin": 0.11
+   "fin": 0.135
   },
   {
    "mot": "de",
    "debut": 0.17,
-   "fin": 0.261
+   "fin": 0.215
   },
   {
    "mot": "4",
-   "debut": 0.261,
-   "fin": 0.501
+   "debut": 0.215,
+   "fin": 0.395
   },
   {
    "mot": "lots",
-   "debut": 0.501,
-   "fin": 0.721
+   "debut": 0.395,
+   "fin": 0.635
   },
   {
    "mot": "?",
-   "debut": 0.721,
-   "fin": 0.861
+   "debut": 0.635,
+   "fin": 0.735
   },
   {
    "mot": "Il",
-   "debut": 0.861,
-   "fin": 0.912
+   "debut": 0.735,
+   "fin": 0.785
   },
   {
    "mot": "faut",
-   "debut": 1.201,
-   "fin": 1.381
+   "debut": 1.051,
+   "fin": 1.235
   },
   {
    "mot": "d'abord",
-   "debut": 1.381,
-   "fin": 1.641
+   "debut": 1.235,
+   "fin": 1.515
   },
   {
    "mot": "un",
-   "debut": 1.641,
-   "fin": 1.801
+   "debut": 1.515,
+   "fin": 1.695
   },
   {
    "mot": "lotissement",
-   "debut": 1.801,
-   "fin": 2.221
+   "debut": 1.695,
+   "fin": 2.155
   },
   {
    "mot": "approuvé.",
-   "debut": 2.221,
-   "fin": 2.871
+   "debut": 2.155,
+   "fin": 2.807
   }
  ]
 }

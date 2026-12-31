@@ -3,47 +3,47 @@
   {
    "mot": "Avant",
    "debut": 0.06,
-   "fin": 0.174
+   "fin": 0.16
   },
   {
    "mot": "de",
-   "debut": 0.174,
-   "fin": 0.354
+   "debut": 0.17,
+   "fin": 0.36
   },
   {
    "mot": "clôturer,",
-   "debut": 0.354,
-   "fin": 1.071
+   "debut": 0.36,
+   "fin": 1.015
   },
   {
    "mot": "faites",
-   "debut": 1.229,
-   "fin": 1.394
+   "debut": 1.14,
+   "fin": 1.52
   },
   {
    "mot": "mesurer.",
-   "debut": 1.394,
-   "fin": 1.894
+   "debut": 1.52,
+   "fin": 2.114
   },
   {
    "mot": "Géomètre",
-   "debut": 3.134,
-   "fin": 3.574
+   "debut": 2.373,
+   "fin": 2.98
   },
   {
    "mot": "Topo,",
-   "debut": 3.574,
-   "fin": 4.014
+   "debut": 2.98,
+   "fin": 3.34
   },
   {
    "mot": "sur",
-   "debut": 4.014,
-   "fin": 4.334
+   "debut": 3.34,
+   "fin": 3.423
   },
   {
    "mot": "WhatsApp.",
-   "debut": 4.334,
-   "fin": 4.674
+   "debut": 3.58,
+   "fin": 3.96
   }
  ]
 }

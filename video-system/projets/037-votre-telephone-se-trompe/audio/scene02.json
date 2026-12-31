@@ -3,52 +3,52 @@
   {
    "mot": "Près",
    "debut": 0.06,
-   "fin": 0.198
+   "fin": 0.167
   },
   {
    "mot": "des",
-   "debut": 0.198,
-   "fin": 0.278
+   "debut": 0.17,
+   "fin": 0.267
   },
   {
    "mot": "maisons",
-   "debut": 0.278,
-   "fin": 0.678
+   "debut": 0.267,
+   "fin": 0.627
   },
   {
    "mot": "et",
-   "debut": 0.678,
-   "fin": 0.758
+   "debut": 0.627,
+   "fin": 0.677
   },
   {
    "mot": "sous",
-   "debut": 0.758,
-   "fin": 0.898
+   "debut": 0.946,
+   "fin": 1.107
   },
   {
    "mot": "les",
-   "debut": 0.898,
-   "fin": 1.018
+   "debut": 1.107,
+   "fin": 1.267
   },
   {
    "mot": "arbres,",
-   "debut": 1.018,
-   "fin": 1.398
+   "debut": 1.267,
+   "fin": 1.687
   },
   {
    "mot": "c'est",
-   "debut": 1.398,
-   "fin": 1.578
+   "debut": 1.747,
+   "fin": 2.207
   },
   {
    "mot": "encore",
-   "debut": 1.578,
-   "fin": 1.738
+   "debut": 2.207,
+   "fin": 2.427
   },
   {
    "mot": "pire.",
-   "debut": 1.738,
-   "fin": 2.177
+   "debut": 2.427,
+   "fin": 3.024
   }
  ]
 }

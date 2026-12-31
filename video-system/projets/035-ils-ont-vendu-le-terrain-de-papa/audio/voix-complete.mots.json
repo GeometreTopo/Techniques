@@ -3,487 +3,487 @@
   {
    "text": "Ils",
    "start": 0.0,
-   "end": 0.06
+   "end": 0.08
   },
   {
    "text": "ont",
-   "start": 0.06,
-   "end": 0.22
+   "start": 0.08,
+   "end": 0.26
   },
   {
    "text": "vendu",
-   "start": 0.22,
-   "end": 0.6
+   "start": 0.26,
+   "end": 0.76
   },
   {
    "text": "le",
-   "start": 0.6,
-   "end": 0.7
+   "start": 0.76,
+   "end": 0.86
   },
   {
    "text": "terrain",
-   "start": 0.7,
-   "end": 0.98
+   "start": 0.86,
+   "end": 1.14
   },
   {
    "text": "de",
-   "start": 0.98,
-   "end": 1.12
+   "start": 1.14,
+   "end": 1.3
   },
   {
-   "text": "papa",
-   "start": 1.12,
-   "end": 1.36
+   "text": "papa,",
+   "start": 1.3,
+   "end": 1.5
   },
   {
    "text": "sans",
-   "start": 1.36,
-   "end": 1.7
+   "start": 1.68,
+   "end": 2.0
   },
   {
    "text": "leur",
-   "start": 1.7,
-   "end": 1.9
+   "start": 2.0,
+   "end": 2.2
   },
   {
    "text": "sœur.",
-   "start": 1.9,
-   "end": 2.26
+   "start": 2.2,
+   "end": 2.58
   },
   {
-   "text": "Et",
-   "start": 2.56,
-   "end": 3.0
+   "text": "Hé,",
+   "start": 2.92,
+   "end": 3.36
   },
   {
    "text": "la",
-   "start": 3.0,
-   "end": 3.2
-  },
-  {
-   "text": "voilà",
-   "start": 3.2,
-   "end": 3.56
-  },
-  {
-   "text": "qui",
-   "start": 3.56,
+   "start": 3.5,
    "end": 3.8
   },
   {
-   "text": "arrive.",
+   "text": "voilà",
    "start": 3.8,
-   "end": 4.08
+   "end": 4.1
+  },
+  {
+   "text": "qui",
+   "start": 4.1,
+   "end": 4.34
+  },
+  {
+   "text": "arrive.",
+   "start": 4.34,
+   "end": 4.62
   },
   {
    "text": "Et",
-   "start": 4.36,
-   "end": 4.76
+   "start": 4.88,
+   "end": 5.32
   },
   {
    "text": "ma",
-   "start": 4.76,
-   "end": 4.92
+   "start": 5.32,
+   "end": 5.46
   },
   {
    "text": "part",
-   "start": 4.92,
-   "end": 5.14
+   "start": 5.46,
+   "end": 5.72
   },
   {
    "text": "Tant",
-   "start": 5.94,
-   "end": 6.16
+   "start": 6.54,
+   "end": 6.76
   },
   {
    "text": "que",
-   "start": 6.16,
-   "end": 6.24
+   "start": 6.76,
+   "end": 6.82
   },
   {
    "text": "le",
-   "start": 6.24,
-   "end": 6.38
+   "start": 6.82,
+   "end": 6.96
   },
   {
    "text": "terrain",
-   "start": 6.38,
-   "end": 6.66
+   "start": 6.96,
+   "end": 7.26
   },
   {
    "text": "n'est",
-   "start": 6.66,
-   "end": 6.88
+   "start": 7.26,
+   "end": 7.68
   },
   {
    "text": "pas",
-   "start": 6.88,
-   "end": 6.98
+   "start": 7.68,
+   "end": 7.84
   },
   {
    "text": "partagé,",
-   "start": 6.98,
-   "end": 7.56
+   "start": 7.84,
+   "end": 8.4
   },
   {
    "text": "il",
-   "start": 7.58,
-   "end": 7.76
+   "start": 8.44,
+   "end": 8.7
   },
   {
    "text": "est",
-   "start": 7.76,
-   "end": 7.86
+   "start": 8.7,
+   "end": 8.82
   },
   {
    "text": "à",
-   "start": 7.86,
-   "end": 8.0
+   "start": 8.82,
+   "end": 8.98
   },
   {
    "text": "eux",
-   "start": 8.0,
-   "end": 8.18
+   "start": 8.98,
+   "end": 9.18
   },
   {
    "text": "quatre.",
-   "start": 8.18,
-   "end": 8.48
+   "start": 9.18,
+   "end": 9.54
   },
   {
-   "text": "Et",
-   "start": 8.98,
-   "end": 9.42
+   "text": "Hé,",
+   "start": 10.1,
+   "end": 10.54
   },
   {
    "text": "la",
-   "start": 9.42,
-   "end": 9.52
+   "start": 10.64,
+   "end": 10.9
   },
   {
    "text": "loi",
-   "start": 9.52,
-   "end": 9.74
+   "start": 10.9,
+   "end": 11.22
   },
   {
    "text": "est",
-   "start": 9.74,
-   "end": 9.88
+   "start": 11.22,
+   "end": 11.48
   },
   {
-   "text": "nette,",
-   "start": 9.88,
-   "end": 10.26
+   "text": "nette.",
+   "start": 11.48,
+   "end": 12.02
   },
   {
-   "text": "vendre",
-   "start": 10.26,
-   "end": 10.76
+   "text": "Vendre",
+   "start": 12.18,
+   "end": 12.62
   },
   {
    "text": "un",
-   "start": 10.76,
-   "end": 10.88
-  },
-  {
-   "text": "terrain",
-   "start": 10.88,
-   "end": 11.12
-  },
-  {
-   "text": "indivis,",
-   "start": 11.12,
-   "end": 11.68
-  },
-  {
-   "text": "c'est",
-   "start": 11.68,
-   "end": 11.88
-  },
-  {
-   "text": "une",
-   "start": 11.88,
-   "end": 12.04
-  },
-  {
-   "text": "vente",
-   "start": 12.04,
-   "end": 12.32
-  },
-  {
-   "text": "nulle.",
-   "start": 12.32,
+   "start": 12.62,
    "end": 12.78
   },
   {
+   "text": "terrain",
+   "start": 12.78,
+   "end": 13.06
+  },
+  {
+   "text": "indivis,",
+   "start": 13.06,
+   "end": 13.7
+  },
+  {
+   "text": "c'est",
+   "start": 13.74,
+   "end": 14.2
+  },
+  {
+   "text": "une",
+   "start": 14.2,
+   "end": 14.36
+  },
+  {
+   "text": "vente",
+   "start": 14.36,
+   "end": 14.74
+  },
+  {
+   "text": "nulle.",
+   "start": 14.74,
+   "end": 15.26
+  },
+  {
    "text": "L'acheteur",
-   "start": 13.14,
-   "end": 13.98
+   "start": 15.56,
+   "end": 16.46
   },
   {
    "text": "a",
-   "start": 13.98,
-   "end": 14.04
+   "start": 16.46,
+   "end": 16.58
   },
   {
-   "text": "payé,",
-   "start": 14.04,
-   "end": 14.44
+   "text": "payé.",
+   "start": 16.58,
+   "end": 17.04
   },
   {
-   "text": "le",
-   "start": 14.48,
-   "end": 15.0
+   "text": "Le",
+   "start": 17.2,
+   "end": 17.64
   },
   {
    "text": "terrain",
-   "start": 15.0,
-   "end": 15.34
+   "start": 17.64,
+   "end": 17.96
   },
   {
    "text": "n'est",
-   "start": 15.34,
-   "end": 15.58
+   "start": 17.96,
+   "end": 18.16
   },
   {
    "text": "pas",
-   "start": 15.58,
-   "end": 15.76
+   "start": 18.16,
+   "end": 18.44
   },
   {
    "text": "à",
-   "start": 15.76,
-   "end": 15.9
+   "start": 18.44,
+   "end": 18.64
   },
   {
    "text": "lui.",
-   "start": 15.9,
-   "end": 16.06
+   "start": 18.64,
+   "end": 18.8
   },
   {
    "text": "La",
-   "start": 16.52,
-   "end": 16.96
+   "start": 19.26,
+   "end": 19.7
   },
   {
    "text": "bonne",
-   "start": 16.96,
-   "end": 17.2
+   "start": 19.7,
+   "end": 19.88
   },
   {
    "text": "façon,",
-   "start": 17.2,
-   "end": 17.58
+   "start": 19.88,
+   "end": 20.22
   },
   {
    "text": "le",
-   "start": 17.78,
-   "end": 18.02
+   "start": 20.4,
+   "end": 20.7
   },
   {
    "text": "partage",
-   "start": 18.02,
-   "end": 18.58
+   "start": 20.7,
+   "end": 21.2
   },
   {
    "text": "d'abord.",
-   "start": 18.58,
-   "end": 18.82
+   "start": 21.2,
+   "end": 21.42
   },
   {
    "text": "Chez",
-   "start": 19.32,
-   "end": 19.76
+   "start": 21.72,
+   "end": 22.16
   },
   {
    "text": "le",
-   "start": 19.76,
-   "end": 19.84
+   "start": 22.16,
+   "end": 22.22
   },
   {
    "text": "notaire,",
-   "start": 19.84,
-   "end": 20.24
+   "start": 22.22,
+   "end": 22.66
   },
   {
    "text": "si",
-   "start": 20.24,
-   "end": 20.38
+   "start": 22.66,
+   "end": 22.8
   },
   {
    "text": "tout",
-   "start": 20.38,
-   "end": 20.54
+   "start": 22.8,
+   "end": 22.96
   },
   {
    "text": "le",
-   "start": 20.54,
-   "end": 20.66
+   "start": 22.96,
+   "end": 23.12
   },
   {
    "text": "monde",
-   "start": 20.66,
-   "end": 20.82
+   "start": 23.12,
+   "end": 23.24
   },
   {
    "text": "est",
-   "start": 20.82,
-   "end": 20.94
+   "start": 23.24,
+   "end": 23.34
   },
   {
-   "text": "d'accord,",
-   "start": 20.94,
-   "end": 21.18
+   "text": "d'accord.",
+   "start": 23.34,
+   "end": 23.58
   },
   {
-   "text": "au",
-   "start": 21.4,
-   "end": 21.6
+   "text": "Au",
+   "start": 23.8,
+   "end": 24.0
   },
   {
-   "text": "tribunal",
-   "start": 21.6,
-   "end": 22.08
+   "text": "tribunal,",
+   "start": 24.0,
+   "end": 24.5
   },
   {
    "text": "sinon.",
-   "start": 22.08,
-   "end": 22.3
+   "start": 24.5,
+   "end": 24.72
   },
   {
    "text": "Ensuite,",
-   "start": 22.94,
-   "end": 23.38
+   "start": 25.4,
+   "end": 25.84
   },
   {
    "text": "on",
-   "start": 23.52,
-   "end": 23.76
+   "start": 25.96,
+   "end": 26.1
   },
   {
    "text": "borne",
-   "start": 23.76,
-   "end": 24.02
+   "start": 26.1,
+   "end": 26.42
   },
   {
    "text": "la",
-   "start": 24.02,
-   "end": 24.1
+   "start": 26.42,
+   "end": 26.48
   },
   {
    "text": "part",
-   "start": 24.1,
-   "end": 24.28
+   "start": 26.48,
+   "end": 26.64
   },
   {
    "text": "de",
-   "start": 24.28,
-   "end": 24.42
+   "start": 26.64,
+   "end": 26.78
   },
   {
    "text": "chacun.",
-   "start": 24.42,
-   "end": 24.66
+   "start": 26.78,
+   "end": 27.02
   },
   {
    "text": "Et",
-   "start": 24.84,
-   "end": 25.28
+   "start": 27.2,
+   "end": 27.42
   },
   {
    "text": "chacun",
-   "start": 25.28,
-   "end": 25.54
+   "start": 27.42,
+   "end": 27.7
   },
   {
    "text": "vend",
-   "start": 25.54,
-   "end": 25.76
+   "start": 27.7,
+   "end": 28.16
   },
   {
    "text": "la",
-   "start": 25.76,
-   "end": 25.92
+   "start": 28.16,
+   "end": 28.3
   },
   {
    "text": "sienne",
-   "start": 25.92,
-   "end": 26.26
+   "start": 28.3,
+   "end": 28.58
   },
   {
    "text": "s'il",
-   "start": 26.26,
-   "end": 26.62
+   "start": 28.58,
+   "end": 28.84
   },
   {
    "text": "le",
-   "start": 26.62,
-   "end": 26.74
+   "start": 28.84,
+   "end": 28.94
   },
   {
    "text": "veut.",
-   "start": 26.74,
-   "end": 26.92
+   "start": 28.94,
+   "end": 29.14
   },
   {
    "text": "Chez",
-   "start": 27.5,
-   "end": 27.92
+   "start": 29.86,
+   "end": 30.14
   },
   {
    "text": "vous,",
-   "start": 27.92,
-   "end": 28.04
+   "start": 30.14,
+   "end": 30.24
   },
   {
    "text": "le",
-   "start": 28.12,
-   "end": 28.4
+   "start": 30.32,
+   "end": 30.68
   },
   {
    "text": "terrain",
-   "start": 28.4,
-   "end": 28.7
+   "start": 30.68,
+   "end": 31.02
   },
   {
    "text": "de",
-   "start": 28.7,
-   "end": 28.86
+   "start": 31.02,
+   "end": 31.16
   },
   {
    "text": "papa",
-   "start": 28.86,
-   "end": 29.08
+   "start": 31.16,
+   "end": 31.4
   },
   {
    "text": "est-il",
-   "start": 29.08,
-   "end": 29.48
+   "start": 31.4,
+   "end": 31.98
   },
   {
    "text": "partagé",
-   "start": 29.48,
-   "end": 29.96
+   "start": 31.98,
+   "end": 32.62
   },
   {
    "text": "Géomètre",
-   "start": 30.02,
-   "end": 30.84
+   "start": 32.68,
+   "end": 33.54
   },
   {
    "text": "Topo",
-   "start": 30.84,
-   "end": 31.32
+   "start": 33.54,
+   "end": 33.98
   },
   {
    "text": "sur",
-   "start": 31.32,
-   "end": 31.52
+   "start": 33.98,
+   "end": 34.22
   },
   {
    "text": "WhatsApp.",
-   "start": 31.52,
-   "end": 31.8
+   "start": 34.22,
+   "end": 34.54
   }
  ]
 }

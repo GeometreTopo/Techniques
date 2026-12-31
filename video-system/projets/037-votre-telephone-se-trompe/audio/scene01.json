@@ -3,72 +3,72 @@
   {
    "mot": "Votre",
    "debut": 0.0,
-   "fin": 0.26
+   "fin": 0.24
   },
   {
    "mot": "téléphone",
-   "debut": 0.26,
-   "fin": 0.58
+   "debut": 0.24,
+   "fin": 0.54
   },
   {
    "mot": "peut",
-   "debut": 0.58,
-   "fin": 0.96
+   "debut": 0.54,
+   "fin": 0.9
   },
   {
    "mot": "se",
-   "debut": 0.96,
-   "fin": 1.08
+   "debut": 0.9,
+   "fin": 1.04
   },
   {
    "mot": "tromper",
-   "debut": 1.08,
-   "fin": 1.44
+   "debut": 1.04,
+   "fin": 1.42
   },
   {
    "mot": "de",
-   "debut": 1.44,
-   "fin": 1.58
+   "debut": 1.42,
+   "fin": 1.6
   },
   {
    "mot": "cinq",
-   "debut": 1.58,
-   "fin": 1.78
+   "debut": 1.6,
+   "fin": 1.86
   },
   {
    "mot": "mètres.",
-   "debut": 1.78,
-   "fin": 2.202
+   "debut": 1.86,
+   "fin": 2.357
   },
   {
    "mot": "C'est",
-   "debut": 2.323,
-   "fin": 2.6
+   "debut": 2.63,
+   "fin": 2.82
   },
   {
    "mot": "plus",
-   "debut": 2.6,
-   "fin": 2.72
-  },
-  {
-   "mot": "long",
-   "debut": 2.72,
+   "debut": 2.82,
    "fin": 2.94
   },
   {
-   "mot": "que",
+   "mot": "long",
    "debut": 2.94,
-   "fin": 3.08
+   "fin": 3.2
+  },
+  {
+   "mot": "que",
+   "debut": 3.2,
+   "fin": 3.34
   },
   {
    "mot": "cette",
-   "debut": 3.08,
-   "fin": 3.24
+   "debut": 3.34,
+   "fin": 3.52
   },
   {
    "mot": "voiture.",
-   "debut": 3.24,
-   "fin": 3.752
+   "debut": 3.52,
+   "fin": 4.051
   }
  ]
 }

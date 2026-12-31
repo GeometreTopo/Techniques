@@ -3,57 +3,57 @@
   {
    "mot": "Votre",
    "debut": 0.06,
-   "fin": 0.269
+   "fin": 0.326
   },
   {
    "mot": "lot",
-   "debut": 0.269,
-   "fin": 0.429
+   "debut": 0.326,
+   "fin": 0.486
   },
   {
    "mot": "quitte",
-   "debut": 0.429,
-   "fin": 0.729
+   "debut": 0.486,
+   "fin": 0.866
   },
   {
    "mot": "le",
-   "debut": 0.729,
-   "fin": 0.829
+   "debut": 0.866,
+   "fin": 0.946
   },
   {
    "mot": "titre",
-   "debut": 0.829,
-   "fin": 1.109
+   "debut": 0.946,
+   "fin": 1.266
   },
   {
    "mot": "du",
-   "debut": 1.109,
-   "fin": 1.289
+   "debut": 1.266,
+   "fin": 1.466
   },
   {
    "mot": "vendeur,",
-   "debut": 1.289,
-   "fin": 1.789
+   "debut": 1.466,
+   "fin": 1.966
   },
   {
    "mot": "et",
-   "debut": 1.789,
-   "fin": 1.929
+   "debut": 1.966,
+   "fin": 2.086
   },
   {
    "mot": "reçoit",
-   "debut": 1.929,
-   "fin": 2.409
+   "debut": 2.086,
+   "fin": 2.606
   },
   {
    "mot": "le",
-   "debut": 2.409,
-   "fin": 2.449
+   "debut": 2.606,
+   "fin": 2.666
   },
   {
    "mot": "sien.",
-   "debut": 2.449,
-   "fin": 2.836
+   "debut": 2.666,
+   "fin": 2.999
   }
  ]
 }

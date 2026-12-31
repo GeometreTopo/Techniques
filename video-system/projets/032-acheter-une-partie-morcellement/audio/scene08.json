@@ -3,57 +3,57 @@
   {
    "mot": "Avant",
    "debut": 0.06,
-   "fin": 0.164
+   "fin": 0.18
   },
   {
    "mot": "de",
-   "debut": 0.17,
-   "fin": 0.324
+   "debut": 0.18,
+   "fin": 0.34
   },
   {
    "mot": "payer,",
-   "debut": 0.324,
-   "fin": 0.544
+   "debut": 0.34,
+   "fin": 0.56
   },
   {
    "mot": "faites",
-   "debut": 0.764,
-   "fin": 1.224
+   "debut": 0.78,
+   "fin": 1.24
   },
   {
    "mot": "mesurer",
-   "debut": 1.224,
-   "fin": 1.744
+   "debut": 1.24,
+   "fin": 1.86
   },
   {
    "mot": "votre",
-   "debut": 1.744,
-   "fin": 1.904
+   "debut": 1.86,
+   "fin": 2.04
   },
   {
    "mot": "lot.",
-   "debut": 1.904,
-   "fin": 2.307
+   "debut": 2.04,
+   "fin": 2.421
   },
   {
    "mot": "Géomètre",
-   "debut": 2.524,
-   "fin": 3.064
+   "debut": 2.843,
+   "fin": 3.32
   },
   {
    "mot": "Topo,",
-   "debut": 3.064,
-   "fin": 3.544
+   "debut": 3.32,
+   "fin": 3.74
   },
   {
    "mot": "sur",
-   "debut": 3.544,
-   "fin": 3.744
+   "debut": 3.74,
+   "fin": 3.96
   },
   {
    "mot": "WhatsApp.",
-   "debut": 3.744,
-   "fin": 4.064
+   "debut": 3.96,
+   "fin": 4.26
   }
  ]
 }

@@ -3,92 +3,92 @@
   {
    "mot": "Ensuite,",
    "debut": 0.06,
-   "fin": 0.614
+   "fin": 0.507
   },
   {
    "mot": "le",
-   "debut": 0.746,
-   "fin": 0.909
+   "debut": 0.737,
+   "fin": 0.787
   },
   {
    "mot": "notaire",
-   "debut": 0.909,
-   "fin": 1.523
+   "debut": 0.847,
+   "fin": 1.373
   },
   {
    "mot": ":",
-   "debut": 1.523,
-   "fin": 1.937
+   "debut": 1.373,
+   "fin": 1.545
   },
   {
    "mot": "les",
-   "debut": 1.937,
-   "fin": 2.009
+   "debut": 1.545,
+   "fin": 1.883
   },
   {
    "mot": "plans,",
-   "debut": 2.047,
-   "fin": 2.428
+   "debut": 1.883,
+   "fin": 2.296
   },
   {
    "mot": "le",
-   "debut": 2.563,
-   "fin": 2.613
+   "debut": 2.442,
+   "fin": 2.663
   },
   {
    "mot": "certificat",
-   "debut": 2.785,
-   "fin": 3.529
+   "debut": 2.663,
+   "fin": 3.403
   },
   {
    "mot": "d'urbanisme,",
-   "debut": 3.529,
-   "fin": 4.129
+   "debut": 3.403,
+   "fin": 4.023
   },
   {
    "mot": "le",
-   "debut": 4.169,
-   "fin": 4.409
+   "debut": 4.083,
+   "fin": 4.403
   },
   {
    "mot": "certificat",
-   "debut": 4.409,
-   "fin": 5.049
+   "debut": 4.403,
+   "fin": 5.143
   },
   {
    "mot": "de",
-   "debut": 5.049,
-   "fin": 5.109
+   "debut": 5.143,
+   "fin": 5.223
   },
   {
    "mot": "propriété",
-   "debut": 5.109,
-   "fin": 5.669
+   "debut": 5.223,
+   "fin": 5.843
   },
   {
    "mot": "et",
-   "debut": 5.669,
-   "fin": 5.969
+   "debut": 5.843,
+   "fin": 6.223
   },
   {
    "mot": "la",
-   "debut": 5.969,
-   "fin": 6.109
+   "debut": 6.223,
+   "fin": 6.556
   },
   {
    "mot": "copie",
-   "debut": 6.109,
-   "fin": 6.469
+   "debut": 6.673,
+   "fin": 6.903
   },
   {
    "mot": "du",
-   "debut": 6.469,
-   "fin": 6.569
+   "debut": 6.903,
+   "fin": 7.003
   },
   {
    "mot": "titre.",
-   "debut": 6.569,
-   "fin": 7.017
+   "debut": 7.003,
+   "fin": 7.448
   }
  ]
 }

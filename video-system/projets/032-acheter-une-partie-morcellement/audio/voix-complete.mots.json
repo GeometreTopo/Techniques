@@ -8,477 +8,477 @@
   {
    "text": "n'achetez",
    "start": 0.08,
-   "end": 0.44
+   "end": 0.42
   },
   {
    "text": "qu'une",
-   "start": 0.44,
-   "end": 0.6
+   "start": 0.42,
+   "end": 0.62
   },
   {
    "text": "partie",
-   "start": 0.6,
-   "end": 0.9
+   "start": 0.62,
+   "end": 0.98
   },
   {
    "text": "d'un",
-   "start": 0.9,
-   "end": 1.1
+   "start": 0.98,
+   "end": 1.16
   },
   {
    "text": "grand",
-   "start": 1.1,
-   "end": 1.32
+   "start": 1.16,
+   "end": 1.4
   },
   {
    "text": "terrain",
-   "start": 1.32,
-   "end": 1.6
+   "start": 1.4,
+   "end": 1.68
   },
   {
    "text": "titré,",
-   "start": 1.6,
-   "end": 1.98
+   "start": 1.68,
+   "end": 2.0
   },
   {
    "text": "il",
-   "start": 2.08,
-   "end": 2.66
+   "start": 2.14,
+   "end": 2.68
   },
   {
    "text": "vous",
-   "start": 2.66,
-   "end": 2.78
+   "start": 2.68,
+   "end": 2.84
   },
   {
    "text": "faut",
-   "start": 2.78,
-   "end": 2.98
+   "start": 2.84,
+   "end": 3.08
   },
   {
    "text": "un",
-   "start": 2.98,
-   "end": 3.1
+   "start": 3.08,
+   "end": 3.3
   },
   {
    "text": "morcellement.",
-   "start": 3.1,
-   "end": 3.62
+   "start": 3.3,
+   "end": 3.9
   },
   {
    "text": "Votre",
-   "start": 4.16,
-   "end": 4.66
+   "start": 4.38,
+   "end": 4.94
   },
   {
    "text": "lot",
-   "start": 4.66,
-   "end": 4.82
+   "start": 4.94,
+   "end": 5.1
   },
   {
    "text": "quitte",
-   "start": 4.82,
-   "end": 5.12
+   "start": 5.1,
+   "end": 5.48
   },
   {
    "text": "le",
-   "start": 5.12,
-   "end": 5.22
+   "start": 5.48,
+   "end": 5.56
   },
   {
    "text": "titre",
-   "start": 5.22,
-   "end": 5.5
+   "start": 5.56,
+   "end": 5.88
   },
   {
    "text": "du",
-   "start": 5.5,
-   "end": 5.68
+   "start": 5.88,
+   "end": 6.08
   },
   {
    "text": "vendeur",
-   "start": 5.68,
-   "end": 6.18
+   "start": 6.08,
+   "end": 6.58
   },
   {
    "text": "et",
-   "start": 6.18,
-   "end": 6.32
+   "start": 6.58,
+   "end": 6.7
   },
   {
    "text": "reçoit",
-   "start": 6.32,
-   "end": 6.8
+   "start": 6.7,
+   "end": 7.22
   },
   {
    "text": "le",
-   "start": 6.8,
-   "end": 6.84
+   "start": 7.22,
+   "end": 7.28
   },
   {
    "text": "sien.",
-   "start": 6.84,
-   "end": 7.1
+   "start": 7.28,
+   "end": 7.54
   },
   {
    "text": "On",
-   "start": 7.44,
-   "end": 7.94
+   "start": 8.04,
+   "end": 8.32
   },
   {
    "text": "commence",
-   "start": 7.94,
-   "end": 8.22
+   "start": 8.32,
+   "end": 8.68
   },
   {
    "text": "par",
-   "start": 8.22,
-   "end": 8.46
+   "start": 8.68,
+   "end": 8.96
   },
   {
    "text": "borner",
-   "start": 8.46,
-   "end": 8.88
+   "start": 8.96,
+   "end": 9.44
   },
   {
    "text": "le",
-   "start": 8.88,
-   "end": 9.0
+   "start": 9.44,
+   "end": 9.54
   },
   {
    "text": "lot.",
-   "start": 9.0,
-   "end": 9.16
+   "start": 9.54,
+   "end": 9.7
   },
   {
    "text": "Vendeur,",
-   "start": 9.7,
-   "end": 10.2
+   "start": 9.9,
+   "end": 10.46
   },
   {
    "text": "acheteur",
-   "start": 10.22,
-   "end": 10.68
+   "start": 10.46,
+   "end": 11.18
   },
   {
    "text": "et",
-   "start": 10.68,
-   "end": 10.84
+   "start": 11.18,
+   "end": 11.54
   },
   {
    "text": "géomètre",
-   "start": 10.84,
-   "end": 11.36
+   "start": 11.54,
+   "end": 12.14
   },
   {
    "text": "signent",
-   "start": 11.36,
-   "end": 11.7
+   "start": 12.14,
+   "end": 12.8
   },
   {
    "text": "le",
-   "start": 11.7,
-   "end": 11.78
+   "start": 12.8,
+   "end": 12.88
   },
   {
    "text": "procès",
-   "start": 11.78,
-   "end": 12.16
+   "start": 12.88,
+   "end": 13.24
   },
   {
    "text": "verbal.",
-   "start": 12.16,
-   "end": 12.4
+   "start": 13.24,
+   "end": 13.46
   },
   {
    "text": "Ensuite,",
-   "start": 13.1,
-   "end": 13.6
+   "start": 14.08,
+   "end": 14.64
   },
   {
    "text": "le",
-   "start": 13.82,
-   "end": 14.22
+   "start": 14.82,
+   "end": 15.12
   },
   {
    "text": "notaire,",
-   "start": 14.22,
-   "end": 14.76
+   "start": 15.12,
+   "end": 15.64
   },
   {
    "text": "les",
-   "start": 14.84,
-   "end": 15.32
+   "start": 15.72,
+   "end": 16.22
   },
   {
    "text": "plans,",
-   "start": 15.32,
-   "end": 15.58
+   "start": 16.22,
+   "end": 16.5
   },
   {
    "text": "le",
-   "start": 15.72,
-   "end": 16.14
+   "start": 16.64,
+   "end": 17.0
   },
   {
    "text": "certificat",
-   "start": 16.14,
-   "end": 16.84
+   "start": 17.0,
+   "end": 17.74
   },
   {
    "text": "d'urbanisme,",
-   "start": 16.84,
-   "end": 17.44
-  },
-  {
-   "text": "le",
-   "start": 17.48,
-   "end": 17.72
-  },
-  {
-   "text": "certificat",
-   "start": 17.72,
+   "start": 17.74,
    "end": 18.36
   },
   {
+   "text": "le",
+   "start": 18.42,
+   "end": 18.74
+  },
+  {
+   "text": "certificat",
+   "start": 18.74,
+   "end": 19.48
+  },
+  {
    "text": "de",
-   "start": 18.36,
-   "end": 18.42
+   "start": 19.48,
+   "end": 19.56
   },
   {
    "text": "propriété",
-   "start": 18.42,
-   "end": 18.98
-  },
-  {
-   "text": "et",
-   "start": 18.98,
-   "end": 19.28
-  },
-  {
-   "text": "la",
-   "start": 19.28,
-   "end": 19.42
-  },
-  {
-   "text": "copie",
-   "start": 19.42,
-   "end": 19.78
-  },
-  {
-   "text": "du",
-   "start": 19.78,
-   "end": 19.88
-  },
-  {
-   "text": "titre.",
-   "start": 19.88,
+   "start": 19.56,
    "end": 20.18
   },
   {
+   "text": "et",
+   "start": 20.18,
+   "end": 20.56
+  },
+  {
+   "text": "la",
+   "start": 20.56,
+   "end": 20.78
+  },
+  {
+   "text": "copie",
+   "start": 20.78,
+   "end": 21.24
+  },
+  {
+   "text": "du",
+   "start": 21.24,
+   "end": 21.34
+  },
+  {
+   "text": "titre.",
+   "start": 21.34,
+   "end": 21.66
+  },
+  {
    "text": "Sans",
-   "start": 20.6,
-   "end": 21.1
+   "start": 22.18,
+   "end": 22.62
   },
   {
    "text": "acte",
-   "start": 21.1,
-   "end": 21.48
+   "start": 22.62,
+   "end": 23.04
   },
   {
    "text": "notarié,",
-   "start": 21.48,
-   "end": 22.04
+   "start": 23.04,
+   "end": 23.58
   },
   {
    "text": "la",
-   "start": 22.08,
-   "end": 22.3
+   "start": 23.6,
+   "end": 23.96
   },
   {
    "text": "vente",
-   "start": 22.3,
-   "end": 22.56
+   "start": 23.96,
+   "end": 24.26
   },
   {
    "text": "est",
-   "start": 22.56,
-   "end": 22.7
+   "start": 24.26,
+   "end": 24.38
   },
   {
    "text": "nulle.",
-   "start": 22.7,
-   "end": 23.02
+   "start": 24.38,
+   "end": 24.66
   },
   {
    "text": "Enfin,",
-   "start": 23.48,
-   "end": 23.98
+   "start": 25.06,
+   "end": 25.62
   },
   {
    "text": "la",
-   "start": 24.16,
-   "end": 24.62
+   "start": 25.76,
+   "end": 25.94
   },
   {
    "text": "conservation",
-   "start": 24.62,
-   "end": 25.06
-  },
-  {
-   "text": "foncière",
-   "start": 25.06,
-   "end": 25.82
-  },
-  {
-   "text": "établit",
-   "start": 25.82,
-   "end": 26.22
-  },
-  {
-   "text": "un",
-   "start": 26.22,
+   "start": 25.94,
    "end": 26.36
   },
   {
-   "text": "titre",
+   "text": "foncière",
    "start": 26.36,
-   "end": 26.62
+   "end": 27.08
   },
   {
-   "text": "et",
-   "start": 26.62,
-   "end": 26.82
+   "text": "établit",
+   "start": 27.08,
+   "end": 27.54
   },
   {
    "text": "un",
-   "start": 26.82,
-   "end": 26.92
-  },
-  {
-   "text": "plan",
-   "start": 26.92,
-   "end": 27.14
-  },
-  {
-   "text": "à",
-   "start": 27.14,
-   "end": 27.28
-  },
-  {
-   "text": "votre",
-   "start": 27.28,
-   "end": 27.4
-  },
-  {
-   "text": "nom.",
-   "start": 27.4,
+   "start": 27.54,
    "end": 27.68
   },
   {
-   "text": "Plus",
-   "start": 28.28,
-   "end": 28.5
+   "text": "titre",
+   "start": 27.68,
+   "end": 28.02
   },
   {
-   "text": "de",
-   "start": 28.5,
-   "end": 28.66
-  },
-  {
-   "text": "4",
-   "start": 28.66,
-   "end": 28.9
-  },
-  {
-   "text": "lots",
-   "start": 28.9,
-   "end": 29.12
-  },
-  {
-   "text": "Il",
-   "start": 29.26,
-   "end": 29.6
-  },
-  {
-   "text": "faut",
-   "start": 29.6,
-   "end": 29.78
-  },
-  {
-   "text": "d'abord",
-   "start": 29.78,
-   "end": 30.04
+   "text": "et",
+   "start": 28.02,
+   "end": 28.28
   },
   {
    "text": "un",
-   "start": 30.04,
-   "end": 30.2
+   "start": 28.28,
+   "end": 28.4
   },
   {
-   "text": "lotissement",
-   "start": 30.2,
-   "end": 30.62
+   "text": "plan",
+   "start": 28.4,
+   "end": 28.68
   },
   {
-   "text": "approuvé.",
-   "start": 30.62,
-   "end": 31.14
-  },
-  {
-   "text": "Avant",
-   "start": 31.6,
-   "end": 32.04
-  },
-  {
-   "text": "de",
-   "start": 32.04,
-   "end": 32.2
-  },
-  {
-   "text": "payer,",
-   "start": 32.2,
-   "end": 32.42
-  },
-  {
-   "text": "faites",
-   "start": 32.64,
-   "end": 33.1
-  },
-  {
-   "text": "mesurer",
-   "start": 33.1,
-   "end": 33.62
+   "text": "à",
+   "start": 28.68,
+   "end": 28.82
   },
   {
    "text": "votre",
-   "start": 33.62,
-   "end": 33.78
+   "start": 28.82,
+   "end": 28.96
+  },
+  {
+   "text": "nom.",
+   "start": 28.96,
+   "end": 29.22
+  },
+  {
+   "text": "Plus",
+   "start": 30.0,
+   "end": 30.08
+  },
+  {
+   "text": "de",
+   "start": 30.08,
+   "end": 30.16
+  },
+  {
+   "text": "4",
+   "start": 30.16,
+   "end": 30.34
+  },
+  {
+   "text": "lots.",
+   "start": 30.34,
+   "end": 30.58
+  },
+  {
+   "text": "Il",
+   "start": 30.68,
+   "end": 31.0
+  },
+  {
+   "text": "faut",
+   "start": 31.0,
+   "end": 31.18
+  },
+  {
+   "text": "d'abord",
+   "start": 31.18,
+   "end": 31.46
+  },
+  {
+   "text": "un",
+   "start": 31.46,
+   "end": 31.64
+  },
+  {
+   "text": "lotissement",
+   "start": 31.64,
+   "end": 32.1
+  },
+  {
+   "text": "approuvé.",
+   "start": 32.1,
+   "end": 32.66
+  },
+  {
+   "text": "Avant",
+   "start": 33.16,
+   "end": 33.6
+  },
+  {
+   "text": "de",
+   "start": 33.6,
+   "end": 33.76
+  },
+  {
+   "text": "payer,",
+   "start": 33.76,
+   "end": 33.98
+  },
+  {
+   "text": "faites",
+   "start": 34.2,
+   "end": 34.66
+  },
+  {
+   "text": "mesurer",
+   "start": 34.66,
+   "end": 35.28
+  },
+  {
+   "text": "votre",
+   "start": 35.28,
+   "end": 35.46
   },
   {
    "text": "lot.",
-   "start": 33.78,
-   "end": 34.1
+   "start": 35.46,
+   "end": 35.76
   },
   {
    "text": "Géomètre",
-   "start": 34.5,
-   "end": 34.94
+   "start": 36.3,
+   "end": 36.74
   },
   {
-   "text": "topo",
-   "start": 34.94,
-   "end": 35.42
+   "text": "Topo",
+   "start": 36.74,
+   "end": 37.16
   },
   {
    "text": "sur",
-   "start": 35.42,
-   "end": 35.62
+   "start": 37.16,
+   "end": 37.38
   },
   {
    "text": "WhatsApp.",
-   "start": 35.62,
-   "end": 35.94
+   "start": 37.38,
+   "end": 37.68
   }
  ]
 }

@@ -21,8 +21,8 @@
  },
  "voix": {
   "fournisseur": "VoxCPM2 (local)",
-  "modele_catalogue": "voxcpm-femme",
-  "voix": "E",
+  "modele_catalogue": "voxcpm-femme-chaude",
+  "voix": "H",
   "fichier": "audio/voix-complete.mp3"
  },
  "couverture": {

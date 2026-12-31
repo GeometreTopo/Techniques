@@ -3,67 +3,67 @@
   {
    "mot": "Chez",
    "debut": 0.06,
-   "fin": 0.323
+   "fin": 0.283
   },
   {
    "mot": "vous,",
-   "debut": 0.323,
-   "fin": 0.546
+   "debut": 0.283,
+   "fin": 0.383
   },
   {
    "mot": "le",
-   "debut": 0.725,
-   "fin": 0.803
+   "debut": 0.463,
+   "fin": 0.823
   },
   {
    "mot": "terrain",
-   "debut": 0.835,
-   "fin": 1.103
+   "debut": 0.823,
+   "fin": 1.163
   },
   {
    "mot": "de",
-   "debut": 1.103,
-   "fin": 1.263
+   "debut": 1.163,
+   "fin": 1.303
   },
   {
    "mot": "papa",
-   "debut": 1.263,
-   "fin": 1.483
+   "debut": 1.303,
+   "fin": 1.763
   },
   {
    "mot": "est-il",
-   "debut": 1.483,
-   "fin": 1.883
+   "debut": 1.886,
+   "fin": 2.163
   },
   {
    "mot": "partagé",
-   "debut": 1.883,
-   "fin": 2.363
+   "debut": 2.293,
+   "fin": 2.801
   },
   {
    "mot": "?",
-   "debut": 2.363,
-   "fin": 2.423
+   "debut": 2.801,
+   "fin": 2.953
   },
   {
    "mot": "Géomètre",
-   "debut": 2.423,
-   "fin": 3.243
+   "debut": 2.953,
+   "fin": 3.683
   },
   {
    "mot": "Topo,",
-   "debut": 3.243,
-   "fin": 3.723
+   "debut": 3.683,
+   "fin": 4.123
   },
   {
    "mot": "sur",
-   "debut": 3.723,
-   "fin": 3.923
+   "debut": 4.123,
+   "fin": 4.363
   },
   {
    "mot": "WhatsApp.",
-   "debut": 3.923,
-   "fin": 4.203
+   "debut": 4.363,
+   "fin": 4.683
   }
  ]
 }

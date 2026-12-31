@@ -3,37 +3,37 @@
   {
    "mot": "Sans",
    "debut": 0.06,
-   "fin": 0.178
+   "fin": 0.168
   },
   {
    "mot": "acte",
-   "debut": 0.178,
-   "fin": 0.558
+   "debut": 0.17,
+   "fin": 0.588
   },
   {
    "mot": "notarié,",
-   "debut": 0.558,
-   "fin": 1.118
+   "debut": 0.588,
+   "fin": 1.128
   },
   {
    "mot": "la",
-   "debut": 1.158,
-   "fin": 1.378
+   "debut": 1.148,
+   "fin": 1.508
   },
   {
    "mot": "vente",
-   "debut": 1.378,
-   "fin": 1.638
+   "debut": 1.508,
+   "fin": 1.808
   },
   {
    "mot": "est",
-   "debut": 1.638,
-   "fin": 1.778
+   "debut": 1.808,
+   "fin": 1.928
   },
   {
    "mot": "nulle.",
-   "debut": 1.778,
-   "fin": 2.163
+   "debut": 1.928,
+   "fin": 2.253
   }
  ]
 }

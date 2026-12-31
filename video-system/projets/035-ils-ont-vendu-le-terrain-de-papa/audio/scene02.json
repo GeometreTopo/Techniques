@@ -2,63 +2,63 @@
  "mots": [
   {
    "mot": "Et",
-   "debut": 0.06,
-   "fin": 0.11
+   "debut": 0.416,
+   "fin": 0.416
   },
   {
    "mot": "la",
-   "debut": 0.17,
-   "fin": 0.266
+   "debut": 0.416,
+   "fin": 0.494
   },
   {
    "mot": "voilà",
-   "debut": 0.266,
-   "fin": 0.626
+   "debut": 0.526,
+   "fin": 0.794
   },
   {
    "mot": "qui",
-   "debut": 0.626,
-   "fin": 0.866
+   "debut": 0.794,
+   "fin": 1.034
   },
   {
    "mot": "arrive",
-   "debut": 0.866,
-   "fin": 1.146
+   "debut": 1.034,
+   "fin": 1.567
   },
   {
    "mot": ":",
-   "debut": 1.146,
-   "fin": 1.426
+   "debut": 1.567,
+   "fin": 1.719
   },
   {
    "mot": "«",
-   "debut": 1.426,
-   "fin": 1.426
+   "debut": 1.719,
+   "fin": 1.719
   },
   {
    "mot": "Et",
-   "debut": 1.426,
-   "fin": 1.826
+   "debut": 1.719,
+   "fin": 2.014
   },
   {
    "mot": "ma",
-   "debut": 1.826,
-   "fin": 1.986
+   "debut": 2.014,
+   "fin": 2.154
   },
   {
    "mot": "part",
-   "debut": 1.986,
-   "fin": 2.441
+   "debut": 2.154,
+   "fin": 2.654
   },
   {
    "mot": "?",
-   "debut": 2.441,
-   "fin": 2.441
+   "debut": 2.654,
+   "fin": 2.654
   },
   {
    "mot": "»",
-   "debut": 2.441,
-   "fin": 2.441
+   "debut": 2.654,
+   "fin": 2.654
   }
  ]
 }

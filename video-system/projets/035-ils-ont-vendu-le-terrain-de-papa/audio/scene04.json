@@ -2,73 +2,73 @@
  "mots": [
   {
    "mot": "Et",
-   "debut": 0.06,
-   "fin": 0.124
+   "debut": 0.214,
+   "fin": 0.214
   },
   {
    "mot": "la",
-   "debut": 0.17,
-   "fin": 0.224
+   "debut": 0.214,
+   "fin": 0.474
   },
   {
    "mot": "loi",
-   "debut": 0.224,
-   "fin": 0.444
+   "debut": 0.474,
+   "fin": 0.794
   },
   {
    "mot": "est",
-   "debut": 0.444,
-   "fin": 0.584
+   "debut": 0.794,
+   "fin": 0.912
   },
   {
    "mot": "nette",
-   "debut": 0.584,
-   "fin": 1.071
+   "debut": 1.031,
+   "fin": 1.594
   },
   {
    "mot": ":",
-   "debut": 1.071,
-   "fin": 1.205
+   "debut": 1.594,
+   "fin": 1.754
   },
   {
    "mot": "vendre",
-   "debut": 1.205,
-   "fin": 1.464
+   "debut": 1.754,
+   "fin": 2.194
   },
   {
    "mot": "un",
-   "debut": 1.464,
-   "fin": 1.584
+   "debut": 2.194,
+   "fin": 2.354
   },
   {
    "mot": "terrain",
-   "debut": 1.584,
-   "fin": 1.824
+   "debut": 2.354,
+   "fin": 2.634
   },
   {
    "mot": "indivis,",
-   "debut": 1.824,
-   "fin": 2.384
+   "debut": 2.634,
+   "fin": 3.274
   },
   {
    "mot": "c'est",
-   "debut": 2.384,
-   "fin": 2.584
+   "debut": 3.314,
+   "fin": 3.774
   },
   {
    "mot": "une",
-   "debut": 2.584,
-   "fin": 2.744
+   "debut": 3.774,
+   "fin": 3.934
   },
   {
    "mot": "vente",
-   "debut": 2.744,
-   "fin": 3.024
+   "debut": 3.934,
+   "fin": 4.314
   },
   {
    "mot": "nulle.",
-   "debut": 3.024,
-   "fin": 3.545
+   "debut": 4.314,
+   "fin": 4.866
   }
  ]
 }

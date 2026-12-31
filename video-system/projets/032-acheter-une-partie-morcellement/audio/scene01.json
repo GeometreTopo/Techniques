@@ -8,67 +8,67 @@
   {
    "mot": "n'achetez",
    "debut": 0.08,
-   "fin": 0.44
+   "fin": 0.42
   },
   {
    "mot": "qu'une",
-   "debut": 0.44,
-   "fin": 0.6
+   "debut": 0.42,
+   "fin": 0.62
   },
   {
    "mot": "partie",
-   "debut": 0.6,
-   "fin": 0.9
+   "debut": 0.62,
+   "fin": 0.98
   },
   {
    "mot": "d'un",
-   "debut": 0.9,
-   "fin": 1.1
+   "debut": 0.98,
+   "fin": 1.16
   },
   {
    "mot": "grand",
-   "debut": 1.1,
-   "fin": 1.32
+   "debut": 1.16,
+   "fin": 1.4
   },
   {
    "mot": "terrain",
-   "debut": 1.32,
-   "fin": 1.6
+   "debut": 1.4,
+   "fin": 1.68
   },
   {
    "mot": "titré",
-   "debut": 1.6,
-   "fin": 2.286
+   "debut": 1.68,
+   "fin": 2.0
   },
   {
    "mot": "?",
-   "debut": 2.286,
-   "fin": 2.4
+   "debut": 2.0,
+   "fin": 2.14
   },
   {
    "mot": "Il",
-   "debut": 2.4,
-   "fin": 2.66
+   "debut": 2.14,
+   "fin": 2.5
   },
   {
    "mot": "vous",
-   "debut": 2.66,
-   "fin": 2.78
+   "debut": 2.615,
+   "fin": 2.84
   },
   {
    "mot": "faut",
-   "debut": 2.78,
-   "fin": 2.98
+   "debut": 2.84,
+   "fin": 3.08
   },
   {
    "mot": "un",
-   "debut": 2.98,
-   "fin": 3.1
+   "debut": 3.08,
+   "fin": 3.3
   },
   {
    "mot": "morcellement.",
-   "debut": 3.1,
-   "fin": 3.79
+   "debut": 3.3,
+   "fin": 3.987
   }
  ]
 }

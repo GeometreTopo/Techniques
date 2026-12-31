@@ -8,62 +8,62 @@
   {
    "mot": "commence",
    "debut": 0.17,
-   "fin": 0.374
+   "fin": 0.423
   },
   {
    "mot": "par",
-   "debut": 0.374,
-   "fin": 0.614
+   "debut": 0.423,
+   "fin": 0.703
   },
   {
    "mot": "borner",
-   "debut": 0.614,
-   "fin": 1.034
+   "debut": 0.703,
+   "fin": 1.183
   },
   {
    "mot": "le",
-   "debut": 1.034,
-   "fin": 1.154
+   "debut": 1.183,
+   "fin": 1.283
   },
   {
    "mot": "lot.",
-   "debut": 1.154,
-   "fin": 1.392
+   "debut": 1.283,
+   "fin": 1.523
   },
   {
    "mot": "Vendeur,",
-   "debut": 1.856,
-   "fin": 2.354
+   "debut": 1.722,
+   "fin": 2.239
   },
   {
    "mot": "acheteur",
-   "debut": 2.374,
-   "fin": 2.834
+   "debut": 2.48,
+   "fin": 2.923
   },
   {
    "mot": "et",
-   "debut": 2.834,
-   "fin": 2.994
+   "debut": 2.923,
+   "fin": 3.283
   },
   {
    "mot": "géomètre",
-   "debut": 2.994,
-   "fin": 3.514
+   "debut": 3.283,
+   "fin": 3.992
   },
   {
    "mot": "signent",
-   "debut": 3.514,
-   "fin": 3.854
+   "debut": 4.132,
+   "fin": 4.543
   },
   {
    "mot": "le",
-   "debut": 3.854,
-   "fin": 3.934
+   "debut": 4.543,
+   "fin": 4.623
   },
   {
    "mot": "procès-verbal.",
-   "debut": 4.314,
-   "fin": 4.827
+   "debut": 4.983,
+   "fin": 5.446
   }
  ]
 }

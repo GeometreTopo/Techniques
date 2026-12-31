@@ -3,77 +3,77 @@
   {
    "mot": "Ensuite,",
    "debut": 0.06,
-   "fin": 0.448
+   "fin": 0.333
   },
   {
    "mot": "on",
-   "debut": 0.576,
-   "fin": 0.654
+   "debut": 0.453,
+   "fin": 0.593
   },
   {
    "mot": "borne",
-   "debut": 0.686,
-   "fin": 0.914
+   "debut": 0.593,
+   "fin": 0.913
   },
   {
    "mot": "la",
-   "debut": 0.914,
-   "fin": 0.994
+   "debut": 0.913,
+   "fin": 0.973
   },
   {
    "mot": "part",
-   "debut": 0.994,
-   "fin": 1.174
+   "debut": 0.973,
+   "fin": 1.133
   },
   {
    "mot": "de",
-   "debut": 1.174,
-   "fin": 1.314
+   "debut": 1.133,
+   "fin": 1.273
   },
   {
    "mot": "chacun.",
-   "debut": 1.314,
-   "fin": 1.763
+   "debut": 1.273,
+   "fin": 1.71
   },
   {
    "mot": "Et",
-   "debut": 1.879,
-   "fin": 1.929
+   "debut": 1.855,
+   "fin": 1.913
   },
   {
    "mot": "chacun",
-   "debut": 2.172,
-   "fin": 2.434
+   "debut": 1.965,
+   "fin": 2.193
   },
   {
    "mot": "vend",
-   "debut": 2.434,
-   "fin": 2.654
+   "debut": 2.193,
+   "fin": 2.653
   },
   {
    "mot": "la",
-   "debut": 2.654,
-   "fin": 2.814
+   "debut": 2.653,
+   "fin": 2.793
   },
   {
    "mot": "sienne,",
-   "debut": 2.814,
-   "fin": 3.154
+   "debut": 2.793,
+   "fin": 3.073
   },
   {
    "mot": "s'il",
-   "debut": 3.154,
-   "fin": 3.514
+   "debut": 3.073,
+   "fin": 3.333
   },
   {
    "mot": "le",
-   "debut": 3.514,
-   "fin": 3.634
+   "debut": 3.333,
+   "fin": 3.433
   },
   {
    "mot": "veut.",
-   "debut": 3.634,
-   "fin": 3.884
+   "debut": 3.433,
+   "fin": 3.704
   }
  ]
 }

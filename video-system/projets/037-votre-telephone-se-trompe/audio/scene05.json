@@ -3,52 +3,52 @@
   {
    "mot": "Le",
    "debut": 0.06,
-   "fin": 0.124
+   "fin": 0.126
   },
   {
    "mot": "téléphone,",
    "debut": 0.17,
-   "fin": 0.524
+   "fin": 0.646
   },
   {
    "mot": "c'est",
-   "debut": 0.624,
-   "fin": 0.944
+   "debut": 0.766,
+   "fin": 1.386
   },
   {
    "mot": "pour",
-   "debut": 0.944,
-   "fin": 1.044
+   "debut": 1.386,
+   "fin": 1.506
   },
   {
    "mot": "trouver",
-   "debut": 1.044,
-   "fin": 1.304
+   "debut": 1.506,
+   "fin": 1.886
   },
   {
    "mot": "le",
-   "debut": 1.304,
-   "fin": 1.464
+   "debut": 1.886,
+   "fin": 2.086
   },
   {
    "mot": "chemin.",
-   "debut": 1.464,
-   "fin": 1.872
+   "debut": 2.086,
+   "fin": 2.547
   },
   {
    "mot": "Pas",
-   "debut": 2.08,
-   "fin": 2.13
+   "debut": 3.086,
+   "fin": 3.136
   },
   {
    "mot": "la",
-   "debut": 2.34,
-   "fin": 2.504
+   "debut": 3.196,
+   "fin": 3.246
   },
   {
    "mot": "limite.",
-   "debut": 2.504,
-   "fin": 2.951
+   "debut": 3.246,
+   "fin": 3.784
   }
  ]
 }

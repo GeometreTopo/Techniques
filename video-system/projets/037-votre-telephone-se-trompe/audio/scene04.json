@@ -3,77 +3,77 @@
   {
    "mot": "Le",
    "debut": 0.06,
-   "fin": 0.134
+   "fin": 0.136
   },
   {
    "mot": "géomètre,",
    "debut": 0.17,
-   "fin": 0.754
+   "fin": 0.896
   },
   {
    "mot": "lui,",
-   "debut": 0.794,
-   "fin": 1.034
+   "debut": 0.896,
+   "fin": 1.116
   },
   {
    "mot": "pose",
-   "debut": 1.174,
-   "fin": 1.291
+   "debut": 1.296,
+   "fin": 1.562
   },
   {
    "mot": "son",
-   "debut": 1.411,
-   "fin": 1.634
+   "debut": 1.687,
+   "fin": 1.976
   },
   {
    "mot": "récepteur",
-   "debut": 1.634,
-   "fin": 2.154
+   "debut": 1.976,
+   "fin": 2.516
   },
   {
    "mot": "sur",
-   "debut": 2.154,
-   "fin": 2.314
+   "debut": 2.516,
+   "fin": 2.696
   },
   {
    "mot": "la",
-   "debut": 2.314,
-   "fin": 2.454
+   "debut": 2.696,
+   "fin": 2.836
   },
   {
    "mot": "borne",
-   "debut": 2.454,
-   "fin": 2.834
+   "debut": 2.836,
+   "fin": 3.236
   },
   {
    "mot": ":",
-   "debut": 2.834,
-   "fin": 2.854
+   "debut": 3.236,
+   "fin": 3.256
   },
   {
    "mot": "c'est",
-   "debut": 2.854,
-   "fin": 3.214
+   "debut": 3.256,
+   "fin": 3.696
   },
   {
    "mot": "précis",
-   "debut": 3.214,
-   "fin": 3.534
+   "debut": 3.696,
+   "fin": 4.076
   },
   {
    "mot": "à",
-   "debut": 3.534,
-   "fin": 3.694
+   "debut": 4.076,
+   "fin": 4.416
   },
   {
    "mot": "quelques",
-   "debut": 3.694,
-   "fin": 3.874
+   "debut": 4.416,
+   "fin": 4.716
   },
   {
    "mot": "centimètres.",
-   "debut": 3.874,
-   "fin": 4.707
+   "debut": 4.716,
+   "fin": 5.586
   }
  ]
 }
