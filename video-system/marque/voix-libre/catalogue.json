@@ -26,6 +26,17 @@
       "accord": "Sa propre voix. Essayée pour la 012 le 19 décembre 2026 ; il l'a écartée pour cette vidéo",
       "extrait": "extraits/proprietaire-pose.mp3"
     },
+    "proprietaire-voxcpm": {
+      "voix": "Le propriétaire, dit par VoxCPM2",
+      "moteur": "voxcpm",
+      "reference": "reference-proprietaire-courte.flac",
+      "texte_reference": "Et si tu achètes des bornes et que tu fais venir un géomètre sur le terrain, tu obtiens un plan de bornage. Si ce contenu t'a intéressé, n'hésite pas à lâcher un petit pouce bleu et à t'abonner pour ne rien rater.",
+      "cfg": 2.0,
+      "graine": 1,
+      "videos": [],
+      "accord": "Sa propre voix, à sa demande (« essayez aussi ma voix à moi », 31 décembre 2026) ; référence : ses notes vocales du 14 décembre (SOURCE.md)",
+      "extrait": "extraits/proprietaire-voxcpm.mp3"
+    },
     "feminine-fr": {
       "voix": "Voix féminine française (voix par défaut de marque.json)",
       "moteur": "chatterbox",
@@ -84,6 +95,34 @@
       "description": "A self-assured woman with a rich, slightly low and powerful voice speaks French with impact and authority, dynamic and striking, with crisp articulation, like a premium TV commercial. Clear, close-up studio recording. (création : graine 2)",
       "accord": "Voix de synthèse qui n'appartient à personne : VoxCPM2 (Apache 2.0), voix décrite par un texte, sans locuteur nommé ni copie de Manon (SOURCE.md)",
       "extrait": "extraits/voxcpm-femme-percutante.mp3"
+    },
+    "voxcpm-femme-vive": {
+      "lettre": "G",
+      "voix": "Jeune femme, voix vive et souriante, ton de conversation (voix de synthèse)",
+      "moteur": "voxcpm",
+      "reference": "reference-voxcpm-femme-vive.flac",
+      "texte_reference": "Un client nous appelle, et il est pressé. Mais avant de mesurer quoi que ce soit, nous allons voir son terrain : c'est là que tout commence. Géomètre Topo.",
+      "cfg": 2.0,
+      "graine": 1,
+      "videos": [],
+      "choix": "Créée le 31 décembre 2026 : « Donnez-moi une autre voix féminine, un peu plus […] variez un peu les voix ». La plus vivante de neuf essais (213 Hz, relief de 16,7 demi-tons)",
+      "description": "A young woman in her twenties with a bright, lively, smiling voice speaks French in a natural, conversational way, as if telling a story to a friend, with varied intonation and short pauses. Clear, close-up studio recording. (création : graine 3)",
+      "accord": "Voix de synthèse qui n'appartient à personne : VoxCPM2 (Apache 2.0), voix décrite par un texte, sans locuteur nommé (SOURCE.md)",
+      "extrait": "extraits/voxcpm-femme-vive.mp3"
+    },
+    "voxcpm-femme-chaude": {
+      "lettre": "H",
+      "voix": "Femme d'une quarantaine d'années, voix basse, chaude et posée (voix de synthèse)",
+      "moteur": "voxcpm",
+      "reference": "reference-voxcpm-femme-chaude.flac",
+      "texte_reference": "Un client nous appelle, et il est pressé. Mais avant de mesurer quoi que ce soit, nous allons voir son terrain : c'est là que tout commence. Géomètre Topo.",
+      "cfg": 2.0,
+      "graine": 1,
+      "videos": [],
+      "choix": "Créée le 31 décembre 2026, même demande. La plus basse des neuf essais (190 Hz), débit tranquille",
+      "description": "A Central African woman in her forties with a deep, warm, velvety voice speaks French with a light Cameroonian accent, calm, close and caring, like a trusted elder sister giving advice. Clear, close-up studio recording. (création : graine 1)",
+      "accord": "Voix de synthèse qui n'appartient à personne : VoxCPM2 (Apache 2.0), voix décrite par un texte, sans locuteur nommé (SOURCE.md)",
+      "extrait": "extraits/voxcpm-femme-chaude.mp3"
     },
     "voxcpm-femme-chatterbox": {
       "voix": "La voix E (voxcpm-femme) dite par Chatterbox, d'après la même référence",

@@ -61,6 +61,9 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 - **Ne rien inventer** : ni client, ni montant, ni article de loi, ni délai, ni procédure. Montants en FCFA. Pour une démarche qui
   dépend d'une administration, ne pas promettre de délai ferme (« en moyenne »). Garder les affirmations du texte fourni telles quelles et
   signaler dans le rapport ce qui mérite une vérification.
+- **Dossier technique** (ses deux corrections du 31 décembre 2026) : « Le dossier technique est constitué des pièces qui ressortent de la procédure cadastrale. C'est le cadastre qui compose le dossier technique […] quand on dit dossier, c'est un dossier qui regroupe plusieurs éléments. »
+  Dedans : la demande, les plans de bornage, les procès-verbaux signés, le numéro d'enregistrement, le certificat de propriété. Il y en a un par cas : morcellement, mutation, immatriculation directe, indirecte par concession, d'abord provisoire, ensuite définitive. Jamais « ce que le géomètre
+  remet », jamais un simple plan ; ne pas le confondre avec un levé, qui mesure le terrain. Sources : faits V11 à V13 et DT1 (`calendrier/faits.json`).
 - **Accents** : tous les accents dans le texte affiché et dans la voix (« Géomètre Topo »). Aucun accent ni espace dans les chemins,
   les noms de fichiers et les identifiants (`projets/003-titre-foncier/`, `audio/scene01.mp3`).
 - **Borne** (24 décembre 2026, « Le modèle de borne ») : toujours la sienne, `video-system/marque/borne/` : tronc de pyramide en béton brut, **haut comme une chaussure** (28 décembre), minuscule fer au sommet, terre rouge autour. Jamais peinte, jamais le poteau

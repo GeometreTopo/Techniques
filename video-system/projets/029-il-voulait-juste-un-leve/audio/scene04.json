@@ -3,87 +3,77 @@
   {
    "mot": "Le",
    "debut": 0.06,
-   "fin": 0.134
+   "fin": 0.11
   },
   {
    "mot": "dossier",
    "debut": 0.17,
-   "fin": 0.494
+   "fin": 0.406
   },
   {
    "mot": "technique,",
-   "debut": 0.494,
-   "fin": 0.814
+   "debut": 0.406,
+   "fin": 0.904
   },
   {
    "mot": "c'est",
-   "debut": 0.874,
-   "fin": 1.114
-  },
-  {
-   "mot": "ce",
-   "debut": 1.114,
-   "fin": 1.154
-  },
-  {
-   "mot": "qu'on",
-   "debut": 1.154,
-   "fin": 1.354
-  },
-  {
-   "mot": "lui",
-   "debut": 1.354,
-   "fin": 1.414
-  },
-  {
-   "mot": "remet",
-   "debut": 1.414,
-   "fin": 1.879
-  },
-  {
-   "mot": ":",
-   "debut": 1.879,
-   "fin": 2.122
+   "debut": 1.042,
+   "fin": 1.166
   },
   {
    "mot": "le",
-   "debut": 2.122,
-   "fin": 2.214
+   "debut": 1.166,
+   "fin": 1.206
   },
   {
-   "mot": "plan,",
-   "debut": 2.232,
-   "fin": 2.514
+   "mot": "cadastre",
+   "debut": 1.206,
+   "fin": 1.646
   },
   {
-   "mot": "les",
-   "debut": 2.634,
-   "fin": 2.699
+   "mot": "qui",
+   "debut": 1.646,
+   "fin": 1.866
   },
   {
-   "mot": "coordonnées",
-   "debut": 2.843,
-   "fin": 3.434
+   "mot": "le",
+   "debut": 1.866,
+   "fin": 1.986
   },
   {
-   "mot": "des",
-   "debut": 3.434,
-   "fin": 3.534
+   "mot": "compose.",
+   "debut": 1.986,
+   "fin": 2.306
   },
   {
-   "mot": "bornes,",
-   "debut": 3.534,
-   "fin": 3.934
+   "mot": "Un",
+   "debut": 2.506,
+   "fin": 2.786
   },
   {
-   "mot": "la",
-   "debut": 3.934,
-   "fin": 4.154
+   "mot": "dossier,",
+   "debut": 2.786,
+   "fin": 3.246
   },
   {
-   "mot": "superficie.",
-   "debut": 4.154,
-   "fin": 4.946
+   "mot": "ça",
+   "debut": 3.286,
+   "fin": 3.566
+  },
+  {
+   "mot": "regroupe",
+   "debut": 3.566,
+   "fin": 3.946
+  },
+  {
+   "mot": "plusieurs",
+   "debut": 3.946,
+   "fin": 4.186
+  },
+  {
+   "mot": "éléments.",
+   "debut": 4.186,
+   "fin": 4.832
   }
  ]
 }

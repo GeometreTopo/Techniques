@@ -3,77 +3,77 @@
   {
    "mot": "Mais",
    "debut": 0.06,
-   "fin": 0.164
+   "fin": 0.11
   },
   {
    "mot": "ce",
    "debut": 0.17,
-   "fin": 0.304
+   "fin": 0.236
   },
   {
    "mot": "n'est",
-   "debut": 0.304,
-   "fin": 0.484
+   "debut": 0.236,
+   "fin": 0.356
   },
   {
    "mot": "pas",
-   "debut": 0.484,
-   "fin": 0.604
+   "debut": 0.356,
+   "fin": 0.456
   },
   {
    "mot": "tout",
-   "debut": 0.604,
-   "fin": 0.744
+   "debut": 0.456,
+   "fin": 0.596
   },
   {
    "mot": "ce",
-   "debut": 0.744,
-   "fin": 0.884
+   "debut": 0.596,
+   "fin": 0.736
   },
   {
    "mot": "qu'il",
-   "debut": 0.884,
-   "fin": 0.984
+   "debut": 0.736,
+   "fin": 0.836
   },
   {
    "mot": "veut",
-   "debut": 0.984,
-   "fin": 1.27
+   "debut": 0.836,
+   "fin": 1.08
   },
   {
    "mot": ":",
-   "debut": 1.27,
-   "fin": 1.431
+   "debut": 1.08,
+   "fin": 1.392
   },
   {
    "mot": "il",
-   "debut": 1.431,
-   "fin": 1.604
+   "debut": 1.392,
+   "fin": 1.442
   },
   {
    "mot": "veut",
-   "debut": 1.604,
-   "fin": 1.784
+   "debut": 1.502,
+   "fin": 1.596
   },
   {
    "mot": "aussi",
-   "debut": 1.784,
-   "fin": 2.004
+   "debut": 1.596,
+   "fin": 1.796
   },
   {
    "mot": "un",
-   "debut": 2.004,
-   "fin": 2.204
+   "debut": 1.796,
+   "fin": 1.976
   },
   {
    "mot": "dossier",
-   "debut": 2.204,
-   "fin": 2.544
+   "debut": 1.976,
+   "fin": 2.236
   },
   {
    "mot": "technique.",
-   "debut": 2.544,
-   "fin": 3.117
+   "debut": 2.236,
+   "fin": 2.743
   }
  ]
 }

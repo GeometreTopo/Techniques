@@ -8,62 +8,72 @@
   {
    "mot": "vous,",
    "debut": 0.17,
-   "fin": 0.244
+   "fin": 0.249
   },
   {
-   "mot": "votre",
-   "debut": 0.344,
-   "fin": 0.543
+   "mot": "il",
+   "debut": 0.269,
+   "fin": 0.349
   },
   {
-   "mot": "levé,",
-   "debut": 0.77,
-   "fin": 1.204
+   "mot": "vous",
+   "debut": 0.349,
+   "fin": 0.449
   },
   {
-   "mot": "c'est",
-   "debut": 1.364,
-   "fin": 1.604
+   "mot": "faut",
+   "debut": 0.449,
+   "fin": 0.629
   },
   {
-   "mot": "pour",
-   "debut": 1.604,
-   "fin": 1.664
+   "mot": "un",
+   "debut": 0.629,
+   "fin": 0.749
+  },
+  {
+   "mot": "dossier",
+   "debut": 0.749,
+   "fin": 1.029
+  },
+  {
+   "mot": "technique",
+   "debut": 1.029,
+   "fin": 1.269
+  },
+  {
+   "mot": "de",
+   "debut": 1.269,
+   "fin": 1.469
   },
   {
    "mot": "quoi",
-   "debut": 1.664,
-   "fin": 1.844
-  },
-  {
-   "mot": "faire",
-   "debut": 1.844,
-   "fin": 2.064
+   "debut": 1.469,
+   "fin": 1.784
   },
   {
    "mot": "?",
-   "debut": 2.064,
-   "fin": 2.804
+   "debut": 1.784,
+   "fin": 1.99
   },
   {
    "mot": "Dites-le",
-   "debut": 2.804,
-   "fin": 3.124
+   "debut": 1.99,
+   "fin": 2.349
   },
   {
    "mot": "à",
-   "debut": 3.124,
-   "fin": 3.264
+   "debut": 2.349,
+   "fin": 2.429
   },
   {
    "mot": "Géomètre",
-   "debut": 3.264,
-   "fin": 3.764
+   "debut": 2.429,
+   "fin": 2.889
   },
   {
    "mot": "Topo.",
-   "debut": 3.764,
-   "fin": 4.144
+   "debut": 2.889,
+   "fin": 3.229
   }
  ]
 }

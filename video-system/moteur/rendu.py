@@ -654,6 +654,33 @@ class Video(Interfaces, ChantierElements, Reel, Geant, Fige, Carnet):
                 c.drawString(n, -w / 2 + 10 - f.measureText(n) / 2, -h / 2 + 10 + 29 * kn, f, skia.Paint(AntiAlias=True, Color=self.C["fond"]))
         c.restore(); c.restore()
 
+    def el_dossier(self, c, sc, el, k, a, cam):
+        """Chemise cartonnée qui se remplit : « quand on dit dossier, c'est un dossier qui regroupe plusieurs éléments » (le propriétaire, 31 décembre 2026).
+        "items": [{"texte", "debut"}] : chaque pièce tombe dedans sur son mot et garde son nom visible (sans texte : une feuille quelconque). "titre" : sur le rabat, \\n accepté.
+        "tampon": {"texte", "debut"} : qui l'a composé. x (centre), y (haut du rabat), "largeur", "hauteur" (rabat), "pas" (bande visible d'une pièce)."""
+        x, y, w, h, pas = el.get("x", 540), el.get("y", 900), el.get("largeur", 760), el.get("hauteur", 230), el.get("pas", 82)
+        items, taille, encre = el.get("items", []), el.get("taille", 54), self.C["fond"]; plein = lambda h_: skia.Paint(AntiAlias=True, Color=couleur(h_))
+        c.save(); c.translate(x, y + (1 - ease_out(k / 0.5)) * 420)
+        pt = skia.Paint(); pt.setAlphaf(a * clamp(k / 0.15)); c.saveLayer(None, pt)
+        boite(c, (-w / 2, -44, w, h + 44), couleur("#B98238"), rayon=18)
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-w / 2, -84, w * 0.34, 90), 18, 18), plein("#B98238"))
+        for i, it in enumerate(items):
+            ki = (self._t - self.instant(sc, it["debut"], 0)) / 0.38
+            if ki <= 0: continue
+            haut = -(len(items) - i) * pas - 8 - (1 - ease_out(ki)) * 380
+            boite(c, (-w / 2 + 26, haut, w - 52, -haut + 60), self.C["blanc"], rayon=14, contour=couleur("#C9CFDD"))
+            if it.get("texte"):
+                ti = el.get("taille_items", 42); ti *= min(1, (w - 116) / police(ti, "Bold").measureText(it["texte"]))
+                c.drawString(it["texte"], -w / 2 + 58, haut + pas * 0.5 + ti * 0.36, police(ti, "Bold"), skia.Paint(AntiAlias=True, Color=encre))
+            else: c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-w / 2 + 58, haut + pas * 0.42, (w - 200) * (0.9, 0.7, 0.8, 0.6, 0.85)[i % 5], 16), 8, 8), plein("#CDD4E4"))
+        boite(c, (-w / 2 - 8, 0, w + 16, h), couleur("#E3B263"), rayon=18)
+        c.drawLine(-w / 2 + 14, 14, w / 2 - 14, 14, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=3, Color=couleur("#F4D59B")))
+        lh = mesure_texte(el["titre"], taille, maxw=w - 60)[1]
+        dessine_texte(c, el["titre"], 0, h * (0.36 if el.get("tampon") else 0.5) - lh / 2 + taille * 0.86, taille, encre, encre, maxw=w - 60, ombre=False)
+        c.restore(); c.restore()
+        if el.get("tampon") and self._t >= (t0 := self.instant(sc, el["tampon"]["debut"], 0)):
+            self.el_tampon(c, sc, {"texte": el["tampon"]["texte"], "x": min(x + w * 0.24, W - 262), "y": y + h - 8, "taille": 66, "couleur": "fond2", "fond": "blanc", "angle": -8}, self._t - t0, a, cam)
+
     def el_image(self, c, sc, el, k, a, cam):
         rect = el.get("rect", [90, 330, 900, 900]); t_sc = k + self.instant(sc, el.get("debut"), 0)
         c.save(); a *= self.anim_entree(c, el, k, rect[0] + rect[2] / 2, rect[1] + rect[3] / 2, "monte")

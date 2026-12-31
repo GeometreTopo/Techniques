@@ -90,6 +90,10 @@ Le propriétaire l'a demandé le 20 décembre 2026 : des modèles de voix que Ch
   - `proprietaire-pose` : essayé pour la 012, puis écarté par le propriétaire pour cette vidéo ;
   - `feminine-fr` : voix féminine par défaut ;
   - `pere-age` : homme âgé, voix de synthèse (vidéo 012).
+  - moteur VoxCPM2, voix de synthèse : **E** `voxcpm-femme` (narratrice claire), **F** `voxcpm-femme-percutante` (pour frapper), et depuis le 31 décembre 2026 (« une autre voix féminine […] variez un peu les
+    voix ») **G** `voxcpm-femme-vive` (jeune, vive, ton de conversation ; film 029) et **H** `voxcpm-femme-chaude` (la quarantaine, basse et posée) ;
+  - `proprietaire-voxcpm` : sa voix dite par VoxCPM2, à employer seulement s'il la choisit.
+- Pour comparer des voix sur un même film sans toucher au montage : `--vers audio-libre/<lettre>`, une voix après l'autre (VoxCPM2 tourne seul).
 - Chaque modèle a un extrait de 5 à 7 s, `extraits/<modele>.mp3`. On le fait écouter au propriétaire avant de choisir.
 - Les voix ElevenLabs (Rose, Tony, Alain) sont listées pour mémoire. On ne les copie **jamais** : ce sont des personnes
   réelles qui ont prêté leur voix à ElevenLabs, pour un usage sur ElevenLabs seulement.
