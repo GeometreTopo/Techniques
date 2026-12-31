@@ -1,0 +1,16 @@
+{
+  "geometre": {"est": "le géomètre, de dos : casquette noire, polo gris clair, gilet jaune", "nom": "a Cameroonian land surveyor, seen from behind,", "court": "the man",
+    "fiche": "The man: dark brown skin, very short faded black hair, broad shoulders, average height, plain black cotton cap with curved visor and a half-moon back opening closed by a strap, very light grey short-sleeved polo shirt with collar, sleeveless fluorescent yellow mesh safety vest with black piping and two vertical and two horizontal plain grey reflective bands, medium blue straight jeans, dark grey leather ankle safety boots with light grey soles.",
+    "images": ["marque/personnages/homme-casquette/dos-debout.jpg"], "sert": "the man's build and clothes"},
+  "borne": {"est": "notre borne : béton brut, haute comme une chaussure, terre rouge autour", "nom": "one tiny raw concrete boundary marker", "court": "the boundary marker",
+    "fiche": "The boundary marker is a small hand-cast truncated pyramid of raw grey-beige concrete, fifteen centimetres high, lower than an ankle boot, worn edges, unpainted, with freshly dug red clods of earth around it.",
+    "images": ["marque/borne/borne-terre-rouge.jpg"], "sert": "the shape and material of the boundary marker"},
+  "canne": {"est": "la canne : tube noir de 2 m, droit et vertical, pointe d'acier", "nom": "one single thin straight matte black tube, as slim as a broom handle", "court": "the tube",
+    "fiche": "The tube is two metres long, perfectly vertical, and ends in one single steel needle point."},
+  "recepteur": {"est": "le récepteur GNSS : disque blanc, bande jaune, dessous gris", "nom": "one flat round GNSS receiver lying horizontally like a lid on the tube", "court": "the receiver",
+    "fiche": "The receiver is a thick disc twice as wide as it is tall, with a smooth blank white lid, one thin yellow line around its middle and a light grey underside."},
+  "carnet": {"est": "le carnet de terrain, pincé sur la canne à hauteur de poitrine", "nom": "one rugged black handheld computer", "court": "the handheld computer",
+    "fiche": "The handheld computer is the size of a large phone, with a pale blue screen."},
+  "terre": {"est": "le sol : latérite rouge nue", "nom": "bare red laterite soil with small clods and dry grass", "court": "the red soil"},
+  "quartier": {"est": "le décor : mur de parpaings, bananiers, toit de tôle", "nom": "a low wall of grey cement blocks, two banana plants and a house with a corrugated metal roof under a hazy pale blue sky", "court": "the neighbourhood"}
+}

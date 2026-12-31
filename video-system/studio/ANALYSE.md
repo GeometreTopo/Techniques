@@ -82,7 +82,7 @@ Les manques, du plus utile au moins utile : **1.** prononciation (9) ; **2.** je
 |---|---|---|
 | Plan réaliste depuis une photo de terrain | relief (`plan.py`, étape 3), rien d'inventé | |
 | Plan généré, en série | en attente d'un modèle qui plaise au propriétaire (Wan 2.2 refusé par lui le 30 décembre), étape 13 | Higgsfield, payant |
-| Netteté d'un plan généré | à choisir, étape 15 | Topaz Astra 2, payant ; SeedVR2 chez nous, refusé |
+| Netteté d'une image ou d'un plan généré | **RealPLKSR** et Real-ESRGAN (`nettete.py`, 31 décembre) | Topaz Astra 2, payant ; SeedVR2 chez nous, refusé |
 | Un plan difficile, de temps en temps | Google Flow, lancé par le propriétaire, si ses conditions le permettent | |
 | Voix publiable | VoxCPM2, Qwen3-TTS, étapes 8 à 12 | ElevenLabs gratuit, non commercial |
 
@@ -132,12 +132,12 @@ conditions (version États-Unis, la seule lue) interdisent un usage commercial :
 ## Notre système : six ateliers en ligne
 | Atelier | Ce qu'il fait | Outil | État |
 |---|---|---|---|
-| 1. La consigne | une phrase → une fiche complète : sujet, action, décor, caméra, lumière, matières, nos règles (borne, terre rouge, aucun texte) | Claude, modèle de fiche (`essais/13a-consigne.txt`) | prouvé sur une scène ; 13 a |
+| 1. La consigne | une phrase → une fiche complète : sujet, action, décor, caméra, lumière, matières, nos règles (borne, terre rouge, aucun texte) | `consigne.py` : éléments nommés, manques complétés ; Claude écrit la scène | outil fait ; prouvé sur une scène ; 13 a |
 | 2. L'image clé | la fiche → une image nette ; même personnage par retouche | Ming-Image 0.2, Qwen-Image-Edit 2511 ; Nano Banana 3 à la main dans Flow | outil prêt (`image.py`), qualité à finir : 13 b |
-| 3. Le juge | regarde, note sur 20, dit quoi corriger ; trois reprises au plus | Claude, `atelier/FIDELITE.md` | prouvé sur une scène ; 14 |
+| 3. Le juge | regarde, note sur 20, dit quoi corriger ; trois reprises au plus | `juge.py` (Gemini gratuit, à l'aveugle), puis Claude avec `atelier/FIDELITE.md` | outil fait, éprouvé sur quatre images ; 14 |
 | 4. Le mouvement | photo réelle → relief, onze mouvements ; scène générée → en attente d'un modèle (Wan 2.2 refusé par le propriétaire) | `plan.py`, `mouvements.json` | fait : 3 et 4 ; 13 en attente |
-| 5. La finition | 480p → 1080p, 30 images par seconde, grain | `cinema.py` ; agrandisseur à choisir | 15 |
-| 6. Le son et le montage | voix, bruitages, sous-titres | étapes 8 à 12, moteur | en cours |
+| 5. La finition | 480p → 1080p, 30 images par seconde, grain | `nettete.py`, puis `cinema.py` | fait : 15 |
+| 6. Le son et le montage | voix, bruitages, sous-titres | `film.py` ; étapes 8 à 12 pour la voix | assemble ; la voix en cours |
 
 **Ce que nous n'aurons pas** : la qualité de Kling 4.5 ou de Seedance 2.6 sur une scène de foule, d'eau ou de visage qui parle. **Ce que nous aurons** : des plans de terrain vrais, animés sans rien inventer, et des scènes illustrées correctes, sans abonnement, publiables.
 

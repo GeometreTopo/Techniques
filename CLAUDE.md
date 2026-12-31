@@ -157,6 +157,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   copient jamais dans ce dépôt, qui est public. Earshot fournit les bruitages (`earshot make "…" -o x.wav`).
   **Hyperframes** (28 décembre, « Ajoutez le ») : `studio-hf`, page HTML vers vidéo, sur notre machine seulement (jamais `publish`, `share`, `cloud` ni `auth`). FFmpeg 8.1 : `ffmpeg8`, sans gain mesuré. Remplaçant de GPT, votes du public et essais :
   `docs/IMAGES-IA.md`.
+  **CLI-Anything** (31 décembre, « Installe CLI- Anything et utiliser le pour les accès compliqué comme Google lab flow, veo, nano banana […] étudie leur mode de fonctionnement et immite ») : installé ; il n'ouvre pas les services fermés, sa méthode a servi à bâtir **`studio/studio.py`** (skill `studio`).
   Précautions : Agent Reach ne se connecte à aucun compte (jamais Facebook ni Instagram) ; FreeLLMAPI reste arrêté et
   n'est jamais branché sur Claude Code ; ses clés seulement par le formulaire sécurisé. Le proxy ajoute le jeton Meta à
   toute requête vers Facebook : aucun outil tiers ne publie. Avant un **nouveau** skill ou plugin : **SkillSpector**
@@ -196,6 +197,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
 | `video-system/moteur/fige.py`, `marque/personnages/` | **Style « figé »** : personnages en papier découpé (contour blanc), poses immobiles mises en mouvement ; avatar du propriétaire (`geometre`, 8 poses), grand-père, petite-fille, voisine, chef du village, objets ; décor de papier `village`, limite en pointillés, photo finale ; découpe d'une planche en poses. Format : `docs/STORYBOARD.md` |
 | `video-system/moteur/medias.py` | Prépare les vidéos et photos du propriétaire (recette `medias/recette.json` : extraits, recadrage sans visage, stabilisation, étalonnage) et leurs planches de contrôle |
 | `video-system/moteur/musique_terrain.py`, `medias.py son` | Vidéos **Filmé** : musique originale sous la voix et son du terrain (`docs/STORYBOARD.md`, « Vidéo « Filmé » ») |
+| `video-system/studio/studio.py`, `SERVICES.md`, `.claude/skills/studio/` | **Le studio en une commande** (31 décembre 2026) : photo mise en mouvement, image créée, jugée, retouchée, agrandie, animée, voix, bruitages, film assemblé, contrôle ; ce que font Higgsfield, Flow, Nano Banana, Veo, Muse, Astra et ElevenLabs, avec nos outils |
 | `video-system/moteur/plan_pdf.py` | Plan topographique PDF → géométrie anonymisée (`medias/plan-courbes.json`) : courbes, parcelle, bornes, bâtiment ; aucun texte ni nom ni coordonnée géoréférencée |
 | `video-system/moteur/publier.py`, `test_publications.py` | Publication Facebook (API Meta) et secours Instagram (`--rattrapage`) : vérification des comptes visés, copie aux spécifications Meta, brouillon, programmation, suivi dans `projets/<p>/publications.json` |
 | `video-system/moteur/noter.py` | Après une programmation : note la vidéo dans le projet, le calendrier TikTok, l'historique et le calendrier de trois mois ; dit quelle ancienne vidéo TikTok déplacer |
