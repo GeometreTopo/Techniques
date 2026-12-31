@@ -38,12 +38,15 @@ Les quatre essais du 30 décembre lui ont été donnés un par un, sans note, av
 | une reprise ratée | refusée | 12 | un second récepteur posé sur la tête |
 | la dernière, retouchée | 17 | 20 | rien : il reste plus indulgent que nous, l'œil décide |
 
-Donc, pour un juge qui ne sait rien de nos attentes, **la consigne complète gagne 8 points sur la phrase courte**, même graine. Sur le plan animé de Cosmos 3 : 20 sur 20 ; sur un plan truqué exprès (deux images bout à bout, un second récepteur apparaît), il le dit et nomme l'image.
+Donc, pour un juge qui ne sait rien de nos attentes, **la consigne complète gagne 8 points sur la phrase courte**, même graine. Sur les deux plans animés de Cosmos 3 : 20 et 19 ; sur un plan truqué exprès (deux images bout à bout, un second récepteur apparaît) : 12, et il nomme l'image. Il s'est aussi trompé une fois, en voyant une main déformée qui ne l'était pas : sa consigne a été précisée, l'œil décide toujours.
 Google garde ce qu'on lui envoie en gratuit : images créées ou déjà publiques seulement.
 
-## Le seul essai fait en ligne : une image qui prend vie
-**Cosmos 3 Super** (NVIDIA, 64 milliards de paramètres, licence OpenMDW 1.1 : usage commercial, aucune restriction sur les vidéos produites), par le connecteur gratuit de Hugging Face, le 31 décembre. Départ : notre image de Ming-Image du 30 décembre. En 3,9 s, le vent soulève le gilet,
-la poussière passe, les nuages glissent ; la canne reste droite, sa pointe sur la borne, la main et l'appareil ne se déforment pas. Le propriétaire a refusé Wan 2.2 et Klein le 30 décembre ; depuis, un autre modèle lui est d'abord montré, sur un seul plan : c'est celui-là. **Aucun film avant son accord.**
+## Deux images qui prennent vie (Cosmos 3, 31 décembre)
+**Cosmos 3 Super** (NVIDIA, 64 milliards de paramètres, licence OpenMDW 1.1 : usage commercial, aucune restriction sur les vidéos produites), par le connecteur gratuit de Hugging Face. Deux plans de 3,9 s, le quota du jour, chacun depuis une image de Ming-Image (`essais/13-cosmos3.jpg`) :
+- **le géomètre** (`essais/13b-geometre.jpg`) : le vent soulève le gilet, la poussière passe, les nuages glissent ; la canne reste droite, sa pointe sur la borne ;
+- **le grand-père et sa petite-fille** (`essais/13b-grand-pere.jpg`) : il hoche la tête, elle sourit ; visages, mains et pagne tiennent jusqu'au bout. L'image est sortie du premier coup de la consigne écrite par `consigne.py` : 20 sur 20 au juge, sans retouche, en 24 min. Seul écart à l'œil : elle paraît plus jeune que les 25 ans demandés.
+
+Le propriétaire a refusé Wan 2.2 et Klein le 30 décembre ; depuis, un autre modèle lui est d'abord montré : ces deux plans lui sont envoyés. **Aucun film avant son accord.**
 Le calcul se fait chez Hugging Face, sur le compte gratuit du propriétaire : `animer` dépose l'image et écrit l'appel, Claude le fait par le connecteur, `recevoir` agrandit et lisse. N'y envoyer que des images créées, jamais une photo où l'on reconnaît quelqu'un.
 
 ## Ce que nous n'imitons pas encore

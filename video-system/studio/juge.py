@@ -23,7 +23,8 @@ BRIEF:
 """
 
 
-SUIVRE = """These pictures are frames of one generated shot, in order; the first one is the reference. Camera movement, wind in leaves and clothes, clouds and dust are expected.
+SUIVRE = """These pictures are frames of one generated shot, in order; the first one is the reference. Camera movement, wind in leaves and clothes, clouds, dust, gestures and changing expressions are expected.
+Things that leave the frame, enter it or get hidden because the camera or a person moves are normal: never list them. Compare each picture with the first one, and list a flaw only if you could point at it.
 List only what should not happen: a body, a hand, a face, a tool or a building that changes shape, size or colour; a straight object that bends; a contact that breaks; anything that appears, vanishes or doubles.
 Answer in JSON only: {"derives": [{"quoi": "… (in French)", "image": number}], "constance": 0-20} where 20 means nothing drifts."""
 
