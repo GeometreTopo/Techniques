@@ -11,19 +11,19 @@
  "fin": 1.5,
  "mixage": "audio/mixage.mp3",
  "intentions": {
-  "signature": "Un vrai message, porté par ses propres images de terrain : chaque phrase est dite sur l'image qui la montre",
+  "signature": "Une chemise cartonnée tamponnée « Cadastre » : chaque élément du dossier technique y tombe sur son mot",
   "soutien": [
-   "Étapes numérotées, chacune avec son texte officiel",
-   "La voix, trois mots à la fois, dans la police de la vidéo 020"
+   "La journée racontée par le propriétaire, sur ses images : l'appel, le levé, la visite",
+   "La voix, trois mots à la fois"
   ],
   "idees": [
-   "Demande du propriétaire, 29 décembre 2026 : « avoir des messages pertinents comme l'immatriculation directe et indirecte, le morcellement et toutes les autres approches […] je vous raconte une journée »"
+   "Ses corrections du 31 décembre 2026 : « le dossier technique est constitué des pièces qui ressortent de la procédure cadastrale. C'est le cadastre qui compose le dossier technique […] un dossier qui regroupe plusieurs éléments […] dossier technique de morcellement, d'immatriculation directe, indirecte par voie de concession, d'abord provisoire, ensuite définitif »"
   ]
  },
  "voix": {
   "fournisseur": "VoiceStudio (local)",
-  "voix": "E",
-  "modele": "voxcpm-femme",
+  "voix": "G",
+  "modele": "voxcpm-femme-vive",
   "moteur": "voxcpm",
   "fichier": "audio/voix-complete.mp3"
  },
@@ -58,7 +58,7 @@
  },
  "scenes": [
   {
-   "sous_titre": "Un client nous appelle : il veut un *levé*, et il est prêt à payer.",
+   "sous_titre": "Un client nous appelle : il veut un *levé* de son terrain, et il est prêt à payer.",
    "fond": "video",
    "transition": "coupe",
    "plans": [
@@ -133,10 +133,21 @@
      ]
     }
    ],
-   "elements": []
+   "elements": [
+    {
+     "type": "dossier",
+     "titre": "DOSSIER\nTECHNIQUE",
+     "debut": "@dossier-0.1",
+     "reste": true,
+     "y": 640,
+     "largeur": 780,
+     "hauteur": 330,
+     "taille": 88
+    }
+   ]
   },
   {
-   "sous_titre": "Le *levé*, c'est la mesure : les limites, les bornes, les constructions.",
+   "sous_titre": "Le *levé*, c'est la mesure sur le terrain : les limites, les bornes, les constructions.",
    "fond": "video",
    "transition": "coupe",
    "plans": [
@@ -167,18 +178,17 @@
      ]
     },
     {
-     "fichier": "medias/bornerouge.mp4",
+     "fichier": "medias/borneseule.jpg",
      "debut": "@bornes-0.15",
      "fondu": 0,
      "zoom": [
       1,
-      1.03
+      1.08
      ],
      "centre": [
       0.5,
-      0.5
-     ],
-     "depart": 2.0
+      0.35
+     ]
     },
     {
      "fichier": "medias/maison.mp4",
@@ -200,12 +210,13 @@
      "numero": 1,
      "texte": "Le levé",
      "source": "",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
     }
    ]
   },
   {
-   "sous_titre": "Le *dossier* *technique*, c'est ce qu'on lui remet : le plan, les coordonnées des bornes, la superficie.",
+   "sous_titre": "Le *dossier* *technique*, c'est le *cadastre* qui le compose. Un dossier, ça regroupe plusieurs éléments.",
    "fond": "video",
    "transition": "coupe",
    "plans": [
@@ -215,24 +226,11 @@
      "fondu": 0,
      "zoom": [
       1,
-      1.08
+      1.1
      ],
      "centre": [
       0.5,
       0.45
-     ]
-    },
-    {
-     "fichier": "medias/carnet.jpg",
-     "debut": "@coordonnées-0.15",
-     "fondu": 0,
-     "zoom": [
-      1.5,
-      1.6
-     ],
-     "centre": [
-      0.5,
-      0.33
      ]
     }
    ],
@@ -241,35 +239,186 @@
      "type": "point",
      "numero": 2,
      "texte": "Le dossier technique",
-     "source": "",
-     "debut": 0.05
-    },
-    {
-     "type": "document",
-     "titre": "PLAN",
-     "x": 540,
-     "y": 690,
-     "echelle": 0.72,
-     "angle": -3,
-     "reste": true,
-     "plan": "parcelle",
-     "debut": "@plan-0.45"
-    },
-    {
-     "type": "etiquette",
-     "texte": "m²",
-     "x": 540,
-     "y": 770,
-     "taille": 54,
-     "style": "vert",
-     "pointe": false,
-     "debut": "@superficie-0.1",
+     "source": "Décret n° 2016/1431, articles 4 et 5",
+     "debut": 0.05,
      "reste": true
+    },
+    {
+     "type": "dossier",
+     "titre": "DOSSIER TECHNIQUE",
+     "debut": 0.05,
+     "reste": true,
+     "y": 800,
+     "largeur": 820,
+     "hauteur": 250,
+     "taille": 66,
+     "pas": 62,
+     "items": [
+      {
+       "debut": "@regroupe-0.1"
+      },
+      {
+       "debut": "@regroupe+0.06"
+      },
+      {
+       "debut": "@regroupe+0.22"
+      },
+      {
+       "debut": "@regroupe+0.38"
+      },
+      {
+       "debut": "@regroupe+0.54"
+      }
+     ],
+     "tampon": {
+      "texte": "CADASTRE",
+      "debut": "@cadastre-0.05"
+     }
     }
    ]
   },
   {
-   "sous_titre": "Alors, avant de mesurer, nous sommes partis *visiter* le terrain.",
+   "sous_titre": "Pour un *morcellement* : la demande, les plans de bornage, les procès-verbaux signés, le numéro d'enregistrement, le certificat de propriété.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/bornedossier.jpg",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1,
+      1.05
+     ],
+     "centre": [
+      0.2,
+      0.42
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "point",
+     "numero": 2,
+     "texte": "Pour un morcellement",
+     "source": "",
+     "debut": 0.05,
+     "reste": true
+    },
+    {
+     "type": "dossier",
+     "titre": "DOSSIER TECHNIQUE",
+     "debut": 0.05,
+     "reste": true,
+     "x": 706,
+     "y": 890,
+     "largeur": 640,
+     "hauteur": 196,
+     "taille": 48,
+     "pas": 86,
+     "taille_items": 42,
+     "items": [
+      {
+       "texte": "La demande",
+       "debut": "@demande-0.1"
+      },
+      {
+       "texte": "Les plans de bornage",
+       "debut": "@plans-0.1"
+      },
+      {
+       "texte": "Les procès-verbaux signés",
+       "debut": "@procès-verbaux-0.1"
+      },
+      {
+       "texte": "Le n° d'enregistrement",
+       "debut": "@numéro-0.1"
+      },
+      {
+       "texte": "Le certificat de propriété",
+       "debut": "@certificat-0.1"
+      }
+     ],
+     "tampon": {
+      "texte": "CADASTRE",
+      "debut": -2
+     }
+    }
+   ]
+  },
+  {
+   "sous_titre": "Et il change selon votre cas : immatriculation *directe*, ou *indirecte*, par concession, provisoire puis définitive.",
+   "fond": "video",
+   "transition": "coupe",
+   "plans": [
+    {
+     "fichier": "medias/champ.jpg",
+     "debut": 0,
+     "fondu": 0,
+     "zoom": [
+      1,
+      1.08
+     ],
+     "centre": [
+      0.5,
+      0.4
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "type": "point",
+     "numero": 2,
+     "texte": "Selon votre cas",
+     "source": "",
+     "debut": 0.05,
+     "reste": true
+    },
+    {
+     "type": "dossier",
+     "titre": "MORCELLEMENT, MUTATION",
+     "debut": "@change-0.1",
+     "reste": true,
+     "y": 470,
+     "largeur": 840,
+     "hauteur": 100,
+     "taille": 50
+    },
+    {
+     "type": "dossier",
+     "titre": "IMMATRICULATION DIRECTE",
+     "debut": "@directe-0.1",
+     "reste": true,
+     "y": 635,
+     "largeur": 840,
+     "hauteur": 100,
+     "taille": 50
+    },
+    {
+     "type": "dossier",
+     "titre": "CONCESSION PROVISOIRE",
+     "debut": "@provisoire-0.1",
+     "reste": true,
+     "y": 800,
+     "largeur": 840,
+     "hauteur": 100,
+     "taille": 50
+    },
+    {
+     "type": "dossier",
+     "titre": "CONCESSION DÉFINITIVE",
+     "debut": "@définitive-0.1",
+     "reste": true,
+     "y": 965,
+     "largeur": 840,
+     "hauteur": 100,
+     "taille": 50
+    }
+   ],
+   "pause": 0.5
+  },
+  {
+   "sous_titre": "Alors, avant de mesurer, nous sommes partis *visiter* le terrain. On cherche les bornes, on regarde ce qui est construit.",
    "fond": "video",
    "transition": "coupe",
    "plans": [
@@ -287,29 +436,8 @@
      ]
     },
     {
-     "fichier": "medias/bananiers.mp4",
-     "debut": "@visiter-0.15",
-     "fondu": 0,
-     "zoom": [
-      1,
-      1.03
-     ],
-     "centre": [
-      0.5,
-      0.5
-     ]
-    }
-   ],
-   "elements": []
-  },
-  {
-   "sous_titre": "On marche le long des limites, on cherche les bornes, on regarde ce qui est construit.",
-   "fond": "video",
-   "transition": "coupe",
-   "plans": [
-    {
      "fichier": "medias/marche.mp4",
-     "debut": 0,
+     "debut": "@nous-0.1",
      "fondu": 0,
      "zoom": [
       1,
@@ -321,17 +449,18 @@
      ]
     },
     {
-     "fichier": "medias/borneseule.jpg",
+     "fichier": "medias/bornerouge.mp4",
      "debut": "@cherche-0.1",
      "fondu": 0,
      "zoom": [
-      1,
-      1.1
+      1.3,
+      1.36
      ],
      "centre": [
-      0.5,
-      0.35
-     ]
+      0.6,
+      0.66
+     ],
+     "depart": 2.0
     },
     {
      "fichier": "medias/construit.mp4",
@@ -353,12 +482,13 @@
      "numero": 3,
      "texte": "La visite",
      "source": "",
-     "debut": 0.05
+     "debut": 0.05,
+     "reste": true
     }
    ]
   },
   {
-   "sous_titre": "Maintenant, on sait quoi mesurer, et quelles pièces préparer.",
+   "sous_titre": "Et vous, il vous faut un dossier technique de *quoi* ? Dites-le à Géomètre Topo.",
    "fond": "video",
    "transition": "coupe",
    "plans": [
@@ -376,42 +506,8 @@
      ]
     },
     {
-     "fichier": "medias/carnet2.jpg",
-     "debut": "@pièces-0.5",
-     "fondu": 0,
-     "zoom": [
-      1.2,
-      1.3
-     ],
-     "centre": [
-      0.4,
-      0.3
-     ]
-    }
-   ],
-   "elements": []
-  },
-  {
-   "sous_titre": "Et vous, votre levé, c'est pour *quoi* *faire* ? Dites-le à Géomètre Topo.",
-   "fond": "video",
-   "transition": "coupe",
-   "plans": [
-    {
-     "fichier": "medias/bornerouge.mp4",
-     "debut": 0,
-     "fondu": 0,
-     "zoom": [
-      1,
-      1.03
-     ],
-     "centre": [
-      0.5,
-      0.5
-     ]
-    },
-    {
      "fichier": "medias/station.jpg",
-     "debut": "@faire+0.5",
+     "debut": "@dites-le-0.15",
      "fondu": 0,
      "zoom": [
       1.0,
@@ -424,6 +520,17 @@
     }
    ],
    "elements": [
+    {
+     "type": "dossier",
+     "titre": "DOSSIER TECHNIQUE\nDE QUOI ?",
+     "debut": "@dossier-0.1",
+     "reste": true,
+     "y": 700,
+     "largeur": 820,
+     "hauteur": 270,
+     "taille": 62,
+     "fin": "@dites-le-0.45"
+    },
     {
      "type": "accroche",
      "haut": "Géomètre Topo",

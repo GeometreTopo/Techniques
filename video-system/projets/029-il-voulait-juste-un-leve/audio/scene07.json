@@ -1,49 +1,104 @@
 {
  "mots": [
   {
-   "mot": "Maintenant,",
+   "mot": "Alors,",
    "debut": 0.06,
-   "fin": 0.414
+   "fin": 0.341
   },
   {
-   "mot": "on",
-   "debut": 0.534,
-   "fin": 0.714
+   "mot": "avant",
+   "debut": 0.595,
+   "fin": 0.719
   },
   {
-   "mot": "sait",
-   "debut": 0.714,
-   "fin": 0.914
-  },
-  {
-   "mot": "quoi",
-   "debut": 0.914,
-   "fin": 1.114
+   "mot": "de",
+   "debut": 0.719,
+   "fin": 0.879
   },
   {
    "mot": "mesurer,",
-   "debut": 1.114,
-   "fin": 1.574
+   "debut": 0.879,
+   "fin": 1.259
   },
   {
-   "mot": "et",
-   "debut": 1.574,
-   "fin": 1.857
+   "mot": "nous",
+   "debut": 1.359,
+   "fin": 1.409
   },
   {
-   "mot": "quelles",
-   "debut": 1.973,
-   "fin": 2.294
+   "mot": "sommes",
+   "debut": 1.552,
+   "fin": 1.799
   },
   {
-   "mot": "pièces",
-   "debut": 2.294,
-   "fin": 2.554
+   "mot": "partis",
+   "debut": 1.799,
+   "fin": 2.059
   },
   {
-   "mot": "préparer.",
-   "debut": 2.554,
-   "fin": 3.093
+   "mot": "visiter",
+   "debut": 2.059,
+   "fin": 2.519
+  },
+  {
+   "mot": "le",
+   "debut": 2.519,
+   "fin": 2.639
+  },
+  {
+   "mot": "terrain.",
+   "debut": 2.639,
+   "fin": 2.879
+  },
+  {
+   "mot": "On",
+   "debut": 2.999,
+   "fin": 3.049
+  },
+  {
+   "mot": "cherche",
+   "debut": 3.302,
+   "fin": 3.539
+  },
+  {
+   "mot": "les",
+   "debut": 3.539,
+   "fin": 3.719
+  },
+  {
+   "mot": "bornes,",
+   "debut": 3.719,
+   "fin": 4.059
+  },
+  {
+   "mot": "on",
+   "debut": 4.059,
+   "fin": 4.259
+  },
+  {
+   "mot": "regarde",
+   "debut": 4.259,
+   "fin": 4.559
+  },
+  {
+   "mot": "ce",
+   "debut": 4.559,
+   "fin": 4.739
+  },
+  {
+   "mot": "qui",
+   "debut": 4.739,
+   "fin": 4.879
+  },
+  {
+   "mot": "est",
+   "debut": 4.879,
+   "fin": 4.959
+  },
+  {
+   "mot": "construit.",
+   "debut": 4.959,
+   "fin": 5.529
   }
  ]
 }

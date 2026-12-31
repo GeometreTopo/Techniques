@@ -27,6 +27,9 @@ donné son accord. Il suffit de remplacer le fichier et de mettre à jour `voix_
 | Réglages retenus | expressivité 0,7, cfg 0,5, graine 1 (essais du 14 décembre : plus vive qu'à 0,5, ressemblance mesurée 0,93) |
 
 Utilisée seulement pour les vidéos où le propriétaire veut sa propre voix (`--reference marque/voix-libre/reference-proprietaire.flac`).
+
+`reference-proprietaire-courte.flac` (modèle `proprietaire-voxcpm`, 31 décembre 2026, « essayez aussi ma voix à moi ») : deux des mêmes notes vocales, silences raccourcis,
+15,2 s, FLAC mono, SHA-256 `a8d08e41b40399faa9dd31086e147d3941c80afdad35e1e4e08095ff469a49ea`. VoxCPM2 met trois fois plus de temps par phrase avec la référence de 26,7 s.
 Les notes d'origine ne sont pas versionnées.
 
 # Voix libre : référence « père âgé » (voix de synthèse)
@@ -72,6 +75,9 @@ l'encodeur de locuteur de Chatterbox.
 | `reference-qwen-femme.flac` (`qwen-femme`) | D | Qwen3-TTS VoiceDesign, description « femme », graine 1 ; 280 Hz | 5,4 s, 24 kHz | `746e8b2e542143d9f0229cfd83dde35949de2c2c5f7aaea98c6b139196002081` |
 
 | `reference-voxcpm-femme-percutante.flac` (`voxcpm-femme-percutante`) | F | VoxCPM2, description « femme percutante » ci-dessous, création en graine 2 (25 décembre 2026) ; 216 Hz, relief de 14,6 demi-tons | 11,5 s, 48 kHz | `4c1f7a37dcfe8dd9d5bef3e44e8d751de300898c3ece308f5a5d2a4c87ad8d17` |
+
+| `reference-voxcpm-femme-vive.flac` (`voxcpm-femme-vive`) | G | VoxCPM2, description « jeune femme vive » du catalogue, création en graine 3 (31 décembre 2026) ; 213 Hz, relief de 16,7 demi-tons, la plus vivante de neuf essais | 8,4 s, 48 kHz | `1810bab6837a5200a88830ba57a4301b95c50fbda617929ec97d2cfeddaee76d` |
+| `reference-voxcpm-femme-chaude.flac` (`voxcpm-femme-chaude`) | H | VoxCPM2, description « femme d'une quarantaine d'années, voix chaude » du catalogue, création en graine 1 (31 décembre 2026) ; 190 Hz, la plus basse des neuf | 9,7 s, 48 kHz | `23d167cda805b7f09fc2cfd1b083b868fa9b54710878505dfeed721eaa7a3b3f` |
 
 - **La voix F** répond à « utilisez la voix percutante » (25 décembre 2026). Description : « A self-assured woman with a rich, slightly low and powerful voice speaks French with impact and authority, dynamic
   and striking, with crisp articulation, like a premium TV commercial. Clear, close-up studio recording. » Onze créations comparées ; celle-ci a la hauteur et le relief les plus proches de Manon

@@ -110,17 +110,6 @@
     1080
    ]
   },
-  "bananiers": {
-   "source": "album1-05.mp4",
-   "debut": 2.4,
-   "fin": 5.2,
-   "recadrage": [
-    656,
-    0,
-    608,
-    1080
-   ]
-  },
   "borneseule": {
    "source": "album2-26.jpg",
    "recadrage": [
@@ -128,6 +117,25 @@
     1830,
     1040,
     1849
+   ]
+  },
+  "bornedossier": {
+   "source": "album2-26.jpg",
+   "recadrage": [
+    924,
+    1634,
+    1080,
+    1920
+   ]
+  },
+  "champ": {
+   "source": "album1-04.mp4",
+   "instant": 3.0,
+   "recadrage": [
+    220,
+    0,
+    608,
+    1080
    ]
   }
  }

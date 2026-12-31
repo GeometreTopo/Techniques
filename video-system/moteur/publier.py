@@ -166,8 +166,10 @@ def preparer(projet, source=None, rendre=False):
     if not (os.path.exists(dest) and os.path.getmtime(dest) > os.path.getmtime(src)):
         print(f"préparation de {os.path.relpath(dest, RACINE)} (quelques minutes)…", flush=True)
         ips = cadence(src)
+        d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src]))
+        debit = min(24000, int(95 * 8000 / d))                     # kbit/s : 25 Mbit/s au plus chez Instagram ; 100 Mo au plus par fichier chez Buffer
         subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", src, "-map", "0:v:0", "-map", "0:a:0", "-map_metadata", "-1",
-                               "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-maxrate", "24M", "-bufsize", "48M",          # 25 Mbit/s au plus chez Instagram
+                               "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-maxrate", f"{debit}k", "-bufsize", f"{debit}k",
                                "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", str(ips), "-g", str(2 * ips), "-keyint_min", str(2 * ips), "-sc_threshold", "0", "-bf", "0",
                                "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
                                "-chunk_duration", str(MORCEAU_US), "-movflags", "+faststart", "-use_editlist", "0", dest])
