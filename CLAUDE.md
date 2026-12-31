@@ -117,6 +117,7 @@ Les polices Inter sont dans `video-system/polices/`. Le connecteur **ElevenLabs*
   avec leur moteur (`voxcpm`, `qwen`).
   **Voix des prochaines vidéos** : sa préférée est **Manon** (Fish Audio, plus bas), « la voix percutante » (25 décembre 2026), interdite de publication tant que l'offre est gratuite. On publie donc avec la **F**
   (`voxcpm-femme-percutante`, voix de synthèse libre, créée ce jour-là, la plus proche de Manon) quand il faut frapper, et avec la **E** (`voxcpm-femme`) pour expliquer : `voix_libre.py projets/<p> --modele NOM`.
+  **« Variez les voix »** (31 décembre) : jamais la même deux films de suite ; s'y ajoutent **G** (`voxcpm-femme-vive`, jeune, pour raconter), **H** (`voxcpm-femme-chaude`, posée) et `proprietaire-voxcpm` (la sienne, seulement s'il la choisit). Six MP3 lui ont été envoyés ce jour-là : son choix décide.
   VoxCPM2 tourne seul (10,8 Go de mémoire). S'il n'aime ni l'une ni l'autre sur une vraie vidéo, on revient à `pere-age`.
   **Voix du Nord** (`voix-du-nord`, moteur `qwen`), ajoutée au catalogue à sa demande le 22 décembre 2026 : une personne réelle
   qui a donné son accord et enregistré exprès. Gardée dans ce dépôt à la demande du propriétaire (« Enregistre ces voix dans le

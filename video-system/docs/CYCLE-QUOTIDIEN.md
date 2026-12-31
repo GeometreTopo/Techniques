@@ -91,7 +91,7 @@ Skill `video-motion-geometre-topo`. En plus :
 - **20 à 35 s.** Mesuré sur la Page : les vidéos de 15 à 30 s sont les plus vues, et la moitié du public part entre 4 et 9 s. **L'essentiel se montre dans les 8 premières secondes.**
 - Titre lisible dès la première image, sans couverture en ouverture.
 - **La plaisanterie d'ouverture** : si `planning.py jour` en donne une (« Pour ouvrir, avec le sourire »), la relire avec les règles de `docs/METHODE.md` ; un doute, on l'enlève. Sinon, ne pas en ajouter.
-- Voix **E** (`voxcpm-femme`) pour expliquer, voix **F** (`voxcpm-femme-percutante`) pour frapper (GTA, Bande-annonce, Illustrepolice) : gratuites et publiables. **VoxCPM2 tourne seul** (10,8 Go de mémoire). Les voix Fish et ElevenLabs restent interdites de publication tant que leur offre est gratuite.
+- **« Variez les voix »** (31 décembre 2026) : jamais la même voix deux films de suite. **E** (`voxcpm-femme`) et **H** (`voxcpm-femme-chaude`, posée) pour expliquer, **G** (`voxcpm-femme-vive`) pour raconter, **F** (`voxcpm-femme-percutante`) pour frapper (GTA, Bande-annonce, Illustrepolice) : gratuites et publiables. Il a reçu six voix en MP3 ce jour-là : son choix passe avant cette règle. **VoxCPM2 tourne seul** (10,8 Go de mémoire). Les voix Fish et ElevenLabs restent interdites de publication tant que leur offre est gratuite.
 - Un nouveau personnage ou décor se garde dans `marque/personnages/` : il servira encore.
 
 ## 5. Contrôler (15 min) : un seul « non » et la vidéo n'est pas programmée
