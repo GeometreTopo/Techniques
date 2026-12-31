@@ -23,6 +23,7 @@ requête vers graph.facebook.com, quel que soit le programme qui l'envoie. Aucun
 | **reanimate** (`NiazMorshed2007/reanimate`, MIT), 24 décembre | skill + Bun | reproduire l'animation d'une page ou d'une vidéo de référence | 48/100, moyen : deux « HIGH » dues à une limite de l'analyseur (fonctions mathématiques) |
 | **Hyperframes** (`heygen-com/hyperframes`, Apache 2.0), 28 décembre (« Ajoutez le ») | outil `studio-hf` (version 0.10.80 fixée) | une page HTML animée devient une vidéo : textes, schémas, écrans en mouvement ; le mieux noté de sa famille sur GitHub (115 625 étoiles) | « DO_NOT_INSTALL » (93 et 100 sur 100) : lu ligne par ligne, fausses alertes ; deux vrais points, coupés : collecte d'usage et mise à jour automatique |
 | **FFmpeg 8.1** (BtbN, GPL), 28 décembre | `ffmpeg8`, `ffprobe8`, à côté du 6.1 d'Ubuntu | voir « Plus puissant que FFmpeg ? » | empreinte SHA-256 vérifiée |
+| **CLI-Anything** (`HKUDS/CLI-Anything`, Apache 2.0), 31 décembre (« Installe CLI- Anything ») | plugin Claude Code (5 commandes, aucun crochet, aucun serveur) | une méthode pour donner une commande à un logiciel **dont on a le code** ; n'ouvre pas les services fermés (Flow, Higgsfield, Astra…) : voir plus bas | 18/100, « SAFE » : cinq remarques mineures dans sa documentation |
 | **SkillSpector** (`NVIDIA/SkillSpector`, Apache 2.0) | outil `skillspector` | analyse de sécurité d'un skill ou d'un plugin | — |
 
 Les plugins sont déclarés dans `.claude/settings.json` : les sessions suivantes devraient les installer d'elles-mêmes (à vérifier
@@ -37,6 +38,12 @@ avec `claude plugin list`). Les programmes hors plugin s'installent à chaque se
 | `/motionmaxxing`, `/cinetic-studio`, `/reanimate` | films de graphisme animé calculés dans un navigateur | textes et interfaces en mouvement ; **pas d'images réalistes** : pour cela, Blender (`projets/020-…/blender/`) |
 | **3D blocking** (demandé le 24 décembre) | une méthode, pas un logiciel : maquette 3D simple, trajet de la caméra et durées réglés d'abord, l'IA n'ajoute que matière et lumière | appliquée à la 020 (`blender/film.py`, puis `photo.py`) ; page d'origine dans `references/liens-24-decembre.md` |
 | `/blender-skills:camera-cinematography`, `lighting`, `lookdev`, `rendering`, `compositing`, `animation`, `vfx-fx`, `geometry-nodes`, `scene-assembly` | règles de cadrage, de lumière et de rendu pour Blender | conseils de mise en scène ; un film réaliste de 27 s demande environ 10 h de calcul sur ce serveur (020) |
+
+## CLI-Anything (31 décembre 2026)
+Demande : « utiliser le pour les accès compliqué comme Google lab flow, veo, nano banana, Astra, Elevenlabs, Higgsfield, Muse, étudie leur mode de fonctionnement et immite ».
+- **Ce qu'il fait** : `/cli-anything:cli-anything DOSSIER_DU_CODE` étudie un logiciel libre et lui écrit une commande pour agents. Son README le dit : il s'appuie sur le code source, et les services web fermés sont encore à l'état de projet.
+- **Ce que nous en avons tiré** : sa méthode, appliquée à nos propres outils. `video-system/studio/studio.py` réunit en une commande ce que font ces services ; l'étude de chacun est dans `studio/SERVICES.md`, et le skill `studio` la fait trouver par les prochaines sessions.
+- **Écarté de sa méthode** : le paquet Python à publier et la console interactive (personne n'en aurait l'usage ici). **Écarté de son catalogue** : `notebooklm` et ses semblables, qui passent par une session Google ouverte.
 
 ## Précautions qui restent
 - **Agent Reach** : canaux par défaut seulement, **jamais de connexion** à Facebook, Instagram ou un autre compte du

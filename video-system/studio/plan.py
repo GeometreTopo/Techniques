@@ -94,8 +94,12 @@ void main() {
 
 
 def cadrer(im):
-    """La photo remplit 1080 × 1920, sans déformation."""
-    return ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (L, H), Image.LANCZOS)
+    """La photo remplit 1080 × 1920, sans déformation. Trop petite, elle est d'abord agrandie sans être repeinte (nettete.py, une minute)."""
+    im = ImageOps.exif_transpose(im).convert("RGB")
+    if max(L / im.width, H / im.height) > 1.2:
+        from nettete import agrandir
+        im = agrandir(im, (L, H))
+    return ImageOps.fit(im, (L, H), Image.LANCZOS)
 
 
 def bords_francs(prof, r=9, marge=3):
