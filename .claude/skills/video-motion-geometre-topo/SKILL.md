@@ -163,13 +163,13 @@ Prendre alors une voix du catalogue Chatterbox (`docs/VOIX-LIBRE.md`, « Catalog
 jamais la voix du propriétaire s'il ne la demande pas, jamais une voix ElevenLabs copiée. Le 20 décembre 2026, il a refusé
 l'offre payante et sa propre voix pour la 012 (« Utilisez les moyens à votre disposition… pourvu que ce ne soit pas ma voix »).
 **Vidéos en français** : **Manon** (Fish Audio, choisie le 24 décembre 2026 ; `text_to_speech`, `s3-pro`, `timestamps: true`, voir `CLAUDE.md`),
-publiable seulement avec l'offre Plus. Modèle : `projets/016-montrez-nous-vos-limites/`. Sinon, voix gratuite et publiable :
-la **E** (`voxcpm-femme`, voix de synthèse créée par VoxCPM2 de VoiceStudio), sa
-préférée parmi les nouvelles, « à essayer » (20 décembre 2026). La 012 garde `pere-age`. Méthode commune à Chatterbox et à
+publiable seulement avec l'offre Plus. Modèle : `projets/016-montrez-nous-vos-limites/`. Sinon, **la voix que donne
+`python3 moteur/planning.py jour`** (sa répartition du 31 décembre 2026 : Rose 45 %, H 30 %, grand-père 15 %, la sienne 5 %, F ou E 5 %, jamais la même
+deux fois de suite ; Rose seulement avec l'offre payante d'ElevenLabs). Méthode commune à Chatterbox et à
 VoiceStudio (`docs/VOIX-LIBRE.md`, « Chatterbox et VoiceStudio ») :
 ```bash
 bash installer-voix-libre.sh && bash installer-voix-studio.sh        # une fois par session (VoxCPM2 : 5 Go au premier usage)
-.venv-voix/bin/python moteur/voix_libre.py projets/<p> --modele voxcpm-femme    # phrases réécoutées, reprises, assemblées
+.venv-voix/bin/python moteur/voix_libre.py projets/<p> --modele NOM    # phrases réécoutées, reprises, assemblées
 ```
 La voix assemblée est réécoutée d'un bloc par Whisper large-v3 (`--ecoute-finale`, par défaut) : ses mots servent à
 l'alignement (« small », qui contrôle chaque prise, entend « l'autisme » pour « lotissement »). Ensuite :
@@ -178,8 +178,6 @@ l'alignement (« small », qui contrôle chaque prise, entend « l'autisme » po
    puis `cp projets/<p>/audio-libre/voix-complete.mots.json projets/<p>/audio/`.
 2. `python3 moteur/voix.py aligner projets/<p> audio/voix-complete.mp3 audio/voix-complete.mots.json`.
 3. Noter le modèle et le moteur dans `"voix"` du storyboard.
-4. Passer `controle_voix.py` sur la vidéo finie. Si le propriétaire n'aime pas la voix E sur une vraie vidéo, revenir à
-   `pere-age`, ou proposer `voxcpm-femme-chatterbox` (la même voix dite par Chatterbox).
 Avec une offre payante active, la méthode ElevenLabs ci-dessous s'applique :
 1. `python3 moteur/voix.py script projets/<p>` : texte complet, une balise `[pause]` entre les scènes.
 2. `creative_list_voices` (recherche « Rose », langue fr) pour confirmer `J98ihvzfUhntVxCl0jCF` ; `creative_get_model_guide eleven_v4`
@@ -229,9 +227,8 @@ Le propriétaire demande « la miniature » : elle est la vignette du fichier, l
 - `rapport.json` : voix présente partout, `"horodatage": "reel"` pour toutes les scènes, durée cohérente.
 - Niveau sonore : `ffmpeg -i video.mp4 -af ebur128=peak=true -f null -` → environ −16 LUFS, crête ≤ −1,5 dBTP.
 - Le rendu doit se terminer sans « déclencheur introuvable ».
-- **Voix de la vidéo finale** : `.venv-voix/bin/python moteur/controle_voix.py projets/<p>` (Whisper large-v3 sur la bande son
-  de `video.mp4`) doit afficher « Tous les mots du script sont entendus ». Un mot manquant vient souvent de la découpe en
-  scènes ou d'un bruitage posé dessus (`"muet": true` sur l'élément) : corriger, refaire le rendu, recontrôler.
+- **Voix** : une voix validée ne se réécoute plus sur la vidéo finie (« Pas besoin de réécouter », 31 décembre 2026) ; chaque phrase est contrôlée à sa création.
+  Si un bruitage nouveau peut couvrir un mot : `.venv-voix/bin/python moteur/controle_voix.py projets/<p>`, puis `"muet": true` sur l'élément.
 - « Géomètre Topo » doit être entendu tel quel : Chatterbox le déforme parfois (« Geometry Topo », « Tupo »). Essayer une
   autre graine (`--scenes N --graine G`) ou une graphie dans `texte_voix` de la scène (le sous-titre ne change pas).
 - Écouter n'est pas possible : le calage repose sur la transcription mot à mot. Le dire dans le rapport si une scène est en horodatage estimé.

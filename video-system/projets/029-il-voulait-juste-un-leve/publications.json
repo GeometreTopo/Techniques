@@ -62,11 +62,22 @@
   "date": "2026-12-31T10:26:51+01:00",
   "reseau": "facebook",
   "type": "reel",
-  "etat": "SCHEDULED",
+  "etat": "SUPPRIMEE",
   "video_id": "1878543350141702",
   "lien": "https://www.facebook.com/reel/1878543350141702/",
   "heure": "2027-01-03T18:00:00+01:00",
   "empreinte": "448beccbb090a83e",
+  "fichier": "sortie/029-il-voulait-juste-un-leve/publication-meta.mp4"
+ },
+ {
+  "date": "2026-12-31T13:33:30+01:00",
+  "reseau": "facebook",
+  "type": "reel",
+  "etat": "SCHEDULED",
+  "video_id": "2180941705848937",
+  "lien": "https://www.facebook.com/reel/2180941705848937/",
+  "heure": "2027-01-03T18:00:00+01:00",
+  "empreinte": "af5b15f84d0d9861",
   "fichier": "sortie/029-il-voulait-juste-un-leve/publication-meta.mp4"
  }
 ]

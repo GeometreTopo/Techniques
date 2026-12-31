@@ -230,7 +230,7 @@ function preuve(i) { const f = D.faits[i], nom = `${esc(f.source)}, ${esc(f.arti
 function ouvrir(i) {
   const e = J[ouvert = i], veille = new Date(e.d); veille.setDate(veille.getDate() - 2);
   $("#quand").textContent = `${maj(dire(e.d))}, ${heure(e)}`; $("#avant").disabled = !i; $("#apres").disabled = i === J.length - 1;
-  $("#corps").innerHTML = `<div class="entete">${image(e)}<div><h2 class="titre">${esc(e.titre)}</h2><p>${e.styles.map(esc).join(" + ")}<br>${FORMATS[e.format]}<br>${THEMES[e.theme]}${e.fort ? "<br>" + esc(e.fort) : ""}</p></div></div>
+  $("#corps").innerHTML = `<div class="entete">${image(e)}<div><h2 class="titre">${esc(e.titre)}</h2><p>${e.styles.map(esc).join(" + ")}<br>${FORMATS[e.format]}<br>${THEMES[e.theme]}${e.voix ? "<br>Voix : " + ({"H": "H, chaude et posée", "F": "F, percutante (ou E)", "Propriétaire": "la vôtre"}[e.voix] || esc(e.voix)) : ""}${e.fort ? "<br>" + esc(e.fort) : ""}</p></div></div>
     <p class="message">${esc(e.message)}</p>
     ${e.statut === "programmee" ? `<p>Vidéo prête, programmée sur ${liste(["Facebook", "Instagram", "TikTok"].filter(r => !e.attente.includes(r)))}.${e.attente.length ? ` ${liste(e.attente)} : même date, en attente d'une place chez Buffer (dix par compte) ; le studio s'en charge.` : ""}</p>` : ""}
     ${bloc("Pour ouvrir, avec le sourire", e.blague)}

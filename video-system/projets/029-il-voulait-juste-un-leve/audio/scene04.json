@@ -3,77 +3,77 @@
   {
    "mot": "Le",
    "debut": 0.06,
-   "fin": 0.11
+   "fin": 0.127
   },
   {
    "mot": "dossier",
    "debut": 0.17,
-   "fin": 0.406
+   "fin": 0.627
   },
   {
    "mot": "technique,",
-   "debut": 0.406,
-   "fin": 0.904
+   "debut": 0.627,
+   "fin": 1.261
   },
   {
    "mot": "c'est",
-   "debut": 1.042,
-   "fin": 1.166
+   "debut": 1.377,
+   "fin": 1.567
   },
   {
    "mot": "le",
-   "debut": 1.166,
-   "fin": 1.206
-  },
-  {
-   "mot": "cadastre",
-   "debut": 1.206,
+   "debut": 1.567,
    "fin": 1.646
   },
   {
-   "mot": "qui",
+   "mot": "cadastre",
    "debut": 1.646,
-   "fin": 1.866
+   "fin": 2.166
+  },
+  {
+   "mot": "qui",
+   "debut": 2.166,
+   "fin": 2.447
   },
   {
    "mot": "le",
-   "debut": 1.866,
-   "fin": 1.986
+   "debut": 2.447,
+   "fin": 2.567
   },
   {
    "mot": "compose.",
-   "debut": 1.986,
-   "fin": 2.306
+   "debut": 2.567,
+   "fin": 3.172
   },
   {
    "mot": "Un",
-   "debut": 2.506,
-   "fin": 2.786
+   "debut": 3.549,
+   "fin": 3.761
   },
   {
    "mot": "dossier,",
-   "debut": 2.786,
-   "fin": 3.246
+   "debut": 3.872,
+   "fin": 4.447
   },
   {
    "mot": "ça",
-   "debut": 3.286,
-   "fin": 3.566
+   "debut": 4.466,
+   "fin": 4.607
   },
   {
    "mot": "regroupe",
-   "debut": 3.566,
-   "fin": 3.946
+   "debut": 4.607,
+   "fin": 5.111
   },
   {
    "mot": "plusieurs",
-   "debut": 3.946,
-   "fin": 4.186
+   "debut": 5.305,
+   "fin": 5.466
   },
   {
    "mot": "éléments.",
-   "debut": 4.186,
-   "fin": 4.832
+   "debut": 5.466,
+   "fin": 6.235
   }
  ]
 }

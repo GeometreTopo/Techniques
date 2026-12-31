@@ -51,13 +51,13 @@ def catalogue():
 
 def lister():
     c = catalogue()
-    print(f"Modèles de voix ({os.path.relpath(CATALOGUE)}) :")
+    print(f"Modèles de voix ({os.path.relpath(CATALOGUE)}) ; ✓ : validée par le propriétaire")
     for nom, v in c["modeles"].items():
         mot = v.get("moteur", "chatterbox")
         regl = (f"{mot}, expressivité {v.get('exageration')}, cfg {v.get('cfg')}, graine {v.get('graine')}" if mot == "chatterbox"
                 else f"{mot}{', cfg ' + str(v['cfg']) if v.get('cfg') is not None else ''}, graine {v.get('graine')}") \
             if v.get("reference") else "à enregistrer"
-        print(f"  {nom:18s} {v['voix']} ({regl}) ; vidéos : {', '.join(v.get('videos', [])) or 'aucune'}")
+        print(f"  {'✓' if v.get('valide') else ' '} {nom:18s} {v['voix']} ({regl}) ; vidéos : {', '.join(v.get('videos', [])) or 'aucune'}")
     print("Voix ElevenLabs utilisées (personnes réelles prêtées à ElevenLabs : jamais copiées) :")
     for v in c.get("elevenlabs", []):
         print(f"  {v['nom']} ({v['voice_id']}) ; vidéos : {', '.join(v.get('videos', [])) or 'aucune'} ; offre : {v.get('offre', '?')}")
@@ -308,6 +308,7 @@ def main():
     ap = argparse.ArgumentParser(description="Voix off locale (Chatterbox) pour un projet Géomètre Topo")
     ap.add_argument("projet", nargs="?")
     ap.add_argument("--modele", help="modèle du catalogue marque/voix-libre/catalogue.json (référence et réglages)")
+    ap.add_argument("--autre-voix", action="store_true", help="employer une voix que le propriétaire n'a pas validée : seulement s'il la demande")
     ap.add_argument("--catalogue", action="store_true", help="lister les modèles de voix et les voix déjà utilisées")
     ap.add_argument("--extrait", action="store_true", help="générer l'extrait d'écoute des modèles (ou du seul --modele)")
     ap.add_argument("--moteur", help="chatterbox, voxcpm ou qwen (défaut : celui du modèle, sinon chatterbox)")
@@ -332,6 +333,8 @@ def main():
     if a.extrait: extraits(a); return
     if not a.projet: ap.error("indiquer le projet (ou --catalogue, --extrait)")
     v = modele(a.modele) if a.modele else {}
+    if not v.get("valide") and not a.autre_voix:
+        sys.exit("Voix non validée par le propriétaire (31 décembre 2026). Les siennes : --modele " + ", ".join(n for n, m in catalogue()["modeles"].items() if m.get("valide")) + ". Une autre s'il la demande : --autre-voix")
     if a.modele:
         if a.reference is None: a.reference = v["reference"]
         for cle in ("exageration", "cfg", "graine"):

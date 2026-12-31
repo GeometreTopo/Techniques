@@ -8,72 +8,72 @@
   {
    "mot": "vous,",
    "debut": 0.17,
-   "fin": 0.249
+   "fin": 0.224
   },
   {
    "mot": "il",
-   "debut": 0.269,
-   "fin": 0.349
+   "debut": 0.264,
+   "fin": 0.344
   },
   {
    "mot": "vous",
-   "debut": 0.349,
-   "fin": 0.449
+   "debut": 0.344,
+   "fin": 0.484
   },
   {
    "mot": "faut",
-   "debut": 0.449,
-   "fin": 0.629
+   "debut": 0.484,
+   "fin": 0.724
   },
   {
    "mot": "un",
-   "debut": 0.629,
-   "fin": 0.749
+   "debut": 0.724,
+   "fin": 0.864
   },
   {
    "mot": "dossier",
-   "debut": 0.749,
-   "fin": 1.029
+   "debut": 0.864,
+   "fin": 1.164
   },
   {
    "mot": "technique",
-   "debut": 1.029,
-   "fin": 1.269
+   "debut": 1.164,
+   "fin": 1.404
   },
   {
    "mot": "de",
-   "debut": 1.269,
-   "fin": 1.469
+   "debut": 1.404,
+   "fin": 1.584
   },
   {
    "mot": "quoi",
-   "debut": 1.469,
-   "fin": 1.784
+   "debut": 1.584,
+   "fin": 1.704
   },
   {
    "mot": "?",
-   "debut": 1.784,
-   "fin": 1.99
+   "debut": 1.704,
+   "fin": 1.924
   },
   {
    "mot": "Dites-le",
-   "debut": 1.99,
-   "fin": 2.349
+   "debut": 1.924,
+   "fin": 2.644
   },
   {
    "mot": "à",
-   "debut": 2.349,
-   "fin": 2.429
+   "debut": 2.644,
+   "fin": 2.764
   },
   {
    "mot": "Géomètre",
-   "debut": 2.429,
-   "fin": 2.889
+   "debut": 2.764,
+   "fin": 3.244
   },
   {
    "mot": "Topo.",
-   "debut": 2.889,
-   "fin": 3.229
+   "debut": 3.244,
+   "fin": 3.564
   }
  ]
 }

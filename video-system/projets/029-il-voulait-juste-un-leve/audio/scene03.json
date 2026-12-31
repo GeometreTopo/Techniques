@@ -3,77 +3,77 @@
   {
    "mot": "Le",
    "debut": 0.06,
-   "fin": 0.14
+   "fin": 0.126
   },
   {
    "mot": "levé,",
    "debut": 0.17,
-   "fin": 0.671
+   "fin": 0.566
   },
   {
    "mot": "c'est",
-   "debut": 0.83,
-   "fin": 0.96
+   "debut": 0.706,
+   "fin": 1.266
   },
   {
    "mot": "la",
-   "debut": 0.96,
-   "fin": 1.0
+   "debut": 1.266,
+   "fin": 1.346
   },
   {
    "mot": "mesure",
-   "debut": 1.0,
-   "fin": 1.3
+   "debut": 1.346,
+   "fin": 1.806
   },
   {
    "mot": "sur",
-   "debut": 1.3,
-   "fin": 1.48
+   "debut": 1.806,
+   "fin": 2.086
   },
   {
    "mot": "le",
-   "debut": 1.48,
-   "fin": 1.6
+   "debut": 2.086,
+   "fin": 2.226
   },
   {
    "mot": "terrain",
-   "debut": 1.6,
-   "fin": 1.963
+   "debut": 2.226,
+   "fin": 2.634
   },
   {
    "mot": ":",
-   "debut": 1.963,
-   "fin": 2.285
+   "debut": 2.634,
+   "fin": 2.791
   },
   {
    "mot": "les",
-   "debut": 2.285,
-   "fin": 2.34
+   "debut": 2.791,
+   "fin": 3.166
   },
   {
    "mot": "limites,",
-   "debut": 2.395,
-   "fin": 2.857
+   "debut": 3.166,
+   "fin": 3.771
   },
   {
    "mot": "les",
-   "debut": 3.05,
-   "fin": 3.12
+   "debut": 3.938,
+   "fin": 4.006
   },
   {
    "mot": "bornes,",
-   "debut": 3.16,
-   "fin": 3.58
+   "debut": 4.048,
+   "fin": 4.564
   },
   {
    "mot": "les",
-   "debut": 3.58,
-   "fin": 3.78
+   "debut": 4.731,
+   "fin": 4.786
   },
   {
    "mot": "constructions.",
-   "debut": 3.78,
-   "fin": 4.433
+   "debut": 4.841,
+   "fin": 5.605
   }
  ]
 }

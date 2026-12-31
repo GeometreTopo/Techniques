@@ -3,102 +3,102 @@
   {
    "mot": "Pour",
    "debut": 0.06,
-   "fin": 0.124
+   "fin": 0.11
   },
   {
    "mot": "un",
    "debut": 0.17,
-   "fin": 0.264
+   "fin": 0.246
   },
   {
    "mot": "morcellement",
-   "debut": 0.264,
-   "fin": 0.837
+   "debut": 0.246,
+   "fin": 0.827
   },
   {
    "mot": ":",
-   "debut": 0.837,
-   "fin": 1.116
+   "debut": 0.827,
+   "fin": 1.182
   },
   {
    "mot": "la",
-   "debut": 1.116,
-   "fin": 1.184
+   "debut": 1.182,
+   "fin": 1.446
   },
   {
    "mot": "demande,",
-   "debut": 1.226,
-   "fin": 1.544
+   "debut": 1.446,
+   "fin": 1.766
   },
   {
    "mot": "les",
-   "debut": 1.704,
-   "fin": 1.904
+   "debut": 1.986,
+   "fin": 2.266
   },
   {
    "mot": "plans",
-   "debut": 1.904,
-   "fin": 2.124
+   "debut": 2.266,
+   "fin": 2.566
   },
   {
    "mot": "de",
-   "debut": 2.124,
-   "fin": 2.244
+   "debut": 2.566,
+   "fin": 2.686
   },
   {
    "mot": "bornage,",
-   "debut": 2.244,
-   "fin": 2.664
+   "debut": 2.686,
+   "fin": 3.146
   },
   {
    "mot": "les",
-   "debut": 2.744,
-   "fin": 2.884
+   "debut": 3.266,
+   "fin": 3.526
   },
   {
    "mot": "procès-verbaux",
-   "debut": 2.884,
-   "fin": 3.504
+   "debut": 3.526,
+   "fin": 4.206
   },
   {
    "mot": "signés,",
-   "debut": 3.504,
-   "fin": 3.977
+   "debut": 4.206,
+   "fin": 4.646
   },
   {
    "mot": "le",
-   "debut": 4.128,
-   "fin": 4.224
+   "debut": 4.646,
+   "fin": 5.026
   },
   {
    "mot": "numéro",
-   "debut": 4.238,
-   "fin": 4.544
+   "debut": 5.026,
+   "fin": 5.346
   },
   {
    "mot": "d'enregistrement,",
-   "debut": 4.544,
-   "fin": 5.244
+   "debut": 5.346,
+   "fin": 6.166
   },
   {
    "mot": "le",
-   "debut": 5.364,
-   "fin": 5.624
+   "debut": 6.246,
+   "fin": 6.566
   },
   {
    "mot": "certificat",
-   "debut": 5.624,
-   "fin": 6.304
+   "debut": 6.566,
+   "fin": 7.266
   },
   {
    "mot": "de",
-   "debut": 6.304,
-   "fin": 6.384
+   "debut": 7.266,
+   "fin": 7.306
   },
   {
    "mot": "propriété.",
-   "debut": 6.384,
-   "fin": 6.984
+   "debut": 7.306,
+   "fin": 8.007
   }
  ]
 }

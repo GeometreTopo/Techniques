@@ -76,7 +76,6 @@ l'encodeur de locuteur de Chatterbox.
 
 | `reference-voxcpm-femme-percutante.flac` (`voxcpm-femme-percutante`) | F | VoxCPM2, description « femme percutante » ci-dessous, création en graine 2 (25 décembre 2026) ; 216 Hz, relief de 14,6 demi-tons | 11,5 s, 48 kHz | `4c1f7a37dcfe8dd9d5bef3e44e8d751de300898c3ece308f5a5d2a4c87ad8d17` |
 
-| `reference-voxcpm-femme-vive.flac` (`voxcpm-femme-vive`) | G | VoxCPM2, description « jeune femme vive » du catalogue, création en graine 3 (31 décembre 2026) ; 213 Hz, relief de 16,7 demi-tons, la plus vivante de neuf essais | 8,4 s, 48 kHz | `1810bab6837a5200a88830ba57a4301b95c50fbda617929ec97d2cfeddaee76d` |
 | `reference-voxcpm-femme-chaude.flac` (`voxcpm-femme-chaude`) | H | VoxCPM2, description « femme d'une quarantaine d'années, voix chaude » du catalogue, création en graine 1 (31 décembre 2026) ; 190 Hz, la plus basse des neuf | 9,7 s, 48 kHz | `23d167cda805b7f09fc2cfd1b083b868fa9b54710878505dfeed721eaa7a3b3f` |
 
 - **La voix F** répond à « utilisez la voix percutante » (25 décembre 2026). Description : « A self-assured woman with a rich, slightly low and powerful voice speaks French with impact and authority, dynamic

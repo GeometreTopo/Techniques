@@ -13,4 +13,8 @@ for r in ("facebook", "instagram", "tiktok"):
     for s in range(4): assert {h[4 * s + d][r] for d in range(4)} == set(HEURES)                          # et une semaine aussi
 cal = json.loads(lire(PC)); blagues = lambda: [p for p in controler(cal, {}, {}, {}) if "plaisanterie" in p]
 assert any(e.get("blague") for e in cal) and not blagues(); cal[10]["blague"] = cal[11]["blague"] = "…"; assert blagues()      # certaines vidéos, jamais deux de suite
+voix = lambda: [p for p in controler(cal, {}, {}, {}) if "voix" in p]; dites = [e for e in cal if e.get("voix")]
+assert not voix(); dites[2]["voix"] = dites[1]["voix"]; assert any("même voix" in p for p in voix())      # sa répartition, jamais la même voix deux fois de suite
+for e in dites: e["voix"] = "Rose"
+assert any("il en veut 30 %" in p for p in voix())
 print("calendrier : bon")

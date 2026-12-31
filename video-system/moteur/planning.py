@@ -15,6 +15,9 @@ CALCULS = {"M1": round(20 * 25 * math.sin(math.radians(60))) == 433, "M2": round
            "M5": 100 * 100 == 10_000 == 100 * 10 * 10, "M6": 500 * 6 // 10 == 300, "M8": (50_000 + 250 * 2_500, 50_000 + 250 * 5_000) == (675_000, 1_300_000), "M9": 20 * 5 == 100, "M10": (10_000_000 * 5 // 100, 10_000_000 * 3 // 100) == (500_000, 300_000)}
 
 HEURES = ("10:00", "12:30", "18:00", "21:00")
+# sa répartition du 31 décembre 2026 : part des vidéos en %, puis comment faire la voix
+VOIX = {"Rose": (45, "ElevenLabs, seulement si account_get_usage ne dit plus « free » ; sinon E ou F, celle que l'on n'a pas entendue la fois d'avant"), "H": (30, "voix_libre.py --modele voxcpm-femme-chaude"),
+        "Grand-père": (15, "voix_libre.py --modele pere-age"), "Propriétaire": (5, "voix_libre.py --modele proprietaire-voxcpm ; « Géomaître Topo » dans texte_voix"), "F": (5, "voix_libre.py --modele voxcpm-femme-percutante, ou E : voxcpm-femme")}
 
 
 def lire(p):
@@ -54,7 +57,10 @@ def controler(cal, faits, styles, textes):
         if a and prevue and a["styles"][0] == e["styles"][0]: P.append(f"{q} : même style que la vidéo précédente")
         if a and prevue and a["theme"] == e["theme"]: P.append(f"{q} : même thème que la vidéo précédente")
         if a and a.get("blague") and e.get("blague"): P.append(f"{q} : deux plaisanteries de suite")
+        if a and e.get("voix") and a.get("voix") == e["voix"]: P.append(f"{q} : même voix que la vidéo précédente")
         if re.search(r"\bconformes?\b", json.dumps(e, ensure_ascii=False), re.I): P.append(f"{q} : mot « conforme »")
+    v = [e["voix"] for e in cal if e.get("voix")]
+    P += [f"voix {k} : {v.count(k)} vidéos sur {len(v)}, il en veut {part} %" for k, (part, _) in VOIX.items() if abs(v.count(k) - len(v) * part / 100) > 1] + [f"voix inconnue : {k}" for k in set(v) - set(VOIX)]
     return P
 
 
@@ -75,6 +81,7 @@ def fiche(cal, faits, date):
     e = next((e for e in cal if (e["date"] == date if date else e["statut"] == "prevue")), None)
     if not e: sys.exit("aucune vidéo à ce jour dans le calendrier")
     print(f"{e['date']} · {' + '.join(e['styles'])} · {e['format']} · {e['theme']} · {', '.join(f'{r} {h}' for r, h in (e.get('heures') or heures(e['date'], cal)).items())}\n{e['titre']}\nMessage : {e['message']}")
+    if e.get("voix"): print(f"Voix : {e['voix']} ({VOIX[e['voix']][1]})")
     for k, t in (("blague", "Pour ouvrir, avec le sourire"), ("scene", "Mise en scène"), ("film", "À filmer par le propriétaire"), ("repli", "Si rien n'est arrivé"), ("vu", "Vu ailleurs"), ("fort", "Temps fort")):
         if e.get(k): print(f"{t} : {e[k]}")
     for i in e["faits"]: f = faits[i]; print(f"\n[{i}] {f['dit']}\n  {f['source']}, {f['article']} : « {f['citation']} »\n  à relire dans calendrier/textes/{f.get('texte', '(calcul ou site)')} {f['lien']}")

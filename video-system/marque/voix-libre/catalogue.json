@@ -1,5 +1,5 @@
 {
-  "note": "Catalogue des voix. « modeles » : voix qu'un moteur local peut dire, d'après une référence de 5 à 30 s (une personne qui a donné son accord, ou une voix de synthèse qui n'appartient à personne) et des réglages déjà essayés. « moteur » : chatterbox (défaut), voxcpm (VoxCPM2) ou qwen (Qwen3-TTS), ces deux-là venant de VoiceStudio (licence Apache 2.0) ; « texte_reference » : ce que dit la référence (voxcpm, qwen). S'utilise avec voix_libre.py --modele NOM. « lettre » : nom de l'extrait dans l'écoute du 20 décembre 2026 (A à E). « elevenlabs » : voix déjà utilisées chez ElevenLabs. Ce sont des personnes réelles qui ont prêté leur voix à ElevenLabs : on ne les copie jamais. « fish » : voix officielles de Fish Audio, dites par le connecteur (text_to_speech, voice_id, modèle s3-pro) ; ne prendre dans leur catalogue public que des voix officielles ou sous licence.",
+  "note": "Catalogue des voix. « modeles » : voix qu'un moteur local peut dire, d'après une référence de 5 à 30 s (une personne qui a donné son accord, ou une voix de synthèse qui n'appartient à personne) et des réglages déjà essayés. « moteur » : chatterbox (défaut), voxcpm (VoxCPM2) ou qwen (Qwen3-TTS), ces deux-là venant de VoiceStudio (licence Apache 2.0) ; « texte_reference » : ce que dit la référence (voxcpm, qwen). S'utilise avec voix_libre.py --modele NOM. « lettre » : nom de l'extrait dans l'écoute du 20 décembre 2026 (A à E). « elevenlabs » : voix déjà utilisées chez ElevenLabs. Ce sont des personnes réelles qui ont prêté leur voix à ElevenLabs : on ne les copie jamais. « fish » : voix officielles de Fish Audio, dites par le connecteur (text_to_speech, voice_id, modèle s3-pro) ; ne prendre dans leur catalogue public que des voix officielles ou sous licence. « valide » : voix validée par le propriétaire (31 décembre 2026 : « J'ai donné les voix validé Rose H grand père ma voix E et F, les autres non sauf mention contraire ») ; voix_libre.py refuse les autres, sauf --autre-voix.",
   "extrait": "Bonjour, nous sommes Géomètre Topo. Avant d'acheter un terrain, faites-le vérifier par un géomètre.",
   "modeles": {
     "proprietaire-vif": {
@@ -27,6 +27,7 @@
       "extrait": "extraits/proprietaire-pose.mp3"
     },
     "proprietaire-voxcpm": {
+      "valide": true,
       "voix": "Le propriétaire, dit par VoxCPM2",
       "moteur": "voxcpm",
       "reference": "reference-proprietaire-courte.flac",
@@ -49,6 +50,7 @@
       "extrait": "extraits/feminine-fr.mp3"
     },
     "pere-age": {
+      "valide": true,
       "voix": "Homme âgé, voix de père grave, posée et rassurante (voix de synthèse)",
       "moteur": "chatterbox",
       "reference": "reference-pere-age.flac",
@@ -56,12 +58,14 @@
       "cfg": 0.4,
       "graine": 1,
       "videos": [
-        "012"
+        "012",
+        "014"
       ],
       "accord": "Voix de synthèse qui n'appartient à personne : Parler-TTS multilingual (Apache 2.0), voix décrite par un texte, sans locuteur nommé (SOURCE.md). Remplaçable par la voix d'un homme âgé de l'entourage du propriétaire, avec son accord écrit",
       "extrait": "extraits/pere-age.mp3"
     },
     "voxcpm-femme": {
+      "valide": true,
       "lettre": "E",
       "voix": "Femme d'une trentaine d'années, voix claire et chaleureuse de narratrice (voix de synthèse)",
       "moteur": "voxcpm",
@@ -81,6 +85,7 @@
       "texte_complet": "extraits/texte-complet/voix-E.mp3"
     },
     "voxcpm-femme-percutante": {
+      "valide": true,
       "lettre": "F",
       "voix": "Femme, voix percutante : assurée, nette, énergique (voix de synthèse)",
       "moteur": "voxcpm",
@@ -96,21 +101,8 @@
       "accord": "Voix de synthèse qui n'appartient à personne : VoxCPM2 (Apache 2.0), voix décrite par un texte, sans locuteur nommé ni copie de Manon (SOURCE.md)",
       "extrait": "extraits/voxcpm-femme-percutante.mp3"
     },
-    "voxcpm-femme-vive": {
-      "lettre": "G",
-      "voix": "Jeune femme, voix vive et souriante, ton de conversation (voix de synthèse)",
-      "moteur": "voxcpm",
-      "reference": "reference-voxcpm-femme-vive.flac",
-      "texte_reference": "Un client nous appelle, et il est pressé. Mais avant de mesurer quoi que ce soit, nous allons voir son terrain : c'est là que tout commence. Géomètre Topo.",
-      "cfg": 2.0,
-      "graine": 1,
-      "videos": [],
-      "choix": "Créée le 31 décembre 2026 : « Donnez-moi une autre voix féminine, un peu plus […] variez un peu les voix ». La plus vivante de neuf essais (213 Hz, relief de 16,7 demi-tons)",
-      "description": "A young woman in her twenties with a bright, lively, smiling voice speaks French in a natural, conversational way, as if telling a story to a friend, with varied intonation and short pauses. Clear, close-up studio recording. (création : graine 3)",
-      "accord": "Voix de synthèse qui n'appartient à personne : VoxCPM2 (Apache 2.0), voix décrite par un texte, sans locuteur nommé (SOURCE.md)",
-      "extrait": "extraits/voxcpm-femme-vive.mp3"
-    },
     "voxcpm-femme-chaude": {
+      "valide": true,
       "lettre": "H",
       "voix": "Femme d'une quarantaine d'années, voix basse, chaude et posée (voix de synthèse)",
       "moteur": "voxcpm",
@@ -118,7 +110,15 @@
       "texte_reference": "Un client nous appelle, et il est pressé. Mais avant de mesurer quoi que ce soit, nous allons voir son terrain : c'est là que tout commence. Géomètre Topo.",
       "cfg": 2.0,
       "graine": 1,
-      "videos": [],
+      "videos": [
+        "029-il-voulait-juste-un-leve",
+        "035-ils-ont-vendu-le-terrain-de-papa",
+        "037-votre-telephone-se-trompe",
+        "032-acheter-une-partie-morcellement",
+        "033-acheter-tout-mutation-totale",
+        "034-un-lot-a-vendre-regardez-par-terre",
+        "030-titre-foncier-voie-directe"
+      ],
       "choix": "Créée le 31 décembre 2026, même demande. La plus basse des neuf essais (190 Hz), débit tranquille",
       "description": "A Central African woman in her forties with a deep, warm, velvety voice speaks French with a light Cameroonian accent, calm, close and caring, like a trusted elder sister giving advice. Clear, close-up studio recording. (création : graine 1)",
       "accord": "Voix de synthèse qui n'appartient à personne : VoxCPM2 (Apache 2.0), voix décrite par un texte, sans locuteur nommé (SOURCE.md)",

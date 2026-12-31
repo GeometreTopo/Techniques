@@ -91,7 +91,7 @@ Skill `video-motion-geometre-topo`. En plus :
 - **20 à 35 s.** Mesuré sur la Page : les vidéos de 15 à 30 s sont les plus vues, et la moitié du public part entre 4 et 9 s. **L'essentiel se montre dans les 8 premières secondes.**
 - Titre lisible dès la première image, sans couverture en ouverture.
 - **La plaisanterie d'ouverture** : si `planning.py jour` en donne une (« Pour ouvrir, avec le sourire »), la relire avec les règles de `docs/METHODE.md` ; un doute, on l'enlève. Sinon, ne pas en ajouter.
-- **« Variez les voix »** (31 décembre 2026) : jamais la même voix deux films de suite. **E** (`voxcpm-femme`) et **H** (`voxcpm-femme-chaude`, posée) pour expliquer, **G** (`voxcpm-femme-vive`) pour raconter, **F** (`voxcpm-femme-percutante`) pour frapper (GTA, Bande-annonce, Illustrepolice) : gratuites et publiables. Il a reçu six voix en MP3 ce jour-là : son choix passe avant cette règle. **VoxCPM2 tourne seul** (10,8 Go de mémoire). Les voix Fish et ElevenLabs restent interdites de publication tant que leur offre est gratuite.
+- **La voix de chaque vidéo est au calendrier** (`planning.py jour` la donne) : sa répartition du 31 décembre 2026, Rose 45 %, H 30 %, grand-père 15 %, la sienne 5 %, F ou E 5 %, jamais la même deux fois de suite. **Rose** : `account_get_usage` d'abord ; si `tier` vaut encore `free`, E ou F, celle que l'on n'a pas entendue la fois d'avant. Dès que l'offre est payée : enregistrer Rose pour les vidéos prêtes à dire (031 d'abord), une seule prise chacune, crédits estimés avant. **VoxCPM2 tourne seul** (10,8 Go de mémoire). Les voix Fish et ElevenLabs restent interdites de publication tant que leur offre est gratuite.
 - Un nouveau personnage ou décor se garde dans `marque/personnages/` : il servira encore.
 
 ## 5. Contrôler (15 min) : un seul « non » et la vidéo n'est pas programmée
@@ -99,7 +99,7 @@ Skill `video-motion-geometre-topo`. En plus :
 - [ ] Aucun nom, visage réel, position ni document de client.
 - [ ] **On dit « borne », on voit une borne** : `python3 moteur/apercu.py projets/<p> --mot borne` ; à chaque fois, une borne nette, pas la même que dans les autres films (films de ses rushes : `test_rushes.py` le vérifie aussi).
 - [ ] Planche de contrôle regardée : rien de coupé ni superposé, pas deux scènes semblables de suite, logo net, marque « Géomètre Topo ».
-- [ ] `controle_voix.py` : tous les mots entendus. Son entre −16 et −14 LUFS, crête à −1,5 dBTP au plus.
+- [ ] Voix : une des siennes (celle du calendrier). Pas de réécoute de la vidéo finie (« Pas besoin de réécouter », 31 décembre) : chaque phrase est déjà contrôlée à la création ; `controle_voix.py` seulement si un bruitage nouveau peut couvrir un mot. Son entre −16 et −14 LUFS, crête à −1,5 dBTP au plus.
 - [ ] Message différent de tous ceux de `journal/historique.md`.
 - [ ] Texte du post : aperçu court, contact, phrase Orange Money, hashtags (5 au plus sur TikTok).
 

@@ -3,642 +3,642 @@
   {
    "text": "Un",
    "start": 0.0,
-   "end": 0.1
+   "end": 0.08
   },
   {
    "text": "client",
-   "start": 0.1,
-   "end": 0.34
+   "start": 0.08,
+   "end": 0.32
   },
   {
    "text": "nous",
-   "start": 0.34,
+   "start": 0.32,
    "end": 0.5
   },
   {
    "text": "appelle,",
    "start": 0.5,
-   "end": 0.78
+   "end": 0.8
   },
   {
    "text": "il",
-   "start": 0.98,
-   "end": 1.26
+   "start": 1.04,
+   "end": 1.36
   },
   {
    "text": "veut",
-   "start": 1.26,
-   "end": 1.46
+   "start": 1.36,
+   "end": 1.64
   },
   {
    "text": "un",
-   "start": 1.46,
-   "end": 1.68
+   "start": 1.64,
+   "end": 1.88
   },
   {
    "text": "lever",
-   "start": 1.68,
-   "end": 1.92
+   "start": 1.88,
+   "end": 2.12
   },
   {
    "text": "de",
-   "start": 1.92,
-   "end": 2.1
+   "start": 2.12,
+   "end": 2.32
   },
   {
    "text": "son",
-   "start": 2.1,
-   "end": 2.24
+   "start": 2.32,
+   "end": 2.46
   },
   {
    "text": "terrain",
-   "start": 2.24,
-   "end": 2.56
+   "start": 2.46,
+   "end": 2.84
   },
   {
    "text": "et",
-   "start": 2.56,
-   "end": 2.94
+   "start": 2.84,
+   "end": 3.24
   },
   {
    "text": "il",
-   "start": 2.94,
-   "end": 3.08
+   "start": 3.24,
+   "end": 3.42
   },
   {
    "text": "est",
-   "start": 3.08,
-   "end": 3.22
+   "start": 3.42,
+   "end": 3.58
   },
   {
    "text": "prêt",
-   "start": 3.22,
-   "end": 3.38
+   "start": 3.58,
+   "end": 3.78
   },
   {
    "text": "à",
-   "start": 3.38,
-   "end": 3.62
+   "start": 3.78,
+   "end": 4.02
   },
   {
    "text": "payer.",
-   "start": 3.62,
-   "end": 3.86
+   "start": 4.02,
+   "end": 4.26
   },
   {
    "text": "Mais",
-   "start": 4.4,
-   "end": 4.84
+   "start": 4.72,
+   "end": 5.24
   },
   {
    "text": "ce",
-   "start": 4.84,
-   "end": 4.98
+   "start": 5.24,
+   "end": 5.36
   },
   {
    "text": "n'est",
-   "start": 4.98,
-   "end": 5.1
+   "start": 5.36,
+   "end": 5.54
   },
   {
    "text": "pas",
-   "start": 5.1,
-   "end": 5.2
+   "start": 5.54,
+   "end": 5.66
   },
   {
    "text": "tout",
-   "start": 5.2,
-   "end": 5.34
+   "start": 5.66,
+   "end": 5.82
   },
   {
    "text": "ce",
-   "start": 5.34,
-   "end": 5.48
+   "start": 5.82,
+   "end": 5.96
   },
   {
    "text": "qu'il",
-   "start": 5.48,
-   "end": 5.58
+   "start": 5.96,
+   "end": 6.06
   },
   {
-   "text": "veut,",
-   "start": 5.58,
-   "end": 5.74
+   "text": "veut.",
+   "start": 6.06,
+   "end": 6.26
   },
   {
-   "text": "il",
-   "start": 5.82,
-   "end": 6.16
+   "text": "Il",
+   "start": 6.38,
+   "end": 6.82
   },
   {
    "text": "veut",
-   "start": 6.16,
-   "end": 6.34
+   "start": 6.82,
+   "end": 7.04
   },
   {
    "text": "aussi",
-   "start": 6.34,
-   "end": 6.54
+   "start": 7.04,
+   "end": 7.28
   },
   {
    "text": "un",
-   "start": 6.54,
-   "end": 6.72
+   "start": 7.28,
+   "end": 7.48
   },
   {
    "text": "dossier",
-   "start": 6.72,
-   "end": 6.98
+   "start": 7.48,
+   "end": 7.82
   },
   {
    "text": "technique.",
-   "start": 6.98,
-   "end": 7.18
+   "start": 7.82,
+   "end": 8.06
   },
   {
    "text": "Le",
-   "start": 7.82,
-   "end": 8.26
-  },
-  {
-   "text": "lever,",
-   "start": 8.26,
-   "end": 8.62
-  },
-  {
-   "text": "c'est",
-   "start": 8.76,
-   "end": 9.08
-  },
-  {
-   "text": "la",
-   "start": 9.08,
+   "start": 8.6,
    "end": 9.12
   },
   {
-   "text": "mesure",
+   "text": "lever,",
    "start": 9.12,
-   "end": 9.42
-  },
-  {
-   "text": "sur",
-   "start": 9.42,
-   "end": 9.6
-  },
-  {
-   "text": "le",
-   "start": 9.6,
-   "end": 9.72
-  },
-  {
-   "text": "terrain,",
-   "start": 9.72,
-   "end": 9.98
-  },
-  {
-   "text": "les",
-   "start": 10.08,
-   "end": 10.46
-  },
-  {
-   "text": "limites,",
-   "start": 10.46,
-   "end": 10.92
-  },
-  {
-   "text": "les",
-   "start": 10.94,
-   "end": 11.24
-  },
-  {
-   "text": "bornes,",
-   "start": 11.24,
-   "end": 11.7
-  },
-  {
-   "text": "les",
-   "start": 11.7,
-   "end": 11.9
-  },
-  {
-   "text": "constructions.",
-   "start": 11.9,
-   "end": 12.5
-  },
-  {
-   "text": "Le",
-   "start": 12.84,
-   "end": 13.28
-  },
-  {
-   "text": "dossier",
-   "start": 13.28,
-   "end": 13.6
-  },
-  {
-   "text": "technique,",
-   "start": 13.6,
-   "end": 13.84
+   "end": 9.56
   },
   {
    "text": "c'est",
-   "start": 14.06,
-   "end": 14.36
-  },
-  {
-   "text": "le",
-   "start": 14.36,
-   "end": 14.4
-  },
-  {
-   "text": "cadastre",
-   "start": 14.4,
-   "end": 14.84
-  },
-  {
-   "text": "qui",
-   "start": 14.84,
-   "end": 15.06
-  },
-  {
-   "text": "le",
-   "start": 15.06,
-   "end": 15.18
-  },
-  {
-   "text": "compose.",
-   "start": 15.18,
-   "end": 15.5
-  },
-  {
-   "text": "Un",
-   "start": 15.7,
-   "end": 15.98
-  },
-  {
-   "text": "dossier,",
-   "start": 15.98,
-   "end": 16.44
-  },
-  {
-   "text": "ça",
-   "start": 16.48,
-   "end": 16.76
-  },
-  {
-   "text": "regroupe",
-   "start": 16.76,
-   "end": 17.14
-  },
-  {
-   "text": "plusieurs",
-   "start": 17.14,
-   "end": 17.38
-  },
-  {
-   "text": "éléments.",
-   "start": 17.38,
-   "end": 17.74
-  },
-  {
-   "text": "Pour",
-   "start": 18.3,
-   "end": 18.74
-  },
-  {
-   "text": "un",
-   "start": 18.74,
-   "end": 18.88
-  },
-  {
-   "text": "morcellement,",
-   "start": 18.88,
-   "end": 19.36
+   "start": 9.7,
+   "end": 10.26
   },
   {
    "text": "la",
-   "start": 19.44,
-   "end": 19.8
+   "start": 10.26,
+   "end": 10.34
   },
   {
-   "text": "demande,",
-   "start": 19.8,
-   "end": 20.16
+   "text": "mesure",
+   "start": 10.34,
+   "end": 10.8
   },
   {
-   "text": "les",
-   "start": 20.32,
-   "end": 20.52
-  },
-  {
-   "text": "plans",
-   "start": 20.52,
-   "end": 20.74
-  },
-  {
-   "text": "de",
-   "start": 20.74,
-   "end": 20.86
-  },
-  {
-   "text": "bornage,",
-   "start": 20.86,
-   "end": 21.28
-  },
-  {
-   "text": "les",
-   "start": 21.36,
-   "end": 21.5
-  },
-  {
-   "text": "procès-verbaux",
-   "start": 21.5,
-   "end": 22.12
-  },
-  {
-   "text": "signés,",
-   "start": 22.12,
-   "end": 22.5
+   "text": "sur",
+   "start": 10.8,
+   "end": 11.08
   },
   {
    "text": "le",
-   "start": 22.58,
-   "end": 22.84
+   "start": 11.08,
+   "end": 11.22
   },
   {
-   "text": "numéro",
-   "start": 22.84,
-   "end": 23.16
-  },
-  {
-   "text": "d'enregistrement,",
-   "start": 23.16,
-   "end": 23.86
-  },
-  {
-   "text": "le",
-   "start": 23.98,
-   "end": 24.24
-  },
-  {
-   "text": "certificat",
-   "start": 24.24,
-   "end": 24.92
-  },
-  {
-   "text": "de",
-   "start": 24.92,
-   "end": 25.0
-  },
-  {
-   "text": "propriété.",
-   "start": 25.0,
-   "end": 25.6
-  },
-  {
-   "text": "et",
-   "start": 25.6,
-   "end": 26.44
-  },
-  {
-   "text": "ils",
-   "start": 26.44,
-   "end": 26.58
-  },
-  {
-   "text": "changent",
-   "start": 26.58,
-   "end": 26.96
-  },
-  {
-   "text": "selon",
-   "start": 26.96,
-   "end": 27.1
-  },
-  {
-   "text": "votre",
-   "start": 27.1,
-   "end": 27.32
-  },
-  {
-   "text": "cas,",
-   "start": 27.32,
-   "end": 27.62
-  },
-  {
-   "text": "immatriculation",
-   "start": 27.68,
-   "end": 28.74
-  },
-  {
-   "text": "directe",
-   "start": 28.74,
-   "end": 29.34
-  },
-  {
-   "text": "ou",
-   "start": 29.34,
-   "end": 29.5
-  },
-  {
-   "text": "indirecte,",
-   "start": 29.5,
-   "end": 30.22
-  },
-  {
-   "text": "par",
-   "start": 30.22,
-   "end": 30.5
-  },
-  {
-   "text": "concession,",
-   "start": 30.5,
-   "end": 31.02
-  },
-  {
-   "text": "provisoire",
-   "start": 31.14,
-   "end": 31.88
-  },
-  {
-   "text": "puis",
-   "start": 31.88,
-   "end": 32.0
-  },
-  {
-   "text": "définitive.",
-   "start": 32.0,
-   "end": 32.66
-  },
-  {
-   "text": "Alors,",
-   "start": 33.4,
-   "end": 33.82
-  },
-  {
-   "text": "avant",
-   "start": 33.82,
-   "end": 34.24
-  },
-  {
-   "text": "de",
-   "start": 34.24,
-   "end": 34.4
-  },
-  {
-   "text": "mesurer,",
-   "start": 34.4,
-   "end": 34.78
-  },
-  {
-   "text": "nous",
-   "start": 34.88,
-   "end": 35.1
-  },
-  {
-   "text": "sommes",
-   "start": 35.1,
-   "end": 35.32
-  },
-  {
-   "text": "partis",
-   "start": 35.32,
-   "end": 35.58
-  },
-  {
-   "text": "visiter",
-   "start": 35.58,
-   "end": 36.04
-  },
-  {
-   "text": "le",
-   "start": 36.04,
-   "end": 36.16
-  },
-  {
-   "text": "terrain.",
-   "start": 36.16,
-   "end": 36.4
-  },
-  {
-   "text": "On",
-   "start": 36.52,
-   "end": 36.82
-  },
-  {
-   "text": "cherche",
-   "start": 36.82,
-   "end": 37.06
+   "text": "terrain,",
+   "start": 11.22,
+   "end": 11.52
   },
   {
    "text": "les",
-   "start": 37.06,
-   "end": 37.24
+   "start": 11.66,
+   "end": 12.16
+  },
+  {
+   "text": "limites,",
+   "start": 12.16,
+   "end": 12.7
+  },
+  {
+   "text": "les",
+   "start": 12.74,
+   "end": 13.0
   },
   {
    "text": "bornes,",
-   "start": 37.24,
-   "end": 37.58
+   "start": 13.0,
+   "end": 13.52
   },
   {
-   "text": "on",
-   "start": 37.58,
-   "end": 37.78
+   "text": "les",
+   "start": 13.52,
+   "end": 13.78
   },
   {
-   "text": "regarde",
-   "start": 37.78,
-   "end": 38.08
+   "text": "constructions.",
+   "start": 13.78,
+   "end": 14.56
   },
   {
-   "text": "ce",
-   "start": 38.08,
-   "end": 38.26
-  },
-  {
-   "text": "qui",
-   "start": 38.26,
-   "end": 38.4
-  },
-  {
-   "text": "est",
-   "start": 38.4,
-   "end": 38.48
-  },
-  {
-   "text": "construit.",
-   "start": 38.48,
-   "end": 38.9
-  },
-  {
-   "text": "Et",
-   "start": 39.34,
-   "end": 39.76
-  },
-  {
-   "text": "vous,",
-   "start": 39.76,
-   "end": 39.94
-  },
-  {
-   "text": "il",
-   "start": 39.96,
-   "end": 40.04
-  },
-  {
-   "text": "vous",
-   "start": 40.04,
-   "end": 40.14
-  },
-  {
-   "text": "faut",
-   "start": 40.14,
-   "end": 40.32
-  },
-  {
-   "text": "un",
-   "start": 40.32,
-   "end": 40.44
+   "text": "Le",
+   "start": 14.84,
+   "end": 15.36
   },
   {
    "text": "dossier",
-   "start": 40.44,
-   "end": 40.72
+   "start": 15.36,
+   "end": 15.86
   },
   {
-   "text": "technique",
-   "start": 40.72,
-   "end": 40.96
+   "text": "technique,",
+   "start": 15.86,
+   "end": 16.14
+  },
+  {
+   "text": "c'est",
+   "start": 16.42,
+   "end": 16.8
+  },
+  {
+   "text": "le",
+   "start": 16.8,
+   "end": 16.88
+  },
+  {
+   "text": "cadastre",
+   "start": 16.88,
+   "end": 17.4
+  },
+  {
+   "text": "qui",
+   "start": 17.4,
+   "end": 17.68
+  },
+  {
+   "text": "le",
+   "start": 17.68,
+   "end": 17.8
+  },
+  {
+   "text": "compose.",
+   "start": 17.8,
+   "end": 18.14
+  },
+  {
+   "text": "Un",
+   "start": 18.58,
+   "end": 19.1
+  },
+  {
+   "text": "dossier,",
+   "start": 19.1,
+   "end": 19.68
+  },
+  {
+   "text": "ça",
+   "start": 19.7,
+   "end": 19.84
+  },
+  {
+   "text": "regroupe",
+   "start": 19.84,
+   "end": 20.32
+  },
+  {
+   "text": "plusieurs",
+   "start": 20.32,
+   "end": 20.7
+  },
+  {
+   "text": "éléments.",
+   "start": 20.7,
+   "end": 21.26
+  },
+  {
+   "text": "Pour",
+   "start": 21.68,
+   "end": 22.2
+  },
+  {
+   "text": "un",
+   "start": 22.2,
+   "end": 22.36
+  },
+  {
+   "text": "morcellement,",
+   "start": 22.36,
+   "end": 22.84
+  },
+  {
+   "text": "la",
+   "start": 22.94,
+   "end": 23.56
+  },
+  {
+   "text": "demande,",
+   "start": 23.56,
+   "end": 23.88
+  },
+  {
+   "text": "les",
+   "start": 24.1,
+   "end": 24.38
+  },
+  {
+   "text": "plans",
+   "start": 24.38,
+   "end": 24.68
   },
   {
    "text": "de",
-   "start": 40.96,
-   "end": 41.16
+   "start": 24.68,
+   "end": 24.8
+  },
+  {
+   "text": "bornage,",
+   "start": 24.8,
+   "end": 25.26
+  },
+  {
+   "text": "les",
+   "start": 25.38,
+   "end": 25.64
+  },
+  {
+   "text": "procès-verbaux",
+   "start": 25.64,
+   "end": 26.32
+  },
+  {
+   "text": "signés,",
+   "start": 26.32,
+   "end": 26.76
+  },
+  {
+   "text": "le",
+   "start": 26.76,
+   "end": 27.14
+  },
+  {
+   "text": "numéro",
+   "start": 27.14,
+   "end": 27.46
+  },
+  {
+   "text": "d'enregistrement,",
+   "start": 27.46,
+   "end": 28.28
+  },
+  {
+   "text": "le",
+   "start": 28.36,
+   "end": 28.68
+  },
+  {
+   "text": "certificat",
+   "start": 28.68,
+   "end": 29.38
+  },
+  {
+   "text": "de",
+   "start": 29.38,
+   "end": 29.42
+  },
+  {
+   "text": "propriété.",
+   "start": 29.42,
+   "end": 30.0
+  },
+  {
+   "text": "Et",
+   "start": 30.32,
+   "end": 30.84
+  },
+  {
+   "text": "il",
+   "start": 30.84,
+   "end": 30.96
+  },
+  {
+   "text": "change",
+   "start": 30.96,
+   "end": 31.28
+  },
+  {
+   "text": "selon",
+   "start": 31.28,
+   "end": 31.66
+  },
+  {
+   "text": "votre",
+   "start": 31.66,
+   "end": 31.94
+  },
+  {
+   "text": "cas,",
+   "start": 31.94,
+   "end": 32.26
+  },
+  {
+   "text": "immatriculation",
+   "start": 32.4,
+   "end": 33.48
+  },
+  {
+   "text": "directe",
+   "start": 33.48,
+   "end": 34.16
+  },
+  {
+   "text": "ou",
+   "start": 34.16,
+   "end": 34.32
+  },
+  {
+   "text": "indirecte,",
+   "start": 34.32,
+   "end": 35.04
+  },
+  {
+   "text": "par",
+   "start": 35.04,
+   "end": 35.3
+  },
+  {
+   "text": "concession,",
+   "start": 35.3,
+   "end": 35.86
+  },
+  {
+   "text": "provisoire",
+   "start": 36.0,
+   "end": 36.88
+  },
+  {
+   "text": "puis",
+   "start": 36.88,
+   "end": 37.0
+  },
+  {
+   "text": "définitive.",
+   "start": 37.0,
+   "end": 37.74
+  },
+  {
+   "text": "Alors,",
+   "start": 38.22,
+   "end": 38.74
+  },
+  {
+   "text": "avant",
+   "start": 38.86,
+   "end": 39.18
+  },
+  {
+   "text": "de",
+   "start": 39.18,
+   "end": 39.34
+  },
+  {
+   "text": "mesurer,",
+   "start": 39.34,
+   "end": 39.78
+  },
+  {
+   "text": "nous",
+   "start": 39.9,
+   "end": 40.22
+  },
+  {
+   "text": "sommes",
+   "start": 40.22,
+   "end": 40.46
+  },
+  {
+   "text": "partis",
+   "start": 40.46,
+   "end": 40.74
+  },
+  {
+   "text": "visiter",
+   "start": 40.74,
+   "end": 41.22
+  },
+  {
+   "text": "le",
+   "start": 41.22,
+   "end": 41.34
+  },
+  {
+   "text": "terrain.",
+   "start": 41.34,
+   "end": 41.58
+  },
+  {
+   "text": "On",
+   "start": 41.72,
+   "end": 42.08
+  },
+  {
+   "text": "cherche",
+   "start": 42.08,
+   "end": 42.36
+  },
+  {
+   "text": "les",
+   "start": 42.36,
+   "end": 42.56
+  },
+  {
+   "text": "bornes,",
+   "start": 42.56,
+   "end": 43.0
+  },
+  {
+   "text": "on",
+   "start": 43.0,
+   "end": 43.28
+  },
+  {
+   "text": "regarde",
+   "start": 43.28,
+   "end": 43.6
+  },
+  {
+   "text": "ce",
+   "start": 43.6,
+   "end": 43.84
+  },
+  {
+   "text": "qui",
+   "start": 43.84,
+   "end": 44.0
+  },
+  {
+   "text": "est",
+   "start": 44.0,
+   "end": 44.1
+  },
+  {
+   "text": "construit.",
+   "start": 44.1,
+   "end": 44.6
+  },
+  {
+   "text": "Et",
+   "start": 44.88,
+   "end": 45.4
+  },
+  {
+   "text": "vous,",
+   "start": 45.4,
+   "end": 45.56
+  },
+  {
+   "text": "il",
+   "start": 45.6,
+   "end": 45.68
+  },
+  {
+   "text": "vous",
+   "start": 45.68,
+   "end": 45.82
+  },
+  {
+   "text": "faut",
+   "start": 45.82,
+   "end": 46.06
+  },
+  {
+   "text": "un",
+   "start": 46.06,
+   "end": 46.2
+  },
+  {
+   "text": "dossier",
+   "start": 46.2,
+   "end": 46.5
+  },
+  {
+   "text": "technique",
+   "start": 46.5,
+   "end": 46.74
+  },
+  {
+   "text": "de",
+   "start": 46.74,
+   "end": 46.92
   },
   {
    "text": "quoi",
-   "start": 41.16,
-   "end": 41.24
+   "start": 46.92,
+   "end": 47.04
   },
   {
    "text": "Dites-le",
-   "start": 41.44,
-   "end": 42.04
+   "start": 47.26,
+   "end": 47.98
   },
   {
    "text": "à",
-   "start": 42.04,
-   "end": 42.12
+   "start": 47.98,
+   "end": 48.1
   },
   {
    "text": "Géomètre",
-   "start": 42.12,
-   "end": 42.58
+   "start": 48.1,
+   "end": 48.58
   },
   {
    "text": "Topo.",
-   "start": 42.58,
-   "end": 42.92
+   "start": 48.58,
+   "end": 48.9
   }
  ]
 }

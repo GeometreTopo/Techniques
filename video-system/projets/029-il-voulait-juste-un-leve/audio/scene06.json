@@ -3,82 +3,82 @@
   {
    "mot": "Et",
    "debut": 0.06,
-   "fin": 0.06
+   "fin": 0.11
   },
   {
    "mot": "il",
-   "debut": 0.08,
-   "fin": 0.193
+   "debut": 0.17,
+   "fin": 0.194
   },
   {
    "mot": "change",
-   "debut": 0.193,
-   "fin": 0.573
+   "debut": 0.194,
+   "fin": 0.514
   },
   {
    "mot": "selon",
-   "debut": 0.573,
-   "fin": 0.713
+   "debut": 0.514,
+   "fin": 0.894
   },
   {
    "mot": "votre",
-   "debut": 0.713,
-   "fin": 0.933
+   "debut": 0.894,
+   "fin": 1.174
   },
   {
    "mot": "cas",
-   "debut": 0.933,
-   "fin": 1.308
+   "debut": 1.174,
+   "fin": 1.494
   },
   {
    "mot": ":",
-   "debut": 1.308,
-   "fin": 1.669
+   "debut": 1.494,
+   "fin": 1.634
   },
   {
    "mot": "immatriculation",
-   "debut": 1.669,
-   "fin": 2.353
+   "debut": 1.634,
+   "fin": 2.714
   },
   {
    "mot": "directe,",
-   "debut": 2.353,
-   "fin": 2.953
+   "debut": 2.714,
+   "fin": 3.394
   },
   {
    "mot": "ou",
-   "debut": 2.953,
-   "fin": 3.113
+   "debut": 3.394,
+   "fin": 3.554
   },
   {
    "mot": "indirecte,",
-   "debut": 3.113,
-   "fin": 3.833
+   "debut": 3.554,
+   "fin": 4.274
   },
   {
    "mot": "par",
-   "debut": 3.833,
-   "fin": 4.113
+   "debut": 4.274,
+   "fin": 4.534
   },
   {
    "mot": "concession,",
-   "debut": 4.113,
-   "fin": 4.633
+   "debut": 4.534,
+   "fin": 5.094
   },
   {
    "mot": "provisoire",
-   "debut": 4.753,
-   "fin": 5.493
+   "debut": 5.234,
+   "fin": 6.114
   },
   {
    "mot": "puis",
-   "debut": 5.493,
-   "fin": 5.613
+   "debut": 6.114,
+   "fin": 6.234
   },
   {
    "mot": "définitive.",
-   "debut": 5.613,
-   "fin": 6.533
+   "debut": 6.234,
+   "fin": 7.202
   }
  ]
 }

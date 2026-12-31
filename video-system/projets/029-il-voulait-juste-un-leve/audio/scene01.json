@@ -3,92 +3,92 @@
   {
    "mot": "Un",
    "debut": 0.0,
-   "fin": 0.1
+   "fin": 0.08
   },
   {
    "mot": "client",
-   "debut": 0.1,
-   "fin": 0.34
+   "debut": 0.08,
+   "fin": 0.32
   },
   {
    "mot": "nous",
-   "debut": 0.34,
+   "debut": 0.32,
    "fin": 0.5
   },
   {
    "mot": "appelle",
    "debut": 0.5,
-   "fin": 1.001
+   "fin": 0.8
   },
   {
    "mot": ":",
-   "debut": 1.001,
-   "fin": 1.232
+   "debut": 0.8,
+   "fin": 1.04
   },
   {
    "mot": "il",
-   "debut": 1.232,
-   "fin": 1.282
+   "debut": 1.04,
+   "fin": 1.36
   },
   {
    "mot": "veut",
-   "debut": 1.342,
-   "fin": 1.46
+   "debut": 1.36,
+   "fin": 1.64
   },
   {
    "mot": "un",
-   "debut": 1.46,
-   "fin": 1.68
+   "debut": 1.64,
+   "fin": 1.88
   },
   {
    "mot": "levé",
-   "debut": 1.68,
-   "fin": 1.92
+   "debut": 1.88,
+   "fin": 2.12
   },
   {
    "mot": "de",
-   "debut": 1.92,
-   "fin": 2.1
+   "debut": 2.12,
+   "fin": 2.32
   },
   {
    "mot": "son",
-   "debut": 2.1,
-   "fin": 2.24
+   "debut": 2.32,
+   "fin": 2.46
   },
   {
    "mot": "terrain,",
-   "debut": 2.24,
-   "fin": 2.56
+   "debut": 2.46,
+   "fin": 2.84
   },
   {
    "mot": "et",
-   "debut": 2.56,
-   "fin": 2.818
+   "debut": 2.84,
+   "fin": 3.24
   },
   {
    "mot": "il",
-   "debut": 2.986,
-   "fin": 3.08
+   "debut": 3.24,
+   "fin": 3.42
   },
   {
    "mot": "est",
-   "debut": 3.096,
-   "fin": 3.22
+   "debut": 3.42,
+   "fin": 3.58
   },
   {
    "mot": "prêt",
-   "debut": 3.22,
-   "fin": 3.38
+   "debut": 3.58,
+   "fin": 3.78
   },
   {
    "mot": "à",
-   "debut": 3.38,
-   "fin": 3.512
+   "debut": 3.78,
+   "fin": 4.02
   },
   {
    "mot": "payer.",
-   "debut": 3.627,
-   "fin": 4.078
+   "debut": 4.02,
+   "fin": 4.501
   }
  ]
 }

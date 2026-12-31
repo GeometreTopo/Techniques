@@ -3,14 +3,15 @@
 Voix standard : **ElevenLabs « Rose »** (voice_id `J98ihvzfUhntVxCl0jCF`), réglages dans `marque/marque.json`.
 
 Fournisseurs possibles : ElevenLabs (par défaut), HeyGen, Speko… Peu importe l'outil : le moteur accepte
-tout MP3/WAV. Une seule voix par vidéo, la même d'une vidéo à l'autre.
+tout MP3/WAV. Une seule voix par vidéo ; d'une vidéo à l'autre, elle change (sa répartition du 31 décembre 2026 : `VOIX-LIBRE.md`).
 
 ## Licence ElevenLabs (vérifiée le 19 décembre 2026)
 - **Offre gratuite** : aucun usage commercial, et la Page d'une entreprise en est un. Même pour un usage non commercial,
   il faut citer « elevenlabs.io » dans le titre. Ce qui est généré hors abonnement payant, avant ou après, garde ces
   limites : s'abonner plus tard ne régularise pas une ancienne prise.
 - **Offre payante** (Starter et au-dessus) : licence commerciale pour tout ce qui est généré pendant l'abonnement, sans
-  limite de durée, même après résiliation.
+  limite de durée, même après résiliation. **Prix lus le 31 décembre 2026** (elevenlabs.io/pricing) : Starter, 1 $ le premier mois jusqu'au 12 janvier 2027, puis 6 $ ; 30 000 crédits par mois ;
+  carte bancaire, Apple Pay ou Google Pay. Une vidéo de 45 s coûte environ 835 crédits : les 25 vidéos de Rose jusqu'au 30 mars tiennent dans un seul mois. Lui seul peut la prendre.
 - Source : elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform.
 - Les voix des 002 à 005 ont été générées avec l'offre gratuite. Le 20 décembre 2026, le propriétaire a décidé de laisser
   la 003 et la 005 telles quelles, aux dates prévues.
