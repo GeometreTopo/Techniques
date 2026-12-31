@@ -30,3 +30,9 @@ Trois lignes par séance : fait, mesuré, à reprendre. La plus récente en bas.
 - **Outil** : `installer-image.sh` (vérifié de bout en bout, 18 min de compilation, modèles déjà là), `image.py` ; `python3 video-system/studio/test_image.py` : ok, 140 s.
 - **La chaîne sur une scène** : 5, 14, refusée, puis 17 sur 20 après reprise et une retouche ; leçons à la fin d'`ANALYSE.md`. Le texte de `essais/13a-consigne.txt` a été corrigé après coup pour le récepteur : pas encore redessiné.
 - **À reprendre** : étape 4, les dix mouvements ; puis 13 a sur deux autres scènes. `docs/IMAGES-IA.md` et `CLAUDE.md` disent encore que Muse n'a pas d'API : c'est faux depuis le 16 décembre (API officielle, payante).
+
+## 31 décembre 2026 (jeudi) : étape 4, les dix mouvements
+- **Fait** : `mouvements.json` (onze mouvements avec l'avancée, quelques valeurs chacun) ; `plan.py image.jpg orbite --centre 0.45 0.55 --force 1 -o plan.mp4`. La marge autour de la photo se calcule seule ; un trou large prend la couleur du fond alentour et le grain du reflet, sans miroir visible.
+- **Mesuré** : `python3 video-system/studio/test_plan.py`, 14 points sur 14 (40 s) : chaque mouvement fait ce que dit son nom (orbite : sujet immobile, fond 63 px ; vertige : sujet × 1,00, fond × 1,15). Quarante images regardées sur quatre photos : ni trou ni
+  bord déchiré (`essais/04-mouvements.jpg`). Environ 1 min de calcul pour 3 s de plan.
+- **À reprendre** : étape 5, les trous. Agrandi, le vertige laisse de fines rayures à côté du récepteur du layon. Décisions du propriétaire du 30 décembre reportées dans la feuille de route : Wan 2.2 et Klein refusés, jamais de flou, ses images telles quelles : lui montrer les mouvements avant tout emploi.

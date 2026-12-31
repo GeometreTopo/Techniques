@@ -27,9 +27,9 @@ Voix : `docs/VOIX-LIBRE.md` (VoxCPM2, Qwen3-TTS, Chatterbox, prises réécoutée
 - [x] 1. **Analyse de Higgsfield**, sur ses pages officielles : ses fonctions, une ligne chacune, en face ce que nous avons et ce qui manque. *Fini quand* `studio/ANALYSE.md` tient en 60 lignes et classe les manques par utilité pour nos vidéos.
 - [x] 2. **Le relief d'une image** : Depth Anything V2 Small (vérifier sa licence) sur processeur. *Fini quand* une photo 1080 × 1920 donne sa carte de profondeur en moins d'une minute.
 - [x] 3. **Premier mouvement, « avancée »** : `studio/plan.py image.jpg avancee --duree 3 -o plan.mp4`, déplacement en relief, 1080 × 1920, 30 i/s. *Fini quand* aucun trou ni bord déchiré ne se voit sur la planche.
-- [ ] 4. **Dix mouvements** dans `studio/mouvements.json` : recul, gauche, droite, montée, descente, orbite, plongée rapide, vertige, main tenue, regard qui se pose. *Fini quand* chacun passe le même contrôle que l'avancée.
+- [x] 4. **Dix mouvements** dans `studio/mouvements.json` : recul, gauche, droite, montée, descente, orbite, plongée rapide, vertige, main tenue, regard qui se pose (sans flou : « Faut pas flouter », 30 décembre). *Fini quand* chacun passe le même contrôle que l'avancée.
 - [ ] 5. **Les trous** derrière les objets : remplissage propre (LaMa ou équivalent libre), réglé pour ne rien inventer sur un visage, un appareil ou une borne.
-- [ ] 6. *(dimanche)* **Le film des mouvements** : dix mouvements, leur nom à l'écran, sur ses images de terrain ; et leur emploi dans un storyboard (`"mouvement": "orbite"` dans les `plans` de `moteur/reel.py`). *Fini quand* une vidéo du calendrier peut
+- [ ] 6. *(dimanche)* **Le film des mouvements** (à lui montrer avant tout emploi sur ses images : « soit tu utilises les rush tel quel soit tu ne les utilise pas », 30 décembre) : dix mouvements, leur nom à l'écran, sur ses images de terrain ; et leur emploi dans un storyboard (`"mouvement": "orbite"` dans les `plans` de `moteur/reel.py`). *Fini quand* une vidéo du calendrier peut
   s'en servir par un mot.
 
 ## Semaine 2 : la voix (comme ElevenLabs)
@@ -46,7 +46,9 @@ La chaîne complète et ses preuves : `ANALYSE.md`, « Notre système : six atel
   même scène, même graine, gagne au moins 3 points sur 20 par rapport à la phrase seule, sur trois scènes.
 - [ ] 13 b. **L'image clé, chez nous** : Ming-Image 0.2 (licence MIT, premier des modèles ouverts) dans notre moteur stable-diffusion.cpp ; sans quota, fond transparent possible pour les personnages « Figé ». *Fini quand* `studio/image.py` rend une image verticale jugée à 16 sur
   20 ou plus sans retouche, et que sa durée est notée. *Le 30 décembre* : outil écrit et vérifié (`installer-image.sh`, `image.py`, `test_image.py`), 26 min par image ; 17 sur 20 atteint, mais avec une retouche du récepteur.
-- [ ] 13. **Wan 2.2 en série** : une liste d'images et de mouvements, le quota du jour tenu dans un fichier, reprise le lendemain sans rien perdre.
+**En attente, décision du propriétaire du 30 décembre** : images de Wan 2.2 et de Klein « inacceptables », style « Figé réel » arrêté jusqu'à nouvel ordre. Les étapes 13, 14, 15 et 17 attendent un autre modèle : un seul plan, à lui montrer d'abord. Passer à la 13 a, à la 13 b
+(images pour les autres styles, à lui montrer aussi) et à la 16.
+- [ ] 13. **Plans générés en série** *(en attente ; prévu avec Wan 2.2, refusé)* : une liste d'images et de mouvements, le quota du jour tenu dans un fichier, reprise le lendemain sans rien perdre.
 - [ ] 14. **Le même personnage d'un plan à l'autre** : ressemblance mesurée entre l'image de départ et la dernière image ; un plan qui dérive est refusé. Avec **le juge** : une note sur 20 et une correction écrite à chaque essai, trois reprises au plus, la meilleure gardée.
 - [ ] 15. **La finition** : agrandissement et images intermédiaires, pour que 480 × 832 à 16 i/s tienne à côté de nos plans 1080 × 1920. SeedVR2 3B refusé sur notre machine le 30 décembre (20 min par image, repeint le réel : `essais/15-seedvr2.jpg`) : comparer Real-ESRGAN, déjà au dépôt, et une version en ligne ; jamais sur une photo réelle.
 - [ ] 16. **Les effets de coupe** : cinq raccords (balayage, zoom à travers, éclat de lumière, masque d'objet, arrêt net), commandés par un mot.
