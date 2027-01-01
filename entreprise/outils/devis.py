@@ -1,38 +1,41 @@
-"""Produit le PDF d'un devis.   python3 devis.py FICHE.json SORTIE.pdf"""
+"""Produit un devis ou une proforma en PDF.   python3 devis.py FICHE.json SORTIE.pdf"""
 import datetime as dt
 import json
 import sys
 from pathlib import Path
-from xml.sax.saxutils import escape
 from zoneinfo import ZoneInfo
 
-from reportlab.lib import colors
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+
+from reportlab.platypus import KeepTogether
 
 import commun
+from mise_en_page import G, T, P, ecrire, entete, espace, tableau
 
-NUIT = colors.HexColor("#0D1B4B")
-POLICES = Path("/usr/share/fonts/truetype/liberation")
+TYPES = {"devis": ("DEV", "DEVIS", "le présent devis"), "proforma": ("PRO", "PROFORMA", "la présente proforma")}
 
 
 def manques(f):
-    """Ce qui empêche d'émettre le devis."""
+    """Ce qui empêche d'émettre le document."""
     e = []
+    if f.get("type_document") not in TYPES:
+        e.append("type_document : devis ou proforma")
     if not f.get("lignes"):
         e.append("aucune ligne")
     for l in f.get("lignes", []):
+        if l.get("service_id") not in commun.SERVICES:
+            e.append(f"service inconnu : {l.get('service_id')}")
         if not l.get("designation"):
             e.append("désignation vide")
         if not commun.entier_positif(l.get("montant_fcfa")):
             e.append(f"montant à définir ({l.get('service_id')})")
-    for champ in ("montant_valide_par", "validite_jours", "conditions", "commune"):
+    for champ in ("montant_valide_par", "validite_jours", "conditions", "commune",
+                  "civilite", "destinataire", "objet"):
         if not f.get(champ):
             e.append(f"champ vide : {champ}")
+    parts = [x.get("pourcent") for x in f.get("echeancier", [])]
+    if not parts or not all(commun.entier_positif(p) for p in parts) or sum(parts) != 100:
+        e.append("échéancier : des pourcentages entiers dont la somme fait 100")
     return e
 
 
@@ -40,32 +43,55 @@ def fcfa(n):
     return f"{n:,}".replace(",", " ")
 
 
-def produire(fiche, sortie, jour):
-    pdfmetrics.registerFont(TTFont("LS", str(POLICES / "LiberationSerif-Regular.ttf")))
-    pdfmetrics.registerFont(TTFont("LSB", str(POLICES / "LiberationSerif-Bold.ttf")))
-    n = ParagraphStyle("n", fontName="LS", fontSize=13, leading=17, textColor=NUIT)
-    g = ParagraphStyle("g", parent=n, fontName="LSB")
-    t = ParagraphStyle("t", parent=g, fontSize=18, leading=23)
-    P = lambda x, s=n: Paragraph(escape(str(x)), s)
-    numero = fiche["id"].replace("DOS", "DEV")
-    flux = [P("GÉOMÈTRE TOPO", t), P("Yaoundé, Cameroun · WhatsApp / appel : +237 697 813 446"), Spacer(1, 8*mm)]
-    if fiche.get("fictif"):
-        flux += [P("EXEMPLE FICTIF, SANS VALEUR", g), Spacer(1, 4*mm)]
-    flux += [P(f"Devis n° {numero}", g),
-             P(f"Date : {jour:%d/%m/%Y} · Validité : {fiche['validite_jours']} jours"),
-             P(f"Commune : {fiche['commune']} · Référence : {fiche.get('reference_parcelle') or 'à préciser'}"),
-             Spacer(1, 6*mm)]
-    lignes = [[P("Prestation", g), P("Désignation", g), P("Montant (FCFA)", g)]]
-    for l in fiche["lignes"]:
-        lignes.append([P(commun.SERVICES[l["service_id"]]["nom"]), P(l["designation"]), P(fcfa(l["montant_fcfa"]))])
-    total = sum(l["montant_fcfa"] for l in fiche["lignes"])
-    lignes.append([P("Total", g), "", P(fcfa(total), g)])
-    tableau = Table(lignes, colWidths=[45*mm, 85*mm, 40*mm], repeatRows=1)
-    tableau.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.4, NUIT), ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                                 ("SPAN", (0, -1), (1, -1))]))
-    flux += [tableau, Spacer(1, 6*mm), P(f"Conditions : {fiche['conditions']}")]
-    SimpleDocTemplate(str(sortie), pagesize=A4, leftMargin=20*mm, rightMargin=20*mm,
-                      title=f"Devis {numero}", author="Géomètre Topo").build(flux)
+def echeances(total, echeancier):
+    """Montant de chaque tranche ; la dernière absorbe l'arrondi."""
+    parts = [total * x["pourcent"] // 100 for x in echeancier[:-1]]
+    return parts + [total - sum(parts)]
+
+
+def produire(f, sortie, jour):
+    prefixe, titre, formule = TYPES[f["type_document"]]
+    numero = f["id"].replace("DOS", prefixe)
+    total = sum(l["montant_fcfa"] for l in f["lignes"])
+    flux = entete()
+    if f.get("fictif"):
+        flux += [P("EXEMPLE FICTIF, SANS VALEUR", T)]
+    flux += [P(f"{titre} n° {numero}", T), P(f"Yaoundé, le {jour:%d/%m/%Y}"),
+             P(f"À : {f['destinataire']}"), P(f"Objet : {f['objet']}", G),
+             P(f"Commune : {f['commune']} · Référence : {f.get('reference_parcelle') or 'à préciser'}"),
+             espace(), P(f"{f['civilite']},"),
+             P("Suite à votre demande, nous vous proposons les prestations détaillées ci-dessous."), espace()]
+    lignes = [[P("Lot", G), P("Désignation", G), P("Montant (FCFA)", G)]]
+    sections = {}
+    for l in f["lignes"]:
+        sections.setdefault(l.get("section") or "PRESTATIONS", []).append(l)
+    styles, lot = [], 0
+    for nom, du_lot in sections.items():
+        styles.append(("SPAN", (0, len(lignes)), (-1, len(lignes))))
+        lignes.append([P(nom, G), "", ""])
+        for l in du_lot:
+            lot += 1
+            lignes.append([P(lot), P(l["designation"]), P(fcfa(l["montant_fcfa"]))])
+        styles.append(("SPAN", (0, len(lignes)), (1, len(lignes))))
+        lignes.append([P("Sous-total", G), "", P(fcfa(sum(l["montant_fcfa"] for l in du_lot)), G)])
+    styles.append(("SPAN", (0, len(lignes)), (1, len(lignes))))
+    lignes.append([P("MONTANT DE LA PRESTATION", G), "", P(fcfa(total), G)])
+    de = "de " if total % 10**6 == 0 else ""
+    flux += [tableau(lignes, [20 * mm, 110 * mm, 40 * mm], *styles), espace(),
+             P(f"Arrêté {formule}" if prefixe == "DEV" else f"Arrêtée {formule}", G),
+             P(f"à la somme de {commun.en_lettres(total)} ({fcfa(total)}) {de}francs CFA."), espace()]
+    paiement = [[P("Modalités de paiement", G), P("%", G), P("Montant (FCFA)", G)]]
+    for x, m in zip(f["echeancier"], echeances(total, f["echeancier"])):
+        paiement.append([P(x["libelle"]), P(x["pourcent"]), P(fcfa(m))])
+    flux += [KeepTogether(tableau(paiement, [110 * mm, 20 * mm, 40 * mm])), espace()]
+    if f.get("pieces_a_fournir"):
+        flux += [tableau([[P("Pièces à fournir", G)]] + [[P(x)] for x in f["pieces_a_fournir"]], [170 * mm]),
+                 espace(2), P("Ces pièces dépendent de l'étape où se trouve le dossier."), espace()]
+    flux += [P(f"Validité : {f['validite_jours']} jours. Conditions : {f['conditions']}"), espace(),
+             P("Veuillez agréer l'expression de notre haute considération."), espace(6),
+             tableau([[P("Bon pour accord (date et signature)"), P("Le Géomètre-Topographe")],
+                      [espace(18), ""]], [85 * mm, 85 * mm])]
+    ecrire(sortie, f"{titre} {numero}", flux)
     return total
 
 
@@ -75,10 +101,10 @@ def main():
     source, sortie = Path(sys.argv[1]), Path(sys.argv[2])
     fiche = json.loads(source.read_text(encoding="utf-8"))
     e = commun.controler(fiche, source) + manques(fiche)
-    if commun.DEPOT in sortie.resolve().parents and not fiche.get("fictif"):
+    if commun.dans_le_depot(sortie) and not fiche.get("fictif"):
         e.append("sortie dans le dépôt public")
     if e:
-        sys.exit("Devis refusé :\n- " + "\n- ".join(e))
+        sys.exit("Document refusé :\n- " + "\n- ".join(e))
     jour = dt.datetime.now(ZoneInfo("Africa/Douala")).date()
     print(f"{sortie} : total {fcfa(produire(fiche, sortie, jour))} FCFA")
 

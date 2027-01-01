@@ -1,0 +1,18 @@
+{
+  "avertissement": "Synthèse du guide interne de décembre 2026. Textes, pièces, frais et délais à vérifier auprès des services compétents avant tout dépôt. Ce n'est pas un avis juridique.",
+  "morcellement": {
+    "cas": "Vente d'une partie d'un terrain déjà titré.",
+    "etapes": ["Vérifier le titre mère et obtenir le certificat de propriété (moins de trois mois)", "Cadastre : identification de la portion, levé et bornage", "Visa technique du plan par le chef du service départemental du cadastre", "Urbanisme : documents d'urbanisme et d'accessibilité", "Notaire : acte authentique", "Conservation foncière : morcellement ou mutation"],
+    "pieces": ["Le titre foncier mère", "Le plan de lotissement, s'il existe", "Les signatures des copropriétaires concernés", "Les copies certifiées des CNI des propriétaires concernés", "Une copie de la CNI du requérant"]
+  },
+  "immatriculation_directe": {
+    "cas": "Domaine national occupé ou exploité, sous les conditions légales.",
+    "etapes": ["Dépôt de la demande à la sous-préfecture, contre récépissé", "Transmission à la délégation départementale", "Descente de la commission consultative et bornage", "Publication au bulletin des avis fonciers et domaniaux, visas", "Conservation foncière : établissement du titre en l'absence d'obstacle"],
+    "pieces": ["La demande en quatre exemplaires, dont l'original timbré, pour une seule parcelle"]
+  },
+  "concession_provisoire": {
+    "cas": "Domaine national libre de toute occupation, avec un projet de mise en valeur.",
+    "etapes": ["Dépôt au service départemental des domaines", "Commission consultative sur le terrain", "Cahier des charges signé avec le préfet", "Décision provisoire", "Mise en valeur", "Constat puis concession définitive"],
+    "pieces": ["La demande, original timbré (nombre d'exemplaires à confirmer au service)", "Une pièce d'identité", "Quatre croquis du terrain", "Le programme de mise en valeur et le devis estimatif signé par un expert"]
+  }
+}

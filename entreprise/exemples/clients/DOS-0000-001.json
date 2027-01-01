@@ -6,8 +6,42 @@
   "commune": "Commune d'exemple",
   "reference_parcelle": "EXEMPLE",
   "lignes": [
-    {"service_id": "SRV-05", "designation": "Bornage (montant fictif)", "montant_fcfa": 1000},
-    {"service_id": "SRV-07", "designation": "Visite technique (montant fictif)", "montant_fcfa": 500}
+    {
+      "section": "BORNAGE",
+      "service_id": "SRV-05",
+      "designation": "Bornage de la parcelle",
+      "montant_fcfa": 1000
+    },
+    {
+      "section": "PIÈCES TECHNIQUES",
+      "service_id": "SRV-03",
+      "designation": "Impression des plans et procès-verbaux de bornage",
+      "montant_fcfa": 2000
+    },
+    {
+      "section": "PIÈCES TECHNIQUES",
+      "service_id": "SRV-03",
+      "designation": "Signature des plans par l'expert",
+      "montant_fcfa": 3000
+    },
+    {
+      "section": "PROCÉDURES ADMINISTRATIVES (MINDCAF / CADASTRE)",
+      "service_id": "SRV-03",
+      "designation": "État de cession et certificat de propriété mis à jour",
+      "montant_fcfa": 4000
+    },
+    {
+      "section": "PROCÉDURES ADMINISTRATIVES (MINDCAF / CADASTRE)",
+      "service_id": "SRV-03",
+      "designation": "Enregistrement, timbres, contrôle, mise à jour, chef de service du cadastre",
+      "montant_fcfa": 5000
+    },
+    {
+      "section": "PROCÉDURES ADMINISTRATIVES (MINDCAF / CADASTRE)",
+      "service_id": "SRV-03",
+      "designation": "Suivi et déplacements (relances et démarches diverses)",
+      "montant_fcfa": 6000
+    }
   ],
   "montant_valide_par": "EXEMPLE",
   "validite_jours": 30,
@@ -15,5 +49,30 @@
   "date_envoi_devis": "2027-01-02",
   "relances_faites": [],
   "pieces_recues": [],
-  "notes": ""
+  "notes": "",
+  "type_document": "proforma",
+  "civilite": "Madame, Monsieur",
+  "destinataire": "Client d'exemple",
+  "objet": "Établissement du dossier technique de morcellement d'une parcelle",
+  "echeancier": [
+    {
+      "libelle": "Au lancement",
+      "pourcent": 50
+    },
+    {
+      "libelle": "Au milieu de la procédure, avec justificatif",
+      "pourcent": 25
+    },
+    {
+      "libelle": "À la réception",
+      "pourcent": 25
+    }
+  ],
+  "pieces_a_fournir": [
+    "Le titre foncier mère",
+    "Le plan de lotissement, s'il existe",
+    "Les signatures des copropriétaires concernés",
+    "Les copies certifiées des CNI des propriétaires concernés",
+    "Une copie de la CNI du requérant"
+  ]
 }

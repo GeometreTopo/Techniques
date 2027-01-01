@@ -1,0 +1,39 @@
+{
+  "id": "RAP-AAAA-NNN",
+  "objet": "",
+  "projet": "",
+  "lieu": "",
+  "date_intervention": "",
+  "intervenants": [
+    {
+      "nom": "",
+      "role": ""
+    }
+  ],
+  "sections": [
+    {
+      "titre": "Contexte de la mission",
+      "texte": ""
+    },
+    {
+      "titre": "Travaux réalisés",
+      "texte": "",
+      "points": []
+    },
+    {
+      "titre": "Observations",
+      "texte": ""
+    },
+    {
+      "titre": "Analyse technique et recommandations",
+      "texte": ""
+    }
+  ],
+  "conclusion": "",
+  "photos": [
+    {
+      "fichier": "",
+      "legende": ""
+    }
+  ]
+}

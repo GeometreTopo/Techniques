@@ -1,0 +1,33 @@
+{
+  "fictif": true,
+  "id": "RAP-0000-001",
+  "objet": "Implantation de cotes (exemple)",
+  "projet": "Projet d'exemple",
+  "lieu": "Lieu d'exemple",
+  "date_intervention": "02/01/2027",
+  "intervenants": [
+    {
+      "nom": "Géomètre-Topographe",
+      "role": "Implantation, contrôles et rédaction"
+    },
+    {
+      "nom": "Chef de chantier",
+      "role": "Coordination et validation"
+    }
+  ],
+  "sections": [
+    {
+      "titre": "Contexte de la mission",
+      "texte": "Implantation des cotes de pose d'un réseau d'eaux pluviales."
+    },
+    {
+      "titre": "Travaux réalisés",
+      "points": [
+        "Implantation à la station totale",
+        "Piquets balisés à intervalle régulier",
+        "Contrôle de la pente avec l'équipe de chantier"
+      ]
+    }
+  ],
+  "conclusion": "Les repères implantés servent de référence aux travaux. Contenu fictif, pour démonstration."
+}

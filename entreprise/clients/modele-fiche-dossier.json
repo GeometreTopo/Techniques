@@ -6,7 +6,12 @@
   "commune": "",
   "reference_parcelle": "",
   "lignes": [
-    {"service_id": "SRV-01", "designation": "", "montant_fcfa": null}
+    {
+      "section": "",
+      "service_id": "SRV-01",
+      "designation": "",
+      "montant_fcfa": null
+    }
   ],
   "montant_valide_par": null,
   "validite_jours": null,
@@ -14,5 +19,24 @@
   "date_envoi_devis": null,
   "relances_faites": [],
   "pieces_recues": [],
-  "notes": ""
+  "notes": "",
+  "type_document": "devis",
+  "civilite": "",
+  "destinataire": "",
+  "objet": "",
+  "echeancier": [
+    {
+      "libelle": "Au lancement",
+      "pourcent": 50
+    },
+    {
+      "libelle": "Au milieu de la procédure, avec justificatif",
+      "pourcent": 25
+    },
+    {
+      "libelle": "À la réception",
+      "pourcent": 25
+    }
+  ],
+  "pieces_a_fournir": []
 }

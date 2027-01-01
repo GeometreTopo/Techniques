@@ -1,0 +1,78 @@
+{
+  "id": "DOS-AAAA-NNN",
+  "id_demande": null,
+  "statut": "devis_a_envoyer",
+  "source": "",
+  "commune": "",
+  "reference_parcelle": "",
+  "lignes": [
+    {
+      "section": "BORNAGE",
+      "service_id": "SRV-05",
+      "designation": "Bornage de la parcelle",
+      "montant_fcfa": null
+    },
+    {
+      "section": "PIÈCES TECHNIQUES",
+      "service_id": "SRV-03",
+      "designation": "Impression des plans et procès-verbaux de bornage",
+      "montant_fcfa": null
+    },
+    {
+      "section": "PIÈCES TECHNIQUES",
+      "service_id": "SRV-03",
+      "designation": "Signature des plans par l'expert",
+      "montant_fcfa": null
+    },
+    {
+      "section": "PROCÉDURES ADMINISTRATIVES (MINDCAF / CADASTRE)",
+      "service_id": "SRV-03",
+      "designation": "État de cession et certificat de propriété mis à jour",
+      "montant_fcfa": null
+    },
+    {
+      "section": "PROCÉDURES ADMINISTRATIVES (MINDCAF / CADASTRE)",
+      "service_id": "SRV-03",
+      "designation": "Enregistrement, timbres, contrôle, mise à jour, chef de service du cadastre",
+      "montant_fcfa": null
+    },
+    {
+      "section": "PROCÉDURES ADMINISTRATIVES (MINDCAF / CADASTRE)",
+      "service_id": "SRV-03",
+      "designation": "Suivi et déplacements (relances et démarches diverses)",
+      "montant_fcfa": null
+    }
+  ],
+  "montant_valide_par": null,
+  "validite_jours": null,
+  "conditions": "",
+  "date_envoi_devis": null,
+  "relances_faites": [],
+  "pieces_recues": [],
+  "notes": "",
+  "type_document": "proforma",
+  "civilite": "",
+  "destinataire": "",
+  "objet": "Établissement du dossier technique de morcellement d'une parcelle",
+  "echeancier": [
+    {
+      "libelle": "Au lancement",
+      "pourcent": 50
+    },
+    {
+      "libelle": "Au milieu de la procédure, avec justificatif",
+      "pourcent": 25
+    },
+    {
+      "libelle": "À la réception",
+      "pourcent": 25
+    }
+  ],
+  "pieces_a_fournir": [
+    "Le titre foncier mère",
+    "Le plan de lotissement, s'il existe",
+    "Les signatures des copropriétaires concernés",
+    "Les copies certifiées des CNI des propriétaires concernés",
+    "Une copie de la CNI du requérant"
+  ]
+}

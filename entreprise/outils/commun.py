@@ -62,3 +62,58 @@ def charger(dossier):
         if not e:
             bonnes.append((p, f))
     return bonnes, erreurs
+
+
+PARCOURS = json.loads((RACINE / "parcours/procedures.json").read_text(encoding="utf-8"))
+NUIT_HEX = "#0D1B4B"
+
+
+def dans_le_depot(chemin):
+    return DEPOT in Path(chemin).resolve().parents
+
+
+UNITES = ("zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize "
+          "quatorze quinze seize dix-sept dix-huit dix-neuf").split()
+DIZAINES = {2: "vingt", 3: "trente", 4: "quarante", 5: "cinquante", 6: "soixante", 8: "quatre-vingt"}
+
+
+def _sous_cent(n):
+    if n < 20:
+        return UNITES[n]
+    d, u = divmod(n, 10)
+    if d in (7, 9):
+        d, u = d - 1, u + 10
+    base = DIZAINES[d]
+    if u == 0:
+        return base
+    if u in (1, 11) and d != 8:
+        return f"{base} et {UNITES[u]}"
+    return f"{base}-{UNITES[u]}"
+
+
+def _sous_mille(n, final):
+    c, r = divmod(n, 100)
+    mots = []
+    if c:
+        mots.append("cent" if c == 1 else f"{UNITES[c]} cent" + ("s" if not r and final else ""))
+    if r:
+        mots.append(_sous_cent(r) + ("s" if r == 80 and final else ""))
+    return " ".join(mots)
+
+
+def en_lettres(n):
+    """Entier positif (< un milliard) écrit en français."""
+    if n == 0:
+        return "zéro"
+    if not 0 < n < 10**9:
+        raise ValueError("montant hors limites")
+    millions, r = divmod(n, 10**6)
+    milliers, unites = divmod(r, 1000)
+    mots = []
+    if millions:
+        mots.append(_sous_mille(millions, True) + (" million" if millions == 1 else " millions"))
+    if milliers:
+        mots.append("mille" if milliers == 1 else _sous_mille(milliers, False) + " mille")
+    if unites:
+        mots.append(_sous_mille(unites, True))
+    return " ".join(mots)

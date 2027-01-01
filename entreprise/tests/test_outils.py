@@ -38,7 +38,7 @@ class Outils(unittest.TestCase):
     def test_pdf(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "d.pdf"
-            self.assertEqual(devis.produire(self.f, p, dt.date(2027, 1, 2)), 1500)
+            self.assertEqual(devis.produire(self.f, p, dt.date(2027, 1, 2)), 21000)
             self.assertTrue(p.read_bytes().startswith(b"%PDF"))
 
 
