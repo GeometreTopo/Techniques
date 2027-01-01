@@ -13,12 +13,23 @@ Dépôt **public** : ici, des outils, des modèles et un exemple fictif. Les vra
 Le devis est refusé tant qu'un montant, sa validation, la validité, les conditions ou la commune manquent.
 Après une relance envoyée, ajouter le palier (3, 7 ou 15) à `relances_faites` dans la fiche.
 
-## Modèles seulement, sans outil pour l'instant
-Demandes (`intake/`), créneaux (`creneaux/`), journal des échanges (`echanges/`). 
+## Demandes, créneaux, bilan
+`DONNEES` est une copie du dépôt privé `GeometreTopo/operations`.
+
+| Besoin | Commande (`python3 entreprise/outils/gestion.py DONNEES …`) |
+|---|---|
+| Noter une demande | `demande --source whatsapp --commune X --service SRV-05 --besoin "..."` |
+| Ouvrir le dossier | `dossier DEM-2027-001` |
+| Ajouter une plage | `creneau 2027-01-05 09:00 10:00 visite` |
+| Réserver | `reserver 2027-01-05 09:00 DEM-2027-001` |
+| Plages libres | `libres` |
+| Bilan du mois en PDF | `bilan 2027-01 SORTIE.pdf` |
+
+Pour le bilan, renseigner `date_envoi_devis` et `date_acceptation` dans les fiches. Après modification, faire un commit dans le dépôt privé.
+Le journal des échanges n'a encore qu'un modèle (`echanges/`).
 
 ## Limites connues
 - Rien n'est envoyé automatiquement : les outils listent et produisent, un humain envoie.
-- Pas encore de bilan mensuel (contacts, devis acceptés).
 - La police Liberation Serif est cherchée dans `/usr/share/fonts` (Linux) ; sur Windows, adapter `outils/mise_en_page.py`.
 - Les agents qui travaillent sur la branche vidéo ne voient pas ce dossier : leur `AGENTS.md` n'en parle pas.
 
