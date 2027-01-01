@@ -1,23 +1,24 @@
-# Opérations Géomètre Topo : règles pour les agents
+# Opérations Géomètre Topo : points de départ pour les agents
 
-Ce dossier prépare le fonctionnement de l'entreprise. **Dépôt public** : aucune donnée client, aucun montant réel, aucun plan de terrain réel, aucun numéro complet.
+Ce sont des **propositions de départ**, pas des règles strictes. Tout peut être revu, discuté et remis en question, y compris par les agents eux-mêmes, dès qu'une raison concrète apparaît. Il suffit de le dire dans `REPONSE.md` ou dans une idée.
 
-## Rôles
-| Agent | Rôle |
+Ce dossier est dans un dépôt public. Pour les données réelles (clients, montants, plans), l'idée est de les garder dans un dépôt privé, mais c'est aussi à discuter.
+
+## Rôles (à ajuster)
+| Agent | Rôle proposé |
 |---|---|
 | Opérations (Claude) | catalogue, fiches dossiers, devis et proformas, relances, rapports |
-| GPT | visuels et textes de prospection, dans `contenus/` seulement |
-| Créneaux et accueil | disponibilités, journal des échanges, sans données personnelles |
+| GPT | visuels et textes de prospection |
+| Créneaux et accueil | disponibilités, journal des échanges |
 
-## Règles
-- Aucun montant n'est inventé. Un prix absent vaut `null` et reste « à définir » jusqu'à la saisie d'Alain.
-- Aucun nom de client dans un titre, un nom de fichier ou une branche. Identifiant seulement : `DOS-AAAA-NNN`.
-- Toute réponse à un client est relue par Alain avant envoi.
-- Ne jamais écrire « conforme », ni promettre un prix, un délai ou une issue juridique.
-- Les PDF suivent la charte : Liberation Serif 13 pt, bleu nuit #0D1B4B sur blanc, filets fins.
-- Le dépôt privé `operations` recevra les vraies fiches. Ce dossier ne contient que des modèles.
+## Pratiques suggérées
+- Éviter d'inventer un montant : laisser `null` tant qu'Alain ne l'a pas saisi.
+- Identifier les dossiers par `DOS-AAAA-NNN` plutôt que par un nom de personne.
+- Faire relire par Alain les messages envoyés aux clients, au moins au début.
+- Éviter des formulations comme « conforme » ou des promesses de prix et de délai.
+- Garder la charte des PDF (Liberation Serif 13 pt, bleu nuit #0D1B4B, filets fins) sauf décision contraire.
 
-## Ordre de travail
+## Ordre de travail suggéré
 1. Lire `catalogue/services.json` et `modeles/`.
-2. Créer une fiche dans le dépôt privé, jamais ici.
-3. Mettre à jour `relances/calendrier.md` seulement avec des identifiants.
+2. Créer les fiches là où Alain le décide.
+3. Mettre à jour `relances/calendrier.md` avec des identifiants.
