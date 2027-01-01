@@ -10,9 +10,15 @@ from reportlab.lib.units import mm
 from reportlab.platypus import KeepTogether
 
 import commun
-from mise_en_page import G, T, P, ecrire, entete, espace, tableau
+from mise_en_page import G, NOIR, T, ecrire, entete, espace, tableau
+from mise_en_page import P as paragraphe
 
 TYPES = {"devis": ("DEV", "DEVIS", "le présent devis"), "proforma": ("PRO", "PROFORMA", "la présente proforma")}
+
+
+def P(texte, style=NOIR):
+    """Charte des devis et proformas : titres et filets bleu nuit, texte courant noir."""
+    return paragraphe(texte, style)
 
 
 def manques(f):
@@ -53,7 +59,7 @@ def produire(f, sortie, jour):
     prefixe, titre, formule = TYPES[f["type_document"]]
     numero = f["id"].replace("DOS", prefixe)
     total = sum(l["montant_fcfa"] for l in f["lignes"])
-    flux = entete()
+    flux = entete(f.get("signataire"), NOIR)
     if f.get("fictif"):
         flux += [P("EXEMPLE FICTIF, SANS VALEUR", T)]
     flux += [P(f"{titre} n° {numero}", T), P(f"Yaoundé, le {jour:%d/%m/%Y}"),

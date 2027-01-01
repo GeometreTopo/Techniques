@@ -23,7 +23,7 @@ def manques(r, source):
 
 
 def produire(r, source, sortie):
-    flux = entete()
+    flux = entete(r.get("signataire"))
     if r.get("fictif"):
         flux += [P("EXEMPLE FICTIF, SANS VALEUR", T)]
     flux += [P("RAPPORT TECHNIQUE D'INTERVENTION", T), P(r["objet"], G),

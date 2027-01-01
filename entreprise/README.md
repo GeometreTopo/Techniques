@@ -26,3 +26,6 @@ Demandes (`intake/`), créneaux (`creneaux/`), journal des échanges (`echanges/
 - Proforma de morcellement : copier `modeles/proforma-morcellement.json`, saisir les montants et le client.
 - Rapport : copier `modeles/rapport-intervention.json`, ajouter les photos à côté du fichier.
 - Pièces et étapes par procédure : `parcours/procedures.json` (à vérifier avant dépôt).
+
+Le nom du signataire se met dans le champ `signataire` de la fiche, jamais dans le code : le dépôt est public.
+Charte : devis et proformas en bleu nuit (titres, filets) et noir (texte) ; autres documents en bleu nuit.

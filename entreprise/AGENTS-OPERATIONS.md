@@ -12,9 +12,9 @@ Ce dossier est dans un dépôt public. Pour les données réelles (clients, mont
 | Créneaux et accueil | disponibilités, journal des échanges |
 
 ## Pratiques suggérées
-- Éviter d'inventer un montant : laisser `null` tant qu'Alain ne l'a pas saisi.
+- Éviter d'inventer un montant : laisser `null` tant que le propriétaire ne l'a pas saisi.
 - Identifier les dossiers par `DOS-AAAA-NNN` plutôt que par un nom de personne.
-- Faire relire par Alain les messages envoyés aux clients, au moins au début.
+- Faire relire par le propriétaire les messages envoyés aux clients, au moins au début.
 - Éviter des formulations comme « conforme » ou des promesses de prix et de délai.
 - Garder la charte des PDF (Liberation Serif 13 pt, bleu nuit #0D1B4B, filets fins) sauf décision contraire.
 

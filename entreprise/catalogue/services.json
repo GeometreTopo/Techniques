@@ -1,5 +1,5 @@
 {
-  "note": "Prix saisis par Alain uniquement. null = à définir. Montants en FCFA.",
+  "note": "Prix saisis par le propriétaire uniquement. null = à définir. Montants en FCFA.",
   "services": [
     {"id": "SRV-01", "nom": "Levé cadastral", "prix_fcfa": null, "delai_jours": null},
     {"id": "SRV-02", "nom": "Levé topographique", "prix_fcfa": null, "delai_jours": null},

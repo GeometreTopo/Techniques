@@ -24,6 +24,7 @@ pdfmetrics.registerFontFamily("LS", normal="LS", bold="LSB", italic="LS", boldIt
 
 N = ParagraphStyle("n", fontName="LS", fontSize=13, leading=16.5, textColor=NUIT)
 G = ParagraphStyle("g", parent=N, fontName="LSB")
+NOIR = ParagraphStyle("noir", parent=N, textColor=colors.black)
 T = ParagraphStyle("t", parent=G, fontSize=15, leading=19, alignment=1, spaceBefore=6, spaceAfter=6)
 
 
@@ -41,10 +42,11 @@ def image(chemin, largeur, hauteur_max):
     return Image(str(chemin), width=w * e, height=h * e, hAlign="LEFT")
 
 
-def entete():
+def entete(signataire=None, style=N):
     flux = [image(LOGO, 50 * mm, 22 * mm)] if LOGO.exists() else [P("GÉOMÈTRE TOPO", T)]
-    flux += [espace(2), P("Alain Stéphane Olou'ou · Géomètre-Topographe"),
-             P("Yaoundé, Cameroun · WhatsApp : +237 697 813 446"), espace(3)]
+    # le nom du signataire vient de la fiche (hors dépôt), jamais du code public
+    qui = f"{signataire} · Géomètre-Topographe" if signataire else "Géomètre-Topographe"
+    flux += [espace(2), P(qui, style), P("Yaoundé, Cameroun · WhatsApp : +237 697 813 446", style), espace(3)]
     return flux
 
 

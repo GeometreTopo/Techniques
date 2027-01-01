@@ -74,5 +74,6 @@
     "Les signatures des copropriétaires concernés",
     "Les copies certifiées des CNI des propriétaires concernés",
     "Une copie de la CNI du requérant"
-  ]
+  ],
+  "signataire": ""
 }

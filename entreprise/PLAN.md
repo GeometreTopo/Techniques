@@ -1,6 +1,6 @@
 # Géomètre Topo : ébauche de plan, entreprise automatisée
 
-Date : 2 janvier 2027. Statut : ébauche à valider par Alain.
+Date : 2 janvier 2027. Statut : ébauche à valider par le propriétaire.
 Ce dépôt est **public** : ce fichier ne contient aucune donnée client, aucun montant et aucun plan de terrain réel.
 
 ## 1. État des lieux du compte GitHub
@@ -19,7 +19,7 @@ Ce dépôt est **public** : ce fichier ne contient aucune donnée client, aucun 
 
 | Module | Contenu | Responsable |
 |---|---|---|
-| `catalogue/` | services, prix de référence (saisis par Alain seulement), délais | Opérations |
+| `catalogue/` | services, prix de référence (saisis par le propriétaire seulement), délais | Opérations |
 | `prospects/` | une fiche par prospect : source, besoin, statut | Opérations |
 | `clients/` | une fiche par dossier : parcelle, étapes, pièces reçues | Opérations |
 | `devis/` | devis et proformas : modèle, numéro, montants saisis | Opérations |
@@ -31,7 +31,7 @@ Ce dépôt est **public** : ce fichier ne contient aucune donnée client, aucun 
 
 Pratiques proposées, révisables :
 - Un fichier par dossier, au format Markdown ou JSON, avec un identifiant (`DOS-2027-001`), jamais un nom de personne dans le titre.
-- Chaque montant vient d'Alain ou d'un document signé. Un montant absent reste « à définir ».
+- Chaque montant vient du propriétaire ou d'un document signé. Un montant absent reste « à définir ».
 - Les PDF (devis, proformas, rapports) suivent la charte : Liberation Serif 13 pt, bleu nuit #0D1B4B, filets fins.
 
 ## 4. Feuille de route
@@ -44,11 +44,11 @@ Pratiques proposées, révisables :
 
 ## 5. Hors automatisation
 
-- Aucune réponse envoyée à un client sans relecture d'Alain.
+- Aucune réponse envoyée à un client sans relecture du propriétaire.
 - Aucun engagement de prix, de délai ou de conformité sans validation.
 - Aucun nom de client ni cas inventé.
 
-## 6. Décisions attendues d'Alain
+## 6. Décisions attendues du propriétaire
 
 1. Créer le dépôt privé `GeometreTopo/operations`, ou en autoriser la création.
 2. Confirmer les trois agents et leurs rôles.
