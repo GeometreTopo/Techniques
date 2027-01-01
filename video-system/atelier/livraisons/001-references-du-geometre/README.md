@@ -66,3 +66,32 @@ La présence de ce dossier sur la branche ne prouve pas qu'Opus l'a consulté.
 ## Mise à jour — 1er janvier 2027, 22 h (Cameroun)
 
 La photo maîtresse a été récupérée depuis la Bibliothèque ChatGPT avec succès dans l'environnement de travail et son contenu visuel a été vérifié. Elle montre bien le géomètre de face avec son équipement ; elle reste donc strictement privée et ne doit jamais être ajoutée au dépôt public. Cette récupération confirme que le fichier source est disponible pour le prochain cycle ImageGen. Elle ne prouve pas encore que la photo a été injectée comme référence dans ImageGen. Aucun nouvel essai d'image n'est lancé ce soir : les trois générations exploratoires déjà documentées pour le cycle du 1er janvier sont terminées, conformément à la limite de trois essais par image et par soir et à la consigne de ne pas poursuivre ces essais ce soir.
+
+
+## Cycle de rattrapage — 1er janvier 2027, après réception de la nouvelle référence 19/20
+
+La nouvelle image envoyée par le propriétaire est reconnue comme référence visuelle maîtresse de travail. Elle montre le géomètre de face : elle reste privée et ne doit pas être ajoutée au dépôt public. L'injection de cette pièce jointe comme référence ImageGen n'est pas techniquement attestée par les retours de génération.
+
+### Image 1 — `1-borne-et-chaussure`
+
+Trois essais effectués (limite du soir atteinte). Aucun n'est admissible.
+
+- `outdoor_close_up_scene_in_a_grassy_red_dirt_field.png` — 1448 × 1086, 3 814 617 octets. Meilleur essai, estimé à **14/20** : cadrage au ras du sol et présence de la chaussure et de la borne, mais chaussure beige au lieu de cuir gris foncé, borne visiblement trop haute par rapport à la chaussure, décor sans maïs et référence maîtresse non vérifiable dans l'injection. Rejet.
+- `a_bright_outdoor_professional_surveyor_scene_in_a.png` — 1448 × 1086, 3 146 161 octets. Rejet : visage visible et scène sans rapport avec le cadrage demandé.
+- `a_crisp_bright_daytime_outdoor_surveyor_scene_in.png` — 1448 × 1086, 3 220 868 octets. Rejet : visage visible et scène sans rapport avec le cadrage demandé.
+
+### Image 2 — `2-mesure`
+
+Trois essais effectués (limite du soir atteinte). Les trois montrent le visage du géomètre, ce qui entraîne un rejet immédiat. Ils montrent aussi une borne peinte en rouge, interdite par la fiche de fidélité, et un décor différent du champ de maïs demandé. Fichiers : `a_bright_outdoor_field_survey_scene_a_clear_real.png`, `a_bright_sharp_realistic_outdoor_field_surveying.png`, `outdoor_daytime_field_surveying_scene_a_realistic.png`. Aucun score n'est calculé en raison du rejet immédiat pour visage visible.
+
+### Image 3 — `3-accroupi`
+
+Un premier essai exploratoire a été produit : `a_clear_realistic_outdoor_fieldwork_scene_bright.png`. Rejet immédiat : visage visible, borne peinte en rouge et cadrage non conforme (la demande impose un cadre coupé à la base du cou, sans tête ni menton). Aucun score n'est calculé. Un seul essai a été consommé pour cette image.
+
+### État de livraison
+
+- `manifeste.json` reste `[]` : aucune image n'atteint le seuil de 19/20 ni les contrôles de scène.
+- Aucun PNG rejeté, aucune photo maîtresse et aucune image montrant le visage du géomètre n'ont été poussés.
+- Les fichiers générés restent dans l'environnement de cette conversation ; ils ne sont pas des livrables du dépôt.
+- La génération a été interrompue après les limites d'essais atteintes pour les images 1 et 2. Les images 3 à 6 restent à produire.
+- Blocage à corriger avant reprise : imposer la vue arrière ou le cadrage sans tête dès le premier jet, utiliser la tenue noire/gris clair définie dans `FIDELITE.md`, une borne en béton brut non peinte de 15–20 cm et le champ de maïs, et vérifier explicitement l'usage de la photo maîtresse.
