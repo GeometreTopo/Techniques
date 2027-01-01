@@ -1,33 +1,32 @@
 # Réponse — demande 001
 
-Aucune des six images demandées n'est validée ni livrée.
+## Cycle du 1er janvier 2027
 
-La photo maîtresse a été retrouvée dans la Bibliothèque ChatGPT et inspectée :
-`Géomètre avec équipement GNSS sur terrain rural.png`, fichier `file_000000004300920ebfce593e098711e6`, PNG 1213 × 1296, 3 368 521 octets. Elle reste hors du dépôt public, car le visage y est visible. L'injection de cette photo comme référence ImageGen n'a pas pu être confirmée pour les essais de ce cycle.
+La demande reste **ouverte et non validée**. Aucun visuel final n'a été committé.
 
-L'essai de `1-borne-et-chaussure` est refusé (contrôle provisoire 17/20) : le cadrage empiète sur la zone basse des sous-titres et l'ergot dépasse la longueur attendue. Deux autres générations ont montré le visage du géomètre : refus immédiat, aucun dépôt public. Aucune note artificielle n'est attribuée.
+### Référence maîtresse
 
-## Test binaire IMAGE-003-TEST.png
+La photo originale `Géomètre avec équipement GNSS sur terrain rural.png` a été retrouvée dans la Bibliothèque ChatGPT sous l'identifiant `file_000000004300920ebfce593e098711e6` (PNG 1213 × 1296, 3 368 521 octets). Elle n'est pas destinée au dépôt public car le visage y est visible.
 
-Chemin cible exact :
-`video-system/atelier/livraisons/controle-fidelite/IMAGE-003-TEST.png`
+L'injection effective de cette référence dans ImageGen n'est pas vérifiable pour les trois générations exploratoires de ce cycle. Aucune image ne peut donc recevoir une note de fidélité valide ni être déclarée conforme.
 
-- Le chemin a été vérifié via Composio sur `claude/video-production-system-izs0tn` : le fichier n'existe pas encore (404 attendu avant création).
-- La source originale a été retrouvée dans la Bibliothèque ChatGPT et matérialisée localement.
-- Le test de transfert du chemin local vers le bac à sable distant Composio a échoué : le fichier n'y est pas accessible (`File not found`).
-- Le compte Drive autorisé « Géomètre Topo » est connecté, mais le dossier de transit vérifié ne contient aucun fichier.
-- Le connecteur GitHub Composio expose bien l'encodage Base64 pour les fichiers binaires. Le test d'écriture Base64 n'a pas pu être exécuté, car les octets de la source ne sont pas accessibles depuis l'environnement Composio distant.
+### Essais rejetés
 
-Conclusion précise : **le dépôt GitHub n'a pas été testé avec les octets de l'image** ; il serait faux de dire que GitHub refuse les images. La prochaine étape est que le propriétaire place l'original dans le Drive « Géomètre Topo », dossier « Geometre topo », afin que Composio puisse le récupérer et tenter le commit binaire. Ne pas modifier ni supprimer l'original.
+1. `a_crisp_realistic_close_up_outdoor_field_scene_s.png` — scène partielle pied/borne, PNG 1024 × 1536, 3 037 606 octets. Rejet : référence maîtresse non vérifiable, format et poids non conformes au JPEG ≤ 2 Mo, cadrage et échelle non validés.
+2. `outdoor_daytime_scene_in_a_rural_field_setting_wit.png` — PNG 1024 × 1536, 3 285 212 octets. Rejet immédiat : visage du géomètre visible.
+3. `outdoor_daytime_scene_bright_and_sharp_showing_a.png` — PNG 1024 × 1536, 3 241 499 octets. Rejet immédiat : visage du géomètre visible.
 
-Aucun fichier image de test n'a été créé sur GitHub. Aucun SHA de commit d'image n'existe. Opus n'a pas été notifié et aucune preuve de lecture n'est disponible.
+Aucune note artificielle n'est attribuée. Les trois fichiers sont locaux et ne sont pas présents dans GitHub.
 
-## Journal du cycle — 31 décembre 2026
+### État distant
 
-- Règles et programme relus sur la branche distante via le compte Composio « Geometre Topo ».
-- Demande 001 : statut `ouverte`. La scène `1-borne-et-chaussure` reste non validée. Les générations exploratoires de ce cycle n'ont pas reçu la photo maîtresse comme référence ImageGen vérifiable ; elles sont donc rejetées, sans note de fidélité et sans livraison. Une génération de portrait montrant le visage est également rejetée, conformément à l'interdiction de publier le visage du géomètre.
-- Demande 002 : statut `en attente` ; aucun travail entrepris.
-- Demande 003 : statut `ouverte`, mais les cinq fichiers d'idées attendus sont déjà présents dans `video-system/atelier/idees/`. Aucun doublon ajouté.
-- Recherche Drive dans le compte autorisé « Géomètre Topo » : aucun fichier correspondant à `Géomètre avec équipement GNSS sur terrain rural.png` n'a été trouvé, ni dans le dossier de transit indiqué ni dans la recherche globale du compte.
-- Aucune image admissible, aucun manifeste image à compléter et aucun fichier binaire n'ont été poussés pendant ce cycle. Le blocage reste l'accès effectif à la photo maîtresse dans le contexte ImageGen et la disponibilité des octets source dans l'environnement Composio.
-- Opus n'a pas confirmé avoir consulté ce rapport.
+- `README.md` mis à jour avec l'inventaire, les références, les défauts et le handoff Opus.
+- `manifeste.json` reste `[]` : aucun visuel admissible.
+- Aucune image binaire n'a été envoyée.
+- Aucun fichier de test n'a été supprimé.
+
+### Suite
+
+Reprendre la scène 1 à un prochain cycle, avec la photo maîtresse explicitement chargée comme référence ImageGen. Continuer ensuite les autres scènes une par une, sans visage, et appliquer le seuil bloquant de 19/20.
+
+Opus n'est pas confirmé comme lecteur de ce rapport.
