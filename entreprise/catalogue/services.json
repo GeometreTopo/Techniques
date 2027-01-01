@@ -1,0 +1,15 @@
+{
+  "note": "Prix saisis par Alain uniquement. null = à définir. Montants en FCFA.",
+  "services": [
+    {"id": "SRV-01", "nom": "Levé cadastral", "prix_fcfa": null, "delai_jours": null},
+    {"id": "SRV-02", "nom": "Levé topographique", "prix_fcfa": null, "delai_jours": null},
+    {"id": "SRV-03", "nom": "Morcellement", "prix_fcfa": null, "delai_jours": null},
+    {"id": "SRV-04", "nom": "Lotissement", "prix_fcfa": null, "delai_jours": null},
+    {"id": "SRV-05", "nom": "Bornage", "prix_fcfa": null, "delai_jours": null},
+    {"id": "SRV-06", "nom": "Levé altimétrique", "prix_fcfa": null, "delai_jours": null},
+    {"id": "SRV-07", "nom": "Visite technique", "prix_fcfa": null, "delai_jours": null},
+    {"id": "SRV-08", "nom": "Implantation", "prix_fcfa": null, "delai_jours": null},
+    {"id": "SRV-09", "nom": "Plan de récolement", "prix_fcfa": null, "delai_jours": null},
+    {"id": "SRV-10", "nom": "Étude d'emprise", "prix_fcfa": null, "delai_jours": null}
+  ]
+}
