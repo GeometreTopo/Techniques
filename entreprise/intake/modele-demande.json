@@ -1,0 +1,11 @@
+{
+  "id_demande": "DEM-AAAA-NNN",
+  "date_reception": null,
+  "source": "",
+  "type_client": "",
+  "besoin": "",
+  "service_id": "SRV-xx",
+  "commune": "",
+  "statut": "nouvelle",
+  "notes": ""
+}

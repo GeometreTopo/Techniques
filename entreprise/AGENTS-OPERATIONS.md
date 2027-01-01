@@ -19,6 +19,6 @@ Ce dossier est dans un dépôt public. Pour les données réelles (clients, mont
 - Garder la charte des PDF (Liberation Serif 13 pt, bleu nuit #0D1B4B, filets fins) sauf décision contraire.
 
 ## Ordre de travail suggéré
-1. Lire `catalogue/services.json` et `modeles/`.
-2. Créer les fiches là où Alain le décide.
-3. Mettre à jour `relances/calendrier.md` avec des identifiants.
+1. Lire `README.md` (outils), `catalogue/services.json` et `statuts.json`.
+2. Créer les fiches hors de ce dépôt, à partir de `clients/modele-fiche-dossier.json`.
+3. Lancer les tests après toute modification des outils.

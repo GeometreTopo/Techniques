@@ -1,14 +1,18 @@
 {
   "id": "DOS-AAAA-NNN",
-  "statut": "prospect | devis_envoye | accepte | en_cours | livre | clos",
-  "source": "facebook | whatsapp | recommandation | autre",
-  "service_id": "SRV-xx",
+  "id_demande": null,
+  "statut": "devis_a_envoyer",
+  "source": "",
   "commune": "",
   "reference_parcelle": "",
-  "montant_fcfa": null,
+  "lignes": [
+    {"service_id": "SRV-01", "designation": "", "montant_fcfa": null}
+  ],
   "montant_valide_par": null,
+  "validite_jours": null,
+  "conditions": "",
+  "date_envoi_devis": null,
+  "relances_faites": [],
   "pieces_recues": [],
-  "prochaine_etape": "",
-  "date_prochaine_etape": null,
   "notes": ""
 }

@@ -1,0 +1,5 @@
+{
+  "demande": ["nouvelle", "qualifiee", "rdv_planifie", "devis_a_faire", "transformee", "fermee"],
+  "dossier": ["devis_a_envoyer", "devis_envoye", "accepte", "en_cours", "livre", "clos"],
+  "relances_jours": [3, 7, 15]
+}

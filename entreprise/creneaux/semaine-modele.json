@@ -1,0 +1,7 @@
+{
+  "semaine": "AAAA-SNN",
+  "fuseau": "Africa/Douala",
+  "plages": [
+    {"date": "AAAA-MM-JJ", "debut": "HH:MM", "fin": "HH:MM", "type": "appel", "statut": "libre", "id_demande": null}
+  ]
+}

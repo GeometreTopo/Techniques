@@ -1,0 +1,19 @@
+{
+  "id": "DOS-0000-001",
+  "fictif": true,
+  "statut": "devis_envoye",
+  "source": "whatsapp",
+  "commune": "Commune d'exemple",
+  "reference_parcelle": "EXEMPLE",
+  "lignes": [
+    {"service_id": "SRV-05", "designation": "Bornage (montant fictif)", "montant_fcfa": 1000},
+    {"service_id": "SRV-07", "designation": "Visite technique (montant fictif)", "montant_fcfa": 500}
+  ],
+  "montant_valide_par": "EXEMPLE",
+  "validite_jours": 30,
+  "conditions": "Exemple de démonstration, sans valeur commerciale.",
+  "date_envoi_devis": "2027-01-02",
+  "relances_faites": [],
+  "pieces_recues": [],
+  "notes": ""
+}

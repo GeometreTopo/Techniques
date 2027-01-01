@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Fiches réelles et PDF de l’entreprise : jamais dans ce dépôt public
+entreprise/donnees/
+entreprise/**/*.pdf
+__pycache__/

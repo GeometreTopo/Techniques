@@ -12,7 +12,7 @@ Ce dépôt est **public** : ce fichier ne contient aucune donnée client, aucun 
 ## 2. Points à trancher
 
 1. Les données clients (devis, clients, relances, montants, plans de terrain) vont dans un **dépôt privé séparé**, par exemple `GeometreTopo/operations`. Ne jamais les pousser ici.
-2. La routine de 02 h 00 n'est pas disponible depuis l'assistant sur le forfait actuel. Options : déclenchement manuel chaque matin, ou action GitHub planifiée (`cron`) pour les tâches sans IA (rappels, relances).
+2. Routine de 02 h 00 : pas de tâche planifiée de l'assistant sur le forfait actuel. Une action GitHub (`cron`) peut lancer les relances sans IA, mais elle ne s'exécute que depuis la branche par défaut du dépôt qui la contient, et son heure est en UTC : 02 h 00 à Yaoundé s'écrit `0 1 * * *`. Elle peut démarrer en retard.
 3. Trois agents à confirmer. Proposition : (a) Claude « opérations » : devis, relances, rapports ; (b) GPT : visuels et textes de prospection ; (c) agent « créneaux et accueil ».
 
 ## 3. Architecture proposée (dépôt privé `operations`)
@@ -29,7 +29,7 @@ Ce dépôt est **public** : ce fichier ne contient aucune donnée client, aucun 
 | `echanges/` | journal des échanges WhatsApp et Facebook (sans numéros complets) | Accueil |
 | `contenus/` | visuels et textes de prospection, validés avant publication | GPT |
 
-Règles communes :
+Pratiques proposées, révisables :
 - Un fichier par dossier, au format Markdown ou JSON, avec un identifiant (`DOS-2027-001`), jamais un nom de personne dans le titre.
 - Chaque montant vient d'Alain ou d'un document signé. Un montant absent reste « à définir ».
 - Les PDF (devis, proformas, rapports) suivent la charte : Liberation Serif 13 pt, bleu nuit #0D1B4B, filets fins.
