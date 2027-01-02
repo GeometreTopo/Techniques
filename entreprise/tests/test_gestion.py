@@ -38,6 +38,16 @@ class Gestion(unittest.TestCase):
             g.reserver(self.d, J, "09:00", self.dem)
         self.assertEqual([x["debut"] for x in g.libres(self.d, J)], ["10:00"])
 
+    def test_reservation_heure_courte_et_statut(self):
+        g.ajouter_creneau(self.d, J, "09:00", "10:00", "visite")
+        g.reserver(self.d, J, "9:00", self.dem)
+        self.assertEqual(g.lire(self.d / "demandes" / f"{self.dem}.json")["statut"], "rdv_planifie")
+
+    def test_limite_999(self):
+        (self.d / "demandes" / "DEM-2027-999.json").write_text("{}", encoding="utf-8")
+        with self.assertRaises(g.Refus):
+            g.suivant(self.d, "demandes", "DEM", 2027)
+
     def test_bilan(self):
         dos = g.ouvrir_dossier(self.d, self.dem, J)
         p = self.d / "dossiers" / f"{dos}.json"

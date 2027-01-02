@@ -43,7 +43,10 @@ def tous(racine, sous, motif):
 
 def suivant(racine, sous, prefixe, annee):
     nums = [int(p.stem[-3:]) for p in (racine / sous).glob(f"{prefixe}-{annee}-[0-9][0-9][0-9].json")]
-    return f"{prefixe}-{annee}-{max(nums, default=0) + 1:03d}"
+    n = max(nums, default=0) + 1
+    if n > 999:
+        raise Refus(f"plus de 999 {prefixe} pour {annee} : élargir le format avant de continuer")
+    return f"{prefixe}-{annee}-{n:03d}"
 
 
 def nouvelle_demande(racine, source, commune, service, besoin, jour):
@@ -101,8 +104,10 @@ def ajouter_creneau(racine, jour, debut, fin, type_):
 
 
 def reserver(racine, jour, debut, id_demande):
-    if not (racine / "demandes" / f"{id_demande}.json").is_file():
+    fiche = racine / "demandes" / f"{id_demande}.json"
+    if not fiche.is_file():
         raise Refus(f"demande introuvable : {id_demande}")
+    debut = dt.datetime.strptime(debut, "%H:%M").strftime("%H:%M")   # accepte 9:00
     p = fichier_semaine(racine, jour)
     s = lire(p) if p.exists() else {"plages": []}
     for x in s["plages"]:
@@ -111,6 +116,10 @@ def reserver(racine, jour, debut, id_demande):
                 raise Refus(f"plage déjà {x['statut']}")
             x.update(statut="reserve", id_demande=id_demande)
             ecrire(p, s)
+            d = lire(fiche)
+            if d["statut"] in ("nouvelle", "qualifiee"):
+                d["statut"] = "rdv_planifie"
+                ecrire(fiche, d)
             return
     raise Refus("aucune plage à cette heure")
 

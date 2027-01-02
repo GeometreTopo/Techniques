@@ -42,6 +42,8 @@ def controler(fiche, chemin):
             e.append(f"montant invalide : {m!r}")
     if statut == "devis_envoye" and not date_iso(fiche.get("date_envoi_devis")):
         e.append("date_envoi_devis (AAAA-MM-JJ) obligatoire quand le devis est envoyé")
+    if statut in ("accepte", "en_cours", "livre") and not date_iso(fiche.get("date_acceptation")):
+        e.append("date_acceptation (AAAA-MM-JJ) obligatoire une fois le devis accepté")
     dans_le_depot = DEPOT in Path(chemin).resolve().parents
     if dans_le_depot and not fiche.get("fictif"):
         e.append("fiche réelle dans le dépôt public : la déplacer hors du dépôt")

@@ -29,6 +29,17 @@ class Documents(unittest.TestCase):
         g["echeancier"][0]["pourcent"] = 40
         self.assertTrue(devis.manques(g))
 
+    def test_echeancier_sans_libelle(self):
+        f = lire("exemples/clients/DOS-0000-001.json")
+        f["echeancier"] = [{"pourcent": 100}]
+        self.assertTrue(devis.manques(f))
+
+    def test_acceptation_datee(self):
+        f = dict(lire("exemples/clients/DOS-0000-001.json"), statut="accepte")
+        chemin = E / "exemples/clients/DOS-0000-001.json"
+        self.assertTrue(commun.controler(f, chemin))
+        self.assertEqual(commun.controler(dict(f, date_acceptation="2027-01-03"), chemin), [])
+
     def test_modele_sans_montant_refuse(self):
         self.assertTrue(devis.manques(lire("modeles/proforma-morcellement.json")))
 

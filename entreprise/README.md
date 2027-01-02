@@ -28,7 +28,11 @@ Après une relance envoyée, ajouter le palier (3, 7 ou 15) à `relances_faites`
 Pour le bilan, renseigner `date_envoi_devis` et `date_acceptation` dans les fiches. Après modification, faire un commit dans le dépôt privé.
 Le journal des échanges n'a encore qu'un modèle (`echanges/`).
 
+Installation : `pip install -r entreprise/requirements.txt`.
+
 ## Limites connues
+- Deux appareils hors ligne peuvent créer le même numéro de demande : à régler avant tout usage à plusieurs.
+- Les changements de statut ne sont pas contrôlés (un dossier peut sauter des étapes).
 - Rien n'est envoyé automatiquement : les outils listent et produisent, un humain envoie.
 - La police Liberation Serif est cherchée dans `/usr/share/fonts` (Linux) ; sur Windows, adapter `outils/mise_en_page.py`.
 - Les agents qui travaillent sur la branche vidéo ne voient pas ce dossier : leur `AGENTS.md` n'en parle pas.

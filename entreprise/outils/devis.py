@@ -40,6 +40,8 @@ def manques(f):
         if not f.get(champ):
             e.append(f"champ vide : {champ}")
     parts = [x.get("pourcent") for x in f.get("echeancier", [])]
+    if any(not x.get("libelle") for x in f.get("echeancier", [])):
+        e.append("échéancier : libellé vide")
     if not parts or not all(commun.entier_positif(p) for p in parts) or sum(parts) != 100:
         e.append("échéancier : des pourcentages entiers dont la somme fait 100")
     return e
